@@ -23,17 +23,24 @@ jinju-companion-bus/
 
 ## 이름과 표기
 
-이전 기획·검증 대화와 현재 Linear 프로젝트에 맞춰 사람이 읽는 이름은 **진주동행버스**로 통일합니다.
+이전 기획·검증 대화와 현재 Linear 프로젝트에 맞춰 사람이 읽는 이름은 **진주동행버스**로 통일합니다. 최신 [명명·세션·협업 기준](https://linear.app/minsdevs/document/01-명명-규칙ai-세션github파트-인계-8cf3f6a18d68)의 고정 Part ID와 세션 형식을 사용합니다.
 
 | 대상 | 표기 기준 |
 | --- | --- |
 | 프로젝트 / README | `진주동행버스` |
 | 기존 Linear 프로젝트 | `진주동행버스(전공종합설계PBL)` 유지 |
 | 저장소 / 로컬 프로젝트 폴더 | `jinju-companion-bus` |
-| 프로젝트 관련 AI 대화 제목 | `진주동행버스 <작업 목적>` — 이번 대화는 `진주동행버스 초기 세팅` |
-| Part | `Backend`, `Data`, `Mobile`, `Platform`, `Shared` |
+| Part ID / 표시 이름 | `backend` / Backend · 민석, `data` / Data · 현준, `mobile` / Mobile · 희원, `platform` / Platform · 석환 |
+| 공통 책임 | `Shared` — 둘 이상의 Part가 함께 검토 |
+| 파트 안내 세션 | `[진주동행버스][파트ID][이름]` |
+| 실제 작업 세션 | `[진주동행버스][파트ID][이름][MIN-번호] 짧은 목표` |
+| 이번 초기 세션 | `[진주동행버스][setup][민석][MIN-35] 초기 문서와 구조` |
 | Linear ID | 실제 발급된 `MIN-*` 사용; 제목의 B01 / D01 / M01 / P01은 작업명이며 Issue ID와 구분 |
 | Branch / Commit / PR | 실제 Linear ID와 작업 목적을 연결 |
+
+`setup`은 이번 초기 작업 모드이며 다섯 번째 개발 Part가 아닙니다. 초기 설정 실행자는 민석, 인계 후 Platform 책임자는 석환입니다. 초기 설정 실행으로 Part 담당을 변경하지 않습니다.
+
+이번 요청의 최소 문서를 먼저 생성했으므로 기존 파일을 재사용합니다. 상세기획의 프로젝트 문맥 역할은 이 파일과 README가, 작업 흐름 역할은 `GIT_WORKFLOW.md`, `LINEAR_WORKFLOW.md`, `AI_WORKFLOW.md`가 담당합니다. 같은 역할의 `docs/project-context.md`, `docs/workflow.md` 등을 중복 생성하지 않습니다. 추가 규칙 파일과 개발용 경로는 이후 실제 Task에서 기존 구조를 확인하고 결정합니다.
 
 제품의 탑승 세션이나 API·DB 식별자 같은 기술 용어는 이 문서에서 새로 정하지 않습니다. 기존 상세기획의 정의를 해당 Task에서 확인하고, 변경이 필요하면 Decision / Notes에 근거를 기록합니다.
 

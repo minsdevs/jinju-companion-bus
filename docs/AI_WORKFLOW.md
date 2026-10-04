@@ -2,11 +2,13 @@
 
 Backend의 민석은 주로 Claude를 사용합니다. Data의 현준, Mobile의 희원, Platform의 석환은 같은 ChatGPT / Codex 계정을 사용합니다. Linear 연결 계정이 민석이더라도 실제 요청자가 민석이라는 뜻은 아닙니다.
 
+세션 제목은 최신 [Linear 명명 기준](https://linear.app/minsdevs/document/01-명명-규칙ai-세션github파트-인계-8cf3f6a18d68)에 맞춥니다. 안내 세션은 `[진주동행버스][파트ID][이름]`, 실제 작업 세션은 `[진주동행버스][파트ID][이름][MIN-번호] 짧은 목표`입니다. Part ID는 `backend / data / mobile / platform`이며, 이번에만 `[진주동행버스][setup][민석][MIN-35] 초기 문서와 구조`를 사용합니다. 탑승 세션과 AI 작업 세션을 혼동하지 않습니다.
+
 ## 작업 요청 입력
 
 ```text
 현재 작업자:
-담당 Part:
+담당 Part: backend / data / mobile / platform (초기 작업만 setup)
 Linear Task: 실제 ID 또는 URL
 요청:
 ```
@@ -59,6 +61,8 @@ Git Author가 실제 작업자와 다르면 보고하고 임의로 전역 설정
 
 ## 이번 Initial Setup의 경계
 
-이번에는 README, 협업 문서 4개, 최소 `.gitignore`, 상위 디렉터리만 준비합니다. 기존 [초기 준비 Task MIN-35](https://linear.app/minsdevs/issue/MIN-35/p01-100506-github계정실기기-개발-빌드-준비)는 이 작업보다 넓은 범위이므로 남은 Acceptance Criteria는 그대로 유지합니다.
+이번에는 README, 협업 문서 4개, 최소 `.gitignore`, 상위 디렉터리만 준비합니다. 기존 [초기 준비 Task MIN-35](https://linear.app/minsdevs/issue/MIN-35/p01-1006-github계정최소-개발-환경)는 이 작업보다 넓은 범위이므로 남은 Acceptance Criteria는 그대로 유지합니다.
+
+현재 초기 설정 실행자는 **민석**이며 이 작업의 인계 후 Platform 책임자는 **석환**입니다. 실제 요청자 확인을 Task의 장기 담당 변경으로 해석하지 않습니다.
 
 Spring Boot / NestJS / Expo / React Native 프로젝트, DB / ERD / API, BIS/TAGO 연동, 데이터 파이프라인, 알림 / Background / Live Activity, CI/CD / Docker / 배포, GitHub Actions, 상세 개발 일정은 이번에 만들지 않습니다. `.env.example`, PR Template, CODEOWNERS, 추가 AI 규칙 파일도 현재 요청 범위에서 선행 생성하지 않습니다. 필요한 시점의 Linear Task에서 다룹니다.

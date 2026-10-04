@@ -40,7 +40,7 @@ Git Author가 현재 작업자와 다르면 보고하고 본인 정보를 확인
 ```sh
 git switch main
 git pull --ff-only origin main
-git switch -c docs/MIN-35-initial-setup
+git switch -c setup/MIN-35-bootstrap-docs
 ```
 
 위 Branch는 이름 형식의 예시입니다. 실제 작업의 Issue ID와 짧은 목적을 사용하고 이미 있는 Branch를 재사용할지 먼저 확인합니다. `--ff-only`가 실패하면 로컬/원격 변경을 분석하며 강제로 덮어쓰지 않습니다.
@@ -50,10 +50,11 @@ git switch -c docs/MIN-35-initial-setup
 | Backend | `backend/MIN-36-server-setup` |
 | Data | `data/MIN-37-api-check` |
 | Mobile | `mobile/MIN-38-screen-flow` |
-| Platform | `platform/MIN-35-initial-setup` |
-| 문서 / 버그 | `docs/<실제-ID>-<목적>`, `fix/<실제-ID>-<목적>` |
+| Platform | `platform/MIN-42-build-ci` |
+| 초기 세팅 | `setup/MIN-35-bootstrap-docs` |
+| 문서 / 버그 | `<part>/MIN-<번호>-<영문-목적>` — 실제 담당 Part와 작업 목적 사용 |
 
-현재 Workspace의 ID는 `MIN-*`입니다. `BACK-*`, `DATA-*`, `MOB-*`, `PLAT-*`는 다른 팀 구성에서의 형식 예시일 뿐 이 프로젝트의 새 ID로 만들어 쓰지 않습니다.
+현재 Workspace의 ID는 `MIN-*`입니다. 최신 [명명 기준](https://linear.app/minsdevs/document/01-명명-규칙ai-세션github파트-인계-8cf3f6a18d68)에 따라 Branch는 소문자 Part ID를 사용합니다. `BACK-*`, `DATA-*`, `MOB-*`, `PLAT-*`는 다른 팀 구성에서의 형식 예시일 뿐 이 프로젝트의 새 ID로 만들어 쓰지 않습니다.
 
 기본은 **Linear Task 1개 = Branch 1개 = PR 1개**입니다. 필요한 예외는 Linear에 이유와 연결 관계를 남깁니다. main에서 직접 기능 개발하거나 main으로 직접 Push하지 않습니다. 빈 저장소의 최초 main 기준 Commit은 팀이 소유자·가시성·작성자·최초 등록 방법을 확인한 뒤 한 번만 만드는 초기화 예외입니다. 이후 변경은 Task Branch와 PR을 사용합니다.
 
@@ -72,7 +73,7 @@ git diff
 git add <이번-Task의-검토한-파일들>
 git diff --cached --stat
 git diff --cached
-git commit -m "docs: establish collaboration workflow [MIN-35]"
+git commit -m "docs(setup): align collaboration workflow [MIN-35]"
 git push -u origin <내-Task-Branch>
 ```
 
@@ -82,7 +83,7 @@ Commit은 `feat`, `fix`, `docs`, `refactor`, `test`, `chore` 중 목적에 맞�
 
 ## 4. PR, Review, Merge
 
-GitHub에서 **Pull requests → New pull request**를 열고 base는 `main`, compare는 내 Task Branch로 선택합니다. PR 제목이나 본문에 실제 Linear ID와 링크를 포함합니다. 아래 내용을 본문에 직접 적으면 됩니다. 현재는 별도 자동 PR Template을 만들지 않습니다.
+GitHub에서 **Pull requests → New pull request**를 열고 base는 `main`, compare는 내 Task Branch로 선택합니다. PR 제목은 `[MIN-번호][part] 짧은 목적`으로 쓰고 본문에 실제 Linear 링크를 포함합니다. 다른 팀원 한 명이 변경을 검토합니다. 아래 내용을 본문에 직접 적으면 됩니다. 현재는 별도 자동 PR Template을 만들지 않습니다.
 
 ```text
 Linear Task: 실제 ID와 URL
@@ -107,5 +108,7 @@ GitHub–Linear 자동 연동은 아직 검증하지 않았습니다. 연동 확
 현재 공유 파일은 README, `.gitignore`, `docs/`입니다. 추후 존재하게 될 `package.json`, lock file, `app.json`, `app.config.*`, `tsconfig.json`, `.env.example`, API client, shared types, navigation root, native config도 공유 후보입니다. 이 목록 때문에 파일을 미리 만들지 않습니다.
 
 같은 파일이나 계약을 바꾸는 Task는 Linear의 Shared Files에 명시하고 필요하면 순서 / Dependency를 연결합니다. 독립적인 파일은 병렬로 작업할 수 있습니다.
+
+네 명이 각자의 컴퓨터에서는 각자 Clone을 사용합니다. 같은 컴퓨터의 여러 AI 세션이 병렬로 코드 변경을 할 때만 별도 worktree로 작업 공간을 분리하며 기본 경로는 `../worktrees/<part>-MIN-<번호>`입니다. 한 폴더에서 여러 세션이 Branch를 바꾸거나 같은 파일을 동시에 수정하지 않습니다. 현재 초기 세팅에는 worktree를 추가하지 않습니다.
 
 Conflict가 생기면 파일, 양쪽 Branch의 목적, 관련 Task, main의 변경 의도를 확인합니다. 근거 없이 `ours` / `theirs` 전체를 선택하지 않습니다. 양쪽 의도를 보존할 해결안을 검토하고 해결 후 Diff와 필요한 검증을 다시 확인합니다. 판단이 어려운 계약 변경은 해당 Part에 Linear로 전달합니다.
