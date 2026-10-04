@@ -83,7 +83,7 @@ Commit은 `feat`, `fix`, `docs`, `refactor`, `test`, `chore` 중 목적에 맞�
 
 ## 4. PR, Review, Merge
 
-GitHub에서 **Pull requests → New pull request**를 열고 base는 `main`, compare는 내 Task Branch로 선택합니다. PR 제목은 `[MIN-번호][part] 짧은 목적`으로 쓰고 본문에 실제 Linear 링크를 포함합니다. 다른 팀원 한 명이 변경을 검토합니다. 아래 내용을 본문에 직접 적으면 됩니다. 현재는 별도 자동 PR Template을 만들지 않습니다.
+GitHub에서 **Pull requests → New pull request**를 열고 base는 `main`, compare는 내 Task Branch로 선택합니다. PR 제목은 `[MIN-번호][part] 짧은 목적`으로 쓰고 본문에 실제 Linear 링크를 포함합니다. 작업자가 Diff와 실제 검증 결과를 직접 확인한 뒤 Merge합니다. 다른 팀원 한 명의 PR 검토나 승인은 필수가 아니며 필요할 때만 요청합니다. 아래 내용을 본문에 직접 적으면 됩니다. 현재는 별도 자동 PR Template을 만들지 않습니다.
 
 ```text
 Linear Task: 실제 ID와 URL
@@ -97,9 +97,9 @@ Dependency / Blocked By / Blocks:
 Review 시 확인할 부분:
 ```
 
-Linear에 Branch / PR URL / 검증 결과를 남기고 `In Review`로 전환합니다. Review 의견을 반영하고 검증 결과를 갱신한 뒤 Merge합니다. 코드 작업은 **main Merge와 완료 조건 검증 이후** `Done`으로 바꿉니다. PR 생성이나 코드 작성만으로 Done 처리하지 않습니다.
+Linear에 Branch / PR URL / 검증 결과를 남기고 본인이 결과를 확인하는 동안 `In Review`로 전환합니다. 다른 팀원의 승인을 기다릴 필요는 없습니다. 추가 의견을 요청했다면 필요한 수정과 재검증을 반영한 뒤 Merge합니다. 코드 작업은 **main Merge와 완료 조건 검증 이후** `Done`으로 바꿉니다. PR 생성이나 코드 작성만으로 Done 처리하지 않습니다.
 
-GitHub–Linear 자동 연동은 아직 검증하지 않았습니다. 연동 확인 전에는 Branch와 PR 링크를 Linear에 수동으로 기록합니다. 이번 초기 문서 작업에는 Branch Protection을 설정하지 않습니다. 실제 보호 기능·CI·최종 staging 검증은 마지막 주 MIN-68에서 다루며 그 전에도 다른 팀원 한 명의 검토 규칙을 지킵니다.
+GitHub–Linear 자동 연동은 아직 검증하지 않았습니다. 연동 확인 전에는 Branch와 PR 링크를 Linear에 수동으로 기록합니다. 이번 초기 문서 작업에는 Branch Protection을 설정하지 않습니다. 실제 보호 기능·CI·최종 staging 검증은 마지막 주 MIN-68에서 다루며 다른 팀원 1명의 PR 승인을 필수 조건으로 설정하지 않습니다. 다른 Part의 파일·공통 계약 변경은 기존 담당자와 범위와 인계를 조율합니다.
 
 팀원 초대는 저장소 소유자가 **Settings → Collaborators → Add people**에서 각 팀원의 실제 GitHub ID를 확인해 진행합니다. 초대 발송, 수락, Clone 성공은 각각 확인합니다. 아직 확인하지 않은 계정의 접근 권한을 완료로 기록하지 않습니다.
 

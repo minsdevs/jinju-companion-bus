@@ -53,7 +53,7 @@ Git Author가 실제 작업자와 다르면 보고하고 임의로 전역 설정
 2. `git diff --check`, Diff, `git status`로 예상 파일만 변경했는지 확인합니다. Secret 의심 파일 내용은 출력하지 않습니다.
 3. 검토한 파일만 Commit하고 본인 Branch에 Push하여 Linear ID와 링크를 포함한 PR을 만듭니다.
 4. Linear에 결과, 검증, 남은 문제, 추가 Issue, Branch / PR, Cross-Part Issues, Blocked By / Blocks, Handoff Reason을 기록합니다.
-5. PR Review와 main Merge, Acceptance Criteria 충족을 확인한 뒤 코드 Task를 Done으로 바꿉니다. 로컬 작업 완료만으로 Done 처리하지 않습니다.
+5. 본인의 PR Diff·실제 검증 결과 확인과 main Merge, Acceptance Criteria 충족을 확인한 뒤 코드 Task를 Done으로 바꿉니다. 다른 팀원 1명의 PR 검토는 필수가 아닙니다. 로컬 작업 완료만으로 Done 처리하지 않습니다.
 
 다른 Part의 전체 Task를 현재 부분 작업만으로 완료 처리하지 않습니다. 기존 초기 준비 Task의 범위에 계정 접근, 실기기 설치, 연동 검증이 포함돼 있으면 문서 생성만으로 그 Task를 Done으로 바꾸지 않습니다.
 
@@ -61,7 +61,7 @@ Git Author가 실제 작업자와 다르면 보고하고 임의로 전역 설정
 
 ## 이번 Initial Setup의 경계
 
-이번에는 README, 기존 협업 문서 4개, 최소 `.gitignore`, 상위 디렉터리와 공통 규칙을 연결하는 `AGENTS.md` / `CLAUDE.md`, 주석만 있는 `.env.example`을 준비합니다. [초기 준비 Task MIN-35](https://linear.app/minsdevs/issue/MIN-35/p01-1006-github계정최소-개발-환경)의 남은 계정 접근·검토·도구·기기 Acceptance Criteria는 그대로 유지합니다.
+이번에는 README, 기존 협업 문서 4개, 최소 `.gitignore`, 상위 디렉터리와 공통 규칙을 연결하는 `AGENTS.md` / `CLAUDE.md`, 주석만 있는 `.env.example`을 준비합니다. [초기 준비 Task MIN-35](https://linear.app/minsdevs/issue/MIN-35/p01-1006-github계정최소-개발-환경)의 남은 계정 접근·본인 확인·도구·기기 Acceptance Criteria를 확인합니다. 다른 팀원 1명의 PR 검토는 완료 조건에 포함하지 않습니다.
 
 현재 초기 설정 실행자는 **민석**이며 이 작업의 인계 후 Platform 책임자는 **석환**입니다. 실제 요청자 확인을 Task의 장기 담당 변경으로 해석하지 않습니다.
 

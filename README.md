@@ -60,6 +60,6 @@ AI는 [AGENTS.md](AGENTS.md)에서 시작하고 Claude는 [CLAUDE.md](CLAUDE.md)
 3. [Linear Task·Dependency·Cross-Part 운영](docs/LINEAR_WORKFLOW.md)
 4. [공용 AI 계정의 작업자 식별과 작업 범위](docs/AI_WORKFLOW.md)
 
-기본 흐름은 `Linear Task 확인 → 작업자 / Part 확인 → Dependency 확인 → Git 상태 확인 → main 최신화 → Task Branch → 작업 / 검증 → Diff / Commit / Push → PR / Review / Merge → Linear Done`입니다.
+기본 흐름은 `Linear Task 확인 → 작업자 / Part 확인 → Dependency 확인 → Git 상태 확인 → main 최신화 → Task Branch → 작업 / 검증 → Diff / Commit / Push → PR / 본인 확인 / Merge → Linear Done`입니다. 다른 팀원 1명의 PR 검토는 필수가 아닙니다.
 
 작업 중 범위 밖 문제가 발견되면 별도 Linear Issue로 기록합니다. 다른 Part 문제는 담당자에게 Issue와 Dependency로 전달합니다.

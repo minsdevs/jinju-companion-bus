@@ -57,7 +57,7 @@ Priority는 영향과 긴급도를 기준으로 기존 체계를 사용합니다
 | Backlog | 필요하지만 아직 실행 시점이 아님 |
 | Todo | Dependency를 확인했고 착수 가능한 상태 |
 | In Progress | 실제 작업 중 |
-| In Review | PR 검토 또는 결과 검토 단계 |
+| In Review | 작업자 본인이 PR·결과를 확인하는 단계. 다른 팀원 승인 대기는 필수가 아님 |
 | Done | Acceptance Criteria와 검증 완료. 코드 변경은 main Merge 이후 |
 
 현재 Workspace에는 **Blocked 상태가 없습니다.** 새 상태를 만들지 않고 기존 상태를 유지하면서 본문에 `진행 여부: Blocked`, `Blocked Reason`, 필요한 상대 Task와 재개 조건을 적고 실제 `blocked by / blocks` 관계를 설정합니다. 상태만 보고 착수 가능하다고 판단하지 않습니다. 추후 기존 Workflow에 Blocked가 생기면 팀 운영 기준에 맞춰 사용합니다.
@@ -72,7 +72,7 @@ Priority는 영향과 긴급도를 기준으로 기존 체계를 사용합니다
 2. 현재 작업자, Assignee 또는 담당자 라벨, Part, Priority, Blocker, 수정 범위를 확인합니다.
 3. Git 상태와 Author를 확인하고 깨끗한 작업 공간에서 main을 최신화합니다.
 4. Task ID를 포함한 Branch에서 작업하고 검증합니다.
-5. Diff 검토, Commit, 본인 Branch Push, PR, Review, Merge를 수행합니다.
+5. Diff 검토, Commit, 본인 Branch Push, PR, 본인의 결과 확인, Merge를 수행합니다. 다른 팀원 1명의 PR 검토는 필수가 아닙니다.
 6. 구현 결과·검증·남은 문제·추가 Issue·Branch·PR을 Task에 남깁니다.
 7. 코드 작업은 main Merge 이후 완료 조건을 확인하고 Done으로 전환합니다. 조사·문서 등 코드 변경이 없는 Task는 명시된 완료 조건과 검증 결과로 판단합니다.
 
