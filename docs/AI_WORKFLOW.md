@@ -61,8 +61,8 @@ Git Author가 실제 작업자와 다르면 보고하고 임의로 전역 설정
 
 ## 이번 Initial Setup의 경계
 
-이번에는 README, 협업 문서 4개, 최소 `.gitignore`, 상위 디렉터리만 준비합니다. 기존 [초기 준비 Task MIN-35](https://linear.app/minsdevs/issue/MIN-35/p01-1006-github계정최소-개발-환경)는 이 작업보다 넓은 범위이므로 남은 Acceptance Criteria는 그대로 유지합니다.
+이번에는 README, 기존 협업 문서 4개, 최소 `.gitignore`, 상위 디렉터리와 공통 규칙을 연결하는 `AGENTS.md` / `CLAUDE.md`, 주석만 있는 `.env.example`을 준비합니다. [초기 준비 Task MIN-35](https://linear.app/minsdevs/issue/MIN-35/p01-1006-github계정최소-개발-환경)의 남은 계정 접근·검토·도구·기기 Acceptance Criteria는 그대로 유지합니다.
 
 현재 초기 설정 실행자는 **민석**이며 이 작업의 인계 후 Platform 책임자는 **석환**입니다. 실제 요청자 확인을 Task의 장기 담당 변경으로 해석하지 않습니다.
 
-Spring Boot / NestJS / Expo / React Native 프로젝트, DB / ERD / API, BIS/TAGO 연동, 데이터 파이프라인, 알림 / Background / Live Activity, CI/CD / Docker / 배포, GitHub Actions, 상세 개발 일정은 이번에 만들지 않습니다. `.env.example`, PR Template, CODEOWNERS, 추가 AI 규칙 파일도 현재 요청 범위에서 선행 생성하지 않습니다. 필요한 시점의 Linear Task에서 다룹니다.
+Spring 계열 서버 / RN·Expo 앱 프로젝트, DB / ERD / API, BIS/TAGO 연동, 데이터 파이프라인, 알림 / Background / Live Activity, CI/CD / Docker / 배포, GitHub Actions는 이후 각 Linear Task에서 만듭니다. PR Template과 CODEOWNERS도 해당 Platform 작업에서 다룹니다. 기능 구현과 실제 환경변수 계약을 초기 문서 정합성 작업으로 앞당기지 않습니다.

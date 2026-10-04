@@ -16,6 +16,9 @@ jinju-companion-bus/
 │   ├── LINEAR_WORKFLOW.md
 │   └── AI_WORKFLOW.md
 ├── .gitignore
+├── .env.example
+├── AGENTS.md
+├── CLAUDE.md
 └── README.md
 ```
 
@@ -23,7 +26,7 @@ jinju-companion-bus/
 
 ## 이름과 표기
 
-이전 기획·검증 대화와 현재 Linear 프로젝트에 맞춰 사람이 읽는 이름은 **진주동행버스**로 통일합니다. 최신 [명명·세션·협업 기준](https://linear.app/minsdevs/document/01-명명-규칙ai-세션github파트-인계-8cf3f6a18d68)의 고정 Part ID와 세션 형식을 사용합니다.
+프로젝트명은 **진주동행버스**입니다. [명명·세션·협업 기준](https://linear.app/minsdevs/document/01-명명-규칙ai-세션github파트-인계-8cf3f6a18d68)의 고정 Part ID와 세션 형식을 사용합니다.
 
 | 대상 | 표기 기준 |
 | --- | --- |
@@ -40,7 +43,9 @@ jinju-companion-bus/
 
 `setup`은 이번 초기 작업 모드이며 다섯 번째 개발 Part가 아닙니다. 초기 설정 실행자는 민석, 인계 후 Platform 책임자는 석환입니다. 초기 설정 실행으로 Part 담당을 변경하지 않습니다.
 
-이번 요청의 최소 문서를 먼저 생성했으므로 기존 파일을 재사용합니다. 상세기획의 프로젝트 문맥 역할은 이 파일과 README가, 작업 흐름 역할은 `GIT_WORKFLOW.md`, `LINEAR_WORKFLOW.md`, `AI_WORKFLOW.md`가 담당합니다. 같은 역할의 `docs/project-context.md`, `docs/workflow.md` 등을 중복 생성하지 않습니다. 추가 규칙 파일과 개발용 경로는 이후 실제 Task에서 기존 구조를 확인하고 결정합니다.
+기존 파일을 재사용합니다. 프로젝트 문맥은 이 파일과 README가, 작업 흐름은 `GIT_WORKFLOW.md`, `LINEAR_WORKFLOW.md`, `AI_WORKFLOW.md`가 담당합니다. `AGENTS.md`와 `CLAUDE.md`는 이 문서들로 연결하는 진입점입니다. `.env.example`은 현재 주석만 있으며 실제 변수명은 해당 개발 Task에서 정의합니다. 개발용 세부 경로는 실제 Task에서 기존 구조를 확인하고 결정합니다.
+
+API 계약 경로는 최신 Linear MIN-40과 실행 기획서에 맞춰 `contracts/openapi.yaml`로 통일합니다. 현재는 미작성이며 MIN-40에서 생성합니다. 제품 정책은 Fibery 결정과 Linear 실행 기획을 읽고, 실제 데이터·구조는 해당 검증 결과를 확인합니다.
 
 제품의 탑승 세션이나 API·DB 식별자 같은 기술 용어는 이 문서에서 새로 정하지 않습니다. 기존 상세기획의 정의를 해당 Task에서 확인하고, 변경이 필요하면 Decision / Notes에 근거를 기록합니다.
 
@@ -48,15 +53,17 @@ jinju-companion-bus/
 
 | 경로 / 영역 | 담당 | 역할 |
 | --- | --- | --- |
-| `backend/` | 민석 / Backend | 서버 영역. Framework·DB·API 세부 구조는 해당 Task에서 결정 |
-| `data/` | 현준 / Data | 공공 API, BIS/TAGO 응답 검증, 수집·정규화 등 데이터 영역 |
-| `mobile/` | 희원 / Mobile | 앱 화면, 사용자 흐름, 상태, API 연결 등 앱 영역 |
-| 추후 native / build / release 관련 파일 | 석환 / Platform | Mobile 기술구조 결정 후 실제 경로와 책임 경계 조율 |
+| `backend/` | Backend · 민석 | Spring 계열 서버. 버전·DB·API 세부 구조는 해당 Task에서 검증 |
+| `data/` | Data · 현준 | 공공 API, BIS/TAGO 응답 검증, 수집·정규화 등 데이터 영역 |
+| `mobile/` | Mobile · 희원 | RN/Expo 앱 화면, 사용자 흐름, 상태, API 연결 등 앱 영역 |
+| 추후 native / build / release 관련 파일 | Platform · 석환 | 실제 Mobile/native 경로와 책임 경계 조율 |
 | `docs/`, 루트 공통 파일 | Shared | 둘 이상의 Part가 공유하는 협업 문서와 설정 |
 
 Platform은 별도 최상위 폴더보다 실제 Mobile/native/build 파일의 책임 영역을 가질 수 있습니다. `mobile/ios/**`, `mobile/android/**`, Expo/EAS 설정, 알림, Background, Live Activity, Dynamic Island, Foreground Service, Build, Release, CI/CD는 **향후 검토할 책임 영역의 예시**입니다. 현재 해당 파일·기능·기술 선택은 생성하거나 확정하지 않습니다.
 
 ## 구조를 확장할 때
+
+Platform은 10/06~08 최소 Development Build·환경 지원, 10/12~16 필요한 native·알림 기반 지원만 합니다(각 작업일 2시간). 10/19~23 실제 알림·실차 통합·Freeze, 10/26~30 전체 QA·CI·staging·빌드·RC·Release를 주도합니다. Backend/Data/Mobile은 마지막 주에 자기 파트 버그 수정·회귀·문서를 담당합니다. 이 역할 때문에 초기 설정에서 기능·CI 파일을 미리 만들지 않습니다.
 
 - Linear Task의 Description, Acceptance Criteria, Expected Files, Shared Files를 먼저 확인합니다.
 - 기존 파일과 Framework, Package Manager를 우선 사용하고 최소 범위만 변경합니다.

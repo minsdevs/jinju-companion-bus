@@ -6,9 +6,9 @@
 
 ## 현재 상태
 
-**Initial Setup** — 협업 문서와 상위 디렉터리만 준비했습니다. 실행 가능한 앱, 서버, 데이터 파이프라인은 아직 없습니다. 기술스택과 세부 설계는 해당 Linear Task에서 확인하고 결정합니다.
+**Initial Setup** — 협업 문서와 상위 디렉터리만 준비했습니다. 실행 가능한 앱, 서버, 데이터 파이프라인은 아직 없습니다. 채택한 개발 기준은 Backend Spring 계열, Mobile RN/Expo입니다. 실제 버전·구조·데이터 계약은 해당 Linear Task에서 검증합니다.
 
-본격 개발은 **2026년 10월 6일 시작 예정**입니다. 확정 일정과 세부 범위는 이후 Linear 상세기획과 각 Task를 확인하며, 현재 문서에서 별도 일정표를 확정하지 않습니다.
+본격 개발 기간은 **2026년 10월 6일~31일**입니다. 최신 Linear 기획서와 Fibery 일별 일정을 기준으로 작업합니다. 초반에는 Data 검증·Backend 초기·Mobile Mock을 병렬로 진행하고 Platform은 최소 실행을 지원합니다. 셋째 주 실차 통합·Freeze 후 마지막 주에는 Platform QA→각 파트 버그 수정·회귀→Platform 재검증→RC·Release를 진행합니다. 계획 배정은 Backend/Data/Mobile 각 73시간, Platform 57시간입니다.
 
 제품이 지향하는 목적은 다음과 같습니다. 아래 항목은 구현 완료 목록이 아닙니다.
 
@@ -18,14 +18,15 @@
 
 ## 팀과 도구
 
-| 팀원 | Part | 주요 AI |
+| 표시 이름 | Part ID | 주요 AI |
 | --- | --- | --- |
-| 민석 | Backend | Claude |
-| 현준 | Data | 공용 ChatGPT / Codex |
-| 희원 | Mobile | 공용 ChatGPT / Codex |
-| 석환 | Platform | 공용 ChatGPT / Codex |
+| Backend · 민석 | backend | Claude |
+| Data · 현준 | data | 공용 ChatGPT / Codex |
+| Mobile · 희원 | mobile | 공용 ChatGPT / Codex |
+| Platform · 석환 | platform | 공용 ChatGPT / Codex |
 
 - **Linear**: 모든 개발·조사·검증·문서·버그·의사결정·Blocker·Dependency의 Source of Truth
+- **Fibery**: 제품 기획·결정 원문·일별 계획. 실행 상태와 기술 검증 결과는 연결된 Linear에서 확인합니다.
 - **GitHub**: 코드, 변경 이력, Branch, PR, Review 관리. GitHub Issues를 별도 Task 관리 시스템으로 운영하지 않습니다.
 - **AI Coding Agent**: Task 범위 안의 코드·분석·작업 보조. 공용 AI 로그인이나 Linear 연결 계정으로 실제 작업자를 추정하지 않습니다.
 
@@ -41,6 +42,9 @@ jinju-companion-bus/
 ├── data/           # 현준: Data
 ├── mobile/         # 희원: Mobile; 추후 Platform과 책임 경계 조율
 ├── docs/           # 공통 협업 문서
+├── AGENTS.md       # 기존 공통 규칙을 읽는 AI 진입점
+├── CLAUDE.md       # 동일 규칙 참조
+├── .env.example    # 현재는 설명 주석만; 실제 변수는 개발 Task에서 정의
 ├── .gitignore
 └── README.md
 ```
@@ -48,6 +52,8 @@ jinju-companion-bus/
 `backend/`, `data/`, `mobile/`에는 빈 디렉터리를 Git에서 유지하는 `.gitkeep`만 있습니다. 현재 단계에서 별도 `platform/`, Framework 프로젝트, CI/CD, 실행 명령을 만들지 않습니다.
 
 ## 개발 시작 전 읽을 문서
+
+AI는 [AGENTS.md](AGENTS.md)에서 시작하고 Claude는 [CLAUDE.md](CLAUDE.md)를 통해 같은 문서를 읽습니다. 최신 [실행 기획서](https://linear.app/minsdevs/document/00-10월-실행-기획서-처음-읽기와-바이브코딩-규칙-bdd8f6e6fc65), [명명·세션 기준](https://linear.app/minsdevs/document/01-명명-규칙ai-세션github파트-인계-8cf3f6a18d68), [Fibery Home](https://minsdevs.fibery.io/univ/180)을 함께 확인합니다.
 
 1. [프로젝트 구조와 담당 영역](docs/PROJECT_STRUCTURE.md)
 2. [Git 작업 순서와 PR 규칙](docs/GIT_WORKFLOW.md)

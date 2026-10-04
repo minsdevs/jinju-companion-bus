@@ -50,11 +50,11 @@ git switch -c setup/MIN-35-bootstrap-docs
 | Backend | `backend/MIN-36-server-setup` |
 | Data | `data/MIN-37-api-check` |
 | Mobile | `mobile/MIN-38-screen-flow` |
-| Platform | `platform/MIN-42-build-ci` |
+| Platform | `platform/MIN-42-build-support` |
 | 초기 세팅 | `setup/MIN-35-bootstrap-docs` |
 | 문서 / 버그 | `<part>/MIN-<번호>-<영문-목적>` — 실제 담당 Part와 작업 목적 사용 |
 
-현재 Workspace의 ID는 `MIN-*`입니다. 최신 [명명 기준](https://linear.app/minsdevs/document/01-명명-규칙ai-세션github파트-인계-8cf3f6a18d68)에 따라 Branch는 소문자 Part ID를 사용합니다. `BACK-*`, `DATA-*`, `MOB-*`, `PLAT-*`는 다른 팀 구성에서의 형식 예시일 뿐 이 프로젝트의 새 ID로 만들어 쓰지 않습니다.
+현재 Workspace의 Issue ID는 `MIN-*`입니다. [명명 기준](https://linear.app/minsdevs/document/01-명명-규칙ai-세션github파트-인계-8cf3f6a18d68)에 따라 Branch는 소문자 Part ID와 실제 Issue ID를 사용합니다.
 
 기본은 **Linear Task 1개 = Branch 1개 = PR 1개**입니다. 필요한 예외는 Linear에 이유와 연결 관계를 남깁니다. main에서 직접 기능 개발하거나 main으로 직접 Push하지 않습니다. 빈 저장소의 최초 main 기준 Commit은 팀이 소유자·가시성·작성자·최초 등록 방법을 확인한 뒤 한 번만 만드는 초기화 예외입니다. 이후 변경은 Task Branch와 PR을 사용합니다.
 
@@ -99,13 +99,13 @@ Review 시 확인할 부분:
 
 Linear에 Branch / PR URL / 검증 결과를 남기고 `In Review`로 전환합니다. Review 의견을 반영하고 검증 결과를 갱신한 뒤 Merge합니다. 코드 작업은 **main Merge와 완료 조건 검증 이후** `Done`으로 바꿉니다. PR 생성이나 코드 작성만으로 Done 처리하지 않습니다.
 
-GitHub–Linear 자동 연동은 아직 검증하지 않았습니다. 연동 확인 전에는 Branch와 PR 링크를 Linear에 수동으로 기록합니다. Branch Protection은 이번에 설정하지 않으므로 팀원이 직접 이 규칙을 지켜야 합니다.
+GitHub–Linear 자동 연동은 아직 검증하지 않았습니다. 연동 확인 전에는 Branch와 PR 링크를 Linear에 수동으로 기록합니다. 이번 초기 문서 작업에는 Branch Protection을 설정하지 않습니다. 실제 보호 기능·CI·최종 staging 검증은 마지막 주 MIN-68에서 다루며 그 전에도 다른 팀원 한 명의 검토 규칙을 지킵니다.
 
 팀원 초대는 저장소 소유자가 **Settings → Collaborators → Add people**에서 각 팀원의 실제 GitHub ID를 확인해 진행합니다. 초대 발송, 수락, Clone 성공은 각각 확인합니다. 아직 확인하지 않은 계정의 접근 권한을 완료로 기록하지 않습니다.
 
 ## Shared File과 Conflict
 
-현재 공유 파일은 README, `.gitignore`, `docs/`입니다. 추후 존재하게 될 `package.json`, lock file, `app.json`, `app.config.*`, `tsconfig.json`, `.env.example`, API client, shared types, navigation root, native config도 공유 후보입니다. 이 목록 때문에 파일을 미리 만들지 않습니다.
+현재 공유 파일은 README, `.gitignore`, `.env.example`, `AGENTS.md`, `CLAUDE.md`, `docs/`입니다. 추후 존재하게 될 `package.json`, lock file, `app.json`, `app.config.*`, `tsconfig.json`, API client, shared types, navigation root, native config도 공유 후보입니다. 이 목록 때문에 파일을 미리 만들지 않습니다.
 
 같은 파일이나 계약을 바꾸는 Task는 Linear의 Shared Files에 명시하고 필요하면 순서 / Dependency를 연결합니다. 독립적인 파일은 병렬로 작업할 수 있습니다.
 
