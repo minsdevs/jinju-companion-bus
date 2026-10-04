@@ -4,7 +4,7 @@
 
 개발, 분석, 조사, API·데이터 검증, 버그, 문서, 리팩터링, 테스트, 기술 의사결정, 다른 Part 요청, Blocker, Dependency, 발견한 문제, 후속 작업, Release 작업을 모두 Linear Task에서 관리합니다. 본격 개발 이후에는 Task 없이 이러한 작업을 시작하지 않습니다. 이번 Initial Setup은 현재 사용자 요청으로 수행하며 기능 개발은 시작하지 않습니다.
 
-[현재 프로젝트](https://linear.app/minsdevs/project/진주동행버스전공종합설계pbl-af5971f02755)와 실제 Task를 사용합니다. 사용자가 개발 Task를 작성 중이므로 AI가 미래 Task·전체 일정·전체 Dependency를 임의로 만들어 확정하지 않습니다.
+[현재 프로젝트](https://linear.app/minsdevs/project/진주동행버스전공종합설계pbl-af5971f02755)의 기존 안내 4개·실행 38개를 사용합니다. 기간은 2026-10-06~31이며 최신 기획서와 실제 관계를 확인합니다. AI가 기존 이슈를 복제하거나 미래 전체 일정·Dependency를 근거 없이 새로 확정하지 않습니다.
 
 ## 실제 Workspace에 맞추기
 
@@ -57,7 +57,7 @@ Priority는 영향과 긴급도를 기준으로 기존 체계를 사용합니다
 | Backlog | 필요하지만 아직 실행 시점이 아님 |
 | Todo | Dependency를 확인했고 착수 가능한 상태 |
 | In Progress | 실제 작업 중 |
-| In Review | PR 검토 또는 결과 검토 단계 |
+| In Review | 작업자 본인이 PR·결과를 확인하는 단계. 다른 팀원 승인 대기는 필수가 아님 |
 | Done | Acceptance Criteria와 검증 완료. 코드 변경은 main Merge 이후 |
 
 현재 Workspace에는 **Blocked 상태가 없습니다.** 새 상태를 만들지 않고 기존 상태를 유지하면서 본문에 `진행 여부: Blocked`, `Blocked Reason`, 필요한 상대 Task와 재개 조건을 적고 실제 `blocked by / blocks` 관계를 설정합니다. 상태만 보고 착수 가능하다고 판단하지 않습니다. 추후 기존 Workflow에 Blocked가 생기면 팀 운영 기준에 맞춰 사용합니다.
@@ -72,7 +72,7 @@ Priority는 영향과 긴급도를 기준으로 기존 체계를 사용합니다
 2. 현재 작업자, Assignee 또는 담당자 라벨, Part, Priority, Blocker, 수정 범위를 확인합니다.
 3. Git 상태와 Author를 확인하고 깨끗한 작업 공간에서 main을 최신화합니다.
 4. Task ID를 포함한 Branch에서 작업하고 검증합니다.
-5. Diff 검토, Commit, 본인 Branch Push, PR, Review, Merge를 수행합니다.
+5. Diff 검토, Commit, 본인 Branch Push, PR, 본인의 결과 확인, Merge를 수행합니다. 다른 팀원 1명의 PR 검토는 필수가 아닙니다.
 6. 구현 결과·검증·남은 문제·추가 Issue·Branch·PR을 Task에 남깁니다.
 7. 코드 작업은 main Merge 이후 완료 조건을 확인하고 Done으로 전환합니다. 조사·문서 등 코드 변경이 없는 Task는 명시된 완료 조건과 검증 결과로 판단합니다.
 
@@ -119,14 +119,20 @@ Priority:
 | Backend | BIS/TAGO 응답, 차량 식별, 갱신주기 검증 | Data / 현준 |
 | Mobile | Endpoint / 응답 / 오류 계약 보완 | Backend / 민석 |
 | Backend | 앱 Parameter / UI / API 연결 변경 | Mobile / 희원 |
-| Mobile | native 권한 / 알림 / Background | Platform / 석환 |
-| Platform | 알림 클릭 Navigation / native event 반영 | Mobile / 희원 |
+| Mobile | 서버 알림 발송 / 탑승 이벤트 / 실제 원천 연결 | Backend / 민석 |
+| Platform | 앱 권한 / 알림 클릭 / 기기 설정 / 화면 오류 | Mobile / 희원 |
+| Backend / Mobile / Platform | 인계 후 데이터 규칙·원본 의문 | Data / 현준 — MIN-66으로 요청 때만 지원 |
+| Backend / Mobile | 마지막 주 설치 / QA / 수동 배포 문제 | Platform / 석환 |
 
 원래 Task는 맞고 보조 작업이 필요한 경우 **원래 Task를 유지하고 새 보조 Issue를 만듭니다.** Task 자체가 잘못 배정됐을 때만 기존 Part / Assignee를 바꾸고 변경 이유를 기록합니다.
 
 상대 Issue가 해결되면 결과와 PR을 확인하고 원래 Task의 검증을 수행합니다. 실제로 해소된 Blocker와 미해결 조건을 구분하여 관계·사유를 갱신하고 재개 가능함을 기록합니다. Todo 또는 In Progress로 돌아가 최신 main을 반영한 뒤 재개합니다. 해결 이력과 관련 Issue 링크는 남깁니다.
 
 ## 완료와 기록 보존
+
+10/26부터 Platform MIN-68/72가 전체 QA·설치·수동 배포·최종본을 주도합니다. Backend/Mobile은 받은 버그를 재현→자기 영역 최소 수정→기존 기능 재검사→PR/버전·문서 인계하고 Platform이 같은 시나리오로 재검사합니다. 현준의 자료는 10/16 인계본을 재사용하며 데이터 원인 문제만 MIN-66으로 요청합니다. QA와 서버/앱 수정은 병렬 시작하고 출시 후보 승인만 실제 결과를 기다립니다. 선택 기능 MIN-64는 QA를 막는 선행이 아닙니다. 순환 대기를 만들지 않으며 10/23 새 기능 중단·10/30 최종본 고정·10/31 전달/백업/복구 점검을 유지합니다.
+
+GitHub Actions 없이 각 파트 기존 검사 명령을 로컬에서 직접 실행합니다. 명령·코드 버전·실제 성공/실패 결과를 이슈와 PR에 남기고 Platform이 이를 확인한 뒤 수동 staging 배포·빌드·최종본 고정·복구를 진행합니다. Actions 성공 배지를 완료 증거로 요구하거나 workflow 생성 작업을 추가하지 않습니다.
 
 ```text
 구현 / 작업 결과:

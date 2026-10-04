@@ -2,11 +2,13 @@
 
 Backend의 민석은 주로 Claude를 사용합니다. Data의 현준, Mobile의 희원, Platform의 석환은 같은 ChatGPT / Codex 계정을 사용합니다. Linear 연결 계정이 민석이더라도 실제 요청자가 민석이라는 뜻은 아닙니다.
 
+세션 제목은 최신 [Linear 명명 기준](https://linear.app/minsdevs/document/01-명명-규칙ai-세션github파트-인계-8cf3f6a18d68)에 맞춥니다. 안내 세션은 `[진주동행버스][파트ID][이름]`, 실제 작업 세션은 `[진주동행버스][파트ID][이름][MIN-번호] 짧은 목표`입니다. Part ID는 `backend / data / mobile / platform`이며, 이번에만 `[진주동행버스][setup][민석][MIN-35] 초기 문서와 구조`를 사용합니다. 탑승 세션과 AI 작업 세션을 혼동하지 않습니다.
+
 ## 작업 요청 입력
 
 ```text
 현재 작업자:
-담당 Part:
+담당 Part: backend / data / mobile / platform (초기 작업만 setup)
 Linear Task: 실제 ID 또는 URL
 요청:
 ```
@@ -16,6 +18,8 @@ Linear Task: 실제 ID 또는 URL
 **공용 AI에서는 매 새 작업 / Task / 세션 시작 시 이름과 Part를 확인합니다.** 입력에 두 정보가 없으면 `이번 작업자는 누구이며 담당 Part는 무엇인가요?`를 먼저 묻습니다. 요청자가 이미 입력했다면 그 정보를 짧게 확인하고 같은 작업 도중 반복해서 묻지 않습니다. 사용자가 바뀌거나 Part가 변경되면 다시 확인합니다.
 
 ## AI의 시작 순서
+
+팀원과 AI는 Linear·저장소에 공유된 최신 제품 결정을 읽습니다. Fibery는 민석만 관리하며 팀원 가입·읽기·수정을 요구하지 않습니다. 검증 결과와 결정 변경 요청은 Linear에 남기고 민석이 원문과 일정을 반영합니다. 공유 내용이 서로 다르면 차이와 필요한 결정을 기록하고 보이지 않는 원문을 추정하지 않습니다.
 
 1. 매 새 작업 시작 시 실제 작업자와 Part를 묻거나 명시된 입력을 확인하고, Linear Task와 대조합니다.
 2. Task 제목뿐 아니라 Description, Why, Acceptance Criteria, Dependency, Blocked By, Blocks, Expected Files, Shared Files, Decision / Notes를 읽습니다.
@@ -51,7 +55,7 @@ Git Author가 실제 작업자와 다르면 보고하고 임의로 전역 설정
 2. `git diff --check`, Diff, `git status`로 예상 파일만 변경했는지 확인합니다. Secret 의심 파일 내용은 출력하지 않습니다.
 3. 검토한 파일만 Commit하고 본인 Branch에 Push하여 Linear ID와 링크를 포함한 PR을 만듭니다.
 4. Linear에 결과, 검증, 남은 문제, 추가 Issue, Branch / PR, Cross-Part Issues, Blocked By / Blocks, Handoff Reason을 기록합니다.
-5. PR Review와 main Merge, Acceptance Criteria 충족을 확인한 뒤 코드 Task를 Done으로 바꿉니다. 로컬 작업 완료만으로 Done 처리하지 않습니다.
+5. 본인의 PR Diff·실제 검증 결과 확인과 main Merge, Acceptance Criteria 충족을 확인한 뒤 코드 Task를 Done으로 바꿉니다. 다른 팀원 1명의 PR 검토는 필수가 아닙니다. 로컬 작업 완료만으로 Done 처리하지 않습니다.
 
 다른 Part의 전체 Task를 현재 부분 작업만으로 완료 처리하지 않습니다. 기존 초기 준비 Task의 범위에 계정 접근, 실기기 설치, 연동 검증이 포함돼 있으면 문서 생성만으로 그 Task를 Done으로 바꾸지 않습니다.
 
@@ -59,6 +63,10 @@ Git Author가 실제 작업자와 다르면 보고하고 임의로 전역 설정
 
 ## 이번 Initial Setup의 경계
 
-이번에는 README, 협업 문서 4개, 최소 `.gitignore`, 상위 디렉터리만 준비합니다. 기존 [초기 준비 Task MIN-35](https://linear.app/minsdevs/issue/MIN-35/p01-100506-github계정실기기-개발-빌드-준비)는 이 작업보다 넓은 범위이므로 남은 Acceptance Criteria는 그대로 유지합니다.
+이번에는 README, 기존 협업 문서 4개, 최소 `.gitignore`, 상위 디렉터리와 공통 규칙을 연결하는 `AGENTS.md` / `CLAUDE.md`, 주석만 있는 `.env.example`을 준비합니다. [초기 준비 Task MIN-35](https://linear.app/minsdevs/issue/MIN-35/p01-1006-github계정최소-개발-환경)의 남은 계정 접근·본인 확인·도구·기기 Acceptance Criteria를 확인합니다. 다른 팀원 1명의 PR 검토는 완료 조건에 포함하지 않습니다.
 
-Spring Boot / NestJS / Expo / React Native 프로젝트, DB / ERD / API, BIS/TAGO 연동, 데이터 파이프라인, 알림 / Background / Live Activity, CI/CD / Docker / 배포, GitHub Actions, 상세 개발 일정은 이번에 만들지 않습니다. `.env.example`, PR Template, CODEOWNERS, 추가 AI 규칙 파일도 현재 요청 범위에서 선행 생성하지 않습니다. 필요한 시점의 Linear Task에서 다룹니다.
+현재 초기 설정 실행자는 **민석**이며 마지막 주 통합 QA·배포 인수자는 **석환**입니다. 민석·희원은 10/06~30 개발/수정, 현준은 10/06~16 검증/인계 후 데이터 문제 요청만, 석환은 10/26~31 전체 검사/최종본/전달을 맡습니다. 앱 설치·일반 알림은 희원, 서버 발송·운영 데이터 연결은 민석이 담당합니다. 현재 Task의 담당·파일 범위를 확인하며 예전 파트 기억으로 native/알림 문제를 석환에게 자동 이관하지 않습니다.
+
+Spring 계열 서버 / RN·Expo 앱 프로젝트, DB / ERD / API, BIS/TAGO 연동, 데이터 파이프라인, 알림 / Background / Live Activity, 로컬 검사 / Docker / 수동 배포는 이후 각 Linear Task에서 만듭니다. PR Template과 CODEOWNERS도 해당 Platform 작업에서 다룹니다. 기능 구현과 실제 환경변수 계약을 초기 문서 정합성 작업으로 앞당기지 않습니다.
+
+GitHub Actions는 계정 실행 분 한도 소진으로 이 프로젝트에서 사용하지 않습니다. `.github/workflows/**` 생성·활성화, 유료 실행이나 다른 자동 CI 서비스로의 대체를 임의로 진행하지 않습니다. 기존 검사 명령을 로컬에서 직접 실행해 명령·버전·실제 결과를 기록하고, 배포는 Platform이 수동으로 진행합니다. 로컬 자동 테스트와 실기기 검증은 그대로 수행합니다.
