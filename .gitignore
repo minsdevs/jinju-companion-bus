@@ -1,0 +1,23 @@
+# Local secrets; examples must contain placeholders only.
+.env
+.env.*
+!.env.example
+
+# Private keys, certificates, signing identities, service accounts.
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.cer
+*.crt
+service-account*.json
+service_account*.json
+*-service-account.json
+credentials.json
+
+# Local OS files and dependencies.
+.DS_Store
+node_modules/
