@@ -19,6 +19,8 @@ Linear Task: 실제 ID 또는 URL
 
 ## AI의 시작 순서
 
+팀원과 AI는 Linear·저장소에 공유된 최신 제품 결정을 읽습니다. Fibery는 민석만 관리하며 팀원 가입·읽기·수정을 요구하지 않습니다. 검증 결과와 결정 변경 요청은 Linear에 남기고 민석이 원문과 일정을 반영합니다. 공유 내용이 서로 다르면 차이와 필요한 결정을 기록하고 보이지 않는 원문을 추정하지 않습니다.
+
 1. 매 새 작업 시작 시 실제 작업자와 Part를 묻거나 명시된 입력을 확인하고, Linear Task와 대조합니다.
 2. Task 제목뿐 아니라 Description, Why, Acceptance Criteria, Dependency, Blocked By, Blocks, Expected Files, Shared Files, Decision / Notes를 읽습니다.
 3. 기존 Task / Workflow / 라벨을 재사용하고 Task 범위와 착수 가능 여부를 판단합니다.

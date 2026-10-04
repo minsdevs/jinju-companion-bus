@@ -45,7 +45,7 @@ jinju-companion-bus/
 
 기존 파일을 재사용합니다. 프로젝트 문맥은 이 파일과 README가, 작업 흐름은 `GIT_WORKFLOW.md`, `LINEAR_WORKFLOW.md`, `AI_WORKFLOW.md`가 담당합니다. `AGENTS.md`와 `CLAUDE.md`는 이 문서들로 연결하는 진입점입니다. `.env.example`은 현재 주석만 있으며 실제 변수명은 해당 개발 Task에서 정의합니다. 개발용 세부 경로는 실제 Task에서 기존 구조를 확인하고 결정합니다.
 
-API 계약 경로는 최신 Linear MIN-40과 실행 기획서에 맞춰 `contracts/openapi.yaml`로 통일합니다. 현재는 미작성이며 MIN-40에서 생성합니다. 제품 정책은 Fibery 결정과 Linear 실행 기획을 읽고, 실제 데이터·구조는 해당 검증 결과를 확인합니다.
+API 계약 경로는 최신 Linear MIN-40과 실행 기획서에 맞춰 `contracts/openapi.yaml`로 통일합니다. 현재는 미작성이며 MIN-40에서 생성합니다. 팀원은 민석이 Linear에 공유한 최신 제품 정책과 실행 기획을 읽고, 실제 데이터·구조는 해당 검증 결과를 확인합니다. Fibery 원문은 민석만 관리합니다.
 
 제품의 탑승 세션이나 API·DB 식별자 같은 기술 용어는 이 문서에서 새로 정하지 않습니다. 기존 상세기획의 정의를 해당 Task에서 확인하고, 변경이 필요하면 Decision / Notes에 근거를 기록합니다.
 
