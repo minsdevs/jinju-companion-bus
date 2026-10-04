@@ -50,7 +50,7 @@ git switch -c setup/MIN-35-bootstrap-docs
 | Backend | `backend/MIN-36-server-setup` |
 | Data | `data/MIN-37-api-check` |
 | Mobile | `mobile/MIN-38-screen-flow` |
-| Platform | `platform/MIN-42-build-support` |
+| Platform | `platform/MIN-68-integration-qa` |
 | 초기 세팅 | `setup/MIN-35-bootstrap-docs` |
 | 문서 / 버그 | `<part>/MIN-<번호>-<영문-목적>` — 실제 담당 Part와 작업 목적 사용 |
 

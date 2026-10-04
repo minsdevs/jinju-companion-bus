@@ -119,8 +119,10 @@ Priority:
 | Backend | BIS/TAGO 응답, 차량 식별, 갱신주기 검증 | Data / 현준 |
 | Mobile | Endpoint / 응답 / 오류 계약 보완 | Backend / 민석 |
 | Backend | 앱 Parameter / UI / API 연결 변경 | Mobile / 희원 |
-| Mobile | native 권한 / 알림 / Background | Platform / 석환 |
-| Platform | 알림 클릭 Navigation / native event 반영 | Mobile / 희원 |
+| Mobile | 서버 알림 발송 / 탑승 이벤트 / 실제 원천 연결 | Backend / 민석 |
+| Platform | 앱 권한 / 알림 클릭 / 기기 설정 / 화면 오류 | Mobile / 희원 |
+| Backend / Mobile / Platform | 인계 후 데이터 규칙·원본 의문 | Data / 현준 — MIN-66으로 요청 때만 지원 |
+| Backend / Mobile | 마지막 주 설치 / QA / 수동 배포 문제 | Platform / 석환 |
 
 원래 Task는 맞고 보조 작업이 필요한 경우 **원래 Task를 유지하고 새 보조 Issue를 만듭니다.** Task 자체가 잘못 배정됐을 때만 기존 Part / Assignee를 바꾸고 변경 이유를 기록합니다.
 
@@ -128,7 +130,7 @@ Priority:
 
 ## 완료와 기록 보존
 
-마지막 주에는 Platform MIN-68/72가 QA·통합·릴리스를 주도합니다. Backend/Data/Mobile은 받은 버그를 재현→자기 영역 최소 수정→회귀 테스트→PR/버전·문서 인계하고 Platform이 같은 시나리오로 재검증합니다. QA와 각 파트 회귀는 병렬 시작하며 RC 승인만 세 파트 수정·검수 결과를 기다립니다. 착수 관계를 서로 연결해 순환 의존성을 만들지 않습니다. 10/31에는 새 기능 없이 인수·백업·복구를 점검합니다.
+10/26부터 Platform MIN-68/72가 전체 QA·설치·수동 배포·최종본을 주도합니다. Backend/Mobile은 받은 버그를 재현→자기 영역 최소 수정→기존 기능 재검사→PR/버전·문서 인계하고 Platform이 같은 시나리오로 재검사합니다. 현준의 자료는 10/16 인계본을 재사용하며 데이터 원인 문제만 MIN-66으로 요청합니다. QA와 서버/앱 수정은 병렬 시작하고 출시 후보 승인만 실제 결과를 기다립니다. 선택 기능 MIN-64는 QA를 막는 선행이 아닙니다. 순환 대기를 만들지 않으며 10/23 새 기능 중단·10/30 최종본 고정·10/31 전달/백업/복구 점검을 유지합니다.
 
 GitHub Actions 없이 각 파트 기존 검사 명령을 로컬에서 직접 실행합니다. 명령·코드 버전·실제 성공/실패 결과를 이슈와 PR에 남기고 Platform이 이를 확인한 뒤 수동 staging 배포·빌드·최종본 고정·복구를 진행합니다. Actions 성공 배지를 완료 증거로 요구하거나 workflow 생성 작업을 추가하지 않습니다.
 
