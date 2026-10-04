@@ -65,4 +65,6 @@ Git Author가 실제 작업자와 다르면 보고하고 임의로 전역 설정
 
 현재 초기 설정 실행자는 **민석**이며 이 작업의 인계 후 Platform 책임자는 **석환**입니다. 실제 요청자 확인을 Task의 장기 담당 변경으로 해석하지 않습니다.
 
-Spring 계열 서버 / RN·Expo 앱 프로젝트, DB / ERD / API, BIS/TAGO 연동, 데이터 파이프라인, 알림 / Background / Live Activity, CI/CD / Docker / 배포, GitHub Actions는 이후 각 Linear Task에서 만듭니다. PR Template과 CODEOWNERS도 해당 Platform 작업에서 다룹니다. 기능 구현과 실제 환경변수 계약을 초기 문서 정합성 작업으로 앞당기지 않습니다.
+Spring 계열 서버 / RN·Expo 앱 프로젝트, DB / ERD / API, BIS/TAGO 연동, 데이터 파이프라인, 알림 / Background / Live Activity, 로컬 검사 / Docker / 수동 배포는 이후 각 Linear Task에서 만듭니다. PR Template과 CODEOWNERS도 해당 Platform 작업에서 다룹니다. 기능 구현과 실제 환경변수 계약을 초기 문서 정합성 작업으로 앞당기지 않습니다.
+
+GitHub Actions는 계정 실행 분 한도 소진으로 이 프로젝트에서 사용하지 않습니다. `.github/workflows/**` 생성·활성화, 유료 실행이나 다른 자동 CI 서비스로의 대체를 임의로 진행하지 않습니다. 기존 검사 명령을 로컬에서 직접 실행해 명령·버전·실제 결과를 기록하고, 배포는 Platform이 수동으로 진행합니다. 로컬 자동 테스트와 실기기 검증은 그대로 수행합니다.

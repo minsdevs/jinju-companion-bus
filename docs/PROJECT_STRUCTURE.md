@@ -59,11 +59,11 @@ API 계약 경로는 최신 Linear MIN-40과 실행 기획서에 맞춰 `contrac
 | 추후 native / build / release 관련 파일 | Platform · 석환 | 실제 Mobile/native 경로와 책임 경계 조율 |
 | `docs/`, 루트 공통 파일 | Shared | 둘 이상의 Part가 공유하는 협업 문서와 설정 |
 
-Platform은 별도 최상위 폴더보다 실제 Mobile/native/build 파일의 책임 영역을 가질 수 있습니다. `mobile/ios/**`, `mobile/android/**`, Expo/EAS 설정, 알림, Background, Live Activity, Dynamic Island, Foreground Service, Build, Release, CI/CD는 **향후 검토할 책임 영역의 예시**입니다. 현재 해당 파일·기능·기술 선택은 생성하거나 확정하지 않습니다.
+Platform은 별도 최상위 폴더보다 실제 Mobile/native/build 파일의 책임 영역을 가질 수 있습니다. `mobile/ios/**`, `mobile/android/**`, Expo/EAS 설정, 알림, Background, Live Activity, Dynamic Island, Foreground Service, Build, Release, 로컬 검사·수동 배포는 **향후 검토할 책임 영역의 예시**입니다. 현재 해당 파일·기능·기술 선택은 생성하거나 확정하지 않습니다. GitHub Actions와 `.github/workflows/**`는 이 프로젝트에서 사용하지 않습니다.
 
 ## 구조를 확장할 때
 
-Platform은 10/06~08 최소 Development Build·환경 지원, 10/12~16 필요한 native·알림 기반 지원만 합니다(각 작업일 2시간). 10/19~23 실제 알림·실차 통합·Freeze, 10/26~30 전체 QA·CI·staging·빌드·RC·Release를 주도합니다. Backend/Data/Mobile은 마지막 주에 자기 파트 버그 수정·회귀·문서를 담당합니다. 이 역할 때문에 초기 설정에서 기능·CI 파일을 미리 만들지 않습니다.
+Platform은 10/06~08 최소 Development Build·환경 지원, 10/12~16 필요한 native·알림 기반 지원만 합니다(각 작업일 2시간). 10/19~23 실제 알림·실차 통합·Freeze, 10/26~30 전체 QA·로컬 검사·수동 staging 배포·빌드·RC·Release를 주도합니다. Backend/Data/Mobile은 마지막 주에 자기 파트 버그 수정·회귀·문서를 담당합니다. 초기 설정에서 기능 파일을 미리 만들지 않으며 GitHub Actions는 전 기간 사용하지 않습니다.
 
 - Linear Task의 Description, Acceptance Criteria, Expected Files, Shared Files를 먼저 확인합니다.
 - 기존 파일과 Framework, Package Manager를 우선 사용하고 최소 범위만 변경합니다.
