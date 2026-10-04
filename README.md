@@ -53,7 +53,7 @@
 
 1. 현준·희원·석환에게 **GitHub ID / Linear 초대받을 이메일 / PC 운영체제**를 받는다. 비밀번호나 인증 코드는 받지 않는다.
 2. GitHub 저장소 **Settings → Collaborators → Add people**에서 본인 계정을 초대하고, Linear **Settings → Administration → Members → Invite**에서 초대한다. 각자 초대를 수락하고 저장소·프로젝트가 열리는지 확인한다.
-3. [초기 문서 PR #1](https://github.com/minsdevs/jinju-companion-bus/pull/1)의 변경을 본인이 확인해 main에 합친다. 팀원은 그 뒤 최신 main을 받는다. 다른 팀원 1명의 승인은 필수가 아니다.
+3. [초기 문서 PR #1](https://github.com/minsdevs/jinju-companion-bus/pull/1)은 main에 반영됐다. 팀원은 초대 수락 후 최신 main을 받는다. 이후에도 본인 Diff·실제 검증 확인 후 병합하며 다른 팀원 1명의 승인은 필수가 아니다.
 4. 기존 이슈의 실제 담당 계정에 현준/data·희원/mobile·석환/platform을 연결한다. 역할 안내를 새로 복제하지 않는다.
 5. 세 명이 아래 읽기 시험을 끝냈는지 MIN-35에 체크한다. 접근 확인 전에는 준비 완료로 표시하지 않는다.
 
@@ -63,8 +63,8 @@
 2. [OpenAI 공식 앱 안내](https://learn.chatgpt.com/docs/app)에서 PC 운영체제에 맞는 앱을 설치하고 안내받은 ChatGPT 계정으로 로그인한다. 앱에서 **Codex**를 선택한다. 현재 공식 안내는 ChatGPT 데스크톱 앱 안의 Codex로 연결된다.
 3. Git이 익숙하지 않으면 [GitHub Desktop](https://desktop.github.com/download/)을 설치하고 **자기 GitHub 계정**으로 로그인한다. **File → Clone Repository → URL**에 `https://github.com/minsdevs/jinju-companion-bus.git`를 넣어 PC로 받는다. 이미 받았다면 새 복제 대신 최신 main을 받는다.
 4. Codex에서 프로젝트를 추가하고 방금 받은 **jinju-companion-bus 폴더**를 연다. 다운로드한 사진이나 빈 폴더에서 개발하지 않는다.
-5. **Plugins → Linear 검색 → 설치 → 연결**을 진행하고 새 Codex 대화를 연다. 승인 화면의 Linear 워크스페이스가 **minsdevs**인지 확인한다. GitHub는 먼저 본인 계정의 로컬 저장소 인증을 사용한다.
-6. 아래 읽기 시험으로 이슈와 저장소가 모두 보이는지 확인한다. 연결이 안 되면 오류와 PC 종류를 민석에게 알린다. 이슈를 직접 복사해 AI에게 읽혀 준비 안내는 받을 수 있지만, AI가 Linear를 직접 읽고 기록할 수 있는지는 별도로 확인한다.
+5. **공용 Codex의 기존 Linear 연결을 유지**하고 새 대화를 연다. Linear는 **민석 명의로 이미 연결**돼 있다. 팀원별 개인 계정 재연결·기존 연결 해제·새 계정 추가는 준비 절차에 포함하지 않는다. GitHub·Git·gh는 각자 본인 계정과 Commit 작성자를 사용한다. 본인의 Linear 계정은 브라우저 접근과 실제 담당자 배정에 사용한다.
+6. 아래 읽기 시험으로 이슈와 저장소가 모두 보이는지 확인한다. PC에서 플러그인이 안 보이거나 인증 요청·오류가 나오면 막힌 단계·오류·PC 종류를 민석에게 알리고 기존 연결을 임의로 바꾸지 않는다. 다른 PC의 설치·접근 성공은 각 PC의 시험으로 확인한다. AI의 Linear 변경 작성자에는 연결 계정인 민석이 표시될 수 있으므로 결과에 **실제 작업자·파트·MIN 번호**를 남기고 실제 담당자는 해당 팀원으로 유지한다.
 
 ### 개발 전 읽기 시험 — 코드는 아직 바꾸지 않는다
 
@@ -78,7 +78,9 @@
 지금은 개발 전 접근 확인이다. 코드를 바꾸거나 작업을 완료 처리하지 마라.
 내 로컬 저장소의 AGENTS.md·README와 Linear 00/01 문서·지정 이슈를 읽어라.
 읽은 저장소 경로, 작업 제목, 담당 파트, 일정, 시작 전에 필요한 결과, 사람이 확인할 완료 조건을 쉽게 설명하라.
-Linear가 안 보이면 보았다고 말하지 말고 연결에 필요한 조작을 알려라.
+Linear는 기존 민석 명의 연결을 유지하고 GitHub·gh는 본인 계정인지 확인하라.
+Linear가 안 보이면 보았다고 말하지 말고 실제 오류와 플러그인 표시 여부를 보고하라. 기존 연결의 해제·개인 계정 재연결·새 계정 추가를 진행하지 마라.
+연결 계정 이름만 보고 실제 작업자를 추정하거나 담당자를 민석으로 바꾸지 마라.
 Fibery는 민석만 관리하므로 접근하거나 가입을 요구하지 마라.
 ```
 
@@ -107,7 +109,7 @@ jinju-companion-bus/
 
 ## 개발 시작 전 읽을 문서
 
-AI는 [AGENTS.md](AGENTS.md)에서 시작하고 Claude는 [CLAUDE.md](CLAUDE.md)를 통해 같은 문서를 읽습니다. 팀원은 최신 [실행 기획서](https://linear.app/minsdevs/document/00-10월-실행-기획서-처음-읽기와-바이브코딩-규칙-bdd8f6e6fc65)와 [명명·세션 기준](https://linear.app/minsdevs/document/01-명명-규칙ai-세션github파트-인계-8cf3f6a18d68)을 확인합니다. Fibery 원문 확인과 동기화는 민석이 맡습니다.
+AI는 [AGENTS.md](AGENTS.md)에서 시작하고 Claude는 [CLAUDE.md](CLAUDE.md)를 통해 같은 문서를 읽습니다. 팀원은 최신 [00 · 팀원 시작 안내](https://linear.app/minsdevs/document/00-팀원-시작-안내-설치첫-작업10월-일정-bdd8f6e6fc65)와 [01 · 작업 규칙·AI 사용·개발 상세 기준](https://linear.app/minsdevs/document/01-작업-규칙ai-사용개발-상세-기준-8cf3f6a18d68)을 확인합니다. Fibery 원문 확인과 동기화는 민석이 맡습니다.
 
 1. [프로젝트 구조와 담당 영역](docs/PROJECT_STRUCTURE.md)
 2. [Git 작업 순서와 PR 규칙](docs/GIT_WORKFLOW.md)
