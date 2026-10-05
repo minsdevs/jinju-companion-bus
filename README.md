@@ -1,115 +1,60 @@
 # 진주동행버스
 
-진주시 버스 이용 경험을 개선하기 위한 팀 프로젝트입니다.
+진주시 버스 이용자가 탑승 중 필요한 운행 정보를 확인하도록 돕는 팀 프로젝트입니다.
 
-[GitHub 저장소](https://github.com/minsdevs/jinju-companion-bus)는 비공개로 시작합니다. 팀원은 각자의 GitHub 계정으로 초대받아 접근합니다.
+- GitHub 저장소: [minsdevs/jinju-companion-bus](https://github.com/minsdevs/jinju-companion-bus)
+- Linear 프로젝트: [진주동행버스(전공종합설계PBL)](https://linear.app/minsdevs/project/진주동행버스전공종합설계pbl-af5971f02755)
 
 ## 현재 상태
 
-**Initial Setup** — 협업 문서와 상위 디렉터리만 준비했습니다. 실행 가능한 앱, 서버, 데이터 파이프라인은 아직 없습니다. 채택한 개발 기준은 Backend Spring 계열, Mobile RN/Expo입니다. 실제 버전·구조·데이터 계약은 해당 Linear Task에서 검증합니다.
+**2026-10-06 기준:** 저장소에는 협업 문서와 영역별 빈 디렉터리만 있습니다. 실행 가능한 앱·서버·데이터 파이프라인은 아직 없습니다. 구현 범위와 완료 여부는 Linear 이슈 및 실제 저장소 상태로 확인합니다.
 
-본격 개발 기간은 **2026년 10월 6일~31일**입니다. 팀원은 최신 Linear 기획서와 자기 이슈의 날짜별 체크리스트를 기준으로 작업합니다. Fibery의 결정·일정은 민석이 관리하고 Linear에 반영합니다.
+## 제품 목표
 
-| 담당 | 집중 기간 | 할 일 |
-| --- | --- | --- |
-| Backend · 민석 | 10/06~30 | 서버·DB·실제 데이터 연결·평가·서버 하차 알림 개발과 오류 수정 |
-| Mobile · 희원 | 10/06~30 | 앱 화면·설치 준비·일반 알림·서버 연결 개발과 오류 수정 |
-| Data · 현준 | 10/06~16 | 실제 데이터 검증·규칙·샘플·재현 방법·한계 인계. 이후 데이터 문제 요청 때만 지원 |
-| Platform · 석환 | 10/26~31 | 전체 테스트·설치·수정 재검사·수동 배포·최종본·전달 점검 |
+아래는 제품이 지향하는 기능이며 현재 구현 완료 목록이 아닙니다.
 
-**10/23 새 기능 중단 → 10/26 전체 QA 시작 → 10/28 출시 후보 확인 → 10/30 최종본 고정 → 10/31 네 명 모두 전달·백업 점검**입니다. 설치·서명·알림 준비는 희원이 10/08까지 확인하며 석환의 초반 정기 배정은 없습니다. QA는 실제 사용 순서와 오류 상황을 검사하는 일입니다. 기본 배정은 민석73시간·희원73시간·현준33시간·석환21시간이며 완료 보장이 아닌 계획 가정입니다. 현준은 인계 후 전체 최대4시간의 조건부 지원 여유를 두고, 희원의 선택 기능 최대4시간은 기존 배정 안에서 사용합니다.
+- 도착 예정 버스 정보 제공
+- 실제 운행과 승객 경험에 근거한 정보 제공
+- 탑승 중 다음 정류장 안내
 
-이 저장소는 **GitHub Actions를 사용하지 않습니다.** 계정의 실행 분 한도가 소진되어 저장소 Actions도 비활성화했습니다. 각 파트의 기존 lint/typecheck/test/build 검사를 로컬에서 직접 실행하고 명령·코드 버전·실제 결과를 Linear/PR에 기록합니다. Platform은 이 근거와 실기기 QA를 확인한 뒤 staging과 최종본을 수동 배포합니다. 자동 검사를 없앤 것이 테스트를 생략한다는 뜻은 아닙니다.
+## 팀과 AI
 
-제품이 지향하는 목적은 다음과 같습니다. 아래 항목은 구현 완료 목록이 아닙니다.
+| Part ID | 담당 | AI 도구 | 범위 |
+| --- | --- | --- | --- |
+| backend | 민석 | Claude | 서버와 저장소 |
+| data | 현준 | GPT | 버스 원천 데이터 확인과 검증 자료 |
+| mobile | 희원 | GPT | 모바일 화면과 앱 동작 |
+| platform | 석환 | GPT + Claude + Kiro(필요 시) | 통합 검사, 설치, 수동 배포, 최종 전달 |
 
-- 도착 예정 차량 정보 제공
-- 최근 운행 및 승객 경험에 기반한 정보 제공
-- 탑승 중 다음 정류장 관련 정보 제공
+Platform의 정기 통합 QA는 **10월 26일** 시작합니다. 다른 작업의 최신 담당·날짜·상태는 Linear에서 확인합니다.
 
-## 팀과 도구
+## 2026년 10월 팀 전체 일정
 
-| 표시 이름 | Part ID | 주요 AI |
-| --- | --- | --- |
-| Backend · 민석 | backend | Claude |
-| Data · 현준 | data | 공용 ChatGPT / Codex |
-| Mobile · 희원 | mobile | 공용 ChatGPT / Codex |
-| Platform · 석환 | platform | 공용 ChatGPT / Codex |
+Linear 일정 스냅샷: **2026-10-06**. 10월 6일부터 31일까지 Data·Mobile·Platform의 날짜별 이슈와 공통 마일스톤을 표시합니다. 날짜별 이슈 ID를 누르면 현재 완료 조건을 볼 수 있습니다. 일정이 변경되면 Linear가 우선합니다.
 
-- **Linear**: 모든 개발·조사·검증·문서·버그·의사결정·Blocker·Dependency의 Source of Truth
-- **Fibery**: 민석이 혼자 관리하는 제품 기획·결정 원문·일별 계획. 팀원 가입·초대·설치·AI 연결은 필요 없습니다. 민석은 변경 사항을 Linear에 공유합니다.
-- **GitHub**: 코드, 변경 이력, Branch, PR, Review 관리. GitHub Issues를 별도 Task 관리 시스템으로 운영하지 않습니다.
-- **AI Coding Agent**: Task 범위 안의 코드·분석·작업 보조. 공용 AI 로그인이나 Linear 연결 계정으로 실제 작업자를 추정하지 않습니다.
+| 월 | 화 | 수 | 목 | 금 | 토 | 일 |
+| --- | --- | --- | --- | --- | --- | --- |
+|  | **6**<br>[D·MIN-37](https://linear.app/minsdevs/issue/MIN-37)<br>[M·MIN-38](https://linear.app/minsdevs/issue/MIN-38) | 7<br>[D·MIN-39](https://linear.app/minsdevs/issue/MIN-39)<br>[M·MIN-41](https://linear.app/minsdevs/issue/MIN-41)<br>[M·MIN-42](https://linear.app/minsdevs/issue/MIN-42) | 8<br>[D·MIN-43](https://linear.app/minsdevs/issue/MIN-43)<br>[M·MIN-41](https://linear.app/minsdevs/issue/MIN-41)<br>[M·MIN-42](https://linear.app/minsdevs/issue/MIN-42) | 9 | 10 | 11 |
+| 12<br>[D·MIN-44](https://linear.app/minsdevs/issue/MIN-44)<br>[M·MIN-46](https://linear.app/minsdevs/issue/MIN-46) | 13<br>[D·MIN-48](https://linear.app/minsdevs/issue/MIN-48)<br>[D·MIN-52](https://linear.app/minsdevs/issue/MIN-52)<br>[M·MIN-50](https://linear.app/minsdevs/issue/MIN-50)<br>[M·MIN-51](https://linear.app/minsdevs/issue/MIN-51) | 14<br>[D·MIN-52](https://linear.app/minsdevs/issue/MIN-52)<br>[D·MIN-56](https://linear.app/minsdevs/issue/MIN-56)<br>[M·MIN-50](https://linear.app/minsdevs/issue/MIN-50)<br>[M·MIN-51](https://linear.app/minsdevs/issue/MIN-51) | 15<br>[D·MIN-56](https://linear.app/minsdevs/issue/MIN-56)<br>[D·MIN-60](https://linear.app/minsdevs/issue/MIN-60)<br>[M·MIN-54](https://linear.app/minsdevs/issue/MIN-54) | 16<br>[D·MIN-60](https://linear.app/minsdevs/issue/MIN-60)<br>[D·MIN-63](https://linear.app/minsdevs/issue/MIN-63)<br>[M·MIN-54](https://linear.app/minsdevs/issue/MIN-54)<br>[M·MIN-55](https://linear.app/minsdevs/issue/MIN-55) | 17 | 18 |
+| 19<br>[D·MIN-66](https://linear.app/minsdevs/issue/MIN-66) 요청 시, 10/19–30<br>[M·MIN-58](https://linear.app/minsdevs/issue/MIN-58)<br>[M·MIN-59](https://linear.app/minsdevs/issue/MIN-59) | 20<br>[M·MIN-58](https://linear.app/minsdevs/issue/MIN-58)<br>[M·MIN-59](https://linear.app/minsdevs/issue/MIN-59) | 21<br>[M·MIN-62](https://linear.app/minsdevs/issue/MIN-62)<br>[M·MIN-64](https://linear.app/minsdevs/issue/MIN-64) | 22<br>[M·MIN-62](https://linear.app/minsdevs/issue/MIN-62)<br>[M·MIN-64](https://linear.app/minsdevs/issue/MIN-64) | 23<br>[M·MIN-62](https://linear.app/minsdevs/issue/MIN-62)<br>[M·MIN-64](https://linear.app/minsdevs/issue/MIN-64)<br>새 기능 중단 | 24 | 25 |
+| 26<br>[P·MIN-68](https://linear.app/minsdevs/issue/MIN-68)<br>[M·MIN-67](https://linear.app/minsdevs/issue/MIN-67) | 27<br>[P·MIN-68](https://linear.app/minsdevs/issue/MIN-68)<br>[M·MIN-67](https://linear.app/minsdevs/issue/MIN-67) | 28<br>[P·MIN-68](https://linear.app/minsdevs/issue/MIN-68)<br>[M·MIN-67](https://linear.app/minsdevs/issue/MIN-67)<br>출시 후보 확인 | 29<br>[P·MIN-72](https://linear.app/minsdevs/issue/MIN-72)<br>[M·MIN-71](https://linear.app/minsdevs/issue/MIN-71) | 30<br>[P·MIN-72](https://linear.app/minsdevs/issue/MIN-72)<br>[M·MIN-71](https://linear.app/minsdevs/issue/MIN-71)<br>최종본 고정 | **31**<br>[D·MIN-70](https://linear.app/minsdevs/issue/MIN-70)<br>[P·MIN-72](https://linear.app/minsdevs/issue/MIN-72)<br>[M·MIN-71](https://linear.app/minsdevs/issue/MIN-71)<br>전달·백업 확인 |  |
 
-[Linear 프로젝트](https://linear.app/minsdevs/project/진주동행버스전공종합설계pbl-af5971f02755)에서 현재 Task와 담당자를 확인합니다. 실제 Issue ID는 `MIN-*`입니다. GitHub 계정은 네 명이 각자 사용합니다.
+**표기:** D = Data · 현준, M = Mobile · 희원, P = Platform · 석환. MIN-66은 데이터 문제가 생길 때만 요청하는 조건부 지원입니다.
 
-공용 AI는 매 새 작업 시작 시 실제 이용자의 **이름과 Part**를 확인합니다. 요청에 정보가 없으면 먼저 묻고 해당 Task와 대조합니다.
+**마일스톤:** 10/23 새 기능 중단 → 10/26 전체 QA 시작 → 10/28 출시 후보 확인 → 10/30 최종본 고정 → 10/31 전달·백업 확인.
 
-## 10/04~05 · 처음 쓰는 팀원 준비
+## AI 작업 시작
 
-팀원은 **GitHub·Linear·Codex**만 준비한다. **Fibery는 민석만 관리**하며 팀원 가입·초대·설치·AI 연결이 필요 없다. 민석은 결정과 일정이 바뀌면 이 문서와 해당 Linear 이슈에 같은 내용을 먼저 반영한다. 팀원과 AI는 Linear·저장소에 공유된 최신 내용을 읽고, 의문과 검증 결과를 Linear에 남긴다.
+팀원은 이름과 Part만 알려주면 됩니다. 예: **“나는 현준이고 data 파트야. 오늘 날짜 기준으로 Linear에서 내 할 일을 찾아 진행해.”**
 
-### 민석이 먼저 할 일
+AI는 새 작업마다 실제 작업자의 이름·Part를 확인하고, Asia/Seoul 기준 오늘 날짜와 Linear의 미완료 이슈를 조회합니다. 요청한 사람의 Part에 해당하는 이슈 중 날짜·우선순위·Dependency를 확인해 진행 가능한 작업 하나를 선택합니다. 이슈 ID를 사용자가 미리 알 필요는 없습니다. 선택한 이슈와 범위를 짧게 알린 뒤 이슈의 완료 조건에 따라 진행합니다. 대상이나 선행 조건이 불명확하면 추측하지 말고 상태와 막힌 이유를 보고합니다.
 
-1. 현준·희원·석환에게 **GitHub ID / Linear 초대받을 이메일 / PC 운영체제**를 받는다. 비밀번호나 인증 코드는 받지 않는다.
-2. GitHub 저장소 **Settings → Collaborators → Add people**에서 본인 계정을 초대하고, Linear **Settings → Administration → Members → Invite**에서 초대한다. 각자 초대를 수락하고 저장소·프로젝트가 열리는지 확인한다.
-3. [초기 문서 PR #1](https://github.com/minsdevs/jinju-companion-bus/pull/1)은 main에 반영됐다. 팀원은 초대 수락 후 최신 main을 받는다. 이후에도 본인 Diff·실제 검증 확인 후 병합하며 다른 팀원 1명의 승인은 필수가 아니다.
-4. 기존 이슈의 실제 담당 계정에 현준/data·희원/mobile·석환/platform을 연결한다. 역할 안내를 새로 복제하지 않는다.
-5. 세 명이 아래 읽기 시험을 끝냈는지 MIN-35에 체크한다. 접근 확인 전에는 준비 완료로 표시하지 않는다.
+저장소 변경은 기존 작업을 보존하고, 실제 수행한 확인과 미확인 항목을 구분합니다. 상세 순서는 [AGENTS.md](AGENTS.md)와 [AI 작업 흐름](docs/AI_WORKFLOW.md)을 따릅니다.
 
-### 팀원이 따라 할 순서
+## 기준 문서
 
-1. 자기 GitHub 계정으로 저장소 초대를 수락한다. Linear 초대도 수락하고 **브라우저에서** 프로젝트를 연다. Linear 앱 설치는 선택이다.
-2. [OpenAI 공식 앱 안내](https://learn.chatgpt.com/docs/app)에서 PC 운영체제에 맞는 앱을 설치하고 안내받은 ChatGPT 계정으로 로그인한다. 앱에서 **Codex**를 선택한다. 현재 공식 안내는 ChatGPT 데스크톱 앱 안의 Codex로 연결된다.
-3. Git이 익숙하지 않으면 [GitHub Desktop](https://desktop.github.com/download/)을 설치하고 **자기 GitHub 계정**으로 로그인한다. **File → Clone Repository → URL**에 `https://github.com/minsdevs/jinju-companion-bus.git`를 넣어 PC로 받는다. 이미 받았다면 새 복제 대신 최신 main을 받는다.
-4. Codex에서 프로젝트를 추가하고 방금 받은 **jinju-companion-bus 폴더**를 연다. 다운로드한 사진이나 빈 폴더에서 개발하지 않는다.
-5. 새 Codex 대화에서 아래 이름·파트 한 줄로 시작한다. 공용 계정의 Linear는 **민석 명의로 이미 연결**돼 있다. 이슈가 읽히면 추가 설정이 필요 없다. 안 보이면 AI가 해당 PC의 플러그인 표시·설치·사용 설정을 확인하고 부족한 단계만 안내한다. 인증은 PC에서 직접 진행하며 기존 공용 연결은 임의로 해제·교체하지 않는다.
-6. AI가 저장소·본인 안내와 작업을 실제로 읽고 GitHub·Git·gh·Commit 작성자가 본인인지 확인한다. AI의 Linear 변경 작성자에는 연결 계정인 민석이 표시될 수 있으므로 결과에 **실제 작업자·파트·MIN 번호**를 남기고 실제 담당자는 해당 팀원으로 유지한다. 다른 PC의 설치·접근 성공은 각 PC의 확인 전부터 기록하지 않는다.
+- [저장소 구조와 Part 경계](docs/PROJECT_STRUCTURE.md)
+- [Linear 이슈 조회와 상태 규칙](docs/LINEAR_WORKFLOW.md)
+- [Git, PR, Merge 흐름](docs/GIT_WORKFLOW.md)
 
-### 이름과 파트 한 줄로 시작한다
-
-현준은 **MIN-37**, 희원은 **MIN-38**, 석환은 **MIN-34**를 사용한다. 석환의 이 시험은 접근 준비이며 10/26 이전 정기 개발 배정이 아니다.
-
-```text
-나는 현준이고 data 파트야. 내 작업 시작하자.
-```
-
-본인 이름·파트로 바꾼다. 민석/backend, 희원/mobile, 석환/platform도 같은 형식이다. MIN 번호나 긴 지시문을 먼저 찾을 필요가 없다. AI가 AGENTS.md·README·협업 문서와 Linear 00/01·본인의 파트 안내(MIN-31/32/33/34)를 읽고 현재 한국 날짜·진행 상태·우선순위·선행 결과로 오늘 작업 한 개를 찾는다. 선택한 MIN 번호·할 일·검증 방법을 짧게 설명한 뒤 진행한다. 개발 시작 전에는 접근 준비만 하며 석환의 정기 작업은 10/26부터다.
-
-이미 사용 가능한 Linear 연결로 해당 프로젝트·이슈의 진행 상태·검증 결과·남은 문제·관련 작업 기록은 AI가 수정한다. 일반적인 기록마다 민석의 별도 승인을 받을 필요는 없다. 실제 작업자·파트·담당을 유지하고 코드 작업의 Done은 실제 완료 조건·검증·main 반영까지 확인한 뒤 처리한다.
-
-**준비 완료:** GitHub 초대 수락 + Linear 프로젝트/자기 이슈 열림 + PC 저장소 폴더 열림 + AI가 지정 이슈와 AGENTS.md를 실제로 읽음. 브랜치·Commit 작성자는 본인인지 작업 전에 확인한다.
-
-**10/06 첫 작업:** 민석/backend **MIN-36** 서버 실행, 현준/data **MIN-37** 실제 API 확인, 희원/mobile **MIN-38** 화면 이동 정리. 석환/platform은 **10/26 MIN-68** 전체 QA부터 정기 작업을 시작한다. 첫날부터 전체 앱이 실행되는 상태는 아니다.
-
-공식 설치·연결 참고: [OpenAI 앱](https://learn.chatgpt.com/docs/app), [OpenAI Plugins](https://learn.chatgpt.com/docs/plugins), [Linear 초대](https://linear.app/docs/invite-members), [GitHub Desktop 복제](https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop).
-
-## 구조
-
-```text
-jinju-companion-bus/
-├── backend/        # 민석: Backend
-├── data/           # 현준: Data
-├── mobile/         # 희원: 앱 화면·설정·일반 알림; 석환: 마지막 주 설치·QA
-├── docs/           # 공통 협업 문서
-├── AGENTS.md       # 기존 공통 규칙을 읽는 AI 진입점
-├── CLAUDE.md       # 동일 규칙 참조
-├── .env.example    # 현재는 설명 주석만; 실제 변수는 개발 Task에서 정의
-├── .gitignore
-└── README.md
-```
-
-`backend/`, `data/`, `mobile/`에는 빈 디렉터리를 Git에서 유지하는 `.gitkeep`만 있습니다. 현재 단계에서 별도 `platform/`, Framework 프로젝트, CI/CD, 실행 명령을 만들지 않습니다.
-
-## 개발 시작 전 읽을 문서
-
-AI는 [AGENTS.md](AGENTS.md)에서 시작하고 Claude는 [CLAUDE.md](CLAUDE.md)를 통해 같은 문서를 읽습니다. 팀원은 최신 [00 · 팀원 시작 안내](https://linear.app/minsdevs/document/00-팀원-시작-안내-설치첫-작업10월-일정-bdd8f6e6fc65)와 [01 · 작업 규칙·AI 사용·개발 상세 기준](https://linear.app/minsdevs/document/01-작업-규칙ai-사용개발-상세-기준-8cf3f6a18d68)을 확인합니다. Fibery 원문 확인과 동기화는 민석이 맡습니다.
-
-1. [프로젝트 구조와 담당 영역](docs/PROJECT_STRUCTURE.md)
-2. [Git 작업 순서와 PR 규칙](docs/GIT_WORKFLOW.md)
-3. [Linear Task·Dependency·Cross-Part 운영](docs/LINEAR_WORKFLOW.md)
-4. [공용 AI 계정의 작업자 식별과 작업 범위](docs/AI_WORKFLOW.md)
-
-기본 흐름은 `Linear Task 확인 → 작업자 / Part 확인 → Dependency 확인 → Git 상태 확인 → main 최신화 → Task Branch → 작업 / 검증 → Diff / Commit / Push → PR / 본인 확인 / Merge → Linear Done`입니다. 다른 팀원 1명의 PR 검토는 필수가 아닙니다.
-
-작업 중 범위 밖 문제가 발견되면 별도 Linear Issue로 기록합니다. 다른 Part 문제는 담당자에게 Issue와 Dependency로 전달합니다.
+Linear는 작업·담당·완료 조건·Dependency의 원본입니다. GitHub는 코드와 Branch·Commit·PR·Merge의 원본이며 GitHub Issues에 같은 작업을 중복 등록하지 않습니다. GitHub Actions는 이 저장소에서 사용하지 않습니다.
