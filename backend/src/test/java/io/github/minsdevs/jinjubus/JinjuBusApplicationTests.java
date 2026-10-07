@@ -11,11 +11,13 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpHeaders;
 import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@Import(TestcontainersConfiguration.class)
 class JinjuBusApplicationTests {
 
 	private static final String WELL_FORMED_TOKEN = "A".repeat(43);
@@ -58,7 +60,7 @@ class JinjuBusApplicationTests {
 
 	@Test
 	void wellFormedButUnknownTokenIsRejected() throws Exception {
-		// 토큰 저장소가 생기기 전(MIN-40)까지는 형식이 맞아도 모두 거부한다.
+		// 형식은 맞지만 발급된 적 없는 토큰.
 		mvc.perform(get("/api/v1/rides/1").header(HttpHeaders.AUTHORIZATION, "Bearer " + WELL_FORMED_TOKEN))
 			.andExpect(status().isUnauthorized())
 			.andExpect(jsonPath("$.message").value("유효하지 않은 인증 토큰입니다."));
