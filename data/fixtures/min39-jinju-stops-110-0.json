@@ -1,0 +1,258 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-07T08:16:44.162836+00:00",
+  "fetchedAt": "2026-10-07T08:16:44.807011+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getRouteBsta",
+  "parameters": {
+    "routeNo": "110",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261007171644",
+    "totalCount": 1,
+    "routeBsta": {
+      "routeNo": "110",
+      "suptNo": "0",
+      "bsta": [
+        {
+          "drct": "1",
+          "sqno": 1,
+          "bstaSrvcId": 2088,
+          "bstaNm": "공영차고지",
+          "lgtd": 128.08602739,
+          "lttd": 35.1534729
+        },
+        {
+          "drct": "1",
+          "sqno": 2,
+          "bstaSrvcId": 2089,
+          "bstaNm": "대동1",
+          "lgtd": 128.08964619,
+          "lttd": 35.15121418
+        },
+        {
+          "drct": "1",
+          "sqno": 3,
+          "bstaSrvcId": 2091,
+          "bstaNm": "대동2",
+          "lgtd": 128.09195683,
+          "lttd": 35.15044079
+        },
+        {
+          "drct": "1",
+          "sqno": 4,
+          "bstaSrvcId": 2017,
+          "bstaNm": "율곡입구",
+          "lgtd": 128.0952824,
+          "lttd": 35.14843241
+        },
+        {
+          "drct": "1",
+          "sqno": 5,
+          "bstaSrvcId": 47002,
+          "bstaNm": "가좌주공그린빌",
+          "lgtd": 128.10060771,
+          "lttd": 35.14968653
+        },
+        {
+          "drct": "1",
+          "sqno": 6,
+          "bstaSrvcId": 47043,
+          "bstaNm": "가좌삼거리",
+          "lgtd": 128.10385462,
+          "lttd": 35.14999724
+        },
+        {
+          "drct": "1",
+          "sqno": 7,
+          "bstaSrvcId": 47028,
+          "bstaNm": "가좌이주단지",
+          "lgtd": 128.1014796,
+          "lttd": 35.14557764
+        },
+        {
+          "drct": "1",
+          "sqno": 8,
+          "bstaSrvcId": 3002,
+          "bstaNm": "모심",
+          "lgtd": 128.09981273,
+          "lttd": 35.14055677
+        },
+        {
+          "drct": "1",
+          "sqno": 9,
+          "bstaSrvcId": 3003,
+          "bstaNm": "화동",
+          "lgtd": 128.09759468,
+          "lttd": 35.13553182
+        },
+        {
+          "drct": "1",
+          "sqno": 10,
+          "bstaSrvcId": 3007,
+          "bstaNm": "목과",
+          "lgtd": 128.09525338,
+          "lttd": 35.12169088
+        },
+        {
+          "drct": "1",
+          "sqno": 11,
+          "bstaSrvcId": 3083,
+          "bstaNm": "강남",
+          "lgtd": 128.09317075,
+          "lttd": 35.11462989
+        },
+        {
+          "drct": "1",
+          "sqno": 12,
+          "bstaSrvcId": 3087,
+          "bstaNm": "예하리.강주연못",
+          "lgtd": 128.09629007,
+          "lttd": 35.11452962
+        },
+        {
+          "drct": "1",
+          "sqno": 13,
+          "bstaSrvcId": 3017,
+          "bstaNm": "강주교회",
+          "lgtd": 128.09858771,
+          "lttd": 35.11246059
+        },
+        {
+          "drct": "1",
+          "sqno": 14,
+          "bstaSrvcId": 3019,
+          "bstaNm": "예상",
+          "lgtd": 128.10187921,
+          "lttd": 35.1100828
+        },
+        {
+          "drct": "2",
+          "sqno": 1,
+          "bstaSrvcId": 3020,
+          "bstaNm": "예상",
+          "lgtd": 128.10181845,
+          "lttd": 35.1102546
+        },
+        {
+          "drct": "2",
+          "sqno": 2,
+          "bstaSrvcId": 3018,
+          "bstaNm": "강주교회",
+          "lgtd": 128.09861571,
+          "lttd": 35.11250314
+        },
+        {
+          "drct": "2",
+          "sqno": 3,
+          "bstaSrvcId": 3086,
+          "bstaNm": "예하리.강주연못",
+          "lgtd": 128.09632102,
+          "lttd": 35.11458792
+        },
+        {
+          "drct": "2",
+          "sqno": 4,
+          "bstaSrvcId": 3082,
+          "bstaNm": "강남",
+          "lgtd": 128.09352677,
+          "lttd": 35.11480019
+        },
+        {
+          "drct": "2",
+          "sqno": 5,
+          "bstaSrvcId": 3009,
+          "bstaNm": "강서",
+          "lgtd": 128.09242499,
+          "lttd": 35.11546132
+        },
+        {
+          "drct": "2",
+          "sqno": 6,
+          "bstaSrvcId": 3008,
+          "bstaNm": "목과",
+          "lgtd": 128.0955197,
+          "lttd": 35.12171326
+        },
+        {
+          "drct": "2",
+          "sqno": 7,
+          "bstaSrvcId": 3005,
+          "bstaNm": "시쟁이",
+          "lgtd": 128.09779899,
+          "lttd": 35.12643577
+        },
+        {
+          "drct": "2",
+          "sqno": 8,
+          "bstaSrvcId": 3004,
+          "bstaNm": "화동",
+          "lgtd": 128.09791724,
+          "lttd": 35.13647076
+        },
+        {
+          "drct": "2",
+          "sqno": 9,
+          "bstaSrvcId": 3001,
+          "bstaNm": "모심",
+          "lgtd": 128.1005115,
+          "lttd": 35.14164656
+        },
+        {
+          "drct": "2",
+          "sqno": 10,
+          "bstaSrvcId": 47027,
+          "bstaNm": "가좌이주단지",
+          "lgtd": 128.10139162,
+          "lttd": 35.14454422
+        },
+        {
+          "drct": "2",
+          "sqno": 11,
+          "bstaSrvcId": 47003,
+          "bstaNm": "가좌주공그린빌",
+          "lgtd": 128.10112377,
+          "lttd": 35.15031952
+        },
+        {
+          "drct": "2",
+          "sqno": 12,
+          "bstaSrvcId": 2016,
+          "bstaNm": "율곡입구",
+          "lgtd": 128.09468056,
+          "lttd": 35.14896962
+        },
+        {
+          "drct": "2",
+          "sqno": 13,
+          "bstaSrvcId": 2092,
+          "bstaNm": "대동2",
+          "lgtd": 128.09271302,
+          "lttd": 35.15036637
+        },
+        {
+          "drct": "2",
+          "sqno": 14,
+          "bstaSrvcId": 2090,
+          "bstaNm": "대동1",
+          "lgtd": 128.08992869,
+          "lttd": 35.15141444
+        },
+        {
+          "drct": "2",
+          "sqno": 15,
+          "bstaSrvcId": 2118,
+          "bstaNm": "공영차고지",
+          "lgtd": 128.08502112,
+          "lttd": 35.15391257
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}
