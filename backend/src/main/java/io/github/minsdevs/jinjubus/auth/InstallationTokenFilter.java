@@ -27,6 +27,9 @@ public class InstallationTokenFilter extends OncePerRequestFilter {
 
 	public static final String INSTALLATION_ID_ATTRIBUTE = "installationId";
 
+	/** 토큰 없이 허용하는 유일한 요청: POST 설치 등록. */
+	public static final String REGISTRATION_PATH = "/api/v1/installations";
+
 	private static final Logger log = LoggerFactory.getLogger(InstallationTokenFilter.class);
 
 	private static final Pattern BEARER = Pattern.compile("^Bearer ([A-Za-z0-9_-]{43})$", Pattern.CASE_INSENSITIVE);
@@ -38,6 +41,15 @@ public class InstallationTokenFilter extends OncePerRequestFilter {
 	public InstallationTokenFilter(InstallationTokenVerifier verifier, JsonMapper jsonMapper) {
 		this.verifier = verifier;
 		this.jsonMapper = jsonMapper;
+	}
+
+	/**
+	 * 디코딩·정규화 전의 원래 URI가 정확히 같을 때만 예외로 둔다. 다르게 적은 경로는 그대로 검사한다.
+	 */
+	@Override
+	protected boolean shouldNotFilter(HttpServletRequest request) {
+		String path = request.getRequestURI().substring(request.getContextPath().length());
+		return "POST".equals(request.getMethod()) && REGISTRATION_PATH.equals(path);
 	}
 
 	@Override
