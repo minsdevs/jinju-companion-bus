@@ -1,0 +1,242 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-08T09:48:47.604664+00:00",
+  "fetchedAt": "2026-10-08T09:48:53.907320+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList",
+  "parameters": {
+    "cityCode": "38030",
+    "nodeId": "JJB381235006",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "responseFormat": "json",
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": {
+          "item": [
+            {
+              "arrprevstationcnt": 4,
+              "arrtime": 183,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381012010",
+              "routeno": 120,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 2,
+              "arrtime": 44,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381025020",
+              "routeno": 250,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 1,
+              "arrtime": 10,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381025120",
+              "routeno": 251,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 14,
+              "arrtime": 930,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381026120",
+              "routeno": 261,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 14,
+              "arrtime": 874,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381027120",
+              "routeno": 271,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 23,
+              "arrtime": 1201,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381027220",
+              "routeno": 272,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 7,
+              "arrtime": 292,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381028020",
+              "routeno": 280,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 10,
+              "arrtime": 523,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381028120",
+              "routeno": 281,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 2,
+              "arrtime": 44,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381029020",
+              "routeno": 290,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 10,
+              "arrtime": 491,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381030030",
+              "routeno": 300,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 24,
+              "arrtime": 1885,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381030031",
+              "routeno": "300-1",
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 14,
+              "arrtime": 903,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381030130",
+              "routeno": 301,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 7,
+              "arrtime": 388,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381035020",
+              "routeno": 350,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 10,
+              "arrtime": 726,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381035320",
+              "routeno": 353,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 1,
+              "arrtime": 10,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381036320",
+              "routeno": 363,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 1,
+              "arrtime": 10,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381037320",
+              "routeno": 373,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 2,
+              "arrtime": 44,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381037520",
+              "routeno": 375,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 2,
+              "arrtime": 44,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381037720",
+              "routeno": 377,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 8,
+              "arrtime": 423,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381047120",
+              "routeno": 471,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 13,
+              "arrtime": 921,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381055030",
+              "routeno": 550,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 29,
+              "arrtime": 1552,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "routeid": "JJB381237620",
+              "routeno": 376,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            }
+          ]
+        },
+        "numOfRows": 100,
+        "pageNo": 1,
+        "totalCount": 21
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

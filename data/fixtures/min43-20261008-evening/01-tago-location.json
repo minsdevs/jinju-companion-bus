@@ -1,0 +1,80 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-08T09:48:43.349541+00:00",
+  "fetchedAt": "2026-10-08T09:48:47.513344+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BusLcInfoInqireService/getRouteAcctoBusLcList",
+  "parameters": {
+    "cityCode": "38030",
+    "routeId": "JJB381012010",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "responseFormat": "json",
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": {
+          "item": [
+            {
+              "nodeid": "JJB381247009",
+              "nodenm": "개양오거리",
+              "nodeord": 8,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5428"
+            },
+            {
+              "nodeid": "JJB381237026",
+              "nodenm": "한빛요양병원",
+              "nodeord": 14,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5441"
+            },
+            {
+              "nodeid": "JJB381235007",
+              "nodenm": "자유시장",
+              "nodeord": 19,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5447"
+            },
+            {
+              "nodeid": "JJB381232002",
+              "nodenm": "논개시장",
+              "nodeord": 26,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5414"
+            },
+            {
+              "nodeid": "JJB381242003",
+              "nodenm": "법원/평거현대아파트",
+              "nodeord": 35,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5442"
+            },
+            {
+              "nodeid": "JJB381241009",
+              "nodenm": "10호광장/한보하이타운아파트",
+              "nodeord": 38,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5443"
+            }
+          ]
+        },
+        "numOfRows": 100,
+        "pageNo": 1,
+        "totalCount": 6
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}
