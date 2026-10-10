@@ -1,0 +1,241 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:46:34.084952+00:00",
+  "fetchedAt": "2026-10-07T07:46:35.971651+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList",
+  "parameters": {
+    "cityCode": "38030",
+    "nodeId": "JJB999000083",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": {
+          "item": [
+            {
+              "arrprevstationcnt": 38,
+              "arrtime": 2580,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381001020",
+              "routeno": 10,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 6,
+              "arrtime": 366,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381011020",
+              "routeno": 110,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 4,
+              "arrtime": 86,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381011320",
+              "routeno": 113,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 1,
+              "arrtime": 42,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381012020",
+              "routeno": 120,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 7,
+              "arrtime": 433,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381013020",
+              "routeno": 130,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 24,
+              "arrtime": 1626,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381013420",
+              "routeno": 134,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 31,
+              "arrtime": 2263,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381014120",
+              "routeno": 141,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 29,
+              "arrtime": 2135,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381014220",
+              "routeno": 142,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 38,
+              "arrtime": 2546,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381014420",
+              "routeno": 144,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 14,
+              "arrtime": 764,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381015020",
+              "routeno": 150,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 4,
+              "arrtime": 133,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381015021",
+              "routeno": "150-1",
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 10,
+              "arrtime": 534,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381015131",
+              "routeno": "151-1",
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 2,
+              "arrtime": 62,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381016120",
+              "routeno": 161,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 18,
+              "arrtime": 1374,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381021020",
+              "routeno": 210,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 5,
+              "arrtime": 154,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381025320",
+              "routeno": 253,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 6,
+              "arrtime": 277,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381035020",
+              "routeno": 350,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 1,
+              "arrtime": 2,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381035120",
+              "routeno": 351,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 27,
+              "arrtime": 1674,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381035220",
+              "routeno": 352,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 24,
+              "arrtime": 1619,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381042020",
+              "routeno": 420,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 32,
+              "arrtime": 2082,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381047020",
+              "routeno": 470,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            },
+            {
+              "arrprevstationcnt": 5,
+              "arrtime": 154,
+              "nodeid": "JJB999000083",
+              "nodenm": "공영차고지",
+              "routeid": "JJB381047120",
+              "routeno": 471,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            }
+          ]
+        },
+        "numOfRows": 100,
+        "pageNo": 1,
+        "totalCount": 21
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

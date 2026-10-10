@@ -1,0 +1,15 @@
+{
+  "evidenceType": "execution-note",
+  "recordedAt": "2026-10-07T07:50:39.179635+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BusRouteInfoInqireService/getCtyCodeList",
+  "parametersWithoutKey": {
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "authenticationMode": "intentionally invalid synthetic key in process environment; real local key file unchanged",
+  "observedConsole": "HTTP_ERROR: 403",
+  "httpStatus": 403,
+  "responseBodyCaptured": false,
+  "limitation": "No response body or gateway reason code saved; does not establish behavior for every authorization failure."
+}

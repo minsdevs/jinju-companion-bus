@@ -1,0 +1,614 @@
+{
+  "scope": "2026-10-07 one bounded collection; no vehicle-arrival ground truth or freshness inference",
+  "samples": [
+    {
+      "file": "min37-arrival-110-in-terminal.json",
+      "apiOk": false,
+      "fetchedAt": "2026-10-07T07:37:25.385178+00:00",
+      "rows": 0,
+      "totalCount": null,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {}
+    },
+    {
+      "file": "min37-arrival-110-out-terminal.json",
+      "apiOk": false,
+      "fetchedAt": "2026-10-07T07:37:19.668717+00:00",
+      "rows": 0,
+      "totalCount": null,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {}
+    },
+    {
+      "file": "min37-arrival-120-cityhall.json",
+      "apiOk": true,
+      "fetchedAt": "2026-10-07T07:38:05.905313+00:00",
+      "rows": 20,
+      "totalCount": 20,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {
+        "arrprevstationcnt": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "arrtime": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodenm": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routeno": {
+          "types": [
+            "int",
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routetp": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "vehicletp": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        }
+      }
+    },
+    {
+      "file": "min37-cities.json",
+      "apiOk": true,
+      "fetchedAt": "2026-10-07T07:36:09.874651+00:00",
+      "rows": 138,
+      "totalCount": null,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {
+        "citycode": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "cityname": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        }
+      }
+    },
+    {
+      "file": "min37-location-110-in.json",
+      "apiOk": true,
+      "fetchedAt": "2026-10-07T07:36:49.887928+00:00",
+      "rows": 1,
+      "totalCount": 1,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {
+        "nodeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodenm": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeord": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routenm": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routetp": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "vehicleno": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        }
+      }
+    },
+    {
+      "file": "min37-location-110-out.json",
+      "apiOk": true,
+      "fetchedAt": "2026-10-07T07:36:48.807952+00:00",
+      "rows": 1,
+      "totalCount": 1,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {
+        "nodeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodenm": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeord": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routenm": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routetp": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "vehicleno": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        }
+      }
+    },
+    {
+      "file": "min37-location-120-out.json",
+      "apiOk": true,
+      "fetchedAt": "2026-10-07T07:37:30.114921+00:00",
+      "rows": 6,
+      "totalCount": 6,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {
+        "nodeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodenm": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeord": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routenm": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routetp": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "vehicleno": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        }
+      }
+    },
+    {
+      "file": "min37-location-invalid-route.json",
+      "apiOk": false,
+      "fetchedAt": "2026-10-07T07:38:11.235403+00:00",
+      "rows": 0,
+      "totalCount": null,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {}
+    },
+    {
+      "file": "min37-nearby-public-stop.json",
+      "apiOk": true,
+      "fetchedAt": "2026-10-07T07:37:27.716357+00:00",
+      "rows": 5,
+      "totalCount": 5,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {
+        "citycode": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "gpslati": {
+          "types": [
+            "float"
+          ],
+          "missingOrEmpty": 0
+        },
+        "gpslong": {
+          "types": [
+            "float"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodenm": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeno": {
+          "types": [
+            "int",
+            "str"
+          ],
+          "missingOrEmpty": 0
+        }
+      }
+    },
+    {
+      "file": "min37-route-110-out.json",
+      "apiOk": true,
+      "fetchedAt": "2026-10-07T07:36:47.583747+00:00",
+      "rows": 1,
+      "totalCount": null,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {
+        "endnodenm": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "endvehicletime": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routeno": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routetp": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "startnodenm": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "startvehicletime": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        }
+      }
+    },
+    {
+      "file": "min37-routes-empty-query.json",
+      "apiOk": false,
+      "fetchedAt": "2026-10-07T07:39:32.516842+00:00",
+      "rows": 0,
+      "totalCount": null,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {}
+    },
+    {
+      "file": "min37-routes-query1.json",
+      "apiOk": true,
+      "fetchedAt": "2026-10-07T07:36:25.769478+00:00",
+      "rows": 100,
+      "totalCount": 170,
+      "truncated": true,
+      "exactDuplicateRows": 0,
+      "fields": {
+        "endnodenm": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "endvehicletime": {
+          "types": [
+            "int",
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routeno": {
+          "types": [
+            "int",
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routetp": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 2
+        },
+        "startnodenm": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "startvehicletime": {
+          "types": [
+            "int",
+            "str"
+          ],
+          "missingOrEmpty": 0
+        }
+      }
+    },
+    {
+      "file": "min37-stops-110-in.json",
+      "apiOk": true,
+      "fetchedAt": "2026-10-07T07:36:49.173952+00:00",
+      "rows": 15,
+      "totalCount": 15,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {
+        "gpslati": {
+          "types": [
+            "float"
+          ],
+          "missingOrEmpty": 0
+        },
+        "gpslong": {
+          "types": [
+            "float"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodenm": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeno": {
+          "types": [
+            "int",
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeord": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        }
+      }
+    },
+    {
+      "file": "min37-stops-110-out.json",
+      "apiOk": true,
+      "fetchedAt": "2026-10-07T07:36:47.898746+00:00",
+      "rows": 14,
+      "totalCount": 14,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {
+        "gpslati": {
+          "types": [
+            "float"
+          ],
+          "missingOrEmpty": 0
+        },
+        "gpslong": {
+          "types": [
+            "float"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodenm": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeno": {
+          "types": [
+            "int",
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeord": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        }
+      }
+    },
+    {
+      "file": "min37-stops-120-out.json",
+      "apiOk": true,
+      "fetchedAt": "2026-10-07T07:37:32.029439+00:00",
+      "rows": 46,
+      "totalCount": 46,
+      "truncated": false,
+      "exactDuplicateRows": 0,
+      "fields": {
+        "gpslati": {
+          "types": [
+            "float"
+          ],
+          "missingOrEmpty": 0
+        },
+        "gpslong": {
+          "types": [
+            "float"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodenm": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeno": {
+          "types": [
+            "int",
+            "str"
+          ],
+          "missingOrEmpty": 0
+        },
+        "nodeord": {
+          "types": [
+            "int"
+          ],
+          "missingOrEmpty": 0
+        },
+        "routeid": {
+          "types": [
+            "str"
+          ],
+          "missingOrEmpty": 0
+        }
+      }
+    }
+  ],
+  "locationToRouteStopChecks": [
+    {
+      "routeSample": "110-out",
+      "vehicles": 1,
+      "uniqueVehicleNumbers": 1,
+      "uniqueStopOccurrenceMatches": 1,
+      "vehiclesSharingStopOrdinal": 0,
+      "duplicateStopIds": []
+    },
+    {
+      "routeSample": "110-in",
+      "vehicles": 1,
+      "uniqueVehicleNumbers": 1,
+      "uniqueStopOccurrenceMatches": 1,
+      "vehiclesSharingStopOrdinal": 0,
+      "duplicateStopIds": []
+    },
+    {
+      "routeSample": "120-out",
+      "vehicles": 6,
+      "uniqueVehicleNumbers": 6,
+      "uniqueStopOccurrenceMatches": 6,
+      "vehiclesSharingStopOrdinal": 2,
+      "duplicateStopIds": []
+    }
+  ]
+}

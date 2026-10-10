@@ -1,0 +1,29 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:49:55.960037+00:00",
+  "fetchedAt": "2026-10-07T07:49:56.189281+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BusRouteInfoInqireService/getRouteNoList",
+  "parameters": {
+    "cityCode": "38030",
+    "routeNo": "999999999",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "responseFormat": "json",
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": "",
+        "numOfRows": 100,
+        "pageNo": 1,
+        "totalCount": 0
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

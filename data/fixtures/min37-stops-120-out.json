@@ -1,0 +1,445 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:37:30.218923+00:00",
+  "fetchedAt": "2026-10-07T07:37:32.029439+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BusRouteInfoInqireService/getRouteAcctoThrghSttnList",
+  "parameters": {
+    "cityCode": "38030",
+    "routeId": "JJB381012010",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": {
+          "item": [
+            {
+              "gpslati": 35.15347,
+              "gpslong": 128.08603,
+              "nodeid": "JJB381102088",
+              "nodenm": "공영차고지",
+              "nodeno": "02088",
+              "nodeord": 1,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.15121,
+              "gpslong": 128.08965,
+              "nodeid": "JJB381102089",
+              "nodenm": "대동1",
+              "nodeno": "02089",
+              "nodeord": 2,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.15044,
+              "gpslong": 128.09196,
+              "nodeid": "JJB381102091",
+              "nodenm": "대동2",
+              "nodeno": "02091",
+              "nodeord": 3,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.14843,
+              "gpslong": 128.09528,
+              "nodeid": "JJB381102017",
+              "nodenm": "율곡입구",
+              "nodeno": "02017",
+              "nodeord": 4,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.14969,
+              "gpslong": 128.10061,
+              "nodeid": "JJB381247002",
+              "nodenm": "가좌주공그린빌",
+              "nodeno": 47002,
+              "nodeord": 5,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.15272,
+              "gpslong": 128.10569,
+              "nodeid": "JJB381247005",
+              "nodenm": "경상국립대학교가좌캠퍼스정문",
+              "nodeno": 47005,
+              "nodeord": 6,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.15545,
+              "gpslong": 128.10738,
+              "nodeid": "JJB381247008",
+              "nodenm": "경상국립대학교가좌캠퍼스후문",
+              "nodeno": 47008,
+              "nodeord": 7,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.15776,
+              "gpslong": 128.10773,
+              "nodeid": "JJB381247009",
+              "nodenm": "개양오거리",
+              "nodeno": 47009,
+              "nodeord": 8,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.15931,
+              "gpslong": 128.10868,
+              "nodeid": "JJB381247020",
+              "nodenm": "정촌초등학교",
+              "nodeno": 47020,
+              "nodeord": 9,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.16153,
+              "gpslong": 128.11194,
+              "nodeid": "JJB381248015",
+              "nodenm": "가좌주공아파트후문",
+              "nodeno": 48015,
+              "nodeord": 10,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.16307,
+              "gpslong": 128.11136,
+              "nodeid": "JJB381248016",
+              "nodenm": "대동아파트",
+              "nodeno": 48016,
+              "nodeord": 11,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.16392,
+              "gpslong": 128.11262,
+              "nodeid": "JJB381248009",
+              "nodenm": "삼성아파트",
+              "nodeno": 48009,
+              "nodeord": 12,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.16451,
+              "gpslong": 128.11547,
+              "nodeid": "JJB381248011",
+              "nodenm": "호탄대경아파트",
+              "nodeno": 48011,
+              "nodeord": 13,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.17061,
+              "gpslong": 128.11825,
+              "nodeid": "JJB381237026",
+              "nodenm": "한빛요양병원",
+              "nodeno": 37026,
+              "nodeord": 14,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.17446,
+              "gpslong": 128.11798,
+              "nodeid": "JJB381237028",
+              "nodenm": "신흥타이어",
+              "nodeno": 37028,
+              "nodeord": 15,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.1765,
+              "gpslong": 128.11784,
+              "nodeid": "JJB381237030",
+              "nodenm": "구.삼삼주유소",
+              "nodeno": 37030,
+              "nodeord": 16,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.18001,
+              "gpslong": 128.11634,
+              "nodeid": "JJB381235012",
+              "nodenm": "공단광장",
+              "nodeno": 35012,
+              "nodeord": 17,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.1799,
+              "gpslong": 128.11409,
+              "nodeid": "JJB381235010",
+              "nodenm": "상대한보아파트",
+              "nodeno": 35010,
+              "nodeord": 18,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.17976,
+              "gpslong": 128.11067,
+              "nodeid": "JJB381235007",
+              "nodenm": "자유시장",
+              "nodeno": 35007,
+              "nodeord": 19,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.17966,
+              "gpslong": 128.10856,
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "nodeno": 35006,
+              "nodeord": 20,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.17949,
+              "gpslong": 128.10459,
+              "nodeid": "JJB381235004",
+              "nodenm": "진주기계공업고등학교",
+              "nodeno": 35004,
+              "nodeord": 21,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.17938,
+              "gpslong": 128.10235,
+              "nodeid": "JJB381235002",
+              "nodenm": "한국방송통신대학교",
+              "nodeno": 35002,
+              "nodeord": 22,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.18171,
+              "gpslong": 128.09987,
+              "nodeid": "JJB381235044",
+              "nodenm": "남강카누빌",
+              "nodeno": 35044,
+              "nodeord": 23,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.19154,
+              "gpslong": 128.09047,
+              "nodeid": "JJB381231002",
+              "nodenm": "시외버스터미널",
+              "nodeno": 31002,
+              "nodeord": 24,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.19218,
+              "gpslong": 128.08887,
+              "nodeid": "JJB381232008",
+              "nodenm": "반도병원",
+              "nodeno": 32008,
+              "nodeord": 25,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.19407,
+              "gpslong": 128.08731,
+              "nodeid": "JJB381232002",
+              "nodenm": "논개시장",
+              "nodeno": 32002,
+              "nodeord": 26,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.1935,
+              "gpslong": 128.08545,
+              "nodeid": "JJB381227001",
+              "nodenm": "중앙시장(주차장)",
+              "nodeno": 27001,
+              "nodeord": 27,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.19246,
+              "gpslong": 128.08208,
+              "nodeid": "JJB381226001",
+              "nodenm": "롯데시네마",
+              "nodeno": 26001,
+              "nodeord": 28,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.1916,
+              "gpslong": 128.07927,
+              "nodeid": "JJB381225004",
+              "nodenm": "인사광장/진주성",
+              "nodeno": 25004,
+              "nodeord": 29,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.19081,
+              "gpslong": 128.07674,
+              "nodeid": "JJB381225005",
+              "nodenm": "이마트",
+              "nodeno": 25005,
+              "nodeord": 30,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.19003,
+              "gpslong": 128.07422,
+              "nodeid": "JJB381225007",
+              "nodenm": "부산교통본사",
+              "nodeno": 25007,
+              "nodeord": 31,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.1891,
+              "gpslong": 128.07253,
+              "nodeid": "JJB381225009",
+              "nodenm": "나불천복개도로교차로",
+              "nodeno": 25009,
+              "nodeord": 32,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.18688,
+              "gpslong": 128.06976,
+              "nodeid": "JJB381242008",
+              "nodenm": "진주교육대학교",
+              "nodeno": 42008,
+              "nodeord": 33,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.18336,
+              "gpslong": 128.06767,
+              "nodeid": "JJB381242006",
+              "nodenm": "신안초등학교/진주여자중학교",
+              "nodeno": 42006,
+              "nodeord": 34,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.18073,
+              "gpslong": 128.0657,
+              "nodeid": "JJB381242003",
+              "nodenm": "법원/평거현대아파트",
+              "nodeno": 42003,
+              "nodeord": 35,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.17821,
+              "gpslong": 128.06378,
+              "nodeid": "JJB381242001",
+              "nodenm": "신안주공아파트",
+              "nodeno": 42001,
+              "nodeord": 36,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.17564,
+              "gpslong": 128.06204,
+              "nodeid": "JJB381241012",
+              "nodenm": "들말대경아파트",
+              "nodeno": 41012,
+              "nodeord": 37,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.17252,
+              "gpslong": 128.05949,
+              "nodeid": "JJB381241009",
+              "nodenm": "10호광장/한보하이타운아파트",
+              "nodeno": 41009,
+              "nodeord": 38,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.17108,
+              "gpslong": 128.05829,
+              "nodeid": "JJB381241008",
+              "nodenm": "휴먼시아3단지/평거주공1단지",
+              "nodeno": 41008,
+              "nodeord": 39,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.16912,
+              "gpslong": 128.05525,
+              "nodeid": "JJB381241006",
+              "nodenm": "휴먼시아4단지/평거주공2단지",
+              "nodeno": 41006,
+              "nodeord": 40,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.16784,
+              "gpslong": 128.05255,
+              "nodeid": "JJB381241003",
+              "nodenm": "판문동행정복지센터",
+              "nodeno": 41003,
+              "nodeord": 41,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.16719,
+              "gpslong": 128.04918,
+              "nodeid": "JJB381241002",
+              "nodenm": "퀸즈웰가아파트",
+              "nodeno": 41002,
+              "nodeord": 42,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.16717,
+              "gpslong": 128.04671,
+              "nodeid": "JJB381246007",
+              "nodenm": "판문현대아파트",
+              "nodeno": 46007,
+              "nodeord": 43,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.16736,
+              "gpslong": 128.04473,
+              "nodeid": "JJB381246006",
+              "nodenm": "평거초등학교",
+              "nodeno": 46006,
+              "nodeord": 44,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.16749,
+              "gpslong": 128.04246,
+              "nodeid": "JJB381246003",
+              "nodenm": "진양호삼거리",
+              "nodeno": 46003,
+              "nodeord": 45,
+              "routeid": "JJB381012010"
+            },
+            {
+              "gpslati": 35.1709,
+              "gpslong": 128.03925,
+              "nodeid": "JJB381246002",
+              "nodenm": "진양호공원",
+              "nodeno": 46002,
+              "nodeord": 46,
+              "routeid": "JJB381012010"
+            }
+          ]
+        },
+        "numOfRows": 100,
+        "pageNo": 1,
+        "totalCount": 46
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}
