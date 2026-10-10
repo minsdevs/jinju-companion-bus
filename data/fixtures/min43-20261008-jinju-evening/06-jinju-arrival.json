@@ -1,0 +1,174 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-08T09:55:00.040900+00:00",
+  "fetchedAt": "2026-10-08T09:55:00.742676+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBstaArrival",
+  "parameters": {
+    "bstaSrvcId": "35006"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261008185500",
+    "totalCount": 17,
+    "bstaArrival": [
+      {
+        "routeNo": "120",
+        "suptNo": "0",
+        "vhno": "5441",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 3,
+        "resdlTime": 249,
+        "drctNm": "진양호공원"
+      },
+      {
+        "routeNo": "250",
+        "suptNo": "0",
+        "vhno": "5795",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 12,
+        "resdlTime": 882,
+        "drctNm": "진양호공원"
+      },
+      {
+        "routeNo": "251",
+        "suptNo": "0",
+        "vhno": "5600",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 12,
+        "resdlTime": 854,
+        "drctNm": "진양호차고지/경해여자고등학교"
+      },
+      {
+        "routeNo": "261",
+        "suptNo": "0",
+        "vhno": "5668",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 5,
+        "resdlTime": 323,
+        "drctNm": "진양호차고지/경해여자고등학교"
+      },
+      {
+        "routeNo": "271",
+        "suptNo": "0",
+        "vhno": "5644",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 5,
+        "resdlTime": 323,
+        "drctNm": "진양호차고지/경해여자고등학교"
+      },
+      {
+        "routeNo": "272",
+        "suptNo": "0",
+        "vhno": "5577",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 11,
+        "resdlTime": 683,
+        "drctNm": "진양호차고지/경해여자고등학교"
+      },
+      {
+        "routeNo": "280",
+        "suptNo": "0",
+        "vhno": "5630",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 21,
+        "resdlTime": 1287,
+        "drctNm": "진양호차고지/경해여자고등학교"
+      },
+      {
+        "routeNo": "281",
+        "suptNo": "0",
+        "vhno": "5611",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 0,
+        "resdlTime": 10,
+        "drctNm": "진양호차고지/경해여자고등학교"
+      },
+      {
+        "routeNo": "290",
+        "suptNo": "0",
+        "vhno": "5617",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 12,
+        "resdlTime": 994,
+        "drctNm": "진양호차고지/경해여자고등학교"
+      },
+      {
+        "routeNo": "300",
+        "suptNo": "0",
+        "vhno": "5439",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 1,
+        "resdlTime": 115,
+        "drctNm": "판문동차고지"
+      },
+      {
+        "routeNo": "300-1",
+        "suptNo": "0",
+        "vhno": "5451",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 18,
+        "resdlTime": 1727,
+        "drctNm": "판문동차고지"
+      },
+      {
+        "routeNo": "301",
+        "suptNo": "0",
+        "vhno": "5468",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 7,
+        "resdlTime": 574,
+        "drctNm": "판문동차고지"
+      },
+      {
+        "routeNo": "350",
+        "suptNo": "0",
+        "vhno": "5792",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 3,
+        "resdlTime": 241,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "361",
+        "suptNo": "0",
+        "vhno": "5463",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 17,
+        "resdlTime": 1137,
+        "drctNm": "판문동차고지"
+      },
+      {
+        "routeNo": "370",
+        "suptNo": "0",
+        "vhno": "5433",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 47,
+        "resdlTime": 2492,
+        "drctNm": "판문동차고지"
+      },
+      {
+        "routeNo": "376",
+        "suptNo": "0",
+        "vhno": "5412",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 15,
+        "resdlTime": 1062,
+        "drctNm": "판문동차고지"
+      },
+      {
+        "routeNo": "550",
+        "suptNo": "0",
+        "vhno": "5815",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 1,
+        "resdlTime": 115,
+        "drctNm": "농산물도매시장/산업인력공단"
+      }
+    ]
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

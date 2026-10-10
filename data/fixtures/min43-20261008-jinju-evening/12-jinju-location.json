@@ -1,0 +1,188 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-08T09:58:08.064028+00:00",
+  "fetchedAt": "2026-10-08T09:58:08.213902+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "120",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261008185808",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "120",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5442",
+          "lfbusYn": "Y",
+          "lgtd": 128.04978,
+          "lttd": 35.16725,
+          "pasgBstaSrvcId": 41002,
+          "altrDtm": "20261008185746",
+          "drctNm": "진양호공원"
+        },
+        {
+          "vhno": "5443",
+          "lfbusYn": "Y",
+          "lgtd": 128.04016,
+          "lttd": 35.16895,
+          "pasgBstaSrvcId": 46052,
+          "altrDtm": "20261008185804",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5445",
+          "lfbusYn": "Y",
+          "lgtd": 128.0764,
+          "lttd": 35.19059,
+          "pasgBstaSrvcId": 25006,
+          "altrDtm": "20261008185733",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5447",
+          "lfbusYn": "Y",
+          "lgtd": 128.09112,
+          "lttd": 35.19148,
+          "pasgBstaSrvcId": 31002,
+          "altrDtm": "20261008185744",
+          "drctNm": "진양호공원"
+        },
+        {
+          "vhno": "5441",
+          "lfbusYn": "Y",
+          "lgtd": 128.11018,
+          "lttd": 35.17971,
+          "pasgBstaSrvcId": 35007,
+          "altrDtm": "20261008185805",
+          "drctNm": "진양호공원"
+        },
+        {
+          "vhno": "5414",
+          "lfbusYn": "Y",
+          "lgtd": 128.06799,
+          "lttd": 35.18378,
+          "pasgBstaSrvcId": 42006,
+          "altrDtm": "20261008185750",
+          "drctNm": "진양호공원"
+        },
+        {
+          "vhno": "5849",
+          "lfbusYn": "N",
+          "lgtd": 128.10408,
+          "lttd": 35.15152,
+          "pasgBstaSrvcId": 47004,
+          "altrDtm": "20261008185755",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5838",
+          "lfbusYn": "N",
+          "lgtd": 128.11466,
+          "lttd": 35.16442,
+          "pasgBstaSrvcId": 48012,
+          "altrDtm": "20261008185801",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5848",
+          "lfbusYn": "N",
+          "lgtd": 128.11335,
+          "lttd": 35.16416,
+          "pasgBstaSrvcId": 48010,
+          "altrDtm": "20261008185806",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5491",
+          "lfbusYn": "N",
+          "lgtd": 128.10911,
+          "lttd": 35.15948,
+          "pasgBstaSrvcId": 47020,
+          "altrDtm": "20261008185740",
+          "drctNm": "진양호공원"
+        },
+        {
+          "vhno": "5794",
+          "lfbusYn": "N",
+          "lgtd": 128.08558,
+          "lttd": 35.15391,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261008185626",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5800",
+          "lfbusYn": "N",
+          "lgtd": 128.06782,
+          "lttd": 35.18335,
+          "pasgBstaSrvcId": 42005,
+          "altrDtm": "20261008185601",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5811",
+          "lfbusYn": "N",
+          "lgtd": 128.08422,
+          "lttd": 35.193,
+          "pasgBstaSrvcId": 23001,
+          "altrDtm": "20261008185553",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5850",
+          "lfbusYn": "N",
+          "lgtd": 128.09144,
+          "lttd": 35.19135,
+          "pasgBstaSrvcId": 31001,
+          "altrDtm": "20261008185744",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5428",
+          "lfbusYn": "Y",
+          "lgtd": 128.11584,
+          "lttd": 35.16476,
+          "pasgBstaSrvcId": 48011,
+          "altrDtm": "20261008185737",
+          "drctNm": "진양호공원"
+        },
+        {
+          "vhno": "5847",
+          "lfbusYn": "N",
+          "lgtd": 128.08488,
+          "lttd": 35.15369,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261008183837",
+          "drctNm": "진양호공원"
+        },
+        {
+          "vhno": "5832",
+          "lfbusYn": "N",
+          "lgtd": 128.10688,
+          "lttd": 35.15484,
+          "pasgBstaSrvcId": 47007,
+          "altrDtm": "20261008185700",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5880",
+          "lfbusYn": "N",
+          "lgtd": 128.09477,
+          "lttd": 35.14876,
+          "pasgBstaSrvcId": 2017,
+          "altrDtm": "20261008185756",
+          "drctNm": "진양호공원"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}
