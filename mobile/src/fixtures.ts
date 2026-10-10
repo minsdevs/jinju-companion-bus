@@ -53,3 +53,11 @@ export function summaryLabel(summary: Schema['RatingSummary'] | null): string {
     return `평가가 부족해요 · ${summary.publicCount}/5건`;
   return `시연 점수 ${summary.score.toFixed(1)} · ${summary.publicCount}건`;
 }
+
+// MIN-40 2026-10-08: menus come only from returned arrivals.
+export function arrivalDirections(data: Schema['StopArrivals']) {
+  return [...new Map(data.arrivals.map(bus => {
+    const key = JSON.stringify([bus.routeId, bus.direction.code]);
+    return [key, { key, routeNo: bus.routeNo, label: bus.direction.label ?? '방향 확인 불가' }];
+  })).values()];
+}

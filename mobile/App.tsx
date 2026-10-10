@@ -1,6 +1,6 @@
-import React, { useEffect, useReducer, useState } from 'react';
+import React, { useEffect, useReducer, useRef, useState } from 'react';
 import { BackHandler, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { arrivals, route, scenarios, type Scenario } from './src/fixtures';
+import { arrivals, arrivalDirections, route, scenarios, type Scenario } from './src/fixtures';
 import { initial, reduce, type Screen } from './src/flow';
 import { mockPermissions, type Permission, type PermissionResult } from './src/permissions';
 import { Button, Card, Notice, RatingSummary, styles, tokens } from './src/ui';
@@ -10,6 +10,7 @@ export default function App() {
   const [flow, dispatch] = useReducer(reduce, initial);
   const [scenario, setScenario] = useState<Scenario>('normal');
   const [query, setQuery] = useState('');
+  const stopSearch = useRef<TextInput>(null);
   const [searchError, setSearchError] = useState('');
   const [direct, setDirect] = useState(false);
   const [detail, setDetail] = useState(false);
@@ -20,6 +21,7 @@ export default function App() {
   const [notificationNotice, setNotificationNotice] = useState('');
   const data = arrivals(scenario);
   const candidate = data.arrivals[flow.candidate];
+  const directions = arrivalDirections(data);
   const blocked = ['loading', 'error', 'offline'].includes(scenario);
   const destination = route.stops.find(s => s.routeStopId === flow.destination);
   const active = flow.rideStatus === 'SELECTED' || flow.rideStatus === 'RIDING';
@@ -79,18 +81,22 @@ export default function App() {
       </Card>
     </>}
     {flow.screen === 'stops' && <Card>
-      <TextInput accessibilityLabel="정류장 이름" placeholder="정류장 이름 검색" value={query} onChangeText={value => { setQuery(value); setSearchError(''); }} style={styles.input} />
+      <TextInput ref={stopSearch} accessibilityLabel="정류장 이름" placeholder="정류장 이름 검색" value={query} onChangeText={value => { setQuery(value); setSearchError(''); }} style={styles.input} />
       <Button secondary label="이름 검색" onPress={search} />
       {searchError ? <Notice>{searchError}</Notice> : null}
-      {scenario === 'empty' || (query && !'경상국립대학교'.includes(query.trim())) ? <Notice>검색 결과가 없어요. 이름을 바꾸거나 다른 시험 상태를 선택해주세요.</Notice> : <>
-        <Text style={styles.body}>경상국립대학교</Text><Text style={styles.body}>100번 · 진주역 방면 · DEMO</Text>
-        <Button label="이 방향 버스 보기" disabled={blocked || !!searchError} onPress={() => go('buses')} />
+      {query && !data.stop.name.includes(query.trim()) ? <Notice>검색 결과가 없어요. 이름을 바꾸거나 다른 시험 상태를 선택해주세요.</Notice> : <>
+        <Text style={styles.body}>{data.stop.name}</Text>
+        {!directions.length && <><Notice>현재 도착 정보가 없어요</Notice><Button secondary label="새로고침" onPress={retry} /><Button secondary label="정류장 변경" onPress={() => { setQuery(''); setSearchError(''); stopSearch.current?.focus(); }} /></>}
+        {directions.map(direction => <View key={direction.key} style={{ gap: 8 }}>
+          <Text style={styles.body}>{direction.routeNo}번 · {direction.label} · DEMO</Text>
+          <Button label="이 방향 버스 보기" disabled={blocked || !!searchError} onPress={() => go('buses')} />
+        </View>)}
       </>}
     </Card>}
     {flow.screen === 'buses' && <>
-      <Text style={styles.body}>100번 · 진주역 방면</Text><Text style={styles.muted}>원천 관측 시각 확인 불가 · 시연 수신 시각 2026-10-07 09:00:07</Text>
+      <Text style={styles.body}>{directions.map(d => `${d.routeNo}번 · ${d.label}`).join(" / ")}</Text><Text style={styles.muted}>원천 관측 시각 확인 불가 · 시연 수신 시각 2026-10-07 09:00:07</Text>
       <Button secondary label="다시 불러오기" onPress={retry} />
-      {!data.arrivals.length && <Card><Notice>도착 정보가 없어요</Notice><Button label="정류장 변경" onPress={() => go('stops')} /></Card>}
+      {!data.arrivals.length && <Card><Notice>현재 도착 정보가 없어요</Notice><Button label="정류장 변경" onPress={() => go('stops')} /></Card>}
       {data.arrivals.map((bus, index) => <Card key={index}>
         <Text style={styles.body}>{index === 0 ? '첫 번째 후보' : '다음 후보'} · {bus.vehicle?.vehicleNo ?? '차량 확인 불가'}</Text>
         <Text style={styles.body}>도착 예정 시간 확인 불가</Text><RatingSummary summary={bus.ratingSummary} />
