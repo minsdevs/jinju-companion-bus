@@ -2,9 +2,9 @@
 
 진주동행버스 서버입니다. 담당: 민석(backend).
 
-**현재 상태 (MIN-40, 2026-10-07):** 서버 실행, 공개 health, PostgreSQL DB 구조(Flyway migration), 익명 설치 등록·토큰 확인까지 있습니다. 정류장·탑승·평가 API는 계약만 있고 구현 전입니다.
+**현재 상태 (MIN-40, 2026-10-10):** 서버 실행, 공개 health, PostgreSQL DB 구조(Flyway migration), 익명 설치 등록·토큰 확인과 API 계약 v1 대조를 완료했습니다. 정류장·탑승·평가 API 구현과 LIVE 지원은 후속 이슈이며 완료된 기능이 아닙니다.
 
-- API 계약(원본): [`contracts/openapi.yaml`](../contracts/openapi.yaml) · 읽는 법: [docs/API_DRAFT.md](docs/API_DRAFT.md)
+- API 계약(원본): [`contracts/openapi.yaml`](../contracts/openapi.yaml) · 읽는 법: [docs/API_CONTRACT.md](docs/API_CONTRACT.md)
 - DB 구조: [docs/ERD.md](docs/ERD.md)
 
 ## 준비물
@@ -66,5 +66,5 @@ GET /api/... (토큰 X) → 401 {"code":"UNAUTHORIZED","message":"인증 토큰�
 | `src/test/.../contract/` | `contracts/openapi.yaml` 계약 테스트 |
 | `src/main/java/.../common/ApiError.java` | 공통 오류 응답 `{code, message}` |
 | `src/main/resources/application.properties` | 포트·health·DB(Flyway) 설정 |
-| `docs/API_DRAFT.md` | API 계약 안내·결정·미확정 목록 |
+| `docs/API_CONTRACT.md` | API 계약 안내·결정·미확정 목록 |
 | `docs/ERD.md` | DB 구조와 접근 경계 |

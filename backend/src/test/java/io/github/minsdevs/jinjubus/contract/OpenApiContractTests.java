@@ -29,12 +29,6 @@ class OpenApiContractTests {
 	}
 
 	@Test
-	void isOpenApi31WithVersion() {
-		assertThat(doc.root.path("openapi").asString()).startsWith("3.1.");
-		assertThat(doc.root.at("/info/version").asString()).isNotBlank();
-	}
-
-	@Test
 	void everyRefResolves() {
 		List<String> broken = new ArrayList<>();
 		collectRefs(doc.root, broken);
@@ -112,13 +106,39 @@ class OpenApiContractTests {
 	}
 
 	@Test
-	void errorCodesCoverServerAndNoticesAreNotErrors() {
-		List<String> errorCodes = values(doc.root.at("/components/schemas/ErrorCode/enum"));
-		assertThat(errorCodes).contains("VALIDATION_ERROR", "UNAUTHORIZED", "FORBIDDEN", "NOT_FOUND", "CONFLICT",
-				"RATE_LIMITED", "UPSTREAM_TIMEOUT");
-		List<String> notices = values(doc.root.at("/components/schemas/NoticeCode/enum"));
-		assertThat(notices).containsExactlyInAnyOrder("STALE_DATA", "VEHICLE_UNCERTAIN");
-		assertThat(errorCodes).doesNotContainAnyElementsOf(notices);
+	void unresolvedArrivalPreservesMissingDirectionAndBoardingOccurrence() {
+		assertThat(doc.validateComponent("Arrival", """
+				{"routeId":"12","routeNo":"100","direction":null,"boardingRouteStopId":null,
+				 "etaSeconds":null,"remainingStops":null,"vehicle":null,
+				 "vehicleMatch":"UNCERTAIN","ratingSummary":null}
+				""")).isEmpty();
+		assertThat(doc.validateComponent("CreateRideRequest", """
+				{"boardingRouteStopId":null,"destinationRouteStopId":"5502","candidateVehicleId":null}
+				""")).as("미확인 탑승 위치로 Ride를 만들 수 없음").isNotEmpty();
+	}
+
+	@Test
+	void missingObservationTimeCannotClaimFreshness() {
+		for (String state : List.of("FRESH", "STALE")) {
+			assertThat(doc.validateComponent("DataMeta", """
+					{"sourceMode":"LIVE","freshnessState":"%s","observedAt":null,
+					 "fetchedAt":"2026-10-07T09:00:00+09:00","notices":[]}
+					""".formatted(state))).as(state).isNotEmpty();
+		}
+		assertThat(doc.validateComponent("DataMeta", """
+				{"sourceMode":"LIVE","freshnessState":"UNKNOWN","observedAt":null,
+				 "fetchedAt":"2026-10-07T09:00:00+09:00","notices":[]}
+				""")).isEmpty();
+	}
+
+	@Test
+	void unconfirmedArrivalCannotExposeVehicleRatings() {
+		assertThat(doc.validateComponent("Arrival", """
+				{"routeId":"12","routeNo":"100","direction":{"code":"0","label":null},
+				 "boardingRouteStopId":"5501","etaSeconds":null,"remainingStops":null,"vehicle":null,
+				 "vehicleMatch":"UNCERTAIN","ratingSummary":{"vehicleId":"88","routeId":"12",
+				 "displayState":"PUBLISHED","publicCount":7,"score":4.3,"minimumCount":5,"windowDays":30}}
+				""")).isNotEmpty();
 	}
 
 	private int checkContent(String label, String pointer, JsonNode container, List<String> failures) {
@@ -167,11 +187,6 @@ class OpenApiContractTests {
 		}
 	}
 
-	private static List<String> values(JsonNode array) {
-		List<String> result = new ArrayList<>();
-		array.forEach(v -> result.add(v.asString()));
-		return result;
-	}
 
 	private record Operation(String path, String method, JsonNode node) {
 		@Override

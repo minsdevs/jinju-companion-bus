@@ -1,0 +1,30 @@
+{
+  "name": "jinju-companion-bus-mobile",
+  "version": "0.0.1",
+  "private": true,
+  "main": "index.ts",
+  "packageManager": "pnpm@11.19.0",
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts",
+    "contract:generate": "openapi-typescript ../contracts/openapi.yaml -o src/api.generated.ts",
+    "export:web": "expo export --platform web"
+  },
+  "dependencies": {
+    "expo": "~57.0.27",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-web": "^0.21.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "~19.2.2",
+    "openapi-typescript": "^7.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "yaml": "^2.8.0"
+  }
+}

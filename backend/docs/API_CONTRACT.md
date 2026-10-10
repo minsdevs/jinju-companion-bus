@@ -1,7 +1,7 @@
-# API 계약 안내 (v1 DRAFT)
+# API 계약 안내 (v1)
 
 > **원본은 [`contracts/openapi.yaml`](../../contracts/openapi.yaml)입니다.** 이 문서는 읽는 순서와 결정·미확정 목록만 정리합니다.
-> 상태: `1.0.0-draft.1` (MIN-40, 2026-10-07). 민석·현준·희원 대조(10/08) 후 `1.0.0`으로 올립니다. 계약 변경은 민석 PR → 각 파트 재생성·테스트 순서입니다.
+> 상태: `1.0.0` (MIN-40, 2026-10-10). Data·Mobile 산출물 재현 대조와 소비자 호환 수정을 반영했습니다. 실제 운행 지원·실기기 확인과는 별개입니다. 계약 변경은 민석 PR → 각 파트 재생성·테스트 순서입니다.
 
 ## 1. 지금 서버에 실제로 동작하는 것
 
@@ -65,9 +65,9 @@
 
 정상·0건·오류 예시는 openapi.yaml 각 응답의 `examples`에 있습니다. 모든 예시는 계약 테스트가 스키마와 대조합니다.
 
-## 6. MIN-40에서 정한 것 (민석 확인 필요)
+## 6. MIN-40 계약 결정
 
-01 문서에 없던 세부를 이번에 정했습니다. 바꾸려면 이 표와 openapi.yaml을 같이 고칩니다.
+민석/backend의 진행 위임에 따라 기존 8개 결정을 유지합니다. 변경할 때는 이 표와 openapi.yaml을 같이 고칩니다.
 
 1. 다른 설치의 Ride·평가 → `404 NOT_FOUND`(존재 여부 숨김). `NOT_FOUND` 코드 추가, `FORBIDDEN`은 예약.
 2. `STALE_DATA`·`VEHICLE_UNCERTAIN`은 오류가 아닌 `meta.notices`.
@@ -91,11 +91,27 @@
 
 정책으로 정해진 값: 공개 최소 5건, 최근 30일, 알림 기준 2·1 정류장 전, 기타 글 100자.
 
-원천 데이터에서 존재·형식이 확인되지 않은 응답 필드는 openapi.yaml에 `x-unconfirmed`로 표시했습니다: `observedAt`, `etaSeconds`, `remainingStops`, `direction`, `vehicle`(차량번호), 정류장 `location`, `progress.currentSequence`. **앱은 이 값들이 null일 때도 동작해야 합니다.**
+원천별 매핑 또는 실제 운행 사용 조건이 미확정인 값은 openapi.yaml의 x-unconfirmed와 Data 이슈로 추적합니다. 관측 시각이 없으면 UNKNOWN이며 수신·수정 시각으로 대체하지 않습니다. Arrival의 direction·boardingRouteStopId도 미확인이면 null입니다. 정적 RouteStops와 Ride 생성의 필수 식별자는 완화하지 않습니다.
 
-## 8. 남은 일
+## 8. 2026-10-10 산출물 대조와 v1 결정
 
-- [ ] 10/08 민석·현준·희원 계약 대조 → `1.0.0`
-- [ ] 낮은 점수 사유 목록 결정(지금은 OTHER만) → V2 migration으로 추가
-- [ ] 설치 등록 남용 방지(호출 제한) → MIN-61
-- [ ] 실제 Supabase 적용·Exposed schemas 확인 → 배포 준비 시
+민석/backend의 진행 요청 및 mobile 필수 호환 수정 승인 범위에서 수행했습니다. 다른 담당자의 대면 승인·실기기 검증을 대신했다는 뜻은 아닙니다.
+
+- Data: [PR #11](https://github.com/minsdevs/jinju-companion-bus/pull/11) be76a5a에 포함된 MIN-37·39·43 원본을 재생했습니다. 테스트 43개 통과, 프로필·재조회·차량 사례·시간 통계·quota의 출력 5개가 저장본과 구조적으로 일치했습니다.
+- 정상 원천 ID 후보·도착 누락·복수 차량을 대조했습니다. ID가 맞아도 독립 실차 정답이 없어 UNCERTAIN, 공개 평가 불가입니다. Jinju resdlTime의 단위, 관측 시각, 방향 코드 대응, 운영 임계값은 미확정으로 유지합니다.
+- MIN-43 G1은 FAIL_FOR_LIVE입니다. 정적 자료·DEMO만 검증됐습니다. 30초 수집 간격·응답 지연을 운영 polling/stale/만료 기본값으로 사용하지 않습니다.
+- Mobile: [PR #10](https://github.com/minsdevs/jinju-companion-bus/pull/10) 9bf32d6의 DEMO와 [PR #9 화면 흐름](https://github.com/minsdevs/jinju-companion-bus/blob/59b3134/mobile/SCREEN_FLOW.md)을 실제 웹 화면으로 대조했습니다. 계약 변경에 따른 null 처리·선택 기준·타입 재생성을 함께 반영했습니다.
+- 방향 또는 탑승 occurrence가 없으면 null로 응답하고 선택을 막습니다. 메뉴는 두 값이 확인된 도착 후보에서만 만들며, 없으면 정류장을 유지하고 새로고침·정류장 변경을 제공합니다. 이미 선택한 탑승 위치를 기준으로 목적지 순서를 검사합니다.
+- 저평점 사유는 확인된 OTHER(기타)만 유지합니다. 새 사유를 임의로 만들지 않았으며 DB V1은 변경하지 않습니다. 추후 확정 목록 추가는 새 migration과 MIN-53 계약 갱신으로 처리합니다.
+
+### 실행한 검증
+
+- Backend ./gradlew test --rerun: 47개 통과. 추가한 null/최신성/불확실 차량 평가 회귀 3개는 수정 전 실패, 수정 후 통과했습니다.
+- bootTestRun + 실제 HTTP: health 200, 설치 2건 201·서로 다른 토큰/ID·no-store, 무토큰/잘못된 토큰 401, 유효 토큰의 미구현 Ride 경로 404, /env 404.
+- Mobile: 계약 타입 재생성·typecheck·13개 테스트·웹 export 통과. 320px Chrome에서 미확인 방향/탑승 위치의 메뉴·선택 차단, 정상 선택→탑승→하차→평가, 탑승 위치 목적지 거부, 오프라인 입력 보존/DEMO 재시도를 직접 확인했습니다. 페이지 오류 0건.
+
+### 다른 완료 조건과 구분할 것
+
+- MIN-42 실기기 설치·서명, OS 큰 글자·안전 영역, 실제 GPS·푸시·지도·HTTP 연결·응답 유실은 미검증입니다. 웹 DEMO 통과로 이 이슈들을 Done 처리하지 않습니다.
+- 플랫폼 담당자의 계정 접근·Docker 준비 확인과 Linear 최신 상세 댓글은 이 세션에서 직접 확인하지 못했습니다.
+- MIN-45·47·49·53의 실제 API 구현, MIN-48·52 실차 판정, MIN-61 등록 호출 제한, 실제 Supabase 적용은 해당 이슈에서 검증합니다.

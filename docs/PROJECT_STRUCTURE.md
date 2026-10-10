@@ -14,7 +14,7 @@
 | .gitignore | 제외 경로와 파일 |
 | README.md | 프로젝트 개요와 팀 일정 |
 
-2026-10-06 기준 backend/, data/, mobile/에는 Git에서 빈 폴더를 유지하는 .gitkeep만 있습니다. 이 구조는 코드가 이미 구현됐다는 뜻이 아닙니다.
+2026-10-10 기준 backend/에는 실행 가능한 서버·DB migration과 계약 테스트, contracts/에는 OpenAPI v1, mobile/에는 RN/Expo DEMO가 있습니다. data/ 원천 검증 산출물은 담당 PR을 확인합니다. DEMO·계약 확정과 LIVE·실기기 구현 완료를 구분합니다.
 
 ## Part 책임
 
