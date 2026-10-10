@@ -96,4 +96,4 @@ python -B -m unittest discover -s data -p 'test_*.py'
 
 노트북은 동일 원본을 읽고 통계·호출량을 표로 확인하는 작은 오프라인 companion이다. 일반 Python으로 코드 셀을 순서대로 실행하고 JSON 구조를 확인했다. 환경에 `nbformat`, `nbclient`, `nbconvert`가 없어 **Jupyter 커널 실행과 노트북 뷰어 화면 검사는 미실행**이다. Jupyter 환경에서는 저장소 루트에서 `python -m jupyter nbconvert --execute --to notebook --inplace data/MIN-43-inspect.ipynb`로 실행하고 표·요약을 확인한다. 오늘 API를 다시 호출할 필요는 없다.
 
-사람이 확인할 순서: 첫 묶음 `02-tago-location.json`의 99와 manifest 중단 → Jinju 전용 `01/07/12` 위치·도착 원본 → 재현 명령 → 측정 JSON의 분모·시각 의미 → 설정 JSON의 null과 재검토 조건. 민석의 동일 통계 재현/설정 근거 설명, 희원의 표시 규칙 적용, 석환의 최종 주 재생 검사는 아직 미실행이다. 결과·실제/미실행·PR을 Linear MIN-43 및 기존 후속 이슈에 전달하고, 민석이 Fibery 실행 결정/근거에 반영해야 한다. **사람 확인과 main 반영 전에는 Done으로 바꾸지 않는다.**
+개별 확인 순서: 첫 묶음 `02-tago-location.json`의 99와 manifest 중단 → Jinju 전용 `01/07/12` 위치·도착 원본 → 재현 명령 → 측정 JSON의 분모·시각 의미 → 설정 JSON의 null과 재검토 조건. 담당자의 기존 검증과 10/10 AI 오프라인 43시험·보고서 5개 재생성 일치, PR #7/#8/#11 main 반영을 확인했다. 결과·제한은 기존 후속 이슈로 인계했고 민석 측 Fibery 실행 결정 기록도 반영됐다. 다른 팀원의 직접 재현·적용 회신은 완료 조건에서 제외한다(2026-10-10 민석 결정). G1 FAIL_FOR_LIVE, 운영 설정8개 null/UNVERIFIED 및 실차 미검증은 그대로 유지한다.
