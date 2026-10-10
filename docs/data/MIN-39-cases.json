@@ -1,0 +1,3601 @@
+{
+  "issue": "MIN-39",
+  "worker": "현준 / data",
+  "date": "2026-10-07 Asia/Seoul",
+  "scope": "Fixed sample source joins only; no ride confirmation, field accuracy or city-wide rate",
+  "inputHashEncoding": "SHA-256 of UTF-8 text with LF newlines; independent of Git checkout line endings",
+  "inputSha256": {
+    "recheck-110-out-arrival.json": "8ad3c1e9f80bc93913b38a6dc16c872109c0d225afbfa670ba56304b46bd5974",
+    "min37-location-110-out.json": "7ec507a2d591bcfae547ac635e091516fa3e18870c550bc95ba0a2710a566727",
+    "min37-stops-110-out.json": "30c999ecb243de77507b65368fff95c82ae8851885a90c27093fd32b6e91dac7",
+    "recheck-110-in-arrival.json": "10025385318eab1dac5b4db64959d3d966f5a8d02cfa00c8016d8c56f4b77018",
+    "min37-location-110-in.json": "dde9ee163ec1df40a107676a6fc33c12053509345be9ee581a033bc08d206cda",
+    "min37-stops-110-in.json": "622df534681abc57dec5cb7ae3a946427b4f48e2e2799571b8302c2b74f3202b",
+    "min37-arrival-120-cityhall.json": "57a9c0d2a16632e7c0cab8fcf03b2ac5f575df139e4856d0f57213ad85476165",
+    "min37-location-120-out.json": "68c02d47440575dfa8e2eedf0b25d5d10d1c818db5fd981a0c161afe24b8f6f1",
+    "min37-stops-120-out.json": "ba7b6d33bbc2276f21aea022b70c13b4ab84da5a8fa5e8de6b00c25b93551b2a",
+    "recheck-120-arrival.json": "b36d60e573ac7d9bf2e15d854f65ffd8e0c5fcb7ae487de6031c6d12417d89bc",
+    "recheck-120-location-before.json": "cd3a4439a39de485f4f9eca48a7d742ca8eabbd3fa6e76292b6238b3bf89174b",
+    "recheck-120-location-after.json": "f09171de0d49f05f1a0bcbfa19ab6350d4c1951b153d4335e43ff2acd9edd65a",
+    "min39-jinju-arrival-35006.json": "f83313e9ee0ce0d465e57114fad0ba24e99fc5e4fe6df8a23c4bd3d8039a2a82",
+    "min39-jinju-120-bracket-before.json": "5a8410376871accdedabf00070ea121a27d45e0c7c72d513ab5bc849fd3fd54e",
+    "min39-jinju-stops-120-0.json": "1fe320854d3af55c60091298d8dbc6affeba92d608e8c4fa0c3941ffb3006021",
+    "min39-jinju-120-bracket-after.json": "0c5bac9f868c28df4d75c70ace6b77fefab38cfdd67ef82e9f12620caf2247fc",
+    "min39-jinju-arrival-35005.json": "4dcbcad385a9717c87dfa87828018d16903f5fb591d3dc4955832aadcd651da0",
+    "min39-jinju-arrival-2118.json": "e2f66a8c47d83facab4cd8ce593649aa7d7c4ca60e0c456e6707a8f69fdcf9d2",
+    "min39-jinju-110-bracket-before.json": "bf862eda68dff08d1ba89af4a9884d12cdeff0343b337c02a9bfc447516b4c92",
+    "min39-jinju-stops-110-0.json": "839cd25ae5647f81019ca13629fc8801304f947e564b684d51e293bf85f70a67",
+    "min39-jinju-110-bracket-after.json": "176cf4877342aef9e62967d5051dfcfb5e5e07481fcf40d201ae6a221f14ccc9"
+  },
+  "cases": [
+    {
+      "caseId": "tago-110-one-out",
+      "sourceMode": "LIVE",
+      "provider": "TAGO",
+      "inputFiles": {
+        "arrival": "recheck-110-out-arrival.json",
+        "before": "min37-location-110-out.json",
+        "after": null,
+        "stops": "min37-stops-110-out.json"
+      },
+      "requestSpanSeconds": 586.006205,
+      "sourceSimultaneityVerified": false,
+      "arrivalInsideLocationBracket": null,
+      "locationRows": 1,
+      "totalArrivalRows": 3,
+      "targetArrivalRows": 1,
+      "outcome": "SOURCE_COMPARISON_ONLY",
+      "normalizedLocationsBefore": [
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381011010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5813",
+          "stopId": "JJB381247028",
+          "stopOrder": 7,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:36:48.807952+00:00",
+          "rowIndex": 0
+        }
+      ],
+      "normalizedLocationsAfter": null,
+      "results": [
+        {
+          "arrival": {
+            "routeKey": [
+              "TAGO",
+              "38030",
+              "JJB381011010"
+            ],
+            "direction": null,
+            "vehicleNo": null,
+            "stopId": "JJB381103019",
+            "stopOrder": null,
+            "remainingStops": 4,
+            "etaSeconds": 186,
+            "observedAt": null,
+            "fetchedAt": "2026-10-07T07:46:33.995951+00:00",
+            "rowIndex": 0
+          },
+          "before": {
+            "verificationState": "UNCERTAIN",
+            "sourceJoinState": "ROUTE_CANDIDATES",
+            "vehicleId": null,
+            "publicEligible": false,
+            "arrivalVehicleNo": null,
+            "targetOccurrenceCount": 1,
+            "candidates": [
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381011010",
+                  "경남71자5813"
+                ],
+                "vehicleNo": "경남71자5813",
+                "locationRowIndex": 0,
+                "stopId": "JJB381247028",
+                "stopOrder": 7,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 7,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN"
+                ]
+              }
+            ],
+            "excluded": [],
+            "reasons": [
+              "ARRIVAL_DIRECTION_UNKNOWN",
+              "ARRIVAL_HAS_NO_VEHICLE_ID",
+              "ARRIVAL_SOURCE_TIME_UNKNOWN",
+              "RIDE_GROUND_TRUTH_NOT_VERIFIED"
+            ]
+          },
+          "after": null,
+          "sameUniqueIdInBothLocationSnapshots": false
+        }
+      ],
+      "groundTruthState": "NOT_OBSERVED",
+      "publicEligible": false
+    },
+    {
+      "caseId": "tago-110-one-in",
+      "sourceMode": "LIVE",
+      "provider": "TAGO",
+      "inputFiles": {
+        "arrival": "recheck-110-in-arrival.json",
+        "before": "min37-location-110-in.json",
+        "after": null,
+        "stops": "min37-stops-110-in.json"
+      },
+      "requestSpanSeconds": 586.703698,
+      "sourceSimultaneityVerified": false,
+      "arrivalInsideLocationBracket": null,
+      "locationRows": 1,
+      "totalArrivalRows": 21,
+      "targetArrivalRows": 1,
+      "outcome": "SOURCE_COMPARISON_ONLY",
+      "normalizedLocationsBefore": [
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381011020"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5798",
+          "stopId": "JJB381103009",
+          "stopOrder": 5,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:36:49.887928+00:00",
+          "rowIndex": 0
+        }
+      ],
+      "normalizedLocationsAfter": null,
+      "results": [
+        {
+          "arrival": {
+            "routeKey": [
+              "TAGO",
+              "38030",
+              "JJB381011020"
+            ],
+            "direction": null,
+            "vehicleNo": null,
+            "stopId": "JJB999000083",
+            "stopOrder": null,
+            "remainingStops": 6,
+            "etaSeconds": 366,
+            "observedAt": null,
+            "fetchedAt": "2026-10-07T07:46:35.971651+00:00",
+            "rowIndex": 1
+          },
+          "before": {
+            "verificationState": "UNCERTAIN",
+            "sourceJoinState": "ROUTE_CANDIDATES",
+            "vehicleId": null,
+            "publicEligible": false,
+            "arrivalVehicleNo": null,
+            "targetOccurrenceCount": 1,
+            "candidates": [
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381011020",
+                  "경남71자5798"
+                ],
+                "vehicleNo": "경남71자5798",
+                "locationRowIndex": 0,
+                "stopId": "JJB381103009",
+                "stopOrder": 5,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 10,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN"
+                ]
+              }
+            ],
+            "excluded": [],
+            "reasons": [
+              "ARRIVAL_DIRECTION_UNKNOWN",
+              "ARRIVAL_HAS_NO_VEHICLE_ID",
+              "ARRIVAL_SOURCE_TIME_UNKNOWN",
+              "RIDE_GROUND_TRUTH_NOT_VERIFIED"
+            ]
+          },
+          "after": null,
+          "sameUniqueIdInBothLocationSnapshots": false
+        }
+      ],
+      "groundTruthState": "NOT_OBSERVED",
+      "publicEligible": false
+    },
+    {
+      "caseId": "tago-120-multiple-including-shared-order",
+      "sourceMode": "LIVE",
+      "provider": "TAGO",
+      "inputFiles": {
+        "arrival": "min37-arrival-120-cityhall.json",
+        "before": "min37-location-120-out.json",
+        "after": null,
+        "stops": "min37-stops-120-out.json"
+      },
+      "requestSpanSeconds": 38.080913,
+      "sourceSimultaneityVerified": false,
+      "arrivalInsideLocationBracket": null,
+      "locationRows": 6,
+      "totalArrivalRows": 20,
+      "targetArrivalRows": 1,
+      "outcome": "SOURCE_COMPARISON_ONLY",
+      "normalizedLocationsBefore": [
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5880",
+          "stopId": "JJB381247008",
+          "stopOrder": 7,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:37:30.114921+00:00",
+          "rowIndex": 0
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5491",
+          "stopId": "JJB381248009",
+          "stopOrder": 12,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:37:30.114921+00:00",
+          "rowIndex": 1
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5486",
+          "stopId": "JJB381235006",
+          "stopOrder": 20,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:37:30.114921+00:00",
+          "rowIndex": 2
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5447",
+          "stopId": "JJB381225009",
+          "stopOrder": 32,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:37:30.114921+00:00",
+          "rowIndex": 3
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5441",
+          "stopId": "JJB381225009",
+          "stopOrder": 32,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:37:30.114921+00:00",
+          "rowIndex": 4
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5443",
+          "stopId": "JJB381246003",
+          "stopOrder": 45,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:37:30.114921+00:00",
+          "rowIndex": 5
+        }
+      ],
+      "normalizedLocationsAfter": null,
+      "results": [
+        {
+          "arrival": {
+            "routeKey": [
+              "TAGO",
+              "38030",
+              "JJB381012010"
+            ],
+            "direction": null,
+            "vehicleNo": null,
+            "stopId": "JJB381235006",
+            "stopOrder": null,
+            "remainingStops": 6,
+            "etaSeconds": 270,
+            "observedAt": null,
+            "fetchedAt": "2026-10-07T07:38:05.905313+00:00",
+            "rowIndex": 0
+          },
+          "before": {
+            "verificationState": "UNCERTAIN",
+            "sourceJoinState": "ROUTE_CANDIDATES",
+            "vehicleId": null,
+            "publicEligible": false,
+            "arrivalVehicleNo": null,
+            "targetOccurrenceCount": 1,
+            "candidates": [
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5880"
+                ],
+                "vehicleNo": "경남71자5880",
+                "locationRowIndex": 0,
+                "stopId": "JJB381247008",
+                "stopOrder": 7,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 13,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5491"
+                ],
+                "vehicleNo": "경남71자5491",
+                "locationRowIndex": 1,
+                "stopId": "JJB381248009",
+                "stopOrder": 12,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 8,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5486"
+                ],
+                "vehicleNo": "경남71자5486",
+                "locationRowIndex": 2,
+                "stopId": "JJB381235006",
+                "stopOrder": 20,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 0,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5447"
+                ],
+                "vehicleNo": "경남71자5447",
+                "locationRowIndex": 3,
+                "stopId": "JJB381225009",
+                "stopOrder": 32,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": -12,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN",
+                  "NEGATIVE_DELTA_OR_TURNAROUND_NOT_VALIDATED"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5441"
+                ],
+                "vehicleNo": "경남71자5441",
+                "locationRowIndex": 4,
+                "stopId": "JJB381225009",
+                "stopOrder": 32,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": -12,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN",
+                  "NEGATIVE_DELTA_OR_TURNAROUND_NOT_VALIDATED"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5443"
+                ],
+                "vehicleNo": "경남71자5443",
+                "locationRowIndex": 5,
+                "stopId": "JJB381246003",
+                "stopOrder": 45,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": -25,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN",
+                  "NEGATIVE_DELTA_OR_TURNAROUND_NOT_VALIDATED"
+                ]
+              }
+            ],
+            "excluded": [],
+            "reasons": [
+              "ARRIVAL_DIRECTION_UNKNOWN",
+              "ARRIVAL_HAS_NO_VEHICLE_ID",
+              "ARRIVAL_SOURCE_TIME_UNKNOWN",
+              "MULTIPLE_CANDIDATES_OR_DUPLICATE_ROWS",
+              "RIDE_GROUND_TRUTH_NOT_VERIFIED"
+            ]
+          },
+          "after": null,
+          "sameUniqueIdInBothLocationSnapshots": false
+        }
+      ],
+      "groundTruthState": "NOT_OBSERVED",
+      "publicEligible": false
+    },
+    {
+      "caseId": "tago-120-short-bracket",
+      "sourceMode": "LIVE",
+      "provider": "TAGO",
+      "inputFiles": {
+        "arrival": "recheck-120-arrival.json",
+        "before": "recheck-120-location-before.json",
+        "after": "recheck-120-location-after.json",
+        "stops": "min37-stops-120-out.json"
+      },
+      "requestSpanSeconds": 0.837402,
+      "sourceSimultaneityVerified": false,
+      "arrivalInsideLocationBracket": true,
+      "locationRows": 6,
+      "totalArrivalRows": 22,
+      "targetArrivalRows": 1,
+      "outcome": "SOURCE_COMPARISON_ONLY",
+      "normalizedLocationsBefore": [
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5847",
+          "stopId": "JJB381247002",
+          "stopOrder": 5,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:46:33.057543+00:00",
+          "rowIndex": 0
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5880",
+          "stopId": "JJB381248011",
+          "stopOrder": 13,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:46:33.057543+00:00",
+          "rowIndex": 1
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5491",
+          "stopId": "JJB381235010",
+          "stopOrder": 18,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:46:33.057543+00:00",
+          "rowIndex": 2
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5486",
+          "stopId": "JJB381225004",
+          "stopOrder": 29,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:46:33.057543+00:00",
+          "rowIndex": 3
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5441",
+          "stopId": "JJB381241006",
+          "stopOrder": 40,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:46:33.057543+00:00",
+          "rowIndex": 4
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5447",
+          "stopId": "JJB381241003",
+          "stopOrder": 41,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:46:33.057543+00:00",
+          "rowIndex": 5
+        }
+      ],
+      "normalizedLocationsAfter": [
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5847",
+          "stopId": "JJB381247002",
+          "stopOrder": 5,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:46:33.748945+00:00",
+          "rowIndex": 0
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5880",
+          "stopId": "JJB381248011",
+          "stopOrder": 13,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:46:33.748945+00:00",
+          "rowIndex": 1
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5491",
+          "stopId": "JJB381235010",
+          "stopOrder": 18,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:46:33.748945+00:00",
+          "rowIndex": 2
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5486",
+          "stopId": "JJB381225004",
+          "stopOrder": 29,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:46:33.748945+00:00",
+          "rowIndex": 3
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5441",
+          "stopId": "JJB381241006",
+          "stopOrder": 40,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:46:33.748945+00:00",
+          "rowIndex": 4
+        },
+        {
+          "routeKey": [
+            "TAGO",
+            "38030",
+            "JJB381012010"
+          ],
+          "direction": null,
+          "vehicleNo": "경남71자5447",
+          "stopId": "JJB381241003",
+          "stopOrder": 41,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T07:46:33.748945+00:00",
+          "rowIndex": 5
+        }
+      ],
+      "results": [
+        {
+          "arrival": {
+            "routeKey": [
+              "TAGO",
+              "38030",
+              "JJB381012010"
+            ],
+            "direction": null,
+            "vehicleNo": null,
+            "stopId": "JJB381235006",
+            "stopOrder": null,
+            "remainingStops": 6,
+            "etaSeconds": 270,
+            "observedAt": null,
+            "fetchedAt": "2026-10-07T07:46:33.379298+00:00",
+            "rowIndex": 0
+          },
+          "before": {
+            "verificationState": "UNCERTAIN",
+            "sourceJoinState": "ROUTE_CANDIDATES",
+            "vehicleId": null,
+            "publicEligible": false,
+            "arrivalVehicleNo": null,
+            "targetOccurrenceCount": 1,
+            "candidates": [
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5847"
+                ],
+                "vehicleNo": "경남71자5847",
+                "locationRowIndex": 0,
+                "stopId": "JJB381247002",
+                "stopOrder": 5,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 15,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5880"
+                ],
+                "vehicleNo": "경남71자5880",
+                "locationRowIndex": 1,
+                "stopId": "JJB381248011",
+                "stopOrder": 13,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 7,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5491"
+                ],
+                "vehicleNo": "경남71자5491",
+                "locationRowIndex": 2,
+                "stopId": "JJB381235010",
+                "stopOrder": 18,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 2,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5486"
+                ],
+                "vehicleNo": "경남71자5486",
+                "locationRowIndex": 3,
+                "stopId": "JJB381225004",
+                "stopOrder": 29,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": -9,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN",
+                  "NEGATIVE_DELTA_OR_TURNAROUND_NOT_VALIDATED"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5441"
+                ],
+                "vehicleNo": "경남71자5441",
+                "locationRowIndex": 4,
+                "stopId": "JJB381241006",
+                "stopOrder": 40,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": -20,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN",
+                  "NEGATIVE_DELTA_OR_TURNAROUND_NOT_VALIDATED"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5447"
+                ],
+                "vehicleNo": "경남71자5447",
+                "locationRowIndex": 5,
+                "stopId": "JJB381241003",
+                "stopOrder": 41,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": -21,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN",
+                  "NEGATIVE_DELTA_OR_TURNAROUND_NOT_VALIDATED"
+                ]
+              }
+            ],
+            "excluded": [],
+            "reasons": [
+              "ARRIVAL_DIRECTION_UNKNOWN",
+              "ARRIVAL_HAS_NO_VEHICLE_ID",
+              "ARRIVAL_SOURCE_TIME_UNKNOWN",
+              "MULTIPLE_CANDIDATES_OR_DUPLICATE_ROWS",
+              "RIDE_GROUND_TRUTH_NOT_VERIFIED"
+            ]
+          },
+          "after": {
+            "verificationState": "UNCERTAIN",
+            "sourceJoinState": "ROUTE_CANDIDATES",
+            "vehicleId": null,
+            "publicEligible": false,
+            "arrivalVehicleNo": null,
+            "targetOccurrenceCount": 1,
+            "candidates": [
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5847"
+                ],
+                "vehicleNo": "경남71자5847",
+                "locationRowIndex": 0,
+                "stopId": "JJB381247002",
+                "stopOrder": 5,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 15,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5880"
+                ],
+                "vehicleNo": "경남71자5880",
+                "locationRowIndex": 1,
+                "stopId": "JJB381248011",
+                "stopOrder": 13,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 7,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5491"
+                ],
+                "vehicleNo": "경남71자5491",
+                "locationRowIndex": 2,
+                "stopId": "JJB381235010",
+                "stopOrder": 18,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 2,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5486"
+                ],
+                "vehicleNo": "경남71자5486",
+                "locationRowIndex": 3,
+                "stopId": "JJB381225004",
+                "stopOrder": 29,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": -9,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN",
+                  "NEGATIVE_DELTA_OR_TURNAROUND_NOT_VALIDATED"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5441"
+                ],
+                "vehicleNo": "경남71자5441",
+                "locationRowIndex": 4,
+                "stopId": "JJB381241006",
+                "stopOrder": 40,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": -20,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN",
+                  "NEGATIVE_DELTA_OR_TURNAROUND_NOT_VALIDATED"
+                ]
+              },
+              {
+                "vehicleKey": [
+                  "TAGO",
+                  "38030",
+                  "JJB381012010",
+                  "경남71자5447"
+                ],
+                "vehicleNo": "경남71자5447",
+                "locationRowIndex": 5,
+                "stopId": "JJB381241003",
+                "stopOrder": 41,
+                "direction": null,
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": -21,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN",
+                  "LOCATION_DIRECTION_UNKNOWN",
+                  "NEGATIVE_DELTA_OR_TURNAROUND_NOT_VALIDATED"
+                ]
+              }
+            ],
+            "excluded": [],
+            "reasons": [
+              "ARRIVAL_DIRECTION_UNKNOWN",
+              "ARRIVAL_HAS_NO_VEHICLE_ID",
+              "ARRIVAL_SOURCE_TIME_UNKNOWN",
+              "MULTIPLE_CANDIDATES_OR_DUPLICATE_ROWS",
+              "RIDE_GROUND_TRUTH_NOT_VERIFIED"
+            ]
+          },
+          "sameUniqueIdInBothLocationSnapshots": false
+        }
+      ],
+      "groundTruthState": "NOT_OBSERVED",
+      "publicEligible": false
+    },
+    {
+      "caseId": "jinju-120-cityhall-out",
+      "sourceMode": "LIVE",
+      "provider": "JINJU",
+      "inputFiles": {
+        "arrival": "min39-jinju-arrival-35006.json",
+        "before": "min39-jinju-120-bracket-before.json",
+        "after": "min39-jinju-120-bracket-after.json",
+        "stops": "min39-jinju-stops-120-0.json"
+      },
+      "requestSpanSeconds": 2.656142,
+      "sourceSimultaneityVerified": false,
+      "arrivalInsideLocationBracket": true,
+      "locationRows": 15,
+      "totalArrivalRows": 18,
+      "targetArrivalRows": 1,
+      "outcome": "SOURCE_COMPARISON_ONLY",
+      "normalizedLocationsBefore": [
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5442",
+          "directionCode": null,
+          "stopId": "47003",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171647",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 0
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5443",
+          "directionCode": null,
+          "stopId": "35011",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171652",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 1
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5445",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171058",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 2
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5447",
+          "directionCode": null,
+          "stopId": "32007",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171651",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 3
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5441",
+          "directionCode": null,
+          "stopId": "42002",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171543",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 4
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5414",
+          "directionCode": null,
+          "stopId": "48001",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171700",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 5
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5849",
+          "directionCode": null,
+          "stopId": "48011",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171456",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 6
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5486",
+          "directionCode": null,
+          "stopId": "41005",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171629",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 7
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5491",
+          "directionCode": null,
+          "stopId": "41002",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171629",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 8
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5794",
+          "directionCode": null,
+          "stopId": "35044",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171637",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 9
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5800",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007170803",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 10
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5850",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007165805",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 11
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5847",
+          "directionCode": null,
+          "stopId": "42003",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171643",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 12
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5832",
+          "directionCode": null,
+          "stopId": "47009",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171542",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 13
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5880",
+          "directionCode": null,
+          "stopId": "41009",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171659",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 14
+        }
+      ],
+      "normalizedLocationsAfter": [
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5442",
+          "directionCode": null,
+          "stopId": "47003",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171647",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 0
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5443",
+          "directionCode": null,
+          "stopId": "35011",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171652",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 1
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5445",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171058",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 2
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5447",
+          "directionCode": null,
+          "stopId": "32007",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171651",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 3
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5441",
+          "directionCode": null,
+          "stopId": "42002",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171543",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 4
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5414",
+          "directionCode": null,
+          "stopId": "48001",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171700",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 5
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5849",
+          "directionCode": null,
+          "stopId": "48011",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171456",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 6
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5486",
+          "directionCode": null,
+          "stopId": "41005",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171629",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 7
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5491",
+          "directionCode": null,
+          "stopId": "41002",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171629",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 8
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5794",
+          "directionCode": null,
+          "stopId": "35044",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171637",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 9
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5800",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007170803",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 10
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5850",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007165805",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 11
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5847",
+          "directionCode": null,
+          "stopId": "42003",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171643",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 12
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5832",
+          "directionCode": null,
+          "stopId": "47009",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171542",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 13
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5880",
+          "directionCode": null,
+          "stopId": "41008",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171707",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 14
+        }
+      ],
+      "results": [
+        {
+          "arrival": {
+            "routeKey": [
+              "JINJU",
+              "120",
+              "0"
+            ],
+            "direction": "진양호공원",
+            "vehicleNo": "5849",
+            "directionCode": null,
+            "stopId": "35006",
+            "stopOrder": null,
+            "remainingStops": 6,
+            "etaSeconds": null,
+            "remainingTimeRaw": 494,
+            "sourceChangeTimeRaw": null,
+            "responseTimestampRaw": "20261007171706",
+            "observedAt": null,
+            "fetchedAt": "2026-10-07T08:17:06.900809+00:00",
+            "rowIndex": 1
+          },
+          "before": {
+            "verificationState": "UNCERTAIN",
+            "sourceJoinState": "EXACT_ID_CANDIDATE",
+            "vehicleId": null,
+            "publicEligible": false,
+            "arrivalVehicleNo": "5849",
+            "targetOccurrenceCount": 1,
+            "candidates": [
+              {
+                "vehicleKey": [
+                  "JINJU",
+                  "120",
+                  "0",
+                  "5849"
+                ],
+                "vehicleNo": "5849",
+                "locationRowIndex": 6,
+                "stopId": "48011",
+                "stopOrder": null,
+                "direction": "진양호공원",
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 7,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN"
+                ]
+              }
+            ],
+            "excluded": [
+              {
+                "rowIndex": 0,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 1,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 2,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 3,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 4,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 5,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 7,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 8,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 9,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 10,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 11,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 12,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 13,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 14,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              }
+            ],
+            "reasons": [
+              "ARRIVAL_SOURCE_TIME_UNKNOWN",
+              "RIDE_GROUND_TRUTH_NOT_VERIFIED"
+            ]
+          },
+          "after": {
+            "verificationState": "UNCERTAIN",
+            "sourceJoinState": "EXACT_ID_CANDIDATE",
+            "vehicleId": null,
+            "publicEligible": false,
+            "arrivalVehicleNo": "5849",
+            "targetOccurrenceCount": 1,
+            "candidates": [
+              {
+                "vehicleKey": [
+                  "JINJU",
+                  "120",
+                  "0",
+                  "5849"
+                ],
+                "vehicleNo": "5849",
+                "locationRowIndex": 6,
+                "stopId": "48011",
+                "stopOrder": null,
+                "direction": "진양호공원",
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 7,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN"
+                ]
+              }
+            ],
+            "excluded": [
+              {
+                "rowIndex": 0,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 1,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 2,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 3,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 4,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 5,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 7,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 8,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 9,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 10,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 11,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 12,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 13,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 14,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              }
+            ],
+            "reasons": [
+              "ARRIVAL_SOURCE_TIME_UNKNOWN",
+              "RIDE_GROUND_TRUTH_NOT_VERIFIED"
+            ]
+          },
+          "sameUniqueIdInBothLocationSnapshots": true
+        }
+      ],
+      "groundTruthState": "NOT_OBSERVED",
+      "publicEligible": false
+    },
+    {
+      "caseId": "jinju-120-cityhall-in",
+      "sourceMode": "LIVE",
+      "provider": "JINJU",
+      "inputFiles": {
+        "arrival": "min39-jinju-arrival-35005.json",
+        "before": "min39-jinju-120-bracket-before.json",
+        "after": "min39-jinju-120-bracket-after.json",
+        "stops": "min39-jinju-stops-120-0.json"
+      },
+      "requestSpanSeconds": 2.656142,
+      "sourceSimultaneityVerified": false,
+      "arrivalInsideLocationBracket": true,
+      "locationRows": 15,
+      "totalArrivalRows": 18,
+      "targetArrivalRows": 1,
+      "outcome": "SOURCE_COMPARISON_ONLY",
+      "normalizedLocationsBefore": [
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5442",
+          "directionCode": null,
+          "stopId": "47003",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171647",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 0
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5443",
+          "directionCode": null,
+          "stopId": "35011",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171652",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 1
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5445",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171058",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 2
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5447",
+          "directionCode": null,
+          "stopId": "32007",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171651",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 3
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5441",
+          "directionCode": null,
+          "stopId": "42002",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171543",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 4
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5414",
+          "directionCode": null,
+          "stopId": "48001",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171700",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 5
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5849",
+          "directionCode": null,
+          "stopId": "48011",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171456",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 6
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5486",
+          "directionCode": null,
+          "stopId": "41005",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171629",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 7
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5491",
+          "directionCode": null,
+          "stopId": "41002",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171629",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 8
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5794",
+          "directionCode": null,
+          "stopId": "35044",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171637",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 9
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5800",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007170803",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 10
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5850",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007165805",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 11
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5847",
+          "directionCode": null,
+          "stopId": "42003",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171643",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 12
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5832",
+          "directionCode": null,
+          "stopId": "47009",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171542",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 13
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5880",
+          "directionCode": null,
+          "stopId": "41009",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171659",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 14
+        }
+      ],
+      "normalizedLocationsAfter": [
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5442",
+          "directionCode": null,
+          "stopId": "47003",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171647",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 0
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5443",
+          "directionCode": null,
+          "stopId": "35011",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171652",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 1
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5445",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171058",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 2
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5447",
+          "directionCode": null,
+          "stopId": "32007",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171651",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 3
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5441",
+          "directionCode": null,
+          "stopId": "42002",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171543",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 4
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5414",
+          "directionCode": null,
+          "stopId": "48001",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171700",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 5
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5849",
+          "directionCode": null,
+          "stopId": "48011",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171456",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 6
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5486",
+          "directionCode": null,
+          "stopId": "41005",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171629",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 7
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5491",
+          "directionCode": null,
+          "stopId": "41002",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171629",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 8
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5794",
+          "directionCode": null,
+          "stopId": "35044",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171637",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 9
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5800",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007170803",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 10
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5850",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007165805",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 11
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5847",
+          "directionCode": null,
+          "stopId": "42003",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171643",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 12
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5832",
+          "directionCode": null,
+          "stopId": "47009",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171542",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 13
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5880",
+          "directionCode": null,
+          "stopId": "41008",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171707",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 14
+        }
+      ],
+      "results": [
+        {
+          "arrival": {
+            "routeKey": [
+              "JINJU",
+              "120",
+              "0"
+            ],
+            "direction": "공영차고지",
+            "vehicleNo": "5447",
+            "directionCode": null,
+            "stopId": "35005",
+            "stopOrder": null,
+            "remainingStops": 3,
+            "etaSeconds": null,
+            "remainingTimeRaw": 228,
+            "sourceChangeTimeRaw": null,
+            "responseTimestampRaw": "20261007171707",
+            "observedAt": null,
+            "fetchedAt": "2026-10-07T08:17:07.800952+00:00",
+            "rowIndex": 0
+          },
+          "before": {
+            "verificationState": "UNCERTAIN",
+            "sourceJoinState": "EXACT_ID_CANDIDATE",
+            "vehicleId": null,
+            "publicEligible": false,
+            "arrivalVehicleNo": "5447",
+            "targetOccurrenceCount": 1,
+            "candidates": [
+              {
+                "vehicleKey": [
+                  "JINJU",
+                  "120",
+                  "0",
+                  "5447"
+                ],
+                "vehicleNo": "5447",
+                "locationRowIndex": 3,
+                "stopId": "32007",
+                "stopOrder": null,
+                "direction": "공영차고지",
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 4,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN"
+                ]
+              }
+            ],
+            "excluded": [
+              {
+                "rowIndex": 0,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 1,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 2,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 4,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 5,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 6,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 7,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 8,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 9,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 10,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 11,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 12,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 13,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 14,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              }
+            ],
+            "reasons": [
+              "ARRIVAL_SOURCE_TIME_UNKNOWN",
+              "RIDE_GROUND_TRUTH_NOT_VERIFIED"
+            ]
+          },
+          "after": {
+            "verificationState": "UNCERTAIN",
+            "sourceJoinState": "EXACT_ID_CANDIDATE",
+            "vehicleId": null,
+            "publicEligible": false,
+            "arrivalVehicleNo": "5447",
+            "targetOccurrenceCount": 1,
+            "candidates": [
+              {
+                "vehicleKey": [
+                  "JINJU",
+                  "120",
+                  "0",
+                  "5447"
+                ],
+                "vehicleNo": "5447",
+                "locationRowIndex": 3,
+                "stopId": "32007",
+                "stopOrder": null,
+                "direction": "공영차고지",
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 4,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN"
+                ]
+              }
+            ],
+            "excluded": [
+              {
+                "rowIndex": 0,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 1,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 2,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 4,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 5,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 6,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 7,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 8,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 9,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 10,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 11,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 12,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 13,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 14,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              }
+            ],
+            "reasons": [
+              "ARRIVAL_SOURCE_TIME_UNKNOWN",
+              "RIDE_GROUND_TRUTH_NOT_VERIFIED"
+            ]
+          },
+          "sameUniqueIdInBothLocationSnapshots": true
+        }
+      ],
+      "groundTruthState": "NOT_OBSERVED",
+      "publicEligible": false
+    },
+    {
+      "caseId": "jinju-120-garage-in",
+      "sourceMode": "LIVE",
+      "provider": "JINJU",
+      "inputFiles": {
+        "arrival": "min39-jinju-arrival-2118.json",
+        "before": "min39-jinju-120-bracket-before.json",
+        "after": "min39-jinju-120-bracket-after.json",
+        "stops": "min39-jinju-stops-120-0.json"
+      },
+      "requestSpanSeconds": 4.526371,
+      "sourceSimultaneityVerified": false,
+      "arrivalInsideLocationBracket": false,
+      "locationRows": 15,
+      "totalArrivalRows": 20,
+      "targetArrivalRows": 1,
+      "outcome": "SOURCE_COMPARISON_ONLY",
+      "normalizedLocationsBefore": [
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5442",
+          "directionCode": null,
+          "stopId": "47003",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171647",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 0
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5443",
+          "directionCode": null,
+          "stopId": "35011",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171652",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 1
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5445",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171058",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 2
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5447",
+          "directionCode": null,
+          "stopId": "32007",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171651",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 3
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5441",
+          "directionCode": null,
+          "stopId": "42002",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171543",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 4
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5414",
+          "directionCode": null,
+          "stopId": "48001",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171700",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 5
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5849",
+          "directionCode": null,
+          "stopId": "48011",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171456",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 6
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5486",
+          "directionCode": null,
+          "stopId": "41005",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171629",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 7
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5491",
+          "directionCode": null,
+          "stopId": "41002",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171629",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 8
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5794",
+          "directionCode": null,
+          "stopId": "35044",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171637",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 9
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5800",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007170803",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 10
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5850",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007165805",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 11
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5847",
+          "directionCode": null,
+          "stopId": "42003",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171643",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 12
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5832",
+          "directionCode": null,
+          "stopId": "47009",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171542",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 13
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5880",
+          "directionCode": null,
+          "stopId": "41009",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171659",
+          "responseTimestampRaw": "20261007171705",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:05.476879+00:00",
+          "rowIndex": 14
+        }
+      ],
+      "normalizedLocationsAfter": [
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5442",
+          "directionCode": null,
+          "stopId": "47003",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171647",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 0
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5443",
+          "directionCode": null,
+          "stopId": "35011",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171652",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 1
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5445",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171058",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 2
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5447",
+          "directionCode": null,
+          "stopId": "32007",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171651",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 3
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5441",
+          "directionCode": null,
+          "stopId": "42002",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171543",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 4
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5414",
+          "directionCode": null,
+          "stopId": "48001",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171700",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 5
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5849",
+          "directionCode": null,
+          "stopId": "48011",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171456",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 6
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5486",
+          "directionCode": null,
+          "stopId": "41005",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171629",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 7
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5491",
+          "directionCode": null,
+          "stopId": "41002",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171629",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 8
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5794",
+          "directionCode": null,
+          "stopId": "35044",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171637",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 9
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5800",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007170803",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 10
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5850",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007165805",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 11
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5847",
+          "directionCode": null,
+          "stopId": "42003",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171643",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 12
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5832",
+          "directionCode": null,
+          "stopId": "47009",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171542",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 13
+        },
+        {
+          "routeKey": [
+            "JINJU",
+            "120",
+            "0"
+          ],
+          "direction": "진양호공원",
+          "vehicleNo": "5880",
+          "directionCode": null,
+          "stopId": "41008",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171707",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:07.988950+00:00",
+          "rowIndex": 14
+        }
+      ],
+      "results": [
+        {
+          "arrival": {
+            "routeKey": [
+              "JINJU",
+              "120",
+              "0"
+            ],
+            "direction": "공영차고지",
+            "vehicleNo": "5442",
+            "directionCode": null,
+            "stopId": "2118",
+            "stopOrder": null,
+            "remainingStops": 3,
+            "etaSeconds": null,
+            "remainingTimeRaw": 152,
+            "sourceChangeTimeRaw": null,
+            "responseTimestampRaw": "20261007171709",
+            "observedAt": null,
+            "fetchedAt": "2026-10-07T08:17:09.859179+00:00",
+            "rowIndex": 2
+          },
+          "before": {
+            "verificationState": "UNCERTAIN",
+            "sourceJoinState": "EXACT_ID_CANDIDATE",
+            "vehicleId": null,
+            "publicEligible": false,
+            "arrivalVehicleNo": "5442",
+            "targetOccurrenceCount": 1,
+            "candidates": [
+              {
+                "vehicleKey": [
+                  "JINJU",
+                  "120",
+                  "0",
+                  "5442"
+                ],
+                "vehicleNo": "5442",
+                "locationRowIndex": 0,
+                "stopId": "47003",
+                "stopOrder": null,
+                "direction": "공영차고지",
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 4,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN"
+                ]
+              }
+            ],
+            "excluded": [
+              {
+                "rowIndex": 1,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 2,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 3,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 4,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 5,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 6,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 7,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 8,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 9,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 10,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 11,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 12,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 13,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 14,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              }
+            ],
+            "reasons": [
+              "ARRIVAL_SOURCE_TIME_UNKNOWN",
+              "RIDE_GROUND_TRUTH_NOT_VERIFIED"
+            ]
+          },
+          "after": {
+            "verificationState": "UNCERTAIN",
+            "sourceJoinState": "EXACT_ID_CANDIDATE",
+            "vehicleId": null,
+            "publicEligible": false,
+            "arrivalVehicleNo": "5442",
+            "targetOccurrenceCount": 1,
+            "candidates": [
+              {
+                "vehicleKey": [
+                  "JINJU",
+                  "120",
+                  "0",
+                  "5442"
+                ],
+                "vehicleNo": "5442",
+                "locationRowIndex": 0,
+                "stopId": "47003",
+                "stopOrder": null,
+                "direction": "공영차고지",
+                "locationOccurrenceCount": 1,
+                "ordinalDeltaDiagnostic": 4,
+                "equalsRemainingStopsDiagnostic": false,
+                "reasons": [
+                  "LOCATION_SOURCE_TIME_UNKNOWN"
+                ]
+              }
+            ],
+            "excluded": [
+              {
+                "rowIndex": 1,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 2,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 3,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 4,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 5,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 6,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 7,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 8,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 9,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 10,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 11,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 12,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 13,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              },
+              {
+                "rowIndex": 14,
+                "reason": "DIFFERENT_VEHICLE_ID"
+              }
+            ],
+            "reasons": [
+              "ARRIVAL_SOURCE_TIME_UNKNOWN",
+              "RIDE_GROUND_TRUTH_NOT_VERIFIED"
+            ]
+          },
+          "sameUniqueIdInBothLocationSnapshots": true
+        }
+      ],
+      "groundTruthState": "NOT_OBSERVED",
+      "publicEligible": false
+    },
+    {
+      "caseId": "jinju-110-one-no-arrival",
+      "sourceMode": "LIVE",
+      "provider": "JINJU",
+      "inputFiles": {
+        "arrival": "min39-jinju-arrival-2118.json",
+        "before": "min39-jinju-110-bracket-before.json",
+        "after": "min39-jinju-110-bracket-after.json",
+        "stops": "min39-jinju-stops-110-0.json"
+      },
+      "requestSpanSeconds": 2.132753,
+      "sourceSimultaneityVerified": false,
+      "arrivalInsideLocationBracket": true,
+      "locationRows": 1,
+      "totalArrivalRows": 20,
+      "targetArrivalRows": 0,
+      "outcome": "TARGET_ARRIVAL_ABSENT",
+      "normalizedLocationsBefore": [
+        {
+          "routeKey": [
+            "JINJU",
+            "110",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5844",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171233",
+          "responseTimestampRaw": "20261007171708",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:08.198974+00:00",
+          "rowIndex": 0
+        }
+      ],
+      "normalizedLocationsAfter": [
+        {
+          "routeKey": [
+            "JINJU",
+            "110",
+            "0"
+          ],
+          "direction": "공영차고지",
+          "vehicleNo": "5844",
+          "directionCode": null,
+          "stopId": "2118",
+          "stopOrder": null,
+          "remainingStops": null,
+          "etaSeconds": null,
+          "remainingTimeRaw": null,
+          "sourceChangeTimeRaw": "20261007171233",
+          "responseTimestampRaw": "20261007171710",
+          "observedAt": null,
+          "fetchedAt": "2026-10-07T08:17:10.216704+00:00",
+          "rowIndex": 0
+        }
+      ],
+      "results": [],
+      "groundTruthState": "NOT_OBSERVED",
+      "publicEligible": false
+    }
+  ],
+  "summary": {
+    "caseCount": 8,
+    "targetArrivalRows": 7,
+    "sourceJoinBeforeCounts": {
+      "ROUTE_CANDIDATES": 4,
+      "EXACT_ID_CANDIDATE": 3
+    },
+    "sameUniqueIdInBothLocationSnapshotsCount": 3,
+    "exactIdWithArrivalInsideBracketCount": 2,
+    "targetArrivalAbsentCases": 1,
+    "independentGroundTruthCases": 0,
+    "confirmedRides": 0,
+    "note": "Denominators include missing/uncertain cases; no accuracy percentage without independent truth"
+  }
+}
