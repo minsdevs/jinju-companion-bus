@@ -1,0 +1,37 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:36:49.267953+00:00",
+  "fetchedAt": "2026-10-07T07:36:49.887928+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BusLcInfoInqireService/getRouteAcctoBusLcList",
+  "parameters": {
+    "cityCode": "38030",
+    "routeId": "JJB381011020",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": {
+          "item": {
+            "nodeid": "JJB381103009",
+            "nodenm": "강서",
+            "nodeord": 5,
+            "routenm": 110,
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5798"
+          }
+        },
+        "numOfRows": 100,
+        "pageNo": 1,
+        "totalCount": 1
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

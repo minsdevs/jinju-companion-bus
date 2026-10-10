@@ -1,0 +1,1488 @@
+{
+  "issue": "MIN-43",
+  "sessions": [
+    {
+      "issue": "MIN-43",
+      "sourceMode": "LIVE",
+      "session": "min43-20261008-evening",
+      "startedAt": "2026-10-08T09:48:41.695914+00:00",
+      "finishedAt": "2026-10-08T09:49:30.688121+00:00",
+      "attemptCount": 7,
+      "plannedMaximumRequests": 48,
+      "completedRounds": 1,
+      "inputHashEncoding": "SHA-256 of UTF-8 text with LF newlines",
+      "inputSha256": {
+        "manifest.json": "cdfc2a27c5c801205abca0031c927cc320e9a094f4c772daaf6b227f7cb76bd3",
+        "01-jinju-arrival.json": "e7a687d700d693b1c06efb1204fd2c6db073ec8b9922dfb74782afc2f1884cfc",
+        "02-jinju-arrival.json": "ab588e978c58536135b3853139840768542ed99edd7d131427fb767ddd1f6cd9",
+        "01-jinju-location.json": "5f08888c2101d5ce6bbcccf662c5a89b465e14057a729e3e3f54321f5a3980ee",
+        "02-jinju-location.json": "ee11f8db2ddfed6841bd5be628a9b2e3685648e79bc5038f9dee954c1e0174f3",
+        "01-tago-arrival.json": "a407526db541b7bf6ba5de6acfd9fb5edc9a717c82e8a13ae00424d7509eb661",
+        "01-tago-location.json": "2406e9fc87ef0f49737cc7ff63f0db823b53f7111c51eb2ddf7866f09b94dfb0",
+        "02-tago-location.json": "4cb522896ea55a0a547755796c1ab4c6067b5c50991bf9dc4320b1c9c5c7df8d"
+      },
+      "groups": {
+        "jinju-arrival": {
+          "attempts": 2,
+          "validResponses": 2,
+          "failedOrInvalidResponses": [],
+          "allAttemptProcessDurationSeconds": {
+            "n": 2,
+            "min": 0.766,
+            "median": 1.0314999999999999,
+            "p95NearestRank": 1.297,
+            "max": 1.297
+          },
+          "responseFailureFraction": 0.0,
+          "targetArrivalAbsentValidResponses": 0,
+          "emptyTargetValidResponses": 0,
+          "requestDurationSeconds": {
+            "n": 2,
+            "min": 0.678731,
+            "median": 0.9391595,
+            "p95NearestRank": 1.199588,
+            "max": 1.199588
+          },
+          "clientSampleGapSeconds": {
+            "n": 1,
+            "min": 42.178095,
+            "median": 42.178095,
+            "p95NearestRank": 42.178095,
+            "max": 42.178095
+          },
+          "changedTargetComparisons": 0,
+          "operationalChangedComparisons": 0,
+          "comparisonCount": 1,
+          "targetRowsTotalAcrossSnapshots": 2,
+          "fieldMissingCounts": {
+            "routeNo": {
+              "missing": 0,
+              "rowDenominator": 2
+            },
+            "suptNo": {
+              "missing": 0,
+              "rowDenominator": 2
+            },
+            "vhno": {
+              "missing": 0,
+              "rowDenominator": 2
+            },
+            "drctNm": {
+              "missing": 0,
+              "rowDenominator": 2
+            },
+            "resdlTime": {
+              "missing": 0,
+              "rowDenominator": 2
+            },
+            "resdlBstaCnt": {
+              "missing": 0,
+              "rowDenominator": 2
+            }
+          },
+          "rawChangeTimeAgeAssumingSeoulSeconds": {
+            "n": 0,
+            "min": null,
+            "median": null,
+            "p95NearestRank": null,
+            "max": null
+          },
+          "vehicles": [],
+          "samples": [
+            {
+              "round": 1,
+              "fixture": "01-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:48:42.058913+00:00",
+              "fetchedAt": "2026-10-08T09:48:43.258501+00:00",
+              "requestDurationSeconds": 1.199588,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008184843",
+              "targetRowsChangedFromPreviousSuccessful": null,
+              "operationalRowsChangedFromPreviousSuccessful": null,
+              "clientGapFromPreviousSeconds": null,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            },
+            {
+              "round": 2,
+              "fixture": "02-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:49:24.757865+00:00",
+              "fetchedAt": "2026-10-08T09:49:25.436596+00:00",
+              "requestDurationSeconds": 0.678731,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008184925",
+              "targetRowsChangedFromPreviousSuccessful": false,
+              "operationalRowsChangedFromPreviousSuccessful": false,
+              "clientGapFromPreviousSeconds": 42.178095,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            }
+          ],
+          "observedAt": null,
+          "sourceUpdateIntervalSeconds": null,
+          "freshnessState": "UNKNOWN"
+        },
+        "jinju-location": {
+          "attempts": 2,
+          "validResponses": 2,
+          "failedOrInvalidResponses": [],
+          "allAttemptProcessDurationSeconds": {
+            "n": 2,
+            "min": 0.281,
+            "median": 0.5235000000000001,
+            "p95NearestRank": 0.766,
+            "max": 0.766
+          },
+          "responseFailureFraction": 0.0,
+          "targetArrivalAbsentValidResponses": null,
+          "emptyTargetValidResponses": 0,
+          "requestDurationSeconds": {
+            "n": 2,
+            "min": 0.166998,
+            "median": 0.4142905,
+            "p95NearestRank": 0.661583,
+            "max": 0.661583
+          },
+          "clientSampleGapSeconds": {
+            "n": 1,
+            "min": 42.701952,
+            "median": 42.701952,
+            "p95NearestRank": 42.701952,
+            "max": 42.701952
+          },
+          "changedTargetComparisons": 1,
+          "operationalChangedComparisons": 1,
+          "comparisonCount": 1,
+          "targetRowsTotalAcrossSnapshots": 35,
+          "fieldMissingCounts": {
+            "vhno": {
+              "missing": 0,
+              "rowDenominator": 35
+            },
+            "drctNm": {
+              "missing": 0,
+              "rowDenominator": 35
+            },
+            "pasgBstaSrvcId": {
+              "missing": 0,
+              "rowDenominator": 35
+            },
+            "lgtd": {
+              "missing": 0,
+              "rowDenominator": 35
+            },
+            "lttd": {
+              "missing": 0,
+              "rowDenominator": 35
+            },
+            "altrDtm": {
+              "missing": 0,
+              "rowDenominator": 35
+            }
+          },
+          "rawChangeTimeAgeAssumingSeoulSeconds": {
+            "n": 35,
+            "min": -2.037087,
+            "median": 47.962913,
+            "p95NearestRank": 1543.962913,
+            "max": 1586.664865
+          },
+          "vehicles": [
+            {
+              "vehicleNo": "5442",
+              "samplesSeen": 2,
+              "operationalTransitions": 1,
+              "rawTimeTransitions": 1,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5443",
+              "samplesSeen": 2,
+              "operationalTransitions": 1,
+              "rawTimeTransitions": 1,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5445",
+              "samplesSeen": 2,
+              "operationalTransitions": 1,
+              "rawTimeTransitions": 1,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5447",
+              "samplesSeen": 2,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 42.701952,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5441",
+              "samplesSeen": 2,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 42.701952,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5414",
+              "samplesSeen": 2,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 42.701952,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5849",
+              "samplesSeen": 2,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 42.701952,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5838",
+              "samplesSeen": 2,
+              "operationalTransitions": 1,
+              "rawTimeTransitions": 1,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5848",
+              "samplesSeen": 2,
+              "operationalTransitions": 1,
+              "rawTimeTransitions": 1,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5794",
+              "samplesSeen": 2,
+              "operationalTransitions": 1,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5800",
+              "samplesSeen": 2,
+              "operationalTransitions": 1,
+              "rawTimeTransitions": 1,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5811",
+              "samplesSeen": 2,
+              "operationalTransitions": 1,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5850",
+              "samplesSeen": 2,
+              "operationalTransitions": 1,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5428",
+              "samplesSeen": 2,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 42.701952,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5847",
+              "samplesSeen": 2,
+              "operationalTransitions": 1,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5832",
+              "samplesSeen": 2,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 42.701952,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5880",
+              "samplesSeen": 2,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 42.701952,
+              "firstFetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            },
+            {
+              "vehicleNo": "5491",
+              "samplesSeen": 1,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:49:24.664865+00:00",
+              "lastFetchedAt": "2026-10-08T09:49:24.664865+00:00"
+            }
+          ],
+          "samples": [
+            {
+              "round": 1,
+              "fixture": "01-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:48:41.795915+00:00",
+              "fetchedAt": "2026-10-08T09:48:41.962913+00:00",
+              "requestDurationSeconds": 0.166998,
+              "targetRows": 17,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008184842",
+              "targetRowsChangedFromPreviousSuccessful": null,
+              "operationalRowsChangedFromPreviousSuccessful": null,
+              "clientGapFromPreviousSeconds": null,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 17,
+                "min": -2.037087,
+                "median": 40.962913,
+                "p95NearestRank": 1543.962913,
+                "max": 1543.962913
+              }
+            },
+            {
+              "round": 2,
+              "fixture": "02-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:49:24.003282+00:00",
+              "fetchedAt": "2026-10-08T09:49:24.664865+00:00",
+              "requestDurationSeconds": 0.661583,
+              "targetRows": 18,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008184924",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 42.701952,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 18,
+                "min": 1.664865,
+                "median": 60.164865,
+                "p95NearestRank": 1586.664865,
+                "max": 1586.664865
+              }
+            }
+          ],
+          "observedAt": null,
+          "sourceUpdateIntervalSeconds": null,
+          "freshnessState": "UNKNOWN"
+        },
+        "tago-arrival": {
+          "attempts": 1,
+          "validResponses": 1,
+          "failedOrInvalidResponses": [],
+          "allAttemptProcessDurationSeconds": {
+            "n": 1,
+            "min": 6.39,
+            "median": 6.39,
+            "p95NearestRank": 6.39,
+            "max": 6.39
+          },
+          "responseFailureFraction": 0.0,
+          "targetArrivalAbsentValidResponses": 0,
+          "emptyTargetValidResponses": 0,
+          "requestDurationSeconds": {
+            "n": 1,
+            "min": 6.302656,
+            "median": 6.302656,
+            "p95NearestRank": 6.302656,
+            "max": 6.302656
+          },
+          "clientSampleGapSeconds": {
+            "n": 0,
+            "min": null,
+            "median": null,
+            "p95NearestRank": null,
+            "max": null
+          },
+          "changedTargetComparisons": 0,
+          "operationalChangedComparisons": 0,
+          "comparisonCount": 0,
+          "targetRowsTotalAcrossSnapshots": 1,
+          "fieldMissingCounts": {
+            "routeid": {
+              "missing": 0,
+              "rowDenominator": 1
+            },
+            "nodeid": {
+              "missing": 0,
+              "rowDenominator": 1
+            },
+            "arrtime": {
+              "missing": 0,
+              "rowDenominator": 1
+            },
+            "arrprevstationcnt": {
+              "missing": 0,
+              "rowDenominator": 1
+            }
+          },
+          "rawChangeTimeAgeAssumingSeoulSeconds": {
+            "n": 0,
+            "min": null,
+            "median": null,
+            "p95NearestRank": null,
+            "max": null
+          },
+          "vehicles": [],
+          "samples": [
+            {
+              "round": 1,
+              "fixture": "01-tago-arrival.json",
+              "requestStartedAt": "2026-10-08T09:48:47.604664+00:00",
+              "fetchedAt": "2026-10-08T09:48:53.907320+00:00",
+              "requestDurationSeconds": 6.302656,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": null,
+              "targetRowsChangedFromPreviousSuccessful": null,
+              "operationalRowsChangedFromPreviousSuccessful": null,
+              "clientGapFromPreviousSeconds": null,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            }
+          ],
+          "observedAt": null,
+          "sourceUpdateIntervalSeconds": null,
+          "freshnessState": "UNKNOWN"
+        },
+        "tago-location": {
+          "attempts": 2,
+          "validResponses": 1,
+          "failedOrInvalidResponses": [
+            {
+              "round": 2,
+              "reason": "INVALID_OR_UNSUCCESSFUL_RESPONSE",
+              "apiResultCode": "99",
+              "fixture": "02-tago-location.json"
+            }
+          ],
+          "allAttemptProcessDurationSeconds": {
+            "n": 2,
+            "min": 4.25,
+            "median": 4.75,
+            "p95NearestRank": 5.25,
+            "max": 5.25
+          },
+          "responseFailureFraction": 0.5,
+          "targetArrivalAbsentValidResponses": null,
+          "emptyTargetValidResponses": 0,
+          "requestDurationSeconds": {
+            "n": 1,
+            "min": 4.163803,
+            "median": 4.163803,
+            "p95NearestRank": 4.163803,
+            "max": 4.163803
+          },
+          "clientSampleGapSeconds": {
+            "n": 0,
+            "min": null,
+            "median": null,
+            "p95NearestRank": null,
+            "max": null
+          },
+          "changedTargetComparisons": 0,
+          "operationalChangedComparisons": 0,
+          "comparisonCount": 0,
+          "targetRowsTotalAcrossSnapshots": 6,
+          "fieldMissingCounts": {
+            "vehicleno": {
+              "missing": 0,
+              "rowDenominator": 6
+            },
+            "nodeid": {
+              "missing": 0,
+              "rowDenominator": 6
+            },
+            "nodeord": {
+              "missing": 0,
+              "rowDenominator": 6
+            }
+          },
+          "rawChangeTimeAgeAssumingSeoulSeconds": {
+            "n": 0,
+            "min": null,
+            "median": null,
+            "p95NearestRank": null,
+            "max": null
+          },
+          "vehicles": [
+            {
+              "vehicleNo": "경남71자5428",
+              "samplesSeen": 1,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:47.513344+00:00",
+              "lastFetchedAt": "2026-10-08T09:48:47.513344+00:00"
+            },
+            {
+              "vehicleNo": "경남71자5441",
+              "samplesSeen": 1,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:47.513344+00:00",
+              "lastFetchedAt": "2026-10-08T09:48:47.513344+00:00"
+            },
+            {
+              "vehicleNo": "경남71자5447",
+              "samplesSeen": 1,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:47.513344+00:00",
+              "lastFetchedAt": "2026-10-08T09:48:47.513344+00:00"
+            },
+            {
+              "vehicleNo": "경남71자5414",
+              "samplesSeen": 1,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:47.513344+00:00",
+              "lastFetchedAt": "2026-10-08T09:48:47.513344+00:00"
+            },
+            {
+              "vehicleNo": "경남71자5442",
+              "samplesSeen": 1,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:47.513344+00:00",
+              "lastFetchedAt": "2026-10-08T09:48:47.513344+00:00"
+            },
+            {
+              "vehicleNo": "경남71자5443",
+              "samplesSeen": 1,
+              "operationalTransitions": 0,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 0,
+              "firstFetchedAt": "2026-10-08T09:48:47.513344+00:00",
+              "lastFetchedAt": "2026-10-08T09:48:47.513344+00:00"
+            }
+          ],
+          "samples": [
+            {
+              "round": 1,
+              "fixture": "01-tago-location.json",
+              "requestStartedAt": "2026-10-08T09:48:43.349541+00:00",
+              "fetchedAt": "2026-10-08T09:48:47.513344+00:00",
+              "requestDurationSeconds": 4.163803,
+              "targetRows": 6,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": null,
+              "targetRowsChangedFromPreviousSuccessful": null,
+              "operationalRowsChangedFromPreviousSuccessful": null,
+              "clientGapFromPreviousSeconds": null,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            }
+          ],
+          "observedAt": null,
+          "sourceUpdateIntervalSeconds": null,
+          "freshnessState": "UNKNOWN"
+        }
+      },
+      "limitations": [
+        "One evening session on selected route/stop; no availability or city-wide accuracy estimate",
+        "Request duration includes client parsing; source observation-to-display latency unmeasured",
+        "altrDtm age assumes Asia/Seoul and datetime format only; observation meaning and clock accuracy unverified",
+        "Unchanged data may indicate a stopped bus, caching or stale source; no classification without independent evidence",
+        "Absent target arrivals are response outcomes, not proven lost vehicles",
+        "Sample gaps bound observed response changes; source update cadence and TTL remain unverified",
+        "No independent ride truth; public vehicle score joins remain blocked"
+      ]
+    },
+    {
+      "issue": "MIN-43",
+      "sourceMode": "LIVE",
+      "session": "min43-20261008-jinju-evening",
+      "startedAt": "2026-10-08T09:52:23.790120+00:00",
+      "finishedAt": "2026-10-08T09:58:09.614691+00:00",
+      "attemptCount": 24,
+      "plannedMaximumRequests": 24,
+      "completedRounds": 12,
+      "inputHashEncoding": "SHA-256 of UTF-8 text with LF newlines",
+      "inputSha256": {
+        "manifest.json": "7fb2a93035ce211c071b62b3f7114946aec2e14d20a26eed9db60f39298ad175",
+        "01-jinju-arrival.json": "178fc6c6cc7b503205ef0e508273862e4e3b4efe15cdbe3a220ba7d66f122b95",
+        "02-jinju-arrival.json": "fcdb88af4125daf5122939ad0848a8ef23f96ef7fb4f9930882d56ada4964ec7",
+        "03-jinju-arrival.json": "096b7b6649761e8490db76874d270c2ad96965484fff835eaf97c3df3580872d",
+        "04-jinju-arrival.json": "334d2c4a5be8805ffb568e19e1a19222c938d324b6e6a99784bf24a27a10d7d5",
+        "05-jinju-arrival.json": "b9330ec6bdf56eaff4057f258570364c379c0962e5aa0101b464263a47b54baf",
+        "06-jinju-arrival.json": "f5a12e9e7685e32d7b1aab6d37b0951f74c61a4f7fef437135ffe4856bd530be",
+        "07-jinju-arrival.json": "c45015d5a2dd9fac87cad69d63370bc38362e7dac45bf95828f9bb654534657d",
+        "08-jinju-arrival.json": "d59d20efe5fc26b8792fdd31b73e0d97fcaace8de13a15dda6ce6f117242eb5a",
+        "09-jinju-arrival.json": "5d32c71bb91cda8367e6734c522a6dcbf57324571a38079fc50ce08cb251845b",
+        "10-jinju-arrival.json": "6cef854e5236a384f21ecfe71ce0f264134bc6df1e0a54c12cdeb9f1f1acbe08",
+        "11-jinju-arrival.json": "98e039dc484a6eaaa8409c386740226b509df1dee39a35c6a147539dfdcc052a",
+        "12-jinju-arrival.json": "bcf9116bb1ef85a8e7fbd3f33b7a05ceeeb0f7ae442e69c07a8f88c2d6d0bcd0",
+        "01-jinju-location.json": "c6f329ccf1deeb9d2e4c4047540f0004ad435161dd734358676be1ba1f64f576",
+        "02-jinju-location.json": "72ee7fbeaea29cf36d35f4ca89b0447d7fd874d7d499f500f221b49c52035c3a",
+        "03-jinju-location.json": "f582994baabf581a4f1980fd186c1cddfa6f23d6bc29efe5726724ceac512fb4",
+        "04-jinju-location.json": "53d26c7b188ad7b155df8af46dc9453306af8421d50712a45f24bae10c798ae9",
+        "05-jinju-location.json": "534612e7fae863f5bf165ef4a40b38a74bf7a11eb7ae86f63697383d5a4534a7",
+        "06-jinju-location.json": "060b67b6354edb78082dd0b5e0c2757c69a1427d34994091a7f15e69e28fbccb",
+        "07-jinju-location.json": "844b4b5b630024b0a0f54a9efbad4735e78edad699d23fb83d46ce3360f3bb8d",
+        "08-jinju-location.json": "fe646d42ba906c0605af0d6c1921f95e76fdf7e3a668806aca3fd20b899d08cf",
+        "09-jinju-location.json": "dfd53c235c1da5f6484203755337a122632400bf3d159d581c2045738a33107c",
+        "10-jinju-location.json": "48d8407573c15bb3ef7da5af46f78e7550042255721ab1f4913c51ca4503ebeb",
+        "11-jinju-location.json": "7e3c489557c6d9973df3a0fb9b725ff5a3b7f4737cd3e410544a88762ee7ac6e",
+        "12-jinju-location.json": "b70e0152397f7ae7e41684c04d32cdcbb618283b97c5a3f3ffdc4e4febfa3da8"
+      },
+      "groups": {
+        "jinju-arrival": {
+          "attempts": 12,
+          "validResponses": 12,
+          "failedOrInvalidResponses": [],
+          "allAttemptProcessDurationSeconds": {
+            "n": 12,
+            "min": 0.75,
+            "median": 0.867,
+            "p95NearestRank": 1.406,
+            "max": 1.406
+          },
+          "responseFailureFraction": 0.0,
+          "targetArrivalAbsentValidResponses": 0,
+          "emptyTargetValidResponses": 0,
+          "requestDurationSeconds": {
+            "n": 12,
+            "min": 0.630401,
+            "median": 0.7569025,
+            "p95NearestRank": 1.301472,
+            "max": 1.301472
+          },
+          "clientSampleGapSeconds": {
+            "n": 11,
+            "min": 31.046662,
+            "median": 31.154003,
+            "p95NearestRank": 31.676976,
+            "max": 31.676976
+          },
+          "changedTargetComparisons": 3,
+          "operationalChangedComparisons": 3,
+          "comparisonCount": 11,
+          "targetRowsTotalAcrossSnapshots": 12,
+          "fieldMissingCounts": {
+            "routeNo": {
+              "missing": 0,
+              "rowDenominator": 12
+            },
+            "suptNo": {
+              "missing": 0,
+              "rowDenominator": 12
+            },
+            "vhno": {
+              "missing": 0,
+              "rowDenominator": 12
+            },
+            "drctNm": {
+              "missing": 0,
+              "rowDenominator": 12
+            },
+            "resdlTime": {
+              "missing": 0,
+              "rowDenominator": 12
+            },
+            "resdlBstaCnt": {
+              "missing": 0,
+              "rowDenominator": 12
+            }
+          },
+          "rawChangeTimeAgeAssumingSeoulSeconds": {
+            "n": 0,
+            "min": null,
+            "median": null,
+            "p95NearestRank": null,
+            "max": null
+          },
+          "vehicles": [],
+          "samples": [
+            {
+              "round": 1,
+              "fixture": "01-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:52:24.158121+00:00",
+              "fetchedAt": "2026-10-08T09:52:24.844412+00:00",
+              "requestDurationSeconds": 0.686291,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008185225",
+              "targetRowsChangedFromPreviousSuccessful": null,
+              "operationalRowsChangedFromPreviousSuccessful": null,
+              "clientGapFromPreviousSeconds": null,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            },
+            {
+              "round": 2,
+              "fixture": "02-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:52:55.216436+00:00",
+              "fetchedAt": "2026-10-08T09:52:55.891074+00:00",
+              "requestDurationSeconds": 0.674638,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008185256",
+              "targetRowsChangedFromPreviousSuccessful": false,
+              "operationalRowsChangedFromPreviousSuccessful": false,
+              "clientGapFromPreviousSeconds": 31.046662,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            },
+            {
+              "round": 3,
+              "fixture": "03-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:53:26.774211+00:00",
+              "fetchedAt": "2026-10-08T09:53:27.404612+00:00",
+              "requestDurationSeconds": 0.630401,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008185327",
+              "targetRowsChangedFromPreviousSuccessful": false,
+              "operationalRowsChangedFromPreviousSuccessful": false,
+              "clientGapFromPreviousSeconds": 31.513538,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            },
+            {
+              "round": 4,
+              "fixture": "04-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:53:57.787701+00:00",
+              "fetchedAt": "2026-10-08T09:53:58.515398+00:00",
+              "requestDurationSeconds": 0.727697,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008185358",
+              "targetRowsChangedFromPreviousSuccessful": false,
+              "operationalRowsChangedFromPreviousSuccessful": false,
+              "clientGapFromPreviousSeconds": 31.110786,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            },
+            {
+              "round": 5,
+              "fixture": "05-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:54:28.905625+00:00",
+              "fetchedAt": "2026-10-08T09:54:29.669401+00:00",
+              "requestDurationSeconds": 0.763776,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008185429",
+              "targetRowsChangedFromPreviousSuccessful": false,
+              "operationalRowsChangedFromPreviousSuccessful": false,
+              "clientGapFromPreviousSeconds": 31.154003,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            },
+            {
+              "round": 6,
+              "fixture": "06-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:55:00.040900+00:00",
+              "fetchedAt": "2026-10-08T09:55:00.742676+00:00",
+              "requestDurationSeconds": 0.701776,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008185500",
+              "targetRowsChangedFromPreviousSuccessful": false,
+              "operationalRowsChangedFromPreviousSuccessful": false,
+              "clientGapFromPreviousSeconds": 31.073275,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            },
+            {
+              "round": 7,
+              "fixture": "07-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:55:31.071537+00:00",
+              "fetchedAt": "2026-10-08T09:55:31.876442+00:00",
+              "requestDurationSeconds": 0.804905,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008185532",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.133766,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            },
+            {
+              "round": 8,
+              "fixture": "08-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:56:02.751096+00:00",
+              "fetchedAt": "2026-10-08T09:56:03.551257+00:00",
+              "requestDurationSeconds": 0.800161,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008185603",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.674815,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            },
+            {
+              "round": 9,
+              "fixture": "09-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:56:33.911231+00:00",
+              "fetchedAt": "2026-10-08T09:56:34.661260+00:00",
+              "requestDurationSeconds": 0.750029,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008185634",
+              "targetRowsChangedFromPreviousSuccessful": false,
+              "operationalRowsChangedFromPreviousSuccessful": false,
+              "clientGapFromPreviousSeconds": 31.110003,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            },
+            {
+              "round": 10,
+              "fixture": "10-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:57:05.539010+00:00",
+              "fetchedAt": "2026-10-08T09:57:06.338236+00:00",
+              "requestDurationSeconds": 0.799226,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008185706",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.676976,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            },
+            {
+              "round": 11,
+              "fixture": "11-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:57:36.659612+00:00",
+              "fetchedAt": "2026-10-08T09:57:37.961084+00:00",
+              "requestDurationSeconds": 1.301472,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008185738",
+              "targetRowsChangedFromPreviousSuccessful": false,
+              "operationalRowsChangedFromPreviousSuccessful": false,
+              "clientGapFromPreviousSeconds": 31.622848,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            },
+            {
+              "round": 12,
+              "fixture": "12-jinju-arrival.json",
+              "requestStartedAt": "2026-10-08T09:58:08.314910+00:00",
+              "fetchedAt": "2026-10-08T09:58:09.603695+00:00",
+              "requestDurationSeconds": 1.288785,
+              "targetRows": 1,
+              "duplicateVehicleKeys": null,
+              "responseTimestampRaw": "20261008185809",
+              "targetRowsChangedFromPreviousSuccessful": false,
+              "operationalRowsChangedFromPreviousSuccessful": false,
+              "clientGapFromPreviousSeconds": 31.642611,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "p95NearestRank": null,
+                "max": null
+              }
+            }
+          ],
+          "observedAt": null,
+          "sourceUpdateIntervalSeconds": null,
+          "freshnessState": "UNKNOWN"
+        },
+        "jinju-location": {
+          "attempts": 12,
+          "validResponses": 12,
+          "failedOrInvalidResponses": [],
+          "allAttemptProcessDurationSeconds": {
+            "n": 12,
+            "min": 0.219,
+            "median": 0.2655,
+            "p95NearestRank": 0.781,
+            "max": 0.781
+          },
+          "responseFailureFraction": 0.0,
+          "targetArrivalAbsentValidResponses": null,
+          "emptyTargetValidResponses": 0,
+          "requestDurationSeconds": {
+            "n": 12,
+            "min": 0.112001,
+            "median": 0.15678199999999998,
+            "p95NearestRank": 0.667229,
+            "max": 0.667229
+          },
+          "clientSampleGapSeconds": {
+            "n": 11,
+            "min": 31.037492,
+            "median": 31.139276,
+            "p95NearestRank": 31.669052,
+            "max": 31.669052
+          },
+          "changedTargetComparisons": 11,
+          "operationalChangedComparisons": 11,
+          "comparisonCount": 11,
+          "targetRowsTotalAcrossSnapshots": 208,
+          "fieldMissingCounts": {
+            "vhno": {
+              "missing": 0,
+              "rowDenominator": 208
+            },
+            "drctNm": {
+              "missing": 0,
+              "rowDenominator": 208
+            },
+            "pasgBstaSrvcId": {
+              "missing": 0,
+              "rowDenominator": 208
+            },
+            "lgtd": {
+              "missing": 0,
+              "rowDenominator": 208
+            },
+            "lttd": {
+              "missing": 0,
+              "rowDenominator": 208
+            },
+            "altrDtm": {
+              "missing": 0,
+              "rowDenominator": 208
+            }
+          },
+          "rawChangeTimeAgeAssumingSeoulSeconds": {
+            "n": 208,
+            "min": -0.354413,
+            "median": 31.074901500000003,
+            "p95NearestRank": 920.682702,
+            "max": 1797.107437
+          },
+          "vehicles": [
+            {
+              "vehicleNo": "5442",
+              "samplesSeen": 12,
+              "operationalTransitions": 8,
+              "rawTimeTransitions": 6,
+              "longestUnchangedClientSpanSeconds": 31.669052,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5443",
+              "samplesSeen": 12,
+              "operationalTransitions": 6,
+              "rawTimeTransitions": 4,
+              "longestUnchangedClientSpanSeconds": 62.709686,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5445",
+              "samplesSeen": 12,
+              "operationalTransitions": 8,
+              "rawTimeTransitions": 7,
+              "longestUnchangedClientSpanSeconds": 31.660288,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5447",
+              "samplesSeen": 12,
+              "operationalTransitions": 5,
+              "rawTimeTransitions": 4,
+              "longestUnchangedClientSpanSeconds": 125.577079,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5441",
+              "samplesSeen": 12,
+              "operationalTransitions": 6,
+              "rawTimeTransitions": 5,
+              "longestUnchangedClientSpanSeconds": 62.619091,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5414",
+              "samplesSeen": 12,
+              "operationalTransitions": 8,
+              "rawTimeTransitions": 7,
+              "longestUnchangedClientSpanSeconds": 62.709686,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5849",
+              "samplesSeen": 12,
+              "operationalTransitions": 8,
+              "rawTimeTransitions": 7,
+              "longestUnchangedClientSpanSeconds": 93.290691,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5838",
+              "samplesSeen": 12,
+              "operationalTransitions": 8,
+              "rawTimeTransitions": 7,
+              "longestUnchangedClientSpanSeconds": 62.619091,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5848",
+              "samplesSeen": 12,
+              "operationalTransitions": 8,
+              "rawTimeTransitions": 7,
+              "longestUnchangedClientSpanSeconds": 31.630777,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5491",
+              "samplesSeen": 12,
+              "operationalTransitions": 8,
+              "rawTimeTransitions": 7,
+              "longestUnchangedClientSpanSeconds": 62.253199,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5794",
+              "samplesSeen": 12,
+              "operationalTransitions": 6,
+              "rawTimeTransitions": 6,
+              "longestUnchangedClientSpanSeconds": 94.408671,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5800",
+              "samplesSeen": 12,
+              "operationalTransitions": 7,
+              "rawTimeTransitions": 5,
+              "longestUnchangedClientSpanSeconds": 62.790421,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5811",
+              "samplesSeen": 12,
+              "operationalTransitions": 6,
+              "rawTimeTransitions": 4,
+              "longestUnchangedClientSpanSeconds": 62.790421,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5850",
+              "samplesSeen": 12,
+              "operationalTransitions": 9,
+              "rawTimeTransitions": 8,
+              "longestUnchangedClientSpanSeconds": 31.081318,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5428",
+              "samplesSeen": 12,
+              "operationalTransitions": 7,
+              "rawTimeTransitions": 6,
+              "longestUnchangedClientSpanSeconds": 62.619091,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5847",
+              "samplesSeen": 12,
+              "operationalTransitions": 1,
+              "rawTimeTransitions": 0,
+              "longestUnchangedClientSpanSeconds": 157.237367,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5832",
+              "samplesSeen": 12,
+              "operationalTransitions": 7,
+              "rawTimeTransitions": 6,
+              "longestUnchangedClientSpanSeconds": 62.777894,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            },
+            {
+              "vehicleNo": "5880",
+              "samplesSeen": 4,
+              "operationalTransitions": 1,
+              "rawTimeTransitions": 1,
+              "longestUnchangedClientSpanSeconds": 31.081318,
+              "firstFetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "lastFetchedAt": "2026-10-08T09:58:08.213902+00:00"
+            }
+          ],
+          "samples": [
+            {
+              "round": 1,
+              "fixture": "01-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:52:23.885120+00:00",
+              "fetchedAt": "2026-10-08T09:52:24.026119+00:00",
+              "requestDurationSeconds": 0.140999,
+              "targetRows": 18,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008185224",
+              "targetRowsChangedFromPreviousSuccessful": null,
+              "operationalRowsChangedFromPreviousSuccessful": null,
+              "clientGapFromPreviousSeconds": null,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 18,
+                "min": 5.026119,
+                "median": 40.526119,
+                "p95NearestRank": 1766.026119,
+                "max": 1766.026119
+              }
+            },
+            {
+              "round": 2,
+              "fixture": "02-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:52:54.987438+00:00",
+              "fetchedAt": "2026-10-08T09:52:55.107437+00:00",
+              "requestDurationSeconds": 0.119999,
+              "targetRows": 18,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008185255",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.081318,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 18,
+                "min": 1.107437,
+                "median": 46.107437,
+                "p95NearestRank": 1797.107437,
+                "max": 1797.107437
+              }
+            },
+            {
+              "round": 3,
+              "fixture": "03-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:53:25.988570+00:00",
+              "fetchedAt": "2026-10-08T09:53:26.645210+00:00",
+              "requestDurationSeconds": 0.65664,
+              "targetRows": 17,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008185326",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.537773,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 17,
+                "min": 2.64521,
+                "median": 77.64521,
+                "p95NearestRank": 889.64521,
+                "max": 889.64521
+              }
+            },
+            {
+              "round": 4,
+              "fixture": "04-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:53:57.520138+00:00",
+              "fetchedAt": "2026-10-08T09:53:57.682702+00:00",
+              "requestDurationSeconds": 0.162564,
+              "targetRows": 17,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008185357",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.037492,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 17,
+                "min": -0.317298,
+                "median": 37.682702,
+                "p95NearestRank": 920.682702,
+                "max": 920.682702
+              }
+            },
+            {
+              "round": 5,
+              "fixture": "05-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:54:28.633380+00:00",
+              "fetchedAt": "2026-10-08T09:54:28.796625+00:00",
+              "requestDurationSeconds": 0.163245,
+              "targetRows": 17,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008185429",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.113923,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 17,
+                "min": -0.203375,
+                "median": 31.796625,
+                "p95NearestRank": 951.796625,
+                "max": 951.796625
+              }
+            },
+            {
+              "round": 6,
+              "fixture": "06-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:54:59.772679+00:00",
+              "fetchedAt": "2026-10-08T09:54:59.935901+00:00",
+              "requestDurationSeconds": 0.163222,
+              "targetRows": 17,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008185500",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.139276,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 17,
+                "min": 0.935901,
+                "median": 29.935901,
+                "p95NearestRank": 982.935901,
+                "max": 982.935901
+              }
+            },
+            {
+              "round": 7,
+              "fixture": "07-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:55:30.839250+00:00",
+              "fetchedAt": "2026-10-08T09:55:30.976535+00:00",
+              "requestDurationSeconds": 0.137285,
+              "targetRows": 17,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008185531",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.040634,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 17,
+                "min": -0.023465,
+                "median": 16.976535,
+                "p95NearestRank": 1013.976535,
+                "max": 1013.976535
+              }
+            },
+            {
+              "round": 8,
+              "fixture": "08-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:56:01.978358+00:00",
+              "fetchedAt": "2026-10-08T09:56:02.645587+00:00",
+              "requestDurationSeconds": 0.667229,
+              "targetRows": 17,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008185602",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.669052,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 17,
+                "min": -0.354413,
+                "median": 10.645587,
+                "p95NearestRank": 1045.645587,
+                "max": 1045.645587
+              }
+            },
+            {
+              "round": 9,
+              "fixture": "09-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:56:33.654231+00:00",
+              "fetchedAt": "2026-10-08T09:56:33.805231+00:00",
+              "requestDurationSeconds": 0.151,
+              "targetRows": 17,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008185634",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.159644,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 17,
+                "min": 0.805231,
+                "median": 13.805231,
+                "p95NearestRank": 1076.805231,
+                "max": 1076.805231
+              }
+            },
+            {
+              "round": 10,
+              "fixture": "10-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:57:04.771825+00:00",
+              "fetchedAt": "2026-10-08T09:57:05.436008+00:00",
+              "requestDurationSeconds": 0.664183,
+              "targetRows": 17,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008185705",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.630777,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 17,
+                "min": 4.436008,
+                "median": 39.436008,
+                "p95NearestRank": 1108.436008,
+                "max": 1108.436008
+              }
+            },
+            {
+              "round": 11,
+              "fixture": "11-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:57:36.441613+00:00",
+              "fetchedAt": "2026-10-08T09:57:36.553614+00:00",
+              "requestDurationSeconds": 0.112001,
+              "targetRows": 18,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008185736",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.117606,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 18,
+                "min": 1.553614,
+                "median": 31.553614000000003,
+                "p95NearestRank": 1139.553614,
+                "max": 1139.553614
+              }
+            },
+            {
+              "round": 12,
+              "fixture": "12-jinju-location.json",
+              "requestStartedAt": "2026-10-08T09:58:08.064028+00:00",
+              "fetchedAt": "2026-10-08T09:58:08.213902+00:00",
+              "requestDurationSeconds": 0.149874,
+              "targetRows": 18,
+              "duplicateVehicleKeys": [],
+              "responseTimestampRaw": "20261008185808",
+              "targetRowsChangedFromPreviousSuccessful": true,
+              "operationalRowsChangedFromPreviousSuccessful": true,
+              "clientGapFromPreviousSeconds": 31.660288,
+              "rawChangeTimeAgeAssumingSeoulSeconds": {
+                "n": 18,
+                "min": 2.213902,
+                "median": 24.213902,
+                "p95NearestRank": 1171.213902,
+                "max": 1171.213902
+              }
+            }
+          ],
+          "observedAt": null,
+          "sourceUpdateIntervalSeconds": null,
+          "freshnessState": "UNKNOWN"
+        }
+      },
+      "limitations": [
+        "One evening session on selected route/stop; no availability or city-wide accuracy estimate",
+        "Request duration includes client parsing; source observation-to-display latency unmeasured",
+        "altrDtm age assumes Asia/Seoul and datetime format only; observation meaning and clock accuracy unverified",
+        "Unchanged data may indicate a stopped bus, caching or stale source; no classification without independent evidence",
+        "Absent target arrivals are response outcomes, not proven lost vehicles",
+        "Sample gaps bound observed response changes; source update cadence and TTL remain unverified",
+        "No independent ride truth; public vehicle score joins remain blocked"
+      ]
+    }
+  ],
+  "attemptCount": 31,
+  "note": "Independent collection sessions; never bridge their gaps to infer cadence"
+}

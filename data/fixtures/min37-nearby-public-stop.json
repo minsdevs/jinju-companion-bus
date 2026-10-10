@@ -1,0 +1,71 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:37:25.477180+00:00",
+  "fetchedAt": "2026-10-07T07:37:27.716357+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BusSttnInfoInqireService/getCrdntPrxmtSttnList",
+  "parameters": {
+    "gpsLati": "35.14558",
+    "gpsLong": "128.10148",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": {
+          "item": [
+            {
+              "citycode": 38030,
+              "gpslati": 35.14558,
+              "gpslong": 128.10148,
+              "nodeid": "JJB381247028",
+              "nodenm": "가좌이주단지",
+              "nodeno": 47028
+            },
+            {
+              "citycode": 38030,
+              "gpslati": 35.14454,
+              "gpslong": 128.10139,
+              "nodeid": "JJB381247027",
+              "nodenm": "가좌이주단지",
+              "nodeno": 47027
+            },
+            {
+              "citycode": 38030,
+              "gpslati": 35.14165,
+              "gpslong": 128.10051,
+              "nodeid": "JJB381103001",
+              "nodenm": "모심",
+              "nodeno": "03001"
+            },
+            {
+              "citycode": 38060,
+              "gpslati": 35.14164,
+              "gpslong": 128.1005,
+              "nodeid": "SAB1027",
+              "nodenm": "모심",
+              "nodeno": 2027
+            },
+            {
+              "citycode": 38030,
+              "gpslati": 35.14969,
+              "gpslong": 128.10061,
+              "nodeid": "JJB381247002",
+              "nodenm": "가좌주공그린빌",
+              "nodeno": 47002
+            }
+          ]
+        },
+        "numOfRows": 100,
+        "pageNo": 1,
+        "totalCount": 5
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

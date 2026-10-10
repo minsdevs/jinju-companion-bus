@@ -1,0 +1,61 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:46:33.834945+00:00",
+  "fetchedAt": "2026-10-07T07:46:33.995951+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList",
+  "parameters": {
+    "cityCode": "38030",
+    "nodeId": "JJB381103019",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": {
+          "item": [
+            {
+              "arrprevstationcnt": 4,
+              "arrtime": 186,
+              "nodeid": "JJB381103019",
+              "nodenm": "예상",
+              "routeid": "JJB381011010",
+              "routeno": 110,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 16,
+              "arrtime": 830,
+              "nodeid": "JJB381103019",
+              "nodenm": "예상",
+              "routeid": "JJB381014020",
+              "routeno": 140,
+              "routetp": "일반버스",
+              "vehicletp": "저상버스"
+            },
+            {
+              "arrprevstationcnt": 8,
+              "arrtime": 385,
+              "nodeid": "JJB381103019",
+              "nodenm": "예상",
+              "routeid": "JJB381016020",
+              "routeno": 160,
+              "routetp": "일반버스",
+              "vehicletp": "일반차량"
+            }
+          ]
+        },
+        "numOfRows": 100,
+        "pageNo": 1,
+        "totalCount": 3
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

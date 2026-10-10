@@ -1,0 +1,35 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:36:47.423190+00:00",
+  "fetchedAt": "2026-10-07T07:36:47.583747+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BusRouteInfoInqireService/getRouteInfoIem",
+  "parameters": {
+    "cityCode": "38030",
+    "routeId": "JJB381011010",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": {
+          "item": {
+            "endnodenm": "예상",
+            "endvehicletime": 2135,
+            "routeid": "JJB381011010",
+            "routeno": 110,
+            "routetp": "일반버스",
+            "startnodenm": "공영차고지",
+            "startvehicletime": "0635"
+          }
+        }
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

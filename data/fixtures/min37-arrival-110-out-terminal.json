@@ -1,0 +1,23 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:37:15.609616+00:00",
+  "fetchedAt": "2026-10-07T07:37:19.668717+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList",
+  "parameters": {
+    "cityCode": "38030",
+    "nodeId": "JJB381103019",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "response": {
+    "OpenAPI_ServiceResponse": {
+      "cmmMsgHeader": {
+        "errMsg": "HTTP_ERROR",
+        "returnAuthMsg": "HTTP 에러",
+        "returnReasonCode": "04"
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

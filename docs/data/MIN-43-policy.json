@@ -1,0 +1,48 @@
+{
+  "issue": "MIN-43",
+  "worker": "현준 / data",
+  "date": "2026-10-08 Asia/Seoul",
+  "status": "PROVISIONAL_EVIDENCE_HANDOFF",
+  "g1Decision": "FAIL_FOR_LIVE",
+  "decisionMeaning": "실시간 차량·탑승·평가 연결 관문 미통과. 정적·Mock 준비는 계속 가능.",
+  "contractChangesApplied": false,
+  "routeCandidates": [
+    {"provider": "JINJU", "routeNo": "120", "suptNo": "0", "staticPreparationAllowed": true, "liveRideConfirmationAllowed": false},
+    {"provider": "JINJU", "routeNo": "110", "suptNo": "0", "staticPreparationAllowed": true, "liveRideConfirmationAllowed": false}
+  ],
+  "fieldHandling": {
+    "observedAt": null,
+    "freshnessState": "UNKNOWN",
+    "jinjuTimestamp": "RESPONSE_TIME_ONLY",
+    "jinjuAltrDtm": "RAW_ONLY_SEMANTICS_AND_TIMEZONE_UNVERIFIED",
+    "jinjuResdlTime": "RAW_ONLY_UNIT_UNVERIFIED",
+    "jinjuEtaSeconds": null,
+    "publicEligible": false
+  },
+  "settings": [
+    {"name": "pollingIntervalSeconds", "value": null, "state": "UNVERIFIED", "reason": "30초 수집 대기는 시험 설계이며 원천 갱신 주기나 운영 권고값이 아님", "revisit": "대표 시간대 반복 수집·원천 갱신 의미·예산 범위 확인"},
+    {"name": "cacheTtlSeconds", "value": null, "state": "UNVERIFIED", "reason": "공유 캐시 구조는 호출량 계산 전제. 운영 TTL은 미확정", "revisit": "원천 갱신·지연·미리 정한 호출 예산 검증"},
+    {"name": "upstreamTimeoutSeconds", "value": null, "state": "UNVERIFIED", "reason": "수집기의 기존 20초는 도구 상한. 짧은 표본으로 운영 timeout을 확정하지 않음", "revisit": "정상/실패 지연 표본과 사용자 대기 정책 합의"},
+    {"name": "backoffSeconds", "value": null, "state": "UNVERIFIED", "reason": "실제 한도/일시 장애 회복 패턴 미측정. 검증 도구는 오류 시 중단하며 재시도 0", "revisit": "오류 분류·재시도 예산·기관 권고 확인"},
+    {"name": "jinjubus.data.stale-after", "value": null, "state": "UNVERIFIED", "reason": "확인된 source observedAt 부재. fetchedAt이나 원형 altrDtm으로 stale 나이를 만들지 않음", "revisit": "원천 시각 의미/타임존·실제 지연·정차/캐시/오래된 자료 구분"},
+    {"name": "hideLiveValuesAfterSeconds", "value": null, "state": "UNVERIFIED", "reason": "실시간 표시 자격 자체가 미검증. 시간 임계값을 지어내지 않고 LIVE 의존 기능을 차단", "revisit": "G1 재판정 및 Mobile 표시 규칙 합의"},
+    {"name": "jinjubus.ride.selection-expires-after", "value": null, "state": "UNVERIFIED", "reason": "Jinju ETA 단위·실차 탑승 전 대기 근거 미확인", "revisit": "ETA 의미·실제 선택/탑승 사례·만료 제품 정책 합의"},
+    {"name": "vehicleDisappearanceRecheckCount", "value": null, "state": "UNVERIFIED", "reason": "도착 미표시나 원천 행 소실은 실제 차량 소실의 독립 정답이 아님", "revisit": "누락·회차·복수 후보·실차 근거를 포함한 재현 사례"}
+  ],
+  "sharedCacheKeyDraft": ["provider", "function", "exact-nonsecret-parameters"],
+  "sharedCacheRequirement": "같은 키의 조회를 하나로 합치고 동시에 만료된 요청도 하나만 외부에 전달하는 전제. 다른 정류소·노선·공급자 키는 분리.",
+  "mobileHandling": {
+    "allowed": ["검증한 정적 노선·정류소 정보", "명시적으로 DEMO인 독립 화면 시험"],
+    "withheld": ["확정 차량 공개 점수", "검증된 최신 위치 표시", "진주시 초 단위 ETA 확정", "실시간 탑승 확정·하차 알림 성공 주장"],
+    "unknownAndError": "원천 시각 미확인은 UNKNOWN으로 안내. 오류·대상 도착 누락을 ETA=0 또는 확정 차량으로 바꾸지 않음."
+  },
+  "acceptancePlan": {
+    "status": "PROPOSED_NOT_EXECUTED",
+    "source": "Linear 01 최종 완료 기준과 MIN-39/43/56",
+    "scope": "선정 1~2개 노선·2개 시간대",
+    "targetVerifiableVehicleMatchingCases": 30,
+    "targetRideScenarios": 6,
+    "requirements": ["독립 차량 정답과 비교한 정확/오연결/보류/누락을 모두 기록", "반대 방향·회차·복수 후보·시각 차이를 구분", "API 필드 의미·식별자 유일성·원천 시각·실제 갱신 근거 확보", "샘플 부족이나 불확실 사례를 성공으로 바꾸지 않음", "민석이 원본 3사례와 동일 통계/설정 근거를 재현", "수용 가능한 오연결/보류율의 숫자 기준은 근거와 팀 합의 전까지 미확정"],
+    "remainingDecision": "실시간 수용 기준 확정과 G1 통과는 독립 실차 근거/기관 필드 의미 확인 및 민석의 공유 결정 반영 후 재판정"
+  }
+}

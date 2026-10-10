@@ -1,0 +1,201 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-07T08:17:08.304976+00:00",
+  "fetchedAt": "2026-10-07T08:17:09.859179+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBstaArrival",
+  "parameters": {
+    "bstaSrvcId": "2118"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261007171709",
+    "totalCount": 20,
+    "bstaArrival": [
+      {
+        "routeNo": "10",
+        "suptNo": "0",
+        "vhno": "5498",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 13,
+        "resdlTime": 893,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "113",
+        "suptNo": "0",
+        "vhno": "5404",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 24,
+        "resdlTime": 2360,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "120",
+        "suptNo": "0",
+        "vhno": "5442",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 3,
+        "resdlTime": 152,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "130",
+        "suptNo": "0",
+        "vhno": "5479",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 6,
+        "resdlTime": 327,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "134",
+        "suptNo": "0",
+        "vhno": "5401",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 23,
+        "resdlTime": 1872,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "142",
+        "suptNo": "0",
+        "vhno": "5846",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 51,
+        "resdlTime": 3201,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "144",
+        "suptNo": "0",
+        "vhno": "5867",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 7,
+        "resdlTime": 511,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "145",
+        "suptNo": "0",
+        "vhno": "5851",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 38,
+        "resdlTime": 2443,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "150",
+        "suptNo": "0",
+        "vhno": "5869",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 14,
+        "resdlTime": 1106,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "151-1",
+        "suptNo": "0",
+        "vhno": "5863",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 30,
+        "resdlTime": 2038,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "152",
+        "suptNo": "0",
+        "vhno": "5454",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 10,
+        "resdlTime": 739,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "161",
+        "suptNo": "0",
+        "vhno": "5890",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 23,
+        "resdlTime": 1561,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "210",
+        "suptNo": "0",
+        "vhno": "5856",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 22,
+        "resdlTime": 2121,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "253",
+        "suptNo": "0",
+        "vhno": "5883",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 2,
+        "resdlTime": 134,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "350",
+        "suptNo": "0",
+        "vhno": "5833",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 5,
+        "resdlTime": 325,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "351",
+        "suptNo": "0",
+        "vhno": "5818",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 15,
+        "resdlTime": 843,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "352",
+        "suptNo": "0",
+        "vhno": "5806",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 27,
+        "resdlTime": 1913,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "420",
+        "suptNo": "0",
+        "vhno": "5793",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 13,
+        "resdlTime": 1041,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "470",
+        "suptNo": "0",
+        "vhno": "5810",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 5,
+        "resdlTime": 383,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "471",
+        "suptNo": "0",
+        "vhno": "5857",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 12,
+        "resdlTime": 938,
+        "drctNm": "공영차고지"
+      }
+    ]
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

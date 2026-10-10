@@ -1,0 +1,84 @@
+{
+  "issue": "MIN-43",
+  "sourceMode": "LIVE",
+  "startedAt": "2026-10-08T09:48:41.695914+00:00",
+  "plannedRounds": 12,
+  "intervalSeconds": 30.0,
+  "maximumExternalRequests": 48,
+  "automaticRetries": 0,
+  "scope": "Selected 120 route and cityhall stop; no city-wide or source freshness inference",
+  "attempts": [
+    {
+      "round": 1,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:48:41.695914+00:00",
+      "finishedAt": "2026-10-08T09:48:41.974914+00:00",
+      "processElapsedSeconds": 0.281,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "01-jinju-location.json"
+    },
+    {
+      "round": 1,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:48:41.974914+00:00",
+      "finishedAt": "2026-10-08T09:48:43.268502+00:00",
+      "processElapsedSeconds": 1.297,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "01-jinju-arrival.json"
+    },
+    {
+      "round": 1,
+      "job": "tago-location",
+      "startedAt": "2026-10-08T09:48:43.268502+00:00",
+      "finishedAt": "2026-10-08T09:48:47.523345+00:00",
+      "processElapsedSeconds": 4.25,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "01-tago-location.json"
+    },
+    {
+      "round": 1,
+      "job": "tago-arrival",
+      "startedAt": "2026-10-08T09:48:47.523345+00:00",
+      "finishedAt": "2026-10-08T09:48:53.918319+00:00",
+      "processElapsedSeconds": 6.39,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "01-tago-arrival.json"
+    },
+    {
+      "round": 2,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:49:23.919276+00:00",
+      "finishedAt": "2026-10-08T09:49:24.674866+00:00",
+      "processElapsedSeconds": 0.766,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "02-jinju-location.json"
+    },
+    {
+      "round": 2,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:49:24.675866+00:00",
+      "finishedAt": "2026-10-08T09:49:25.449597+00:00",
+      "processElapsedSeconds": 0.766,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "02-jinju-arrival.json"
+    },
+    {
+      "round": 2,
+      "job": "tago-location",
+      "startedAt": "2026-10-08T09:49:25.449597+00:00",
+      "finishedAt": "2026-10-08T09:49:30.688121+00:00",
+      "processElapsedSeconds": 5.25,
+      "returnCode": 1,
+      "result": "PROBE_FAILED",
+      "fixture": "02-tago-location.json"
+    }
+  ],
+  "completedRounds": 1,
+  "finishedAt": "2026-10-08T09:49:30.688121+00:00"
+}
