@@ -59,3 +59,5 @@ pnpm peers check
 MIN-41은 독립 가능한 Mock 준비를 진행한 상태다. MIN-38 확인·계약 대조·위 미검증·본인 diff 확인·main 반영까지 확인하기 전 Done으로 처리하지 않는다. MIN-42는 이 실행 환경을 기반으로 기기 설치·서명·알림 준비를, MIN-46/50/51/54는 지도·복구·알림·평가 보존을 이어간다. Actions·자동 CI·유료 빌드는 추가하지 않았다.
 
 2026-10-10 MIN-40 답변 반영 검증: 테스트 14개·typecheck·웹 export 통과. 브라우저에서 빈 도착 목록의 정류장 유지·방향 메뉴 없음·재시도 버튼을 확인했다. [빈 도착 목록 화면](evidence/empty-arrivals.png).
+
+MIN-42 iPhone 개발 빌드 준비·확인 결과는 [DEVICE_SETUP.md](DEVICE_SETUP.md)를 따른다.
