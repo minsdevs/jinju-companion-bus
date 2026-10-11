@@ -55,3 +55,11 @@ CocoaPods 의존성 설치 완료. Hermes 중복 다운로드 지연을 피하�
 [Apple PKI](https://www.apple.com/certificateauthority/)
 
 기기 빌드 재시도에서 앱 컴파일·링크와 프레임워크 포함 단계까지 진행했다. 이후 codesign 프로세스가 실행 중이며 키체인 승인 여부를 사용자에게 확인 요청했다. 빌드 완료·설치 성공은 아직 확인하지 않았다.
+
+## 2026-10-11 설치 확인
+
+키체인 접근 승인 후 빌드 성공(오류 0, Expo Dev Launcher 스크립트 의존성 경고 1). 첫 설치는 React.framework 서명 누락 오류(0xe800801c)로 실패했다. `pnpm exec expo run:ios --device --no-build-cache --no-bundler`로 생성 캐시를 지우고 재빌드한 뒤 설치됐다. `codesign --verify --deep --strict` 통과, devicectl 앱 목록에서 bundleIdentifier와 앱 0.0.1/빌드 1 확인.
+
+실행 요청은 기기 보안 정책으로 거부됐다. 사용자에게 아이폰 설정 → 일반 → VPN 및 기기 관리 → 개발자 앱에서 본인 개발자 프로필 신뢰를 요청했다. 설치 성공과 실제 DEMO 화면 실행을 구분하며 화면 실행은 아직 미확인이다. Expo 개발 서버는 `pnpm exec expo start --dev-client --port 8081`로 시작한다.
+
+사용자가 개발자 프로필 신뢰 완료를 알린 후 devicectl launch가 성공 응답을 반환했다. 개발 클라이언트에 로컬 Metro URL도 전달했다. 앱 프로세스 실행 성공과 DEMO 화면 표시 성공은 구분하며, 실제 화면은 사용자 확인 대기 중이다.
