@@ -46,3 +46,12 @@ CocoaPods 의존성 설치 완료. Hermes 중복 다운로드 지연을 피하�
 연결된 iPhone을 선택한 후 Expo CLI가 `No code signing certificates are available to use.`로 종료했다. 계정 추가만으로 개발 인증서가 자동 생성되지 않은 상태다. Xcode → Settings → Apple Accounts → Personal Team → Manage Certificates → + → Apple Development 생성 후 위 기기 실행 명령을 다시 실행한다.
 
 앱 컴파일·설치·화면 실행은 미실행으로 유지한다. 기기 식별자와 개인 인증서 내용은 기록하지 않았다.
+
+## 인증서 신뢰 문제 해결
+
+사용자가 Apple Development 인증서를 생성한 뒤에도 유효한 identity가 0개였다. 진단 결과 개발 인증서의 발급자는 Apple WWDR G3였지만 키체인에는 2023년에 만료된 이전 WWDR 인증서만 있었다. Apple PKI의 공식 AppleWWDRCAG3.cer를 내려받아 검증하고 로그인 키체인에 추가한 뒤 유효한 identity 1개를 확인했다. 신뢰 강제 허용이나 기존 인증서 삭제는 하지 않았다.
+
+[Apple WWDR 안내](https://developer.apple.com/help/account/certificates/wwdr-intermediate-certificates)
+[Apple PKI](https://www.apple.com/certificateauthority/)
+
+기기 빌드 재시도에서 앱 컴파일·링크와 프레임워크 포함 단계까지 진행했다. 이후 codesign 프로세스가 실행 중이며 키체인 승인 여부를 사용자에게 확인 요청했다. 빌드 완료·설치 성공은 아직 확인하지 않았다.
