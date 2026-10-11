@@ -13,6 +13,8 @@ MIN-41 앱 커밋 9bf32d6 기반의 MIN-42 작업이다. 아직 실제 설치 �
 - 사용자가 Xcode 개인 Apple 계정 추가와 Personal Team 표시를 확인했다. 유료 개발자 프로그램 계정은 없음.
 - iOS bundleIdentifier: com.minsdevs.jinjucompanionbus.demo (DEMO 전용).
 - iOS 프로젝트 생성(--no-install), typecheck, 테스트 14개 통과.
+- Homebrew로 CocoaPods 1.17.0 설치 완료.
+- 초기 repo1.maven.org 다운로드 지연으로 공식 Maven Central의 repo.maven.apache.org 경로를 명시하여 재시도했다. React Native core release 파일 SHA-1이 배포 헤더와 일치함을 확인했다.
 
 ## 로컬 실행 경로
 
@@ -21,6 +23,8 @@ mobile/README.md의 Node/pnpm PATH를 먼저 설정한다.
 ```sh
 cd mobile
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+# 기본 배포 경로가 느린 경우 사용한 Maven Central 경로
+export ENTERPRISE_REPOSITORY=https://repo.maven.apache.org/maven2
 pnpm install --frozen-lockfile
 pnpm exec expo run:ios --device
 ```
@@ -34,3 +38,11 @@ CocoaPods와 Xcode 개인 계정 서명 준비가 필요하다. 생성된 ios/�
 [Apple Personal Team 안내](https://developer.apple.com/help/account/basics/about-your-developer-account): 무료 개인 기기 시험 가능, 프로비저닝은 7일 후 만료되어 재빌드/설치 필요.
 [Expo 로컬 개발 빌드](https://docs.expo.dev/develop/development-builds/introduction/)
 [Expo 푸시 준비](https://docs.expo.dev/push-notifications/push-notifications-setup/): iOS 푸시 자격 증명에 유료 개발자 계정 필요. 가입·결제는 수행하지 않았다.
+
+## 2026-10-11 빌드 시도 결과
+
+CocoaPods 의존성 설치 완료. Hermes 중복 다운로드 지연을 피하기 위해 React Native가 지원하는 `HERMES_ENGINE_TARBALL_PATH`에 이미 다운로드·검증한 동일 버전 debug tarball을 지정했다. 이 설정은 해당 Mac의 일회성 빌드 환경에만 적용하며 계정·서명 정보와 함께 커밋하지 않는다.
+
+연결된 iPhone을 선택한 후 Expo CLI가 `No code signing certificates are available to use.`로 종료했다. 계정 추가만으로 개발 인증서가 자동 생성되지 않은 상태다. Xcode → Settings → Apple Accounts → Personal Team → Manage Certificates → + → Apple Development 생성 후 위 기기 실행 명령을 다시 실행한다.
+
+앱 컴파일·설치·화면 실행은 미실행으로 유지한다. 기기 식별자와 개인 인증서 내용은 기록하지 않았다.
