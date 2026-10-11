@@ -26,6 +26,7 @@
 - [프로젝트 구조](PROJECT_STRUCTURE.md)에서 Part와 파일 경계를 확인합니다.
 - [Git 작업 흐름](GIT_WORKFLOW.md)에서 Branch·검증·PR·Merge 절차를 따릅니다.
 - 작업 전에 git status와 현재 Branch·작성자를 확인합니다. 기존 변경을 되돌리거나 삭제하지 않습니다.
+- 모든 Part는 매 작업 시작·재개 때 기존 변경을 보존하고 최신 main을 받습니다. `git fetch origin` 후 새 작업은 최신 `origin/main` 기반 Branch를 만들고, 기존 작업은 해당 Branch에 `origin/main`을 병합합니다. [Git 작업 흐름](GIT_WORKFLOW.md#작업-시작)에 따라 반영 Commit을 확인·기록하고 갱신된 지침을 읽은 뒤 변경을 시작합니다. 접근 실패·충돌은 해결한 뒤 진행합니다.
 - 이슈 범위 안에서 기존 파일을 재사용하고 작은 Diff로 수정합니다. 확인되지 않은 API·수치·제품 결정을 사실처럼 만들지 않습니다.
 - 이슈에 명시된 기존 검증을 실행하고, 실행하지 못한 항목은 이유와 함께 미검증으로 보고합니다. GitHub Actions나 유료 자동 실행을 새로 만들지 않습니다.
 - 다른 Part의 변경이 필요하면 기존 Linear 이슈를 찾아 연결하거나 담당자에게 인계합니다.
