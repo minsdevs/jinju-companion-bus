@@ -5,9 +5,9 @@
 | 경로 | 용도 |
 | --- | --- |
 | backend/ | Backend 작업 영역 |
-| data/ | Data 작업 영역 |
+| data/ | Data 코드·샘플과 이슈별 Markdown 작업 기록. 별도 data/docs/ 또는 docs/data/ 보관도 허용. [Data 안내](../data/README.md) 참고 |
 | mobile/ | Mobile 작업 영역 |
-| docs/ | 공통 안내와 협업 규칙 |
+| docs/ | 공통 안내와 협업 규칙, docs/data/의 Data 검증 기록 |
 | AGENTS.md | AI 작업 시작 지침 |
 | CLAUDE.md | AGENTS.md 참조 |
 | .env.example | 예시 안내만 포함 |
