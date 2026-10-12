@@ -59,7 +59,7 @@ public final class OpenApiDocument {
 	}
 
 	/** 문서 안 JSON pointer 위치의 스키마로 값을 검사해 오류 목록을 돌려준다. */
-	List<Error> validate(String schemaPointer, JsonNode value) {
+	public List<Error> validate(String schemaPointer, JsonNode value) {
 		Schema schema = registry.getSchema(SchemaLocation.of(BASE + "#" + schemaPointer));
 		return schema.validate(JSON.writeValueAsString(value), InputFormat.JSON,
 				context -> context.executionConfig(config -> config.formatAssertionsEnabled(true)));

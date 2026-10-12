@@ -48,7 +48,7 @@ import io.github.minsdevs.jinjubus.transit.TransitViews.VehicleRef;
  * </ul>
  */
 @Service
-class ArrivalService {
+public class ArrivalService {
 
 	private final TransitRepository transit;
 
@@ -69,7 +69,7 @@ class ArrivalService {
 		this.clock = clock;
 	}
 
-	StopArrivals arrivals(String stopIdParam) {
+	public StopArrivals arrivals(String stopIdParam) {
 		SourceMode mode = properties.sourceMode();
 		StopRow stop = transit.findStop(mode, Ids.parseOrNotFound(stopIdParam)).orElseThrow(ApiException::notFound);
 		ArrivalSnapshot snapshot = fetch(mode, stop.sourceStopId());

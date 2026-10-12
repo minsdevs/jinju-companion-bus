@@ -32,6 +32,11 @@ public class ApiException extends RuntimeException {
 		return new ApiException(HttpStatus.NOT_FOUND, new ApiError("NOT_FOUND", "요청한 정보를 찾을 수 없습니다."), null);
 	}
 
+	/** 현재 상태에서 할 수 없음·진행 중 Ride 있음·같은 키 다른 본문·다른 내용 재평가. */
+	public static ApiException conflict(String message) {
+		return new ApiException(HttpStatus.CONFLICT, new ApiError("CONFLICT", message), null);
+	}
+
 	public static ApiException upstreamTimeout() {
 		return new ApiException(HttpStatus.GATEWAY_TIMEOUT,
 				new ApiError("UPSTREAM_TIMEOUT", "버스 정보를 불러오지 못했습니다."), null);

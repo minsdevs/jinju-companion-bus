@@ -16,7 +16,7 @@ public final class TransitViews {
 
 	public record Location(double lat, double lng) {
 
-		static Location of(Double lat, Double lng) {
+		public static Location of(Double lat, Double lng) {
 			return lat == null || lng == null ? null : new Location(lat, lng);
 		}
 	}
