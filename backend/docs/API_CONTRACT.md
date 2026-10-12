@@ -15,8 +15,31 @@
 | `GET /api/v1/stops/{stopId}/arrivals` | 필요 | 도착 예정. **DEMO fixture만 동작**, LIVE 원천은 MIN-52 전이라 `504` (MIN-45) |
 | `GET /api/v1/vehicles/{vehicleId}/rating-summary` · `.../ratings` | 필요 | 평가 요약·상세 **읽기** (MIN-45). 평가 저장은 MIN-53 |
 | `PUT` · `DELETE /api/v1/installations/me/push-token` | 필요 | 푸시 토큰 등록·변경(204) / 삭제(204, 없어도 204) (MIN-47). 실제 발송은 아직 없음 |
+| `POST /api/v1/rides` · `GET .../active` · `GET .../{rideId}` · `POST .../board`·`complete`·`cancel` · `PATCH .../destination` | 필요 | 탑승 선택·복구·확인·하차·취소·목적지 변경 (MIN-49) |
 
-나머지 API(Ride·평가 저장·사유 목록)와 서버 하차 알림 발송은 계약만 있고 구현 전입니다(MIN-47·49·53). openapi.yaml의 `x-implemented-in`은 계약 문서 기준 담당 이슈이며, 평가 요약·상세 읽기 경로는 MIN-45 범위에서 먼저 구현했습니다.
+나머지 API(평가 저장·사유 목록)와 서버 하차 알림 발송은 계약만 있고 구현 전입니다(MIN-47·53).
+
+### MIN-49 탑승(Ride) 상태 전이 (2026-10-12)
+
+| 요청 | SELECTED | RIDING | COMPLETED | CANCELLED | EXPIRED |
+| --- | --- | --- | --- | --- | --- |
+| `board` | → RIDING | 그대로 200 | 409 | 409 | 409 |
+| `complete` | 409 (탑승 전) | → COMPLETED | 그대로 200 | 409 | 409 |
+| `cancel` | → CANCELLED | → CANCELLED | 409 | 그대로 200 | 409 |
+| `destination` | 변경 | 변경 | 409 | 409 | 409 |
+| 시간 경과 | → EXPIRED (`selection-expires-after` 설정 시) | 변하지 않음 | - | - | - |
+
+- 다른 설치의 Ride는 모든 요청에서 `404`. 진행 중 Ride는 설치당 1개(새 선택 `409`). 앱 재실행 후 `GET /rides/active`로 복구합니다.
+- `Idempotency-Key`(UUID) 필수. 같은 키·같은 본문은 처음 Ride를 `200`(끝난 Ride여도), 다른 본문은 `409`. 동시에 같은 요청이 와도 Ride는 1개입니다.
+- 상태 변경은 "현재 상태가 허용될 때만" 한 번의 UPDATE로 처리해 동시 `complete`도 한 번만 적용됩니다(`endedAt` 하나).
+- 목적지: 같은 노선·방향에서 탑승 정류장보다 뒤 순서만. 다른 노선·방향·앞 순서는 `400`, 없는 ID는 `404`.
+- 차량: `candidateVehicleId`는 서버가 원천 도착에서 같은 노선·방향·탑승 위치의 **CONFIRMED 후보**로 다시 확인될 때만 저장합니다. 원천 실패·불확실·목록에 없음이면 차량 없이 만듭니다(평가는 공개 집계 제외).
+- 탑승 확인: `USER_CONFIRM`만 받습니다(`NFC`는 P1이라 `400`). 확인된 차량이 있으면 `CONFIRMED`, 없으면 `UNCERTAIN`. GPS는 보조 근거로만 저장하며(좌표 저장·로그 없음, 거리·정확도 정수 m만), 가까워도 `CONFIRMED`로 올리지 않고 반대 근거(`CONTRADICTS`)면 `UNCERTAIN`으로 낮춥니다.
+- GPS 판정 기준(`jinjubus.gps.*`)이 비어 있으면(MIN-48 전) 위치가 있어도 `INCONCLUSIVE`, 위치가 없으면 `UNAVAILABLE`.
+- 목적지 통과·차량 정보 소실만으로 자동 완료·취소하지 않습니다. 중간 하차도 `complete`, 잘못 고른 버스는 `cancel`.
+- `progress`는 실시간 차량 위치(MIN-52) 전이라 RIDING이어도 `null`입니다(남은 정류장 수를 추측하지 않음).
+- `rating`: COMPLETED이고 아직 평가 전이면 `canSubmit: true`. `publicEligible`은 LIVE·차량 CONFIRMED일 때만 true, COMPLETED 전에는 null. 취소·만료 Ride는 평가 대상이 아닙니다.
+ openapi.yaml의 `x-implemented-in`은 계약 문서 기준 담당 이슈이며, 평가 요약·상세 읽기 경로는 MIN-45 범위에서 먼저 구현했습니다.
 
 ### MIN-45 조회 API 동작 규칙 (2026-10-12)
 
@@ -78,8 +101,8 @@
 | 지도 홈 | `GET /api/v1/stops/nearby`, `GET /api/v1/stops?query=` | MIN-45 ✅ |
 | 버스 비교 | `GET /api/v1/stops/{stopId}/arrivals` (평가 요약 포함) | MIN-45 ✅ (DEMO) |
 | 목적지 선택 | `GET /api/v1/routes/{routeId}/stops?direction=` | MIN-45 ✅ |
-| 탑승 선택·복구 | `POST /api/v1/rides` (`Idempotency-Key`), `GET /api/v1/rides/active`, `GET /api/v1/rides/{rideId}` | MIN-49 |
-| 탑승·하차·취소·목적지 변경 | `POST .../board`, `POST .../complete`, `POST .../cancel`, `PATCH .../destination` | MIN-49 |
+| 탑승 선택·복구 | `POST /api/v1/rides` (`Idempotency-Key`), `GET /api/v1/rides/active`, `GET /api/v1/rides/{rideId}` | MIN-49 ✅ |
+| 탑승·하차·취소·목적지 변경 | `POST .../board`, `POST .../complete`, `POST .../cancel`, `PATCH .../destination` | MIN-49 ✅ |
 | 하차 알림 | `PUT`·`DELETE /api/v1/installations/me/push-token` ✅, 푸시 `data` = `PushRideAlert` (발송 구현 전) | MIN-47 |
 | 평가 | `GET /api/v1/rating-reasons`, `POST /api/v1/rides/{rideId}/rating` | MIN-53 |
 | 차량 평가 보기 | `GET /api/v1/vehicles/{vehicleId}/rating-summary`, `.../ratings` (`routeId` 필수) | 읽기 MIN-45 ✅ · 저장 MIN-53 |
@@ -108,8 +131,8 @@
 | `jinjubus.data.source-mode` | 서버가 보여줄 데이터 종류(LIVE/DEMO) | `DEMO` (LIVE adapter 전) | MIN-52·MIN-57 |
 | `jinjubus.data.stale-after` | 이 시간보다 오래된 관측은 STALE | 미정 → 비어 있으면 UNKNOWN | MIN-43 |
 | `jinjubus.demo.arrivals-resource` | DEMO 도착 fixture 위치 | 비어 있음(0건). bootTestRun은 `classpath:demo/arrivals.json` | MIN-44 seed 후 교체 |
-| `jinjubus.ride.selection-expires-after` | SELECTED가 EXPIRED 되는 시간 | 미정 | MIN-43 |
-| `jinjubus.gps.evidence-max-distance-m` / `jinjubus.gps.max-accuracy-m` | GPS 근거 판정 거리·정확도 | 미정 | MIN-48·MIN-52 |
+| `jinjubus.ride.selection-expires-after` | SELECTED가 EXPIRED 되는 시간 | 미정 → 비어 있으면 만료 없음 | MIN-43 |
+| `jinjubus.gps.evidence-max-distance-m` / `jinjubus.gps.max-accuracy-m` | GPS 근거 판정 거리·정확도 | 미정 → 비어 있으면 INCONCLUSIVE | MIN-48·MIN-52 |
 | `jinjubus.rating.half-life-days` | 최근 평가 가중치 반감기 | 7 (정책 초기값) | MIN-60 |
 
 정책으로 정해진 값: 공개 최소 5건, 최근 30일, 알림 기준 2·1 정류장 전, 기타 글 100자.

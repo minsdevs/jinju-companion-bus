@@ -2,7 +2,7 @@
 
 진주동행버스 서버입니다. 담당: 민석(backend).
 
-**현재 상태 (MIN-45, 2026-10-12):** 서버 실행, 공개 health, PostgreSQL DB 구조(Flyway migration), 익명 설치 등록·토큰 확인, 정류장 검색·근처 정류장·노선 경유 정류장·도착 예정·차량 평가 요약/상세 읽기 API가 동작합니다. 도착 예정은 **DEMO fixture만** 동작하며 LIVE 실시간 원천(MIN-52)·실제 노선 seed(MIN-44)는 아직 연결되지 않았습니다. 탑승·푸시·평가 저장 API는 후속 이슈(MIN-47·49·53)입니다.
+**현재 상태 (MIN-49, 2026-10-12):** 서버 실행, 공개 health, PostgreSQL DB 구조(Flyway migration), 익명 설치 등록·토큰 확인, 정류장 검색·근처 정류장·노선 경유 정류장·도착 예정·차량 평가 요약/상세 읽기, 푸시 토큰 등록·삭제, 탑승 선택·확인·하차·취소·목적지 변경·복구 API가 동작합니다. 도착 예정은 **DEMO fixture만** 동작하며 LIVE 실시간 원천(MIN-52)·실제 노선 seed(MIN-44)는 아직 연결되지 않았습니다. 하차 알림 발송·평가 저장은 후속 이슈(MIN-47·53)입니다.
 
 - API 계약(원본): [`contracts/openapi.yaml`](../contracts/openapi.yaml) · 읽는 법: [docs/API_CONTRACT.md](docs/API_CONTRACT.md)
 - DB 구조: [docs/ERD.md](docs/ERD.md)
@@ -73,6 +73,20 @@ curl -i -X PUT -H "Authorization: Bearer $T" -H "Content-Type: application/json"
 curl -i -X DELETE -H "Authorization: Bearer $T" http://localhost:8080/api/v1/installations/me/push-token
 ```
 
+탑승(MIN-49) 흐름: 도착 응답의 `boardingRouteStopId`·`vehicle.vehicleId`와 경유 정류장의 뒤 순서 `routeStopId`를 씁니다.
+
+```bash
+# 14) 선택(SELECTED): 201. 같은 Idempotency-Key로 다시 보내면 200(같은 Ride)
+curl -i -X POST -H "Authorization: Bearer $T" -H "Idempotency-Key: $(uuidgen)" -H "Content-Type: application/json" \
+  -d '{"boardingRouteStopId":"<탑승>","destinationRouteStopId":"<목적지>","candidateVehicleId":"<vehicleId 또는 null>"}' http://localhost:8080/api/v1/rides
+# 15) 앱 재실행 복구: {"ride": {...}} 또는 {"ride": null}
+curl -H "Authorization: Bearer $T" http://localhost:8080/api/v1/rides/active
+# 16) 탑승 확인(RIDING), 하차(COMPLETED), 취소(CANCELLED). 같은 요청을 반복해도 결과는 같음
+curl -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d '{"method":"USER_CONFIRM","deviceLocation":null}' http://localhost:8080/api/v1/rides/<rideId>/board
+curl -X POST -H "Authorization: Bearer $T" http://localhost:8080/api/v1/rides/<rideId>/complete
+curl -X POST -H "Authorization: Bearer $T" http://localhost:8080/api/v1/rides/<rideId>/cancel
+```
+
 동작 규칙과 설정 키는 [docs/API_CONTRACT.md](docs/API_CONTRACT.md#min-45-조회-api-동작-규칙-2026-10-12)에 있습니다.
 
 기대 응답 예시:
@@ -95,6 +109,7 @@ GET /api/... (토큰 X) → 401 {"code":"UNAUTHORIZED","message":"인증 토큰�
 | `src/main/java/.../installation/` | 설치 등록 API, 토큰 발급·해시, DB 토큰 확인 |
 | `src/main/java/.../transit/` | 정류장 검색·근처·노선 경유 정류장·도착 예정 조회, 도착 원천(`ArrivalSource`, LIVE는 MIN-52) |
 | `src/main/java/.../rating/` | 차량(노선 기준) 평가 요약·상세 읽기 |
+| `src/main/java/.../ride/` | 탑승(Ride) 상태 전이·소유권·멱등·GPS 보조 근거 |
 | `src/test/resources/db/demo/`, `src/test/resources/demo/` | bootTestRun 전용 시연 노선·정류장·도착 fixture (운영 migration 아님) |
 | `src/main/resources/db/migration/` | DB migration(`V1__...sql`)과 권한 회수 콜백(`afterMigrate.sql`) |
 | `src/test/.../contract/` | `contracts/openapi.yaml` 계약 테스트 |
