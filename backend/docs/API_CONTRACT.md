@@ -17,7 +17,29 @@
 | `PUT` · `DELETE /api/v1/installations/me/push-token` | 필요 | 푸시 토큰 등록·변경(204) / 삭제(204, 없어도 204) (MIN-47). 실제 발송은 아직 없음 |
 | `POST /api/v1/rides` · `GET .../active` · `GET .../{rideId}` · `POST .../board`·`complete`·`cancel` · `PATCH .../destination` | 필요 | 탑승 선택·복구·확인·하차·취소·목적지 변경 (MIN-49) |
 
-나머지 API(평가 저장·사유 목록)와 서버 하차 알림 발송은 계약만 있고 구현 전입니다(MIN-47·53).
+나머지 API(평가 저장·사유 목록)는 계약만 있고 구현 전입니다(MIN-53).
+
+### MIN-47 서버 하차 알림 (2026-10-12)
+
+진행 정보(남은 정류장 수)를 받을 때마다 `RideAlertService.onProgress(rideId, remainingStops, freshness)`가 판단합니다. 실제 진행 정보 수집은 MIN-52·57에서 연결하며, 지금은 고정 샘플 테스트로만 동작을 확인했습니다.
+
+| 조건 | 결과 |
+| --- | --- |
+| Ride가 RIDING 아님(선택·종료·취소·만료) | 보내지 않음 |
+| 진행 정보가 FRESH 아님(관측 시각 없음·오래됨) 또는 남은 수 모름 | 보내지 않음 |
+| 남은 3 이상 | 보내지 않음 |
+| 남은 2 | 기준 2 한 번 |
+| 남은 1 이하 | 기준 1 한 번. 기준 2가 없었으면 2는 SKIPPED(3→1은 1만) |
+| 같은 기준 재관측·동시 관측 | (ride, threshold) UNIQUE로 한 번만 |
+| 푸시 토큰 없음·무효 | FAILED `NO_PUSH_TOKEN`, 재시도 안 함 |
+| DeviceNotRegistered | 토큰 무효 표시, 재시도 안 함(앱이 다시 PUT하면 해제) |
+| 429·5xx·통신 오류·MessageRateExceeded | FAILED, RIDING인 동안 `max-attempts`(기본 3)까지 재시도. 더 급한 기준 1이 생기면 기준 2는 SKIPPED |
+
+- 발송 `data`는 계약 `PushRideAlert`와 같습니다. `SENT`는 Expo 접수(ticket)이며 기기 수신 확인이 아닙니다. receipt 확인은 아직 없습니다(MIN-59).
+- 실제 Expo 발송은 `jinjubus.push.expo-enabled=false`(기본)로 꺼져 있습니다. 재시도 스케줄러도 `jinjubus.push.retry-enabled=false`(기본).
+- 로그에는 rideId·기준·결과 코드만 남기고 푸시 토큰은 남기지 않습니다.
+- 시험 방법(MIN-68): `./gradlew test --tests '*RideAlertServiceTests' --tests '*ExpoPushSenderTest'`. 실기기 수신은 MIN-59에서 `expo-enabled=true`로 확인합니다.
+
 
 ### MIN-49 탑승(Ride) 상태 전이 (2026-10-12)
 

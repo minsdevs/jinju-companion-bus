@@ -16,7 +16,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import io.github.minsdevs.jinjubus.TestcontainersConfiguration;
 
 /**
- * 빈 DB에서 서버 시작 시 V1이 적용되고, 다시 실행해도 바뀌는 것이 없는지 확인한다.
+ * 빈 DB에서 서버 시작 시 V1·V2가 순서대로 적용되고, 다시 실행해도 바뀌는 것이 없는지 확인한다.
  * 데이터를 넣지 않는다(재실행 콜백이 테이블 잠금을 기다리지 않도록 트랜잭션도 쓰지 않는다).
  */
 @SpringBootTest
@@ -30,12 +30,11 @@ class MigrationRunTests {
 	private JdbcClient jdbc;
 
 	@Test
-	void v1IsAppliedToEmptyDatabase() {
+	void migrationsAreAppliedToEmptyDatabase() {
 		// 스키마 생성 기록을 빼고 버전 migration만 본다.
 		var applied = Arrays.stream(flyway.info().applied()).filter(m -> m.getVersion() != null).toList();
-		assertThat(applied).hasSize(1);
-		assertThat(applied.get(0).getVersion().getVersion()).isEqualTo("1");
-		assertThat(applied.get(0).getState()).isEqualTo(MigrationState.SUCCESS);
+		assertThat(applied).extracting(m -> m.getVersion().getVersion()).containsExactly("1", "2");
+		assertThat(applied).allSatisfy(m -> assertThat(m.getState()).isEqualTo(MigrationState.SUCCESS));
 		assertThat(flyway.info().pending()).isEmpty();
 
 		List<String> tables = jdbc.sql("""
