@@ -33,7 +33,7 @@ CocoaPods와 Xcode 개인 계정 서명 준비가 필요하다. 생성된 ios/�
 
 ## 남은 검증
 
-실제 컴파일·서명·설치·아이폰 화면 실행은 아직 미확인이다. 서버 클라이언트와 실제 알림은 연결하지 않았으며 화면의 권한 요청은 Mock이다. 개인 계정 로컬 설치와 원격 푸시 준비는 각각 검증한다. Android 기기 시험은 하지 않았다.
+컴파일·서명·설치는 아래 2026-10-11 기록에서 확인했다. 아이폰 DEMO 화면 실행은 흰 화면으로 실패하여 재검증 중이다. 서버 클라이언트와 실제 알림은 연결하지 않았으며 화면의 권한 요청은 Mock이다. 개인 계정 로컬 설치와 원격 푸시 준비는 각각 검증한다. Android 기기 시험은 하지 않았다.
 
 [Apple Personal Team 안내](https://developer.apple.com/help/account/basics/about-your-developer-account): 무료 개인 기기 시험 가능, 프로비저닝은 7일 후 만료되어 재빌드/설치 필요.
 [Expo 로컬 개발 빌드](https://docs.expo.dev/develop/development-builds/introduction/)
@@ -63,3 +63,11 @@ CocoaPods 의존성 설치 완료. Hermes 중복 다운로드 지연을 피하�
 실행 요청은 기기 보안 정책으로 거부됐다. 사용자에게 아이폰 설정 → 일반 → VPN 및 기기 관리 → 개발자 앱에서 본인 개발자 프로필 신뢰를 요청했다. 설치 성공과 실제 DEMO 화면 실행을 구분하며 화면 실행은 아직 미확인이다. Expo 개발 서버는 `pnpm exec expo start --dev-client --port 8081`로 시작한다.
 
 사용자가 개발자 프로필 신뢰 완료를 알린 후 devicectl launch가 성공 응답을 반환했다. 개발 클라이언트에 로컬 Metro URL도 전달했다. 앱 프로세스 실행 성공과 DEMO 화면 표시 성공은 구분하며, 실제 화면은 사용자 확인 대기 중이다.
+
+## 2026-10-12 흰 화면 수정 및 재검증
+
+사용자가 실제 기기에서 흰 화면을 확인했다. 로컬 iOS JavaScript 번들 생성은 HTTP 200으로 성공했지만, 이를 기기 화면 실행 성공으로 간주하지 않는다.
+
+[Expo 공식 iOS Scene 안내](https://github.com/expo/fyi/blob/main/ios-scene-lifecycle.md)에 따르면 Xcode 27 / iOS 27에서는 Scene lifecycle이 필요하고 SDK 57은 기본적으로 이전 lifecycle을 사용한다. 기존 생성 코드에 Scene manifest가 없는 것을 확인하여, SDK 57 호환 `expo-build-properties` 57.0.22와 `ios.enableSceneSupport: true`를 추가했다. Expo 57.0.27은 안내의 최소 패치 57.0.23 이상 조건을 충족한다.
+
+prebuild 후 생성된 AppDelegate의 `ExpoReactNativeFactoryProvider` 적용과 Info.plist의 `EXExpoAppSceneDelegate` 선언을 확인했다. 기존 테스트 14개 및 typecheck 통과. 수정본 기기 빌드·설치·실제 화면 확인은 아직 진행 중이다.

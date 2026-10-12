@@ -8,6 +8,9 @@
     },
     "ios": {
       "bundleIdentifier": "com.minsdevs.jinjucompanionbus.demo"
-    }
+    },
+    "plugins": [
+      ["expo-build-properties", { "ios": { "enableSceneSupport": true } }]
+    ]
   }
 }
