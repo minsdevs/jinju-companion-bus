@@ -10,8 +10,28 @@
 | `GET /health` | 불필요 | `200 {"groups":["liveness","readiness"],"status":"UP"}` |
 | `POST /api/v1/installations` | **불필요** (유일한 예외) | `201 {installationId, token, createdAt}`, `Cache-Control: no-store` |
 | 그 밖의 `/api` 및 `/api/**` | `Authorization: Bearer <설치 토큰>` | 토큰이 없거나·형식이 틀리거나·등록되지 않았거나·회수되면 `401 UNAUTHORIZED` |
+| `GET /api/v1/stops?query=` · `GET /api/v1/stops/nearby` | 필요 | 정류장 검색·근처 정류장 (MIN-45) |
+| `GET /api/v1/routes/{routeId}/stops?direction=` | 필요 | 노선·방향의 경유 정류장 occurrence (MIN-45) |
+| `GET /api/v1/stops/{stopId}/arrivals` | 필요 | 도착 예정. **DEMO fixture만 동작**, LIVE 원천은 MIN-52 전이라 `504` (MIN-45) |
+| `GET /api/v1/vehicles/{vehicleId}/rating-summary` · `.../ratings` | 필요 | 평가 요약·상세 **읽기** (MIN-45). 평가 저장은 MIN-53 |
 
-나머지 API는 계약만 있고 구현 전입니다. openapi.yaml의 `x-implemented-in`에 구현할 이슈가 적혀 있습니다(MIN-45·47·49·53).
+나머지 API(Ride·푸시 토큰·평가 저장·사유 목록)는 계약만 있고 구현 전입니다(MIN-47·49·53). openapi.yaml의 `x-implemented-in`은 계약 문서 기준 담당 이슈이며, 평가 요약·상세 읽기 경로는 MIN-45 범위에서 먼저 구현했습니다.
+
+### MIN-45 조회 API 동작 규칙 (2026-10-12)
+
+- 서버는 `jinjubus.data.source-mode`(기본 `DEMO`) 한 종류의 데이터만 보여줍니다. 정류장·노선·차량 조회가 LIVE와 DEMO를 섞지 않고, 다른 종류의 ID는 `404`입니다.
+- ID는 서버 DB의 불투명 문자열입니다. 형식이 맞지 않는 ID도 `404 NOT_FOUND`입니다. 필수 쿼리 누락·범위 밖 값은 `400 VALIDATION_ERROR`와 `fieldErrors` 1개입니다.
+- 정류장 검색: 앞뒤 공백 제거 후 1~30자, 이름 부분 일치(`%`·`_`는 글자 그대로). 완전 일치 → 앞부분 일치 → 이름순. `distanceM`은 null입니다.
+- 근처 정류장: 반경 50~1000m(기본 500), 좌표 없는 정류장은 제외, 가까운 순, 거리는 반올림한 m. 기기 위치는 저장·로그하지 않습니다.
+- 경유 정류장: `stop_sequence` 순. 같은 정류장을 다시 지나면 `routeStopId`가 다릅니다. 노선에 없는 방향은 `404`. 방향 `label`은 원천 표시 문구가 확인되지 않아 null입니다(MIN-44).
+- 도착 예정은 원천 값을 DB로 다시 확인합니다.
+  - DB에 없는 노선(미지원 노선)의 도착은 빼고, DB에 없는 방향 값은 `direction: null`·`boardingRouteStopId: null`입니다.
+  - `boardingRouteStopId`는 검증된 노선·방향에서 이 정류장 occurrence가 하나로 정해질 때만 줍니다. 두 번 지나는데 원천이 순서를 알려주지 않으면 null입니다(첫 occurrence로 대체하지 않음).
+  - DB에 없는 차량은 `vehicle: null`이며 `CONFIRMED`도 `UNCERTAIN`으로 낮춥니다. `ratingSummary`는 `CONFIRMED`에만 붙습니다.
+  - 정렬: 같은 노선·방향끼리 묶고, 묶음은 가장 빠른 ETA 순, 묶음 안은 ETA 순, ETA 모름은 뒤입니다. 음수 ETA·남은 정류장은 null로 바꿉니다.
+  - `jinjubus.data.stale-after`가 비어 있으면(MIN-43 미정) 관측 시각이 있어도 `UNKNOWN`입니다. 값을 정하면 초과 시 `STALE` + `STALE_DATA`. 확인되지 않은 차량 후보가 있으면 `VEHICLE_UNCERTAIN`.
+  - 원천 지연·실패는 `504 UPSTREAM_TIMEOUT`, 원천 호출 제한은 `429 RATE_LIMITED` + `Retry-After`입니다.
+- 평가 요약·상세 읽기: LIVE·완료·차량 CONFIRMED·`public_eligible` 평가만, 최근 30일(경계 포함), 5건부터 점수(소수 첫째 자리 반올림), w = 2^(-경과일/반감기). 5건 미만이면 `reasonCounts`도 비우며 기타 글은 읽지 않습니다. 저장·공개 자격 판정·30일 경계의 최종 검증은 MIN-53입니다.
 
 ## 2. 익명 설치 토큰 흐름
 
@@ -54,14 +74,14 @@
 | 화면 | API | 이슈 |
 | --- | --- | --- |
 | 첫 실행 | `POST /api/v1/installations` | MIN-40 ✅ |
-| 지도 홈 | `GET /api/v1/stops/nearby`, `GET /api/v1/stops?query=` | MIN-45 |
-| 버스 비교 | `GET /api/v1/stops/{stopId}/arrivals` (평가 요약 포함) | MIN-45 |
-| 목적지 선택 | `GET /api/v1/routes/{routeId}/stops?direction=` | MIN-45 |
+| 지도 홈 | `GET /api/v1/stops/nearby`, `GET /api/v1/stops?query=` | MIN-45 ✅ |
+| 버스 비교 | `GET /api/v1/stops/{stopId}/arrivals` (평가 요약 포함) | MIN-45 ✅ (DEMO) |
+| 목적지 선택 | `GET /api/v1/routes/{routeId}/stops?direction=` | MIN-45 ✅ |
 | 탑승 선택·복구 | `POST /api/v1/rides` (`Idempotency-Key`), `GET /api/v1/rides/active`, `GET /api/v1/rides/{rideId}` | MIN-49 |
 | 탑승·하차·취소·목적지 변경 | `POST .../board`, `POST .../complete`, `POST .../cancel`, `PATCH .../destination` | MIN-49 |
 | 하차 알림 | `PUT /api/v1/installations/me/push-token`, 푸시 `data` = `PushRideAlert` | MIN-47 |
 | 평가 | `GET /api/v1/rating-reasons`, `POST /api/v1/rides/{rideId}/rating` | MIN-53 |
-| 차량 평가 보기 | `GET /api/v1/vehicles/{vehicleId}/rating-summary`, `.../ratings` (`routeId` 필수) | MIN-53 |
+| 차량 평가 보기 | `GET /api/v1/vehicles/{vehicleId}/rating-summary`, `.../ratings` (`routeId` 필수) | 읽기 MIN-45 ✅ · 저장 MIN-53 |
 
 정상·0건·오류 예시는 openapi.yaml 각 응답의 `examples`에 있습니다. 모든 예시는 계약 테스트가 스키마와 대조합니다.
 
@@ -84,7 +104,9 @@
 
 | 설정 키 | 내용 | 현재 | 결정 이슈 |
 | --- | --- | --- | --- |
-| `jinjubus.data.stale-after` | 이 시간보다 오래된 관측은 STALE | 미정 | MIN-43 |
+| `jinjubus.data.source-mode` | 서버가 보여줄 데이터 종류(LIVE/DEMO) | `DEMO` (LIVE adapter 전) | MIN-52·MIN-57 |
+| `jinjubus.data.stale-after` | 이 시간보다 오래된 관측은 STALE | 미정 → 비어 있으면 UNKNOWN | MIN-43 |
+| `jinjubus.demo.arrivals-resource` | DEMO 도착 fixture 위치 | 비어 있음(0건). bootTestRun은 `classpath:demo/arrivals.json` | MIN-44 seed 후 교체 |
 | `jinjubus.ride.selection-expires-after` | SELECTED가 EXPIRED 되는 시간 | 미정 | MIN-43 |
 | `jinjubus.gps.evidence-max-distance-m` / `jinjubus.gps.max-accuracy-m` | GPS 근거 판정 거리·정확도 | 미정 | MIN-48·MIN-52 |
 | `jinjubus.rating.half-life-days` | 최근 평가 가중치 반감기 | 7 (정책 초기값) | MIN-60 |

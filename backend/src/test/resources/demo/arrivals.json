@@ -1,0 +1,19 @@
+{
+  "stops": {
+    "DEMO-S1": {
+      "observedSecondsAgo": 5,
+      "arrivals": [
+        { "sourceRouteId": "DEMO-R1", "direction": "0", "stopSequence": null, "etaSeconds": 180, "remainingStops": 2, "vehicleNo": "DEMO-V1", "vehicleMatch": "CONFIRMED" },
+        { "sourceRouteId": "DEMO-R2", "direction": "0", "stopSequence": null, "etaSeconds": 420, "remainingStops": 5, "vehicleNo": null, "vehicleMatch": "UNCERTAIN" },
+        { "sourceRouteId": "DEMO-R1", "direction": "0", "stopSequence": null, "etaSeconds": 900, "remainingStops": 8, "vehicleNo": "DEMO-V2", "vehicleMatch": "UNCERTAIN" }
+      ]
+    },
+    "DEMO-S2": {
+      "observedSecondsAgo": null,
+      "arrivals": [
+        { "sourceRouteId": "DEMO-R1", "direction": "1", "stopSequence": null, "etaSeconds": null, "remainingStops": 3, "vehicleNo": null, "vehicleMatch": "UNCERTAIN" }
+      ]
+    },
+    "DEMO-S3": { "observedSecondsAgo": 5, "arrivals": [] }
+  }
+}
