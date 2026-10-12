@@ -63,6 +63,16 @@ curl -i -H "Authorization: Bearer $T" http://localhost:8080/api/v1/stops/999999/
 curl -i -H "Authorization: Bearer $T" "http://localhost:8080/api/v1/stops?query=%20"
 ```
 
+푸시 토큰(MIN-47)은 등록·변경·삭제만 동작합니다. 서버 하차 알림 발송은 아직 없습니다.
+
+```bash
+# 12) 푸시 토큰 등록·변경: 204 (같은 값 재전송도 204)
+curl -i -X PUT -H "Authorization: Bearer $T" -H "Content-Type: application/json" \
+  -d '{"expoPushToken":"ExponentPushToken[test]","platform":"IOS"}' http://localhost:8080/api/v1/installations/me/push-token
+# 13) 삭제: 204 (없어도 204)
+curl -i -X DELETE -H "Authorization: Bearer $T" http://localhost:8080/api/v1/installations/me/push-token
+```
+
 동작 규칙과 설정 키는 [docs/API_CONTRACT.md](docs/API_CONTRACT.md#min-45-조회-api-동작-규칙-2026-10-12)에 있습니다.
 
 기대 응답 예시:

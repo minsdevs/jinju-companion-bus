@@ -2,6 +2,7 @@ package io.github.minsdevs.jinjubus.common;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -25,6 +26,12 @@ class ApiExceptionHandler {
 	@ExceptionHandler(MissingServletRequestParameterException.class)
 	ResponseEntity<ApiError> missingParameter(MissingServletRequestParameterException ex) {
 		return handle(ApiException.validation(ex.getParameterName(), "필수 값입니다."));
+	}
+
+	/** JSON 형식 오류·타입 불일치 본문. 본문 내용은 응답·로그에 되돌려 보내지 않는다. */
+	@ExceptionHandler(HttpMessageNotReadableException.class)
+	ResponseEntity<ApiError> unreadableBody(HttpMessageNotReadableException ex) {
+		return handle(ApiException.validation("body", "요청 본문 형식이 올바르지 않습니다."));
 	}
 
 	@ExceptionHandler(MethodArgumentTypeMismatchException.class)

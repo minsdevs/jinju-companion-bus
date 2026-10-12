@@ -14,8 +14,9 @@
 | `GET /api/v1/routes/{routeId}/stops?direction=` | 필요 | 노선·방향의 경유 정류장 occurrence (MIN-45) |
 | `GET /api/v1/stops/{stopId}/arrivals` | 필요 | 도착 예정. **DEMO fixture만 동작**, LIVE 원천은 MIN-52 전이라 `504` (MIN-45) |
 | `GET /api/v1/vehicles/{vehicleId}/rating-summary` · `.../ratings` | 필요 | 평가 요약·상세 **읽기** (MIN-45). 평가 저장은 MIN-53 |
+| `PUT` · `DELETE /api/v1/installations/me/push-token` | 필요 | 푸시 토큰 등록·변경(204) / 삭제(204, 없어도 204) (MIN-47). 실제 발송은 아직 없음 |
 
-나머지 API(Ride·푸시 토큰·평가 저장·사유 목록)는 계약만 있고 구현 전입니다(MIN-47·49·53). openapi.yaml의 `x-implemented-in`은 계약 문서 기준 담당 이슈이며, 평가 요약·상세 읽기 경로는 MIN-45 범위에서 먼저 구현했습니다.
+나머지 API(Ride·평가 저장·사유 목록)와 서버 하차 알림 발송은 계약만 있고 구현 전입니다(MIN-47·49·53). openapi.yaml의 `x-implemented-in`은 계약 문서 기준 담당 이슈이며, 평가 요약·상세 읽기 경로는 MIN-45 범위에서 먼저 구현했습니다.
 
 ### MIN-45 조회 API 동작 규칙 (2026-10-12)
 
@@ -79,7 +80,7 @@
 | 목적지 선택 | `GET /api/v1/routes/{routeId}/stops?direction=` | MIN-45 ✅ |
 | 탑승 선택·복구 | `POST /api/v1/rides` (`Idempotency-Key`), `GET /api/v1/rides/active`, `GET /api/v1/rides/{rideId}` | MIN-49 |
 | 탑승·하차·취소·목적지 변경 | `POST .../board`, `POST .../complete`, `POST .../cancel`, `PATCH .../destination` | MIN-49 |
-| 하차 알림 | `PUT /api/v1/installations/me/push-token`, 푸시 `data` = `PushRideAlert` | MIN-47 |
+| 하차 알림 | `PUT`·`DELETE /api/v1/installations/me/push-token` ✅, 푸시 `data` = `PushRideAlert` (발송 구현 전) | MIN-47 |
 | 평가 | `GET /api/v1/rating-reasons`, `POST /api/v1/rides/{rideId}/rating` | MIN-53 |
 | 차량 평가 보기 | `GET /api/v1/vehicles/{vehicleId}/rating-summary`, `.../ratings` (`routeId` 필수) | 읽기 MIN-45 ✅ · 저장 MIN-53 |
 
