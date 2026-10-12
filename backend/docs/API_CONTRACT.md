@@ -13,11 +13,22 @@
 | `GET /api/v1/stops?query=` · `GET /api/v1/stops/nearby` | 필요 | 정류장 검색·근처 정류장 (MIN-45) |
 | `GET /api/v1/routes/{routeId}/stops?direction=` | 필요 | 노선·방향의 경유 정류장 occurrence (MIN-45) |
 | `GET /api/v1/stops/{stopId}/arrivals` | 필요 | 도착 예정. **DEMO fixture만 동작**, LIVE 원천은 MIN-52 전이라 `504` (MIN-45) |
-| `GET /api/v1/vehicles/{vehicleId}/rating-summary` · `.../ratings` | 필요 | 평가 요약·상세 **읽기** (MIN-45). 평가 저장은 MIN-53 |
+| `GET /api/v1/vehicles/{vehicleId}/rating-summary` · `.../ratings` | 필요 | 평가 요약·상세 읽기 (MIN-45) |
+| `GET /api/v1/rating-reasons` · `POST /api/v1/rides/{rideId}/rating` | 필요 | 평가 사유 목록·평가 제출 (MIN-53) |
 | `PUT` · `DELETE /api/v1/installations/me/push-token` | 필요 | 푸시 토큰 등록·변경(204) / 삭제(204, 없어도 204) (MIN-47). 실제 발송은 아직 없음 |
 | `POST /api/v1/rides` · `GET .../active` · `GET .../{rideId}` · `POST .../board`·`complete`·`cancel` · `PATCH .../destination` | 필요 | 탑승 선택·복구·확인·하차·취소·목적지 변경 (MIN-49) |
 
-나머지 API(평가 저장·사유 목록)는 계약만 있고 구현 전입니다(MIN-53).
+계약 v1의 API는 모두 구현됐습니다. 실시간 원천(LIVE)·진행 정보·실제 Expo 발송은 아래 각 절의 제한을 따릅니다.
+
+### MIN-53 평가 저장 (2026-10-12)
+
+- 자기 설치의 **COMPLETED** Ride만, Ride당 1회. 다른 설치·없는 Ride `404`, 완료 전·취소·만료 `409`.
+- 점수 1~5 정수(4.5 등 `400`). 1~4점은 사유 1개 이상, 5점은 사유 없음. 사유는 `GET /rating-reasons`의 코드만, 중복 금지.
+- 기타 글: OTHER를 고른 경우만, 앞뒤 공백을 뺀 1~100자(공백만이면 글 없음), 줄바꿈·제어문자 `400`. 비공개 저장, 응답·공개 화면·로그에 없음(`hasOtherText`만).
+- 같은 내용 재전송(공백 차이 포함)은 처음 저장본 `200`, 다른 내용 `409`. 동시 요청도 한 건만 저장됩니다. 평가는 rideId로 묶여 새 Ride·평가를 만들지 않습니다.
+- 공개 자격: DEMO → `DEMO_DATA`, 차량 CONFIRMED 아님·차량 없음 → `VEHICLE_NOT_CONFIRMED`(저장은 하고 공개 집계 제외).
+- 집계 정책 `jinjubus.rating.policy-version=weighted-halflife7-min5-30d-v1`: 반감기 7일(초기 정책, MIN-60 검토), 5건부터 점수, 최근 30일(경계 포함). 반감기·기준을 바꾸면 버전도 올립니다. 손계산 사례: `src/test/resources/rating/weighted-score-cases.json`.
+
 
 ### MIN-47 서버 하차 알림 (2026-10-12)
 
@@ -126,8 +137,8 @@
 | 탑승 선택·복구 | `POST /api/v1/rides` (`Idempotency-Key`), `GET /api/v1/rides/active`, `GET /api/v1/rides/{rideId}` | MIN-49 ✅ |
 | 탑승·하차·취소·목적지 변경 | `POST .../board`, `POST .../complete`, `POST .../cancel`, `PATCH .../destination` | MIN-49 ✅ |
 | 하차 알림 | `PUT`·`DELETE /api/v1/installations/me/push-token` ✅, 푸시 `data` = `PushRideAlert` (발송 구현 전) | MIN-47 |
-| 평가 | `GET /api/v1/rating-reasons`, `POST /api/v1/rides/{rideId}/rating` | MIN-53 |
-| 차량 평가 보기 | `GET /api/v1/vehicles/{vehicleId}/rating-summary`, `.../ratings` (`routeId` 필수) | 읽기 MIN-45 ✅ · 저장 MIN-53 |
+| 평가 | `GET /api/v1/rating-reasons`, `POST /api/v1/rides/{rideId}/rating` | MIN-53 ✅ |
+| 차량 평가 보기 | `GET /api/v1/vehicles/{vehicleId}/rating-summary`, `.../ratings` (`routeId` 필수) | MIN-45 ✅ |
 
 정상·0건·오류 예시는 openapi.yaml 각 응답의 `examples`에 있습니다. 모든 예시는 계약 테스트가 스키마와 대조합니다.
 
@@ -156,6 +167,7 @@
 | `jinjubus.ride.selection-expires-after` | SELECTED가 EXPIRED 되는 시간 | 미정 → 비어 있으면 만료 없음 | MIN-43 |
 | `jinjubus.gps.evidence-max-distance-m` / `jinjubus.gps.max-accuracy-m` | GPS 근거 판정 거리·정확도 | 미정 → 비어 있으면 INCONCLUSIVE | MIN-48·MIN-52 |
 | `jinjubus.rating.half-life-days` | 최근 평가 가중치 반감기 | 7 (정책 초기값) | MIN-60 |
+| `jinjubus.rating.policy-version` | 집계 정책 이름(반감기·기준 변경 시 올림) | `weighted-halflife7-min5-30d-v1` | MIN-60 |
 
 정책으로 정해진 값: 공개 최소 5건, 최근 30일, 알림 기준 2·1 정류장 전, 기타 글 100자.
 
