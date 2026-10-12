@@ -33,7 +33,7 @@ erDiagram
 | rating | 평가 | ride_id UNIQUE(1회), score 1~5, 기타 글 100자·공백만/제어문자 금지, 공개 자격(`public_eligible`)과 제외 이유가 서로 맞아야 함 |
 | rating_reason_selection | 평가에 고른 사유 | (rating, reason) PK, 없는 사유 코드 거부 |
 | push_device | 설치당 Expo 푸시 토큰 1개 | installation PK |
-| notification_delivery | 하차 알림 발송 기록 | (ride, threshold) UNIQUE, threshold ∈ {1, 2}. SENT = Expo 접수(기기 수신 아님), receipt는 따로 |
+| notification_delivery | 하차 알림 발송 기록 | (ride, threshold) UNIQUE, threshold ∈ {1, 2}. SENT = Expo 접수(기기 수신 아님), receipt는 따로. V2(MIN-47): `attempt_count`(발송 요청 횟수)·`last_attempt_at` |
 
 NfcTag는 P1(선택)이라 아직 만들지 않습니다. 필요해지면 V2로 추가하고, `ride.verification_method`에는 이미 `NFC` 값이 있습니다.
 
