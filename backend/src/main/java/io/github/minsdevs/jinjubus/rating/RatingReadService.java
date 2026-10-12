@@ -57,17 +57,19 @@ public class RatingReadService {
 		int count = ratings.size();
 		DisplayState state = count == 0 ? DisplayState.NO_RATINGS
 				: count < MINIMUM_COUNT ? DisplayState.INSUFFICIENT : DisplayState.PUBLISHED;
-		BigDecimal score = state == DisplayState.PUBLISHED ? weightedScore(ratings, now) : null;
+		BigDecimal score = state == DisplayState.PUBLISHED ? weightedScore(ratings, now, properties.halfLifeDays())
+				: null;
 		return new RatingSummary(Ids.format(vehicleId), Ids.format(routeId), state, count, score, MINIMUM_COUNT,
 				WINDOW_DAYS);
 	}
 
-	private BigDecimal weightedScore(List<ScoredAt> ratings, OffsetDateTime now) {
+	/** 점수 = Σ(별점×w)/Σw, w = 2^(-경과일/반감기), 소수 첫째 자리 반올림(HALF_UP). 경과일은 밀리초까지 반영한다. */
+	static BigDecimal weightedScore(List<ScoredAt> ratings, OffsetDateTime now, double halfLifeDays) {
 		double weighted = 0;
 		double weights = 0;
 		for (ScoredAt rating : ratings) {
 			double ageDays = Math.max(0, Duration.between(rating.createdAt(), now).toMillis() / MILLIS_PER_DAY);
-			double w = Math.pow(2, -ageDays / properties.halfLifeDays());
+			double w = Math.pow(2, -ageDays / halfLifeDays);
 			weighted += rating.score() * w;
 			weights += w;
 		}

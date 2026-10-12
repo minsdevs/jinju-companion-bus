@@ -2,7 +2,7 @@
 
 진주동행버스 서버입니다. 담당: 민석(backend).
 
-**현재 상태 (MIN-49, 2026-10-12):** 서버 실행, 공개 health, PostgreSQL DB 구조(Flyway migration), 익명 설치 등록·토큰 확인, 정류장 검색·근처 정류장·노선 경유 정류장·도착 예정·차량 평가 요약/상세 읽기, 푸시 토큰 등록·삭제, 탑승 선택·확인·하차·취소·목적지 변경·복구 API가 동작합니다. 도착 예정은 **DEMO fixture만** 동작하며 LIVE 실시간 원천(MIN-52)·실제 노선 seed(MIN-44)는 아직 연결되지 않았습니다. 하차 알림 발송·평가 저장은 후속 이슈(MIN-47·53)입니다.
+**현재 상태 (MIN-53, 2026-10-12):** 서버 실행, 공개 health, PostgreSQL DB 구조(Flyway migration), 익명 설치 등록·토큰 확인, 정류장 검색·근처 정류장·노선 경유 정류장·도착 예정·차량 평가 요약/상세 읽기, 푸시 토큰 등록·삭제, 탑승 선택·확인·하차·취소·목적지 변경·복구, 평가 사유·평가 제출 API가 동작합니다. 도착 예정은 **DEMO fixture만** 동작하며 LIVE 실시간 원천(MIN-52)·실제 노선 seed(MIN-44)는 아직 연결되지 않았습니다. 계약 v1의 API는 모두 구현됐고, 하차 알림 발송 로직(MIN-47)은 진행 정보 연결(MIN-57) 전이라 시험으로만 확인했습니다.
 
 - API 계약(원본): [`contracts/openapi.yaml`](../contracts/openapi.yaml) · 읽는 법: [docs/API_CONTRACT.md](docs/API_CONTRACT.md)
 - DB 구조: [docs/ERD.md](docs/ERD.md)
@@ -85,6 +85,15 @@ curl -H "Authorization: Bearer $T" http://localhost:8080/api/v1/rides/active
 curl -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d '{"method":"USER_CONFIRM","deviceLocation":null}' http://localhost:8080/api/v1/rides/<rideId>/board
 curl -X POST -H "Authorization: Bearer $T" http://localhost:8080/api/v1/rides/<rideId>/complete
 curl -X POST -H "Authorization: Bearer $T" http://localhost:8080/api/v1/rides/<rideId>/cancel
+```
+
+평가(MIN-53): 하차(COMPLETED) 뒤에만 제출합니다.
+
+```bash
+# 17) 사유 목록, 평가 제출: 201. 같은 내용 재전송 200, 다른 내용 409
+curl -H "Authorization: Bearer $T" http://localhost:8080/api/v1/rating-reasons
+curl -i -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json" \
+  -d '{"score":2,"reasonCodes":["OTHER"],"otherText":"에어컨이 너무 셌어요"}' http://localhost:8080/api/v1/rides/<rideId>/rating
 ```
 
 동작 규칙과 설정 키는 [docs/API_CONTRACT.md](docs/API_CONTRACT.md#min-45-조회-api-동작-규칙-2026-10-12)에 있습니다.
