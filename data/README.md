@@ -32,3 +32,6 @@ Data 작업 결과는 코드와 같은 저장소에 Markdown으로 남깁니다.
 - [MIN-37 · 원천 API 조사·검증](../docs/data/MIN-37.md)
 - [MIN-39 · 차량 식별·도착 매칭 검증](../docs/data/MIN-39.md)
 - [MIN-43 · 시간 특성·호출 예산 검증](../docs/data/MIN-43.md)
+- [MIN-44 · 정적 노선·정류장 정규화와 반복 seed](../docs/data/MIN-44.md)
+
+MIN-44 저장 원본을 오프라인에서 재현하려면 저장소 루트에서 `python -B data/seed_static.py`를 실행합니다. Backend용 최소 정적 seed는 `data/seeds/min44/`, Mobile용 DEMO 목적지 목록은 `data/fixtures/min44-destinations.json`입니다. 서버 DB 적용·LIVE 차량 연결은 별도 담당 검증이며 위 기록에서 범위와 실행법을 확인합니다.

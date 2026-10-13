@@ -1,0 +1,234 @@
+{
+  "issue": "MIN-44",
+  "inputScope": "Explicit saved Jinju static inputs in seed provenance; no API calls from this script",
+  "tablesSha256": "e8015d4110b90d12b0b13ef4be9d277c33855b0ca1e2194458006c3f0a24f313",
+  "profile": {
+    "routes": 2,
+    "stops": 111,
+    "routeStops": 121,
+    "directionGroups": 4,
+    "missingCoordinateStops": 0,
+    "sameNameDistinctStopGroups": {
+      "율곡입구": [
+        "JINJU:stop:2016",
+        "JINJU:stop:2017"
+      ],
+      "공영차고지": [
+        "JINJU:stop:2088",
+        "JINJU:stop:2118"
+      ],
+      "대동1": [
+        "JINJU:stop:2089",
+        "JINJU:stop:2090"
+      ],
+      "대동2": [
+        "JINJU:stop:2091",
+        "JINJU:stop:2092"
+      ],
+      "인사광장/진주성": [
+        "JINJU:stop:22001",
+        "JINJU:stop:25004"
+      ],
+      "롯데시네마": [
+        "JINJU:stop:23001",
+        "JINJU:stop:26001"
+      ],
+      "이마트": [
+        "JINJU:stop:25005",
+        "JINJU:stop:25006"
+      ],
+      "부산교통본사": [
+        "JINJU:stop:25007",
+        "JINJU:stop:25008"
+      ],
+      "나불천복개도로교차로": [
+        "JINJU:stop:25009",
+        "JINJU:stop:25010"
+      ],
+      "모심": [
+        "JINJU:stop:3001",
+        "JINJU:stop:3002"
+      ],
+      "화동": [
+        "JINJU:stop:3003",
+        "JINJU:stop:3004"
+      ],
+      "목과": [
+        "JINJU:stop:3007",
+        "JINJU:stop:3008"
+      ],
+      "강주교회": [
+        "JINJU:stop:3017",
+        "JINJU:stop:3018"
+      ],
+      "예상": [
+        "JINJU:stop:3019",
+        "JINJU:stop:3020"
+      ],
+      "강남": [
+        "JINJU:stop:3082",
+        "JINJU:stop:3083"
+      ],
+      "예하리.강주연못": [
+        "JINJU:stop:3086",
+        "JINJU:stop:3087"
+      ],
+      "시외버스터미널": [
+        "JINJU:stop:31001",
+        "JINJU:stop:31002"
+      ],
+      "논개시장": [
+        "JINJU:stop:32001",
+        "JINJU:stop:32002"
+      ],
+      "반도병원": [
+        "JINJU:stop:32007",
+        "JINJU:stop:32008"
+      ],
+      "한국방송통신대학교": [
+        "JINJU:stop:35001",
+        "JINJU:stop:35002"
+      ],
+      "진주기계공업고등학교": [
+        "JINJU:stop:35003",
+        "JINJU:stop:35004"
+      ],
+      "진주시청": [
+        "JINJU:stop:35005",
+        "JINJU:stop:35006"
+      ],
+      "자유시장": [
+        "JINJU:stop:35007",
+        "JINJU:stop:35008"
+      ],
+      "공단광장": [
+        "JINJU:stop:35011",
+        "JINJU:stop:35012"
+      ],
+      "한빛요양병원": [
+        "JINJU:stop:37025",
+        "JINJU:stop:37026"
+      ],
+      "신흥타이어": [
+        "JINJU:stop:37027",
+        "JINJU:stop:37028"
+      ],
+      "구.삼삼주유소": [
+        "JINJU:stop:37029",
+        "JINJU:stop:37030"
+      ],
+      "퀸즈웰가아파트": [
+        "JINJU:stop:41001",
+        "JINJU:stop:41002"
+      ],
+      "판문동행정복지센터": [
+        "JINJU:stop:41003",
+        "JINJU:stop:41004"
+      ],
+      "휴먼시아4단지/평거주공2단지": [
+        "JINJU:stop:41005",
+        "JINJU:stop:41006"
+      ],
+      "휴먼시아3단지/평거주공1단지": [
+        "JINJU:stop:41007",
+        "JINJU:stop:41008"
+      ],
+      "들말대경아파트": [
+        "JINJU:stop:41011",
+        "JINJU:stop:41012"
+      ],
+      "신안주공아파트": [
+        "JINJU:stop:42001",
+        "JINJU:stop:42002"
+      ],
+      "법원/평거현대아파트": [
+        "JINJU:stop:42003",
+        "JINJU:stop:42004"
+      ],
+      "신안초등학교/진주여자중학교": [
+        "JINJU:stop:42005",
+        "JINJU:stop:42006"
+      ],
+      "진주교육대학교": [
+        "JINJU:stop:42007",
+        "JINJU:stop:42008"
+      ],
+      "진양호공원": [
+        "JINJU:stop:46001",
+        "JINJU:stop:46002"
+      ],
+      "진양호삼거리": [
+        "JINJU:stop:46003",
+        "JINJU:stop:46004"
+      ],
+      "평거초등학교": [
+        "JINJU:stop:46006",
+        "JINJU:stop:46046"
+      ],
+      "판문현대아파트": [
+        "JINJU:stop:46007",
+        "JINJU:stop:46008"
+      ],
+      "가좌주공그린빌": [
+        "JINJU:stop:47002",
+        "JINJU:stop:47003"
+      ],
+      "경상국립대학교가좌캠퍼스정문": [
+        "JINJU:stop:47004",
+        "JINJU:stop:47005"
+      ],
+      "경상국립대학교가좌캠퍼스후문": [
+        "JINJU:stop:47007",
+        "JINJU:stop:47008"
+      ],
+      "개양오거리": [
+        "JINJU:stop:47009",
+        "JINJU:stop:47010"
+      ],
+      "가좌주공아파트후문": [
+        "JINJU:stop:47019",
+        "JINJU:stop:48015"
+      ],
+      "정촌초등학교": [
+        "JINJU:stop:47020",
+        "JINJU:stop:47021"
+      ],
+      "가좌이주단지": [
+        "JINJU:stop:47027",
+        "JINJU:stop:47028"
+      ],
+      "대동아파트": [
+        "JINJU:stop:47031",
+        "JINJU:stop:48016"
+      ],
+      "삼성아파트": [
+        "JINJU:stop:48009",
+        "JINJU:stop:48010"
+      ],
+      "호탄대경아파트": [
+        "JINJU:stop:48011",
+        "JINJU:stop:48012"
+      ]
+    },
+    "repeatedStopWithinSameDirectionGroups": 0,
+    "orphanRouteStops": 0
+  },
+  "repeatSeed": {
+    "engine": "SQLite disposable in-memory mirror of MIN-40 static keys/FKs",
+    "firstCounts": {
+      "route": 2,
+      "stop": 111,
+      "route_stop": 121
+    },
+    "secondCounts": {
+      "route": 2,
+      "stop": 111,
+      "route_stop": 121
+    },
+    "allRowsAndIdsUnchanged": true,
+    "foreignKeyErrors": 0,
+    "productionDbExecuted": false
+  },
+  "g1Decision": "FAIL_FOR_LIVE",
+  "postgresSqlExecuted": false
+}

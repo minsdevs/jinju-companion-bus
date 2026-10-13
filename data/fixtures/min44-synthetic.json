@@ -1,0 +1,23 @@
+{
+  "kind": "SYNTHETIC_TEST_ONLY_NOT_API_RESPONSE",
+  "purpose": "Repeated stop in one direction, same-name distinct stops, opposing direction and unknown coordinates",
+  "routeCatalog": {
+    "sourceMode": "DEMO", "provider": "JINJU", "httpStatus": 200,
+    "parameters": {},
+    "requestStartedAt": "2026-10-13T00:00:00+00:00", "fetchedAt": "2026-10-13T00:00:00+00:00",
+    "response": {"resultCode": "200", "totalCount": 1, "routeAll": [{"routeNo": "SYNTHETIC", "suptNo": "00"}]}
+  },
+  "stopEnvelope": {
+    "sourceMode": "DEMO", "provider": "JINJU", "httpStatus": 200,
+    "requestStartedAt": "2026-10-13T00:00:00+00:00", "fetchedAt": "2026-10-13T00:00:00+00:00",
+    "parameters": {"routeNo": "SYNTHETIC", "suptNo": "00"},
+    "response": {"resultCode": "200", "totalCount": 1,
+      "routeBsta": {"routeNo": "SYNTHETIC", "suptNo": "00", "bsta": [
+        {"drct": "1", "sqno": 1, "bstaSrvcId": "0001", "bstaNm": "Same stop's name", "lttd": 35.1, "lgtd": 128.1},
+        {"drct": "1", "sqno": 2, "bstaSrvcId": "0002", "bstaNm": "Same stop's name", "lttd": 35.1001, "lgtd": 128.1001},
+        {"drct": "1", "sqno": 3, "bstaSrvcId": "0001", "bstaNm": "Same stop's name", "lttd": 35.1, "lgtd": 128.1},
+        {"drct": "2", "sqno": 1, "bstaSrvcId": "0002", "bstaNm": "Same stop's name", "lttd": 35.1001, "lgtd": 128.1001},
+        {"drct": "2", "sqno": 2, "bstaSrvcId": "0003", "bstaNm": "Unknown coordinates", "lttd": null, "lgtd": null}
+      ]}}
+  }
+}
