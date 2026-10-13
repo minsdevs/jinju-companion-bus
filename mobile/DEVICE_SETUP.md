@@ -71,3 +71,9 @@ CocoaPods 의존성 설치 완료. Hermes 중복 다운로드 지연을 피하�
 [Expo 공식 iOS Scene 안내](https://github.com/expo/fyi/blob/main/ios-scene-lifecycle.md)에 따르면 Xcode 27 / iOS 27에서는 Scene lifecycle이 필요하고 SDK 57은 기본적으로 이전 lifecycle을 사용한다. 기존 생성 코드에 Scene manifest가 없는 것을 확인하여, SDK 57 호환 `expo-build-properties` 57.0.22와 `ios.enableSceneSupport: true`를 추가했다. Expo 57.0.27은 안내의 최소 패치 57.0.23 이상 조건을 충족한다.
 
 prebuild 후 생성된 AppDelegate의 `ExpoReactNativeFactoryProvider` 적용과 Info.plist의 `EXExpoAppSceneDelegate` 선언을 확인했다. 기존 테스트 14개 및 typecheck 통과. 수정본 기기 빌드·설치·실제 화면 확인은 아직 진행 중이다.
+
+## 2026-10-13 수정본 설치
+
+React Native core release 재다운로드 후 SHA-1 `4deb283f1b51d5f7dff121d353dadd93c97c43a2`가 공식 배포 헤더와 일치했다. CocoaPods의 Hermes 별도 다운로드가 실패하여, 이미 보관한 동일 버전 파일을 `HERMES_ENGINE_TARBALL_PATH`로 지정해 재시도했다.
+
+Scene 설정 수정본(834605d)이 Xcode 빌드 성공(오류 0, 기존 Expo Dev Launcher 스크립트 경고 1), iPhone 재설치 완료, `codesign --verify --deep --strict` 통과했다. devicectl로 개발 클라이언트 URL을 전달한 앱 실행 요청도 성공했다. 실제 DEMO 첫 화면 표시는 사용자 확인 대기 중이며 서버 연결·시험 알림 수신은 여전히 미검증이다.
