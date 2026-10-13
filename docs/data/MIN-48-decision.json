@@ -1,0 +1,51 @@
+{
+  "issue": "MIN-48",
+  "worker": "현준/data; execution Codex AI",
+  "date": "2026-10-13 Asia/Seoul",
+  "status": "PARTIAL_RESEARCH_FIELD_EXPERIMENT_PENDING",
+  "decision": "HOLD_LIVE_GPS_CONFIRMATION_NFC_DISABLED",
+  "g1Decision": "FAIL_FOR_LIVE",
+  "userConfirmedAvailability": {
+    "fieldGpsMeasurementPossibleNow": false,
+    "deviceOs": null,
+    "nfcTestTag": "NOT_SECURED",
+    "installationPermission": "NOT_SECURED"
+  },
+  "actualConsentedUserGpsSamples": 0,
+  "actualPhysicalNfcReads": 0,
+  "operatingSettings": [
+    {"key": "jinjubus.gps.evidence-max-distance-m", "value": null, "state": "UNVERIFIED", "reason": "현장 거리/오연결 실측 없음; 현재 서버는 버스가 아니라 정류장과 비교"},
+    {"key": "jinjubus.gps.max-accuracy-m", "value": null, "state": "UNVERIFIED", "reason": "기기/OS/실측 오차 미확보; API 버스 accuracy 없음"}
+  ],
+  "measurementPrerequisitesNotApiConfig": {
+    "minimumConsecutiveSamples": null,
+    "maximumDeviceAndBusAgeSeconds": null,
+    "maximumSampleSkewSeconds": null,
+    "maximumSampleGapSeconds": null,
+    "minimumMovementM": null,
+    "maximumHeadingDifferenceDegrees": null,
+    "note": "PoC의 숫자는 SYNTHETIC_TEST_ONLY이며 운영 권고가 아님. 현장 정답 비교 전까지 전부 미확정."
+  },
+  "identityAndPrivacy": {
+    "gpsIsVehicleAuthentication": false,
+    "nfcStaticTagIsBoardingProof": false,
+    "rawUserTrackPersisted": false,
+    "ratingRetryChangesRideOrVehicle": false,
+    "currentApiChangesApplied": false,
+    "unknownOrAmbiguousPublicEligible": false
+  },
+  "nfc": {
+    "priority": "P1_OPTIONAL",
+    "enabledForLive": false,
+    "proposedTagPayload": "Opaque random tagId only; vehicle mapping controlled by server, never client tag payload",
+    "hardwareUidAsAuth": false,
+    "staticTokenReplayProtected": false,
+    "testingPrerequisites": ["확보한 실기기에서 runtime readingAvailable/adapter 확인", "허가받은 테스트 위치·태그만 사용", "native module·entitlement/permission·개발 빌드 실제 확인", "server mapping 활성/폐기/오프라인/복수 시도 시험", "일반 USER_CONFIRM 흐름을 강제 NFC로 바꾸지 않음"],
+    "purchaseOrPaidBuildPerformed": false
+  },
+  "remainingRequiredAction": [
+    {"owner": "현준/data", "action": "동의된 현재 GPS·기기/OS·accuracy/측정시각과 독립 차량 정답이 가능한 현장 실험", "resumeWhen": "사용자가 현장 측정 가능한 시점/기기 준비 및 원천 버스 관측시각·오차/방향 의미 근거 확보", "scope": "한대/복수/정차/오차/권한/통신 사례를 실측표에 추가; 전체 경로 저장하지 않음"},
+    {"owner": "민석/backend MIN-49/57", "action": "정류장 근접 evidence와 버스 교차확인 evidence를 구분하고 시각/원천 정보 전달 방법을 검토", "resumeWhen": "현재 BoardRideRequest의 measurement time 부재를 검토할 때; 숫자 확정 없이 INCONCLUSIVE 유지"},
+    {"owner": "희원/mobile MIN-50/64", "action": "동의·정밀/대략·거부·오프라인 UI 및 실기기 측정 준비; NFC는 조건 충족한 선택 PoC만", "resumeWhen": "기기·권한·native dependency가 실제 준비될 때"}
+  ]
+}

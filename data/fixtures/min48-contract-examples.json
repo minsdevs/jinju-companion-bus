@@ -1,0 +1,25 @@
+{
+  "kind": "SYNTHETIC_CONTRACT_EXAMPLES_NOT_HTTP_RESULTS",
+  "contractVersion": "OpenAPI 1.0.0 at main 67a80c8",
+  "preconditions": ["DEMO completed/selected Ride as appropriate", "No independently confirmed vehicle", "GPS operating settings unset", "All IDs and coordinates below are synthetic"],
+  "boardRequests": [
+    {"caseId": "device-location-present", "body": {"method": "USER_CONFIRM", "deviceLocation": {"lat": 35.1535, "lng": 128.0985, "accuracyM": 5}}, "expectedVerificationFragment": {"method": "USER_CONFIRM", "result": "UNCERTAIN", "gpsEvidence": "INCONCLUSIVE"}},
+    {"caseId": "permission-denied", "body": {"method": "USER_CONFIRM"}, "expectedVerificationFragment": {"method": "USER_CONFIRM", "result": "UNCERTAIN", "gpsEvidence": "UNAVAILABLE"}},
+    {"caseId": "nfc-not-implemented", "body": {"method": "NFC"}, "expectedHttpStatusFromCodeNotRun": 400, "expectedErrorCodeFromCodeNotRun": "VALIDATION_ERROR"}
+  ],
+  "ratingRetry": {
+    "httpMethod": "POST", "pathTemplate": "/api/v1/rides/{originalRideId}/rating",
+    "originalRideId": "00000000-0000-4000-8000-000000000049", "boundVehicleIdInLocalRideContext": "880048",
+    "body": {"score": 5, "reasonCodes": [], "otherText": null},
+    "rule": "Retry original path and body; do not send vehicleId or GPS in RatingRequest. Same Ride/same body is server replay; different body conflicts.",
+    "offlineDisplayLabel": "기기 추정",
+    "gpsMayChangeRideOrVehicle": false,
+    "ratingIdempotencyHeaderRequired": false
+  },
+  "contractGap": {
+    "currentDeviceLocationKeys": ["lat", "lng", "accuracyM"],
+    "measurementTimeAbsent": true,
+    "pocMeasuredAtAndBusObservedAtAreExistingApiFields": false,
+    "rule": "Do not add measuredAt/tagId/client confirmation claims to current API request; Backend owner must review any contract change. GPS evidence stays inconclusive while source/time prerequisites are unverified."
+  }
+}
