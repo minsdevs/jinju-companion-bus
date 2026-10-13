@@ -1,0 +1,1565 @@
+{
+  "formatVersion": 1,
+  "issue": "MIN-44",
+  "provider": "JINJU",
+  "sourceMode": "LIVE",
+  "usage": "STATIC_PREPARATION_ONLY",
+  "liveRideConfirmationAllowed": false,
+  "observedAt": null,
+  "freshnessState": "UNKNOWN",
+  "directionLabelMapping": null,
+  "routes": [
+    {
+      "source_mode": "LIVE",
+      "source_route_id": "JINJU:route:110:0",
+      "route_no": "110",
+      "name": null
+    },
+    {
+      "source_mode": "LIVE",
+      "source_route_id": "JINJU:route:120:0",
+      "route_no": "120",
+      "name": null
+    }
+  ],
+  "stops": [
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:2016",
+      "name": "율곡입구",
+      "latitude": 35.14896962,
+      "longitude": 128.09468056
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:2017",
+      "name": "율곡입구",
+      "latitude": 35.14843241,
+      "longitude": 128.0952824
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:2088",
+      "name": "공영차고지",
+      "latitude": 35.1534729,
+      "longitude": 128.08602739
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:2089",
+      "name": "대동1",
+      "latitude": 35.15121418,
+      "longitude": 128.08964619
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:2090",
+      "name": "대동1",
+      "latitude": 35.15141444,
+      "longitude": 128.08992869
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:2091",
+      "name": "대동2",
+      "latitude": 35.15044079,
+      "longitude": 128.09195683
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:2092",
+      "name": "대동2",
+      "latitude": 35.15036637,
+      "longitude": 128.09271302
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:2118",
+      "name": "공영차고지",
+      "latitude": 35.15391257,
+      "longitude": 128.08502112
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:22001",
+      "name": "인사광장/진주성",
+      "latitude": 35.19136865,
+      "longitude": 128.07916988
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:23001",
+      "name": "롯데시네마",
+      "latitude": 35.19246584,
+      "longitude": 128.08271977
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:25004",
+      "name": "인사광장/진주성",
+      "latitude": 35.19159532,
+      "longitude": 128.07927169
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:25005",
+      "name": "이마트",
+      "latitude": 35.19081341,
+      "longitude": 128.07674436
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:25006",
+      "name": "이마트",
+      "latitude": 35.19037214,
+      "longitude": 128.07594255
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:25007",
+      "name": "부산교통본사",
+      "latitude": 35.19003367,
+      "longitude": 128.07421986
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:25008",
+      "name": "부산교통본사",
+      "latitude": 35.18983107,
+      "longitude": 128.07419798
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:25009",
+      "name": "나불천복개도로교차로",
+      "latitude": 35.1890955,
+      "longitude": 128.07253321
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:25010",
+      "name": "나불천복개도로교차로",
+      "latitude": 35.18903238,
+      "longitude": 128.07279039
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:26001",
+      "name": "롯데시네마",
+      "latitude": 35.19246477,
+      "longitude": 128.08208294
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:27001",
+      "name": "중앙시장(주차장)",
+      "latitude": 35.19350042,
+      "longitude": 128.08545094
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3001",
+      "name": "모심",
+      "latitude": 35.14164656,
+      "longitude": 128.1005115
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3002",
+      "name": "모심",
+      "latitude": 35.14055677,
+      "longitude": 128.09981273
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3003",
+      "name": "화동",
+      "latitude": 35.13553182,
+      "longitude": 128.09759468
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3004",
+      "name": "화동",
+      "latitude": 35.13647076,
+      "longitude": 128.09791724
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3005",
+      "name": "시쟁이",
+      "latitude": 35.12643577,
+      "longitude": 128.09779899
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3007",
+      "name": "목과",
+      "latitude": 35.12169088,
+      "longitude": 128.09525338
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3008",
+      "name": "목과",
+      "latitude": 35.12171326,
+      "longitude": 128.0955197
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3009",
+      "name": "강서",
+      "latitude": 35.11546132,
+      "longitude": 128.09242499
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3017",
+      "name": "강주교회",
+      "latitude": 35.11246059,
+      "longitude": 128.09858771
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3018",
+      "name": "강주교회",
+      "latitude": 35.11250314,
+      "longitude": 128.09861571
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3019",
+      "name": "예상",
+      "latitude": 35.1100828,
+      "longitude": 128.10187921
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3020",
+      "name": "예상",
+      "latitude": 35.1102546,
+      "longitude": 128.10181845
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3082",
+      "name": "강남",
+      "latitude": 35.11480019,
+      "longitude": 128.09352677
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3083",
+      "name": "강남",
+      "latitude": 35.11462989,
+      "longitude": 128.09317075
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3086",
+      "name": "예하리.강주연못",
+      "latitude": 35.11458792,
+      "longitude": 128.09632102
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:3087",
+      "name": "예하리.강주연못",
+      "latitude": 35.11452962,
+      "longitude": 128.09629007
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:31001",
+      "name": "시외버스터미널",
+      "latitude": 35.19132665,
+      "longitude": 128.09089793
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:31002",
+      "name": "시외버스터미널",
+      "latitude": 35.19154234,
+      "longitude": 128.09046713
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:32001",
+      "name": "논개시장",
+      "latitude": 35.19367653,
+      "longitude": 128.08666652
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:32002",
+      "name": "논개시장",
+      "latitude": 35.19407405,
+      "longitude": 128.08731413
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:32007",
+      "name": "반도병원",
+      "latitude": 35.19223201,
+      "longitude": 128.08869494
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:32008",
+      "name": "반도병원",
+      "latitude": 35.19218309,
+      "longitude": 128.08887271
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:35001",
+      "name": "한국방송통신대학교",
+      "latitude": 35.17920477,
+      "longitude": 128.1027729
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:35002",
+      "name": "한국방송통신대학교",
+      "latitude": 35.17937985,
+      "longitude": 128.10235263
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:35003",
+      "name": "진주기계공업고등학교",
+      "latitude": 35.17929541,
+      "longitude": 128.10469521
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:35004",
+      "name": "진주기계공업고등학교",
+      "latitude": 35.17948566,
+      "longitude": 128.10458801
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:35005",
+      "name": "진주시청",
+      "latitude": 35.1794284,
+      "longitude": 128.10765
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:35006",
+      "name": "진주시청",
+      "latitude": 35.17965891,
+      "longitude": 128.10856153
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:35007",
+      "name": "자유시장",
+      "latitude": 35.1797568,
+      "longitude": 128.11066509
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:35008",
+      "name": "자유시장",
+      "latitude": 35.1795907,
+      "longitude": 128.11133246
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:35010",
+      "name": "상대한보아파트",
+      "latitude": 35.17990336,
+      "longitude": 128.11408938
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:35011",
+      "name": "공단광장",
+      "latitude": 35.17976539,
+      "longitude": 128.11512489
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:35012",
+      "name": "공단광장",
+      "latitude": 35.18000658,
+      "longitude": 128.11633847
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:35043",
+      "name": "365우리들치과병원",
+      "latitude": 35.17900075,
+      "longitude": 128.1174115
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:35044",
+      "name": "남강카누빌",
+      "latitude": 35.18171425,
+      "longitude": 128.0998702
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:37025",
+      "name": "한빛요양병원",
+      "latitude": 35.1709201,
+      "longitude": 128.11795402
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:37026",
+      "name": "한빛요양병원",
+      "latitude": 35.17060645,
+      "longitude": 128.11824609
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:37027",
+      "name": "신흥타이어",
+      "latitude": 35.17466283,
+      "longitude": 128.11770065
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:37028",
+      "name": "신흥타이어",
+      "latitude": 35.17445743,
+      "longitude": 128.11798324
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:37029",
+      "name": "구.삼삼주유소",
+      "latitude": 35.17651841,
+      "longitude": 128.11757512
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:37030",
+      "name": "구.삼삼주유소",
+      "latitude": 35.17650466,
+      "longitude": 128.11784387
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:41001",
+      "name": "퀸즈웰가아파트",
+      "latitude": 35.16708283,
+      "longitude": 128.04970752
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:41002",
+      "name": "퀸즈웰가아파트",
+      "latitude": 35.16719108,
+      "longitude": 128.04917657
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:41003",
+      "name": "판문동행정복지센터",
+      "latitude": 35.16784003,
+      "longitude": 128.05255185
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:41004",
+      "name": "판문동행정복지센터",
+      "latitude": 35.16766806,
+      "longitude": 128.05263469
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:41005",
+      "name": "휴먼시아4단지/평거주공2단지",
+      "latitude": 35.16908008,
+      "longitude": 128.05557259
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:41006",
+      "name": "휴먼시아4단지/평거주공2단지",
+      "latitude": 35.16912123,
+      "longitude": 128.05524658
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:41007",
+      "name": "휴먼시아3단지/평거주공1단지",
+      "latitude": 35.17041758,
+      "longitude": 128.05774676
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:41008",
+      "name": "휴먼시아3단지/평거주공1단지",
+      "latitude": 35.17108433,
+      "longitude": 128.05828776
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:41009",
+      "name": "10호광장/한보하이타운아파트",
+      "latitude": 35.17251814,
+      "longitude": 128.05949184
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:41010",
+      "name": "10호광장/들말한보아파트",
+      "latitude": 35.17366102,
+      "longitude": 128.0607251
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:41011",
+      "name": "들말대경아파트",
+      "latitude": 35.1759233,
+      "longitude": 128.06252457
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:41012",
+      "name": "들말대경아파트",
+      "latitude": 35.17563915,
+      "longitude": 128.06203788
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:42001",
+      "name": "신안주공아파트",
+      "latitude": 35.17820836,
+      "longitude": 128.0637783
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:42002",
+      "name": "신안주공아파트",
+      "latitude": 35.17821053,
+      "longitude": 128.06404454
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:42003",
+      "name": "법원/평거현대아파트",
+      "latitude": 35.1807286,
+      "longitude": 128.06570482
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:42004",
+      "name": "법원/평거현대아파트",
+      "latitude": 35.18059655,
+      "longitude": 128.06585954
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:42005",
+      "name": "신안초등학교/진주여자중학교",
+      "latitude": 35.18273431,
+      "longitude": 128.06746007
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:42006",
+      "name": "신안초등학교/진주여자중학교",
+      "latitude": 35.18336341,
+      "longitude": 128.0676659
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:42007",
+      "name": "진주교육대학교",
+      "latitude": 35.18633781,
+      "longitude": 128.06969743
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:42008",
+      "name": "진주교육대학교",
+      "latitude": 35.18688483,
+      "longitude": 128.06975675
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:46001",
+      "name": "진양호공원",
+      "latitude": 35.17075581,
+      "longitude": 128.03949988
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:46002",
+      "name": "진양호공원",
+      "latitude": 35.17090219,
+      "longitude": 128.03924654
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:46003",
+      "name": "진양호삼거리",
+      "latitude": 35.16749465,
+      "longitude": 128.04246309
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:46004",
+      "name": "진양호삼거리",
+      "latitude": 35.16734452,
+      "longitude": 128.04236513
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:46006",
+      "name": "평거초등학교",
+      "latitude": 35.16735797,
+      "longitude": 128.04472791
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:46007",
+      "name": "판문현대아파트",
+      "latitude": 35.16716506,
+      "longitude": 128.04671486
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:46008",
+      "name": "판문현대아파트",
+      "latitude": 35.16697462,
+      "longitude": 128.04684962
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:46046",
+      "name": "평거초등학교",
+      "latitude": 35.16711235,
+      "longitude": 128.04499094
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:46052",
+      "name": "진양호입구교차로",
+      "latitude": 35.16842373,
+      "longitude": 128.04001901
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47002",
+      "name": "가좌주공그린빌",
+      "latitude": 35.14968653,
+      "longitude": 128.10060771
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47003",
+      "name": "가좌주공그린빌",
+      "latitude": 35.15031952,
+      "longitude": 128.10112377
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47004",
+      "name": "경상국립대학교가좌캠퍼스정문",
+      "latitude": 35.15177602,
+      "longitude": 128.10449045
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47005",
+      "name": "경상국립대학교가좌캠퍼스정문",
+      "latitude": 35.1527182,
+      "longitude": 128.10569112
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47007",
+      "name": "경상국립대학교가좌캠퍼스후문",
+      "latitude": 35.15524295,
+      "longitude": 128.10705044
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47008",
+      "name": "경상국립대학교가좌캠퍼스후문",
+      "latitude": 35.15545173,
+      "longitude": 128.1073825
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47009",
+      "name": "개양오거리",
+      "latitude": 35.1577626,
+      "longitude": 128.10773483
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47010",
+      "name": "개양오거리",
+      "latitude": 35.15791999,
+      "longitude": 128.1075257
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47019",
+      "name": "가좌주공아파트후문",
+      "latitude": 35.16179419,
+      "longitude": 128.11161438
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47020",
+      "name": "정촌초등학교",
+      "latitude": 35.15930872,
+      "longitude": 128.10867769
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47021",
+      "name": "정촌초등학교",
+      "latitude": 35.15950471,
+      "longitude": 128.10868309
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47027",
+      "name": "가좌이주단지",
+      "latitude": 35.14454422,
+      "longitude": 128.10139162
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47028",
+      "name": "가좌이주단지",
+      "latitude": 35.14557764,
+      "longitude": 128.1014796
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47031",
+      "name": "대동아파트",
+      "latitude": 35.16325254,
+      "longitude": 128.11106899
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:47043",
+      "name": "가좌삼거리",
+      "latitude": 35.14999724,
+      "longitude": 128.10385462
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:48001",
+      "name": "개양변전소교차로",
+      "latitude": 35.16025902,
+      "longitude": 128.11144533
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:48009",
+      "name": "삼성아파트",
+      "latitude": 35.16392106,
+      "longitude": 128.1126174
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:48010",
+      "name": "삼성아파트",
+      "latitude": 35.16407597,
+      "longitude": 128.11267988
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:48011",
+      "name": "호탄대경아파트",
+      "latitude": 35.16450548,
+      "longitude": 128.11546805
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:48012",
+      "name": "호탄대경아파트",
+      "latitude": 35.16454863,
+      "longitude": 128.11518602
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:48015",
+      "name": "가좌주공아파트후문",
+      "latitude": 35.16152985,
+      "longitude": 128.1119373
+    },
+    {
+      "source_mode": "LIVE",
+      "source_stop_id": "JINJU:stop:48016",
+      "name": "대동아파트",
+      "latitude": 35.16307184,
+      "longitude": 128.11136287
+    }
+  ],
+  "routeStops": [
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 1,
+      "stop_source_id": "JINJU:stop:2088"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 2,
+      "stop_source_id": "JINJU:stop:2089"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 3,
+      "stop_source_id": "JINJU:stop:2091"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 4,
+      "stop_source_id": "JINJU:stop:2017"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 5,
+      "stop_source_id": "JINJU:stop:47002"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 6,
+      "stop_source_id": "JINJU:stop:47043"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 7,
+      "stop_source_id": "JINJU:stop:47028"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 8,
+      "stop_source_id": "JINJU:stop:3002"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 9,
+      "stop_source_id": "JINJU:stop:3003"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 10,
+      "stop_source_id": "JINJU:stop:3007"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 11,
+      "stop_source_id": "JINJU:stop:3083"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 12,
+      "stop_source_id": "JINJU:stop:3087"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 13,
+      "stop_source_id": "JINJU:stop:3017"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "1",
+      "stop_sequence": 14,
+      "stop_source_id": "JINJU:stop:3019"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 1,
+      "stop_source_id": "JINJU:stop:3020"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 2,
+      "stop_source_id": "JINJU:stop:3018"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 3,
+      "stop_source_id": "JINJU:stop:3086"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 4,
+      "stop_source_id": "JINJU:stop:3082"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 5,
+      "stop_source_id": "JINJU:stop:3009"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 6,
+      "stop_source_id": "JINJU:stop:3008"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 7,
+      "stop_source_id": "JINJU:stop:3005"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 8,
+      "stop_source_id": "JINJU:stop:3004"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 9,
+      "stop_source_id": "JINJU:stop:3001"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 10,
+      "stop_source_id": "JINJU:stop:47027"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 11,
+      "stop_source_id": "JINJU:stop:47003"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 12,
+      "stop_source_id": "JINJU:stop:2016"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 13,
+      "stop_source_id": "JINJU:stop:2092"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 14,
+      "stop_source_id": "JINJU:stop:2090"
+    },
+    {
+      "route_source_id": "JINJU:route:110:0",
+      "direction": "2",
+      "stop_sequence": 15,
+      "stop_source_id": "JINJU:stop:2118"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 1,
+      "stop_source_id": "JINJU:stop:2088"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 2,
+      "stop_source_id": "JINJU:stop:2089"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 3,
+      "stop_source_id": "JINJU:stop:2091"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 4,
+      "stop_source_id": "JINJU:stop:2017"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 5,
+      "stop_source_id": "JINJU:stop:47002"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 6,
+      "stop_source_id": "JINJU:stop:47005"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 7,
+      "stop_source_id": "JINJU:stop:47008"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 8,
+      "stop_source_id": "JINJU:stop:47009"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 9,
+      "stop_source_id": "JINJU:stop:47020"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 10,
+      "stop_source_id": "JINJU:stop:48015"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 11,
+      "stop_source_id": "JINJU:stop:48016"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 12,
+      "stop_source_id": "JINJU:stop:48009"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 13,
+      "stop_source_id": "JINJU:stop:48011"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 14,
+      "stop_source_id": "JINJU:stop:37026"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 15,
+      "stop_source_id": "JINJU:stop:37028"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 16,
+      "stop_source_id": "JINJU:stop:37030"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 17,
+      "stop_source_id": "JINJU:stop:35012"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 18,
+      "stop_source_id": "JINJU:stop:35010"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 19,
+      "stop_source_id": "JINJU:stop:35007"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 20,
+      "stop_source_id": "JINJU:stop:35006"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 21,
+      "stop_source_id": "JINJU:stop:35004"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 22,
+      "stop_source_id": "JINJU:stop:35002"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 23,
+      "stop_source_id": "JINJU:stop:35044"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 24,
+      "stop_source_id": "JINJU:stop:31002"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 25,
+      "stop_source_id": "JINJU:stop:32008"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 26,
+      "stop_source_id": "JINJU:stop:32002"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 27,
+      "stop_source_id": "JINJU:stop:27001"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 28,
+      "stop_source_id": "JINJU:stop:26001"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 29,
+      "stop_source_id": "JINJU:stop:25004"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 30,
+      "stop_source_id": "JINJU:stop:25005"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 31,
+      "stop_source_id": "JINJU:stop:25007"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 32,
+      "stop_source_id": "JINJU:stop:25009"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 33,
+      "stop_source_id": "JINJU:stop:42008"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 34,
+      "stop_source_id": "JINJU:stop:42006"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 35,
+      "stop_source_id": "JINJU:stop:42003"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 36,
+      "stop_source_id": "JINJU:stop:42001"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 37,
+      "stop_source_id": "JINJU:stop:41012"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 38,
+      "stop_source_id": "JINJU:stop:41009"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 39,
+      "stop_source_id": "JINJU:stop:41008"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 40,
+      "stop_source_id": "JINJU:stop:41006"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 41,
+      "stop_source_id": "JINJU:stop:41003"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 42,
+      "stop_source_id": "JINJU:stop:41002"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 43,
+      "stop_source_id": "JINJU:stop:46007"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 44,
+      "stop_source_id": "JINJU:stop:46006"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 45,
+      "stop_source_id": "JINJU:stop:46003"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "1",
+      "stop_sequence": 46,
+      "stop_source_id": "JINJU:stop:46002"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 1,
+      "stop_source_id": "JINJU:stop:46001"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 2,
+      "stop_source_id": "JINJU:stop:46052"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 3,
+      "stop_source_id": "JINJU:stop:46004"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 4,
+      "stop_source_id": "JINJU:stop:46046"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 5,
+      "stop_source_id": "JINJU:stop:46008"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 6,
+      "stop_source_id": "JINJU:stop:41001"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 7,
+      "stop_source_id": "JINJU:stop:41004"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 8,
+      "stop_source_id": "JINJU:stop:41005"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 9,
+      "stop_source_id": "JINJU:stop:41007"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 10,
+      "stop_source_id": "JINJU:stop:41010"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 11,
+      "stop_source_id": "JINJU:stop:41011"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 12,
+      "stop_source_id": "JINJU:stop:42002"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 13,
+      "stop_source_id": "JINJU:stop:42004"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 14,
+      "stop_source_id": "JINJU:stop:42005"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 15,
+      "stop_source_id": "JINJU:stop:42007"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 16,
+      "stop_source_id": "JINJU:stop:25010"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 17,
+      "stop_source_id": "JINJU:stop:25008"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 18,
+      "stop_source_id": "JINJU:stop:25006"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 19,
+      "stop_source_id": "JINJU:stop:22001"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 20,
+      "stop_source_id": "JINJU:stop:23001"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 21,
+      "stop_source_id": "JINJU:stop:32001"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 22,
+      "stop_source_id": "JINJU:stop:32007"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 23,
+      "stop_source_id": "JINJU:stop:31001"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 24,
+      "stop_source_id": "JINJU:stop:35001"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 25,
+      "stop_source_id": "JINJU:stop:35003"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 26,
+      "stop_source_id": "JINJU:stop:35005"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 27,
+      "stop_source_id": "JINJU:stop:35008"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 28,
+      "stop_source_id": "JINJU:stop:35011"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 29,
+      "stop_source_id": "JINJU:stop:35043"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 30,
+      "stop_source_id": "JINJU:stop:37029"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 31,
+      "stop_source_id": "JINJU:stop:37027"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 32,
+      "stop_source_id": "JINJU:stop:37025"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 33,
+      "stop_source_id": "JINJU:stop:48012"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 34,
+      "stop_source_id": "JINJU:stop:48010"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 35,
+      "stop_source_id": "JINJU:stop:47031"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 36,
+      "stop_source_id": "JINJU:stop:47019"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 37,
+      "stop_source_id": "JINJU:stop:48001"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 38,
+      "stop_source_id": "JINJU:stop:47021"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 39,
+      "stop_source_id": "JINJU:stop:47010"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 40,
+      "stop_source_id": "JINJU:stop:47007"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 41,
+      "stop_source_id": "JINJU:stop:47004"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 42,
+      "stop_source_id": "JINJU:stop:47003"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 43,
+      "stop_source_id": "JINJU:stop:2016"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 44,
+      "stop_source_id": "JINJU:stop:2092"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 45,
+      "stop_source_id": "JINJU:stop:2090"
+    },
+    {
+      "route_source_id": "JINJU:route:120:0",
+      "direction": "2",
+      "stop_sequence": 46,
+      "stop_source_id": "JINJU:stop:2118"
+    }
+  ],
+  "tablesSha256": "e8015d4110b90d12b0b13ef4be9d277c33855b0ca1e2194458006c3f0a24f313",
+  "provenance": [
+    {
+      "file": "data/fixtures/min39-jinju-routes.json",
+      "fetchedAt": "2026-10-07T08:16:27.782006+00:00",
+      "requestStartedAt": "2026-10-07T08:16:27.620269+00:00",
+      "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getRouteList",
+      "parameters": {},
+      "sha256Utf8Lf": "10fa1882d679d47c8bf832cc98fa4410e12538732a0abccd562b927f12c7da69"
+    },
+    {
+      "file": "data/fixtures/min39-jinju-stops-110-0.json",
+      "fetchedAt": "2026-10-07T08:16:44.807011+00:00",
+      "requestStartedAt": "2026-10-07T08:16:44.162836+00:00",
+      "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getRouteBsta",
+      "parameters": {
+        "routeNo": "110",
+        "suptNo": "0"
+      },
+      "sha256Utf8Lf": "839cd25ae5647f81019ca13629fc8801304f947e564b684d51e293bf85f70a67"
+    },
+    {
+      "file": "data/fixtures/min39-jinju-stops-120-0.json",
+      "fetchedAt": "2026-10-07T08:16:45.024608+00:00",
+      "requestStartedAt": "2026-10-07T08:16:44.911010+00:00",
+      "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getRouteBsta",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "sha256Utf8Lf": "1fe320854d3af55c60091298d8dbc6affeba92d608e8c4fa0c3941ffb3006021"
+    }
+  ]
+}

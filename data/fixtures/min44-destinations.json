@@ -1,0 +1,1264 @@
+{
+  "issue": "MIN-44",
+  "kind": "DERIVED_DEMO_FIXTURE",
+  "originalSourceMode": "LIVE",
+  "seedTablesSha256": "e8015d4110b90d12b0b13ef4be9d277c33855b0ca1e2194458006c3f0a24f313",
+  "idScope": "FIXTURE_ONLY_NOT_SERVER_IDS",
+  "note": "Static original names/coordinates copied for UI tests; no live vehicle/ETA/Ride confirmation",
+  "routeStopsResponses": [
+    {
+      "routeId": "DEMO:MIN44:JINJU:route:110:0",
+      "routeNo": "110",
+      "direction": {
+        "code": "1",
+        "label": null
+      },
+      "sourceMode": "DEMO",
+      "stops": [
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:1",
+          "sequence": 1,
+          "stopId": "DEMO:MIN44:JINJU:stop:2088",
+          "name": "공영차고지",
+          "location": {
+            "lat": 35.1534729,
+            "lng": 128.08602739
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:2",
+          "sequence": 2,
+          "stopId": "DEMO:MIN44:JINJU:stop:2089",
+          "name": "대동1",
+          "location": {
+            "lat": 35.15121418,
+            "lng": 128.08964619
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:3",
+          "sequence": 3,
+          "stopId": "DEMO:MIN44:JINJU:stop:2091",
+          "name": "대동2",
+          "location": {
+            "lat": 35.15044079,
+            "lng": 128.09195683
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:4",
+          "sequence": 4,
+          "stopId": "DEMO:MIN44:JINJU:stop:2017",
+          "name": "율곡입구",
+          "location": {
+            "lat": 35.14843241,
+            "lng": 128.0952824
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:5",
+          "sequence": 5,
+          "stopId": "DEMO:MIN44:JINJU:stop:47002",
+          "name": "가좌주공그린빌",
+          "location": {
+            "lat": 35.14968653,
+            "lng": 128.10060771
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:6",
+          "sequence": 6,
+          "stopId": "DEMO:MIN44:JINJU:stop:47043",
+          "name": "가좌삼거리",
+          "location": {
+            "lat": 35.14999724,
+            "lng": 128.10385462
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:7",
+          "sequence": 7,
+          "stopId": "DEMO:MIN44:JINJU:stop:47028",
+          "name": "가좌이주단지",
+          "location": {
+            "lat": 35.14557764,
+            "lng": 128.1014796
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:8",
+          "sequence": 8,
+          "stopId": "DEMO:MIN44:JINJU:stop:3002",
+          "name": "모심",
+          "location": {
+            "lat": 35.14055677,
+            "lng": 128.09981273
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:9",
+          "sequence": 9,
+          "stopId": "DEMO:MIN44:JINJU:stop:3003",
+          "name": "화동",
+          "location": {
+            "lat": 35.13553182,
+            "lng": 128.09759468
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:10",
+          "sequence": 10,
+          "stopId": "DEMO:MIN44:JINJU:stop:3007",
+          "name": "목과",
+          "location": {
+            "lat": 35.12169088,
+            "lng": 128.09525338
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:11",
+          "sequence": 11,
+          "stopId": "DEMO:MIN44:JINJU:stop:3083",
+          "name": "강남",
+          "location": {
+            "lat": 35.11462989,
+            "lng": 128.09317075
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:12",
+          "sequence": 12,
+          "stopId": "DEMO:MIN44:JINJU:stop:3087",
+          "name": "예하리.강주연못",
+          "location": {
+            "lat": 35.11452962,
+            "lng": 128.09629007
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:13",
+          "sequence": 13,
+          "stopId": "DEMO:MIN44:JINJU:stop:3017",
+          "name": "강주교회",
+          "location": {
+            "lat": 35.11246059,
+            "lng": 128.09858771
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:1:14",
+          "sequence": 14,
+          "stopId": "DEMO:MIN44:JINJU:stop:3019",
+          "name": "예상",
+          "location": {
+            "lat": 35.1100828,
+            "lng": 128.10187921
+          }
+        }
+      ]
+    },
+    {
+      "routeId": "DEMO:MIN44:JINJU:route:110:0",
+      "routeNo": "110",
+      "direction": {
+        "code": "2",
+        "label": null
+      },
+      "sourceMode": "DEMO",
+      "stops": [
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:1",
+          "sequence": 1,
+          "stopId": "DEMO:MIN44:JINJU:stop:3020",
+          "name": "예상",
+          "location": {
+            "lat": 35.1102546,
+            "lng": 128.10181845
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:2",
+          "sequence": 2,
+          "stopId": "DEMO:MIN44:JINJU:stop:3018",
+          "name": "강주교회",
+          "location": {
+            "lat": 35.11250314,
+            "lng": 128.09861571
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:3",
+          "sequence": 3,
+          "stopId": "DEMO:MIN44:JINJU:stop:3086",
+          "name": "예하리.강주연못",
+          "location": {
+            "lat": 35.11458792,
+            "lng": 128.09632102
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:4",
+          "sequence": 4,
+          "stopId": "DEMO:MIN44:JINJU:stop:3082",
+          "name": "강남",
+          "location": {
+            "lat": 35.11480019,
+            "lng": 128.09352677
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:5",
+          "sequence": 5,
+          "stopId": "DEMO:MIN44:JINJU:stop:3009",
+          "name": "강서",
+          "location": {
+            "lat": 35.11546132,
+            "lng": 128.09242499
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:6",
+          "sequence": 6,
+          "stopId": "DEMO:MIN44:JINJU:stop:3008",
+          "name": "목과",
+          "location": {
+            "lat": 35.12171326,
+            "lng": 128.0955197
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:7",
+          "sequence": 7,
+          "stopId": "DEMO:MIN44:JINJU:stop:3005",
+          "name": "시쟁이",
+          "location": {
+            "lat": 35.12643577,
+            "lng": 128.09779899
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:8",
+          "sequence": 8,
+          "stopId": "DEMO:MIN44:JINJU:stop:3004",
+          "name": "화동",
+          "location": {
+            "lat": 35.13647076,
+            "lng": 128.09791724
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:9",
+          "sequence": 9,
+          "stopId": "DEMO:MIN44:JINJU:stop:3001",
+          "name": "모심",
+          "location": {
+            "lat": 35.14164656,
+            "lng": 128.1005115
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:10",
+          "sequence": 10,
+          "stopId": "DEMO:MIN44:JINJU:stop:47027",
+          "name": "가좌이주단지",
+          "location": {
+            "lat": 35.14454422,
+            "lng": 128.10139162
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:11",
+          "sequence": 11,
+          "stopId": "DEMO:MIN44:JINJU:stop:47003",
+          "name": "가좌주공그린빌",
+          "location": {
+            "lat": 35.15031952,
+            "lng": 128.10112377
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:12",
+          "sequence": 12,
+          "stopId": "DEMO:MIN44:JINJU:stop:2016",
+          "name": "율곡입구",
+          "location": {
+            "lat": 35.14896962,
+            "lng": 128.09468056
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:13",
+          "sequence": 13,
+          "stopId": "DEMO:MIN44:JINJU:stop:2092",
+          "name": "대동2",
+          "location": {
+            "lat": 35.15036637,
+            "lng": 128.09271302
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:14",
+          "sequence": 14,
+          "stopId": "DEMO:MIN44:JINJU:stop:2090",
+          "name": "대동1",
+          "location": {
+            "lat": 35.15141444,
+            "lng": 128.08992869
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:110:0:2:15",
+          "sequence": 15,
+          "stopId": "DEMO:MIN44:JINJU:stop:2118",
+          "name": "공영차고지",
+          "location": {
+            "lat": 35.15391257,
+            "lng": 128.08502112
+          }
+        }
+      ]
+    },
+    {
+      "routeId": "DEMO:MIN44:JINJU:route:120:0",
+      "routeNo": "120",
+      "direction": {
+        "code": "1",
+        "label": null
+      },
+      "sourceMode": "DEMO",
+      "stops": [
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:1",
+          "sequence": 1,
+          "stopId": "DEMO:MIN44:JINJU:stop:2088",
+          "name": "공영차고지",
+          "location": {
+            "lat": 35.1534729,
+            "lng": 128.08602739
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:2",
+          "sequence": 2,
+          "stopId": "DEMO:MIN44:JINJU:stop:2089",
+          "name": "대동1",
+          "location": {
+            "lat": 35.15121418,
+            "lng": 128.08964619
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:3",
+          "sequence": 3,
+          "stopId": "DEMO:MIN44:JINJU:stop:2091",
+          "name": "대동2",
+          "location": {
+            "lat": 35.15044079,
+            "lng": 128.09195683
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:4",
+          "sequence": 4,
+          "stopId": "DEMO:MIN44:JINJU:stop:2017",
+          "name": "율곡입구",
+          "location": {
+            "lat": 35.14843241,
+            "lng": 128.0952824
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:5",
+          "sequence": 5,
+          "stopId": "DEMO:MIN44:JINJU:stop:47002",
+          "name": "가좌주공그린빌",
+          "location": {
+            "lat": 35.14968653,
+            "lng": 128.10060771
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:6",
+          "sequence": 6,
+          "stopId": "DEMO:MIN44:JINJU:stop:47005",
+          "name": "경상국립대학교가좌캠퍼스정문",
+          "location": {
+            "lat": 35.1527182,
+            "lng": 128.10569112
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:7",
+          "sequence": 7,
+          "stopId": "DEMO:MIN44:JINJU:stop:47008",
+          "name": "경상국립대학교가좌캠퍼스후문",
+          "location": {
+            "lat": 35.15545173,
+            "lng": 128.1073825
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:8",
+          "sequence": 8,
+          "stopId": "DEMO:MIN44:JINJU:stop:47009",
+          "name": "개양오거리",
+          "location": {
+            "lat": 35.1577626,
+            "lng": 128.10773483
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:9",
+          "sequence": 9,
+          "stopId": "DEMO:MIN44:JINJU:stop:47020",
+          "name": "정촌초등학교",
+          "location": {
+            "lat": 35.15930872,
+            "lng": 128.10867769
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:10",
+          "sequence": 10,
+          "stopId": "DEMO:MIN44:JINJU:stop:48015",
+          "name": "가좌주공아파트후문",
+          "location": {
+            "lat": 35.16152985,
+            "lng": 128.1119373
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:11",
+          "sequence": 11,
+          "stopId": "DEMO:MIN44:JINJU:stop:48016",
+          "name": "대동아파트",
+          "location": {
+            "lat": 35.16307184,
+            "lng": 128.11136287
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:12",
+          "sequence": 12,
+          "stopId": "DEMO:MIN44:JINJU:stop:48009",
+          "name": "삼성아파트",
+          "location": {
+            "lat": 35.16392106,
+            "lng": 128.1126174
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:13",
+          "sequence": 13,
+          "stopId": "DEMO:MIN44:JINJU:stop:48011",
+          "name": "호탄대경아파트",
+          "location": {
+            "lat": 35.16450548,
+            "lng": 128.11546805
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:14",
+          "sequence": 14,
+          "stopId": "DEMO:MIN44:JINJU:stop:37026",
+          "name": "한빛요양병원",
+          "location": {
+            "lat": 35.17060645,
+            "lng": 128.11824609
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:15",
+          "sequence": 15,
+          "stopId": "DEMO:MIN44:JINJU:stop:37028",
+          "name": "신흥타이어",
+          "location": {
+            "lat": 35.17445743,
+            "lng": 128.11798324
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:16",
+          "sequence": 16,
+          "stopId": "DEMO:MIN44:JINJU:stop:37030",
+          "name": "구.삼삼주유소",
+          "location": {
+            "lat": 35.17650466,
+            "lng": 128.11784387
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:17",
+          "sequence": 17,
+          "stopId": "DEMO:MIN44:JINJU:stop:35012",
+          "name": "공단광장",
+          "location": {
+            "lat": 35.18000658,
+            "lng": 128.11633847
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:18",
+          "sequence": 18,
+          "stopId": "DEMO:MIN44:JINJU:stop:35010",
+          "name": "상대한보아파트",
+          "location": {
+            "lat": 35.17990336,
+            "lng": 128.11408938
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:19",
+          "sequence": 19,
+          "stopId": "DEMO:MIN44:JINJU:stop:35007",
+          "name": "자유시장",
+          "location": {
+            "lat": 35.1797568,
+            "lng": 128.11066509
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:20",
+          "sequence": 20,
+          "stopId": "DEMO:MIN44:JINJU:stop:35006",
+          "name": "진주시청",
+          "location": {
+            "lat": 35.17965891,
+            "lng": 128.10856153
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:21",
+          "sequence": 21,
+          "stopId": "DEMO:MIN44:JINJU:stop:35004",
+          "name": "진주기계공업고등학교",
+          "location": {
+            "lat": 35.17948566,
+            "lng": 128.10458801
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:22",
+          "sequence": 22,
+          "stopId": "DEMO:MIN44:JINJU:stop:35002",
+          "name": "한국방송통신대학교",
+          "location": {
+            "lat": 35.17937985,
+            "lng": 128.10235263
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:23",
+          "sequence": 23,
+          "stopId": "DEMO:MIN44:JINJU:stop:35044",
+          "name": "남강카누빌",
+          "location": {
+            "lat": 35.18171425,
+            "lng": 128.0998702
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:24",
+          "sequence": 24,
+          "stopId": "DEMO:MIN44:JINJU:stop:31002",
+          "name": "시외버스터미널",
+          "location": {
+            "lat": 35.19154234,
+            "lng": 128.09046713
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:25",
+          "sequence": 25,
+          "stopId": "DEMO:MIN44:JINJU:stop:32008",
+          "name": "반도병원",
+          "location": {
+            "lat": 35.19218309,
+            "lng": 128.08887271
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:26",
+          "sequence": 26,
+          "stopId": "DEMO:MIN44:JINJU:stop:32002",
+          "name": "논개시장",
+          "location": {
+            "lat": 35.19407405,
+            "lng": 128.08731413
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:27",
+          "sequence": 27,
+          "stopId": "DEMO:MIN44:JINJU:stop:27001",
+          "name": "중앙시장(주차장)",
+          "location": {
+            "lat": 35.19350042,
+            "lng": 128.08545094
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:28",
+          "sequence": 28,
+          "stopId": "DEMO:MIN44:JINJU:stop:26001",
+          "name": "롯데시네마",
+          "location": {
+            "lat": 35.19246477,
+            "lng": 128.08208294
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:29",
+          "sequence": 29,
+          "stopId": "DEMO:MIN44:JINJU:stop:25004",
+          "name": "인사광장/진주성",
+          "location": {
+            "lat": 35.19159532,
+            "lng": 128.07927169
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:30",
+          "sequence": 30,
+          "stopId": "DEMO:MIN44:JINJU:stop:25005",
+          "name": "이마트",
+          "location": {
+            "lat": 35.19081341,
+            "lng": 128.07674436
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:31",
+          "sequence": 31,
+          "stopId": "DEMO:MIN44:JINJU:stop:25007",
+          "name": "부산교통본사",
+          "location": {
+            "lat": 35.19003367,
+            "lng": 128.07421986
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:32",
+          "sequence": 32,
+          "stopId": "DEMO:MIN44:JINJU:stop:25009",
+          "name": "나불천복개도로교차로",
+          "location": {
+            "lat": 35.1890955,
+            "lng": 128.07253321
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:33",
+          "sequence": 33,
+          "stopId": "DEMO:MIN44:JINJU:stop:42008",
+          "name": "진주교육대학교",
+          "location": {
+            "lat": 35.18688483,
+            "lng": 128.06975675
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:34",
+          "sequence": 34,
+          "stopId": "DEMO:MIN44:JINJU:stop:42006",
+          "name": "신안초등학교/진주여자중학교",
+          "location": {
+            "lat": 35.18336341,
+            "lng": 128.0676659
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:35",
+          "sequence": 35,
+          "stopId": "DEMO:MIN44:JINJU:stop:42003",
+          "name": "법원/평거현대아파트",
+          "location": {
+            "lat": 35.1807286,
+            "lng": 128.06570482
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:36",
+          "sequence": 36,
+          "stopId": "DEMO:MIN44:JINJU:stop:42001",
+          "name": "신안주공아파트",
+          "location": {
+            "lat": 35.17820836,
+            "lng": 128.0637783
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:37",
+          "sequence": 37,
+          "stopId": "DEMO:MIN44:JINJU:stop:41012",
+          "name": "들말대경아파트",
+          "location": {
+            "lat": 35.17563915,
+            "lng": 128.06203788
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:38",
+          "sequence": 38,
+          "stopId": "DEMO:MIN44:JINJU:stop:41009",
+          "name": "10호광장/한보하이타운아파트",
+          "location": {
+            "lat": 35.17251814,
+            "lng": 128.05949184
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:39",
+          "sequence": 39,
+          "stopId": "DEMO:MIN44:JINJU:stop:41008",
+          "name": "휴먼시아3단지/평거주공1단지",
+          "location": {
+            "lat": 35.17108433,
+            "lng": 128.05828776
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:40",
+          "sequence": 40,
+          "stopId": "DEMO:MIN44:JINJU:stop:41006",
+          "name": "휴먼시아4단지/평거주공2단지",
+          "location": {
+            "lat": 35.16912123,
+            "lng": 128.05524658
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:41",
+          "sequence": 41,
+          "stopId": "DEMO:MIN44:JINJU:stop:41003",
+          "name": "판문동행정복지센터",
+          "location": {
+            "lat": 35.16784003,
+            "lng": 128.05255185
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:42",
+          "sequence": 42,
+          "stopId": "DEMO:MIN44:JINJU:stop:41002",
+          "name": "퀸즈웰가아파트",
+          "location": {
+            "lat": 35.16719108,
+            "lng": 128.04917657
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:43",
+          "sequence": 43,
+          "stopId": "DEMO:MIN44:JINJU:stop:46007",
+          "name": "판문현대아파트",
+          "location": {
+            "lat": 35.16716506,
+            "lng": 128.04671486
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:44",
+          "sequence": 44,
+          "stopId": "DEMO:MIN44:JINJU:stop:46006",
+          "name": "평거초등학교",
+          "location": {
+            "lat": 35.16735797,
+            "lng": 128.04472791
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:45",
+          "sequence": 45,
+          "stopId": "DEMO:MIN44:JINJU:stop:46003",
+          "name": "진양호삼거리",
+          "location": {
+            "lat": 35.16749465,
+            "lng": 128.04246309
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:1:46",
+          "sequence": 46,
+          "stopId": "DEMO:MIN44:JINJU:stop:46002",
+          "name": "진양호공원",
+          "location": {
+            "lat": 35.17090219,
+            "lng": 128.03924654
+          }
+        }
+      ]
+    },
+    {
+      "routeId": "DEMO:MIN44:JINJU:route:120:0",
+      "routeNo": "120",
+      "direction": {
+        "code": "2",
+        "label": null
+      },
+      "sourceMode": "DEMO",
+      "stops": [
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:1",
+          "sequence": 1,
+          "stopId": "DEMO:MIN44:JINJU:stop:46001",
+          "name": "진양호공원",
+          "location": {
+            "lat": 35.17075581,
+            "lng": 128.03949988
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:2",
+          "sequence": 2,
+          "stopId": "DEMO:MIN44:JINJU:stop:46052",
+          "name": "진양호입구교차로",
+          "location": {
+            "lat": 35.16842373,
+            "lng": 128.04001901
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:3",
+          "sequence": 3,
+          "stopId": "DEMO:MIN44:JINJU:stop:46004",
+          "name": "진양호삼거리",
+          "location": {
+            "lat": 35.16734452,
+            "lng": 128.04236513
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:4",
+          "sequence": 4,
+          "stopId": "DEMO:MIN44:JINJU:stop:46046",
+          "name": "평거초등학교",
+          "location": {
+            "lat": 35.16711235,
+            "lng": 128.04499094
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:5",
+          "sequence": 5,
+          "stopId": "DEMO:MIN44:JINJU:stop:46008",
+          "name": "판문현대아파트",
+          "location": {
+            "lat": 35.16697462,
+            "lng": 128.04684962
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:6",
+          "sequence": 6,
+          "stopId": "DEMO:MIN44:JINJU:stop:41001",
+          "name": "퀸즈웰가아파트",
+          "location": {
+            "lat": 35.16708283,
+            "lng": 128.04970752
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:7",
+          "sequence": 7,
+          "stopId": "DEMO:MIN44:JINJU:stop:41004",
+          "name": "판문동행정복지센터",
+          "location": {
+            "lat": 35.16766806,
+            "lng": 128.05263469
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:8",
+          "sequence": 8,
+          "stopId": "DEMO:MIN44:JINJU:stop:41005",
+          "name": "휴먼시아4단지/평거주공2단지",
+          "location": {
+            "lat": 35.16908008,
+            "lng": 128.05557259
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:9",
+          "sequence": 9,
+          "stopId": "DEMO:MIN44:JINJU:stop:41007",
+          "name": "휴먼시아3단지/평거주공1단지",
+          "location": {
+            "lat": 35.17041758,
+            "lng": 128.05774676
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:10",
+          "sequence": 10,
+          "stopId": "DEMO:MIN44:JINJU:stop:41010",
+          "name": "10호광장/들말한보아파트",
+          "location": {
+            "lat": 35.17366102,
+            "lng": 128.0607251
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:11",
+          "sequence": 11,
+          "stopId": "DEMO:MIN44:JINJU:stop:41011",
+          "name": "들말대경아파트",
+          "location": {
+            "lat": 35.1759233,
+            "lng": 128.06252457
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:12",
+          "sequence": 12,
+          "stopId": "DEMO:MIN44:JINJU:stop:42002",
+          "name": "신안주공아파트",
+          "location": {
+            "lat": 35.17821053,
+            "lng": 128.06404454
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:13",
+          "sequence": 13,
+          "stopId": "DEMO:MIN44:JINJU:stop:42004",
+          "name": "법원/평거현대아파트",
+          "location": {
+            "lat": 35.18059655,
+            "lng": 128.06585954
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:14",
+          "sequence": 14,
+          "stopId": "DEMO:MIN44:JINJU:stop:42005",
+          "name": "신안초등학교/진주여자중학교",
+          "location": {
+            "lat": 35.18273431,
+            "lng": 128.06746007
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:15",
+          "sequence": 15,
+          "stopId": "DEMO:MIN44:JINJU:stop:42007",
+          "name": "진주교육대학교",
+          "location": {
+            "lat": 35.18633781,
+            "lng": 128.06969743
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:16",
+          "sequence": 16,
+          "stopId": "DEMO:MIN44:JINJU:stop:25010",
+          "name": "나불천복개도로교차로",
+          "location": {
+            "lat": 35.18903238,
+            "lng": 128.07279039
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:17",
+          "sequence": 17,
+          "stopId": "DEMO:MIN44:JINJU:stop:25008",
+          "name": "부산교통본사",
+          "location": {
+            "lat": 35.18983107,
+            "lng": 128.07419798
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:18",
+          "sequence": 18,
+          "stopId": "DEMO:MIN44:JINJU:stop:25006",
+          "name": "이마트",
+          "location": {
+            "lat": 35.19037214,
+            "lng": 128.07594255
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:19",
+          "sequence": 19,
+          "stopId": "DEMO:MIN44:JINJU:stop:22001",
+          "name": "인사광장/진주성",
+          "location": {
+            "lat": 35.19136865,
+            "lng": 128.07916988
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:20",
+          "sequence": 20,
+          "stopId": "DEMO:MIN44:JINJU:stop:23001",
+          "name": "롯데시네마",
+          "location": {
+            "lat": 35.19246584,
+            "lng": 128.08271977
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:21",
+          "sequence": 21,
+          "stopId": "DEMO:MIN44:JINJU:stop:32001",
+          "name": "논개시장",
+          "location": {
+            "lat": 35.19367653,
+            "lng": 128.08666652
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:22",
+          "sequence": 22,
+          "stopId": "DEMO:MIN44:JINJU:stop:32007",
+          "name": "반도병원",
+          "location": {
+            "lat": 35.19223201,
+            "lng": 128.08869494
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:23",
+          "sequence": 23,
+          "stopId": "DEMO:MIN44:JINJU:stop:31001",
+          "name": "시외버스터미널",
+          "location": {
+            "lat": 35.19132665,
+            "lng": 128.09089793
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:24",
+          "sequence": 24,
+          "stopId": "DEMO:MIN44:JINJU:stop:35001",
+          "name": "한국방송통신대학교",
+          "location": {
+            "lat": 35.17920477,
+            "lng": 128.1027729
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:25",
+          "sequence": 25,
+          "stopId": "DEMO:MIN44:JINJU:stop:35003",
+          "name": "진주기계공업고등학교",
+          "location": {
+            "lat": 35.17929541,
+            "lng": 128.10469521
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:26",
+          "sequence": 26,
+          "stopId": "DEMO:MIN44:JINJU:stop:35005",
+          "name": "진주시청",
+          "location": {
+            "lat": 35.1794284,
+            "lng": 128.10765
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:27",
+          "sequence": 27,
+          "stopId": "DEMO:MIN44:JINJU:stop:35008",
+          "name": "자유시장",
+          "location": {
+            "lat": 35.1795907,
+            "lng": 128.11133246
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:28",
+          "sequence": 28,
+          "stopId": "DEMO:MIN44:JINJU:stop:35011",
+          "name": "공단광장",
+          "location": {
+            "lat": 35.17976539,
+            "lng": 128.11512489
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:29",
+          "sequence": 29,
+          "stopId": "DEMO:MIN44:JINJU:stop:35043",
+          "name": "365우리들치과병원",
+          "location": {
+            "lat": 35.17900075,
+            "lng": 128.1174115
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:30",
+          "sequence": 30,
+          "stopId": "DEMO:MIN44:JINJU:stop:37029",
+          "name": "구.삼삼주유소",
+          "location": {
+            "lat": 35.17651841,
+            "lng": 128.11757512
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:31",
+          "sequence": 31,
+          "stopId": "DEMO:MIN44:JINJU:stop:37027",
+          "name": "신흥타이어",
+          "location": {
+            "lat": 35.17466283,
+            "lng": 128.11770065
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:32",
+          "sequence": 32,
+          "stopId": "DEMO:MIN44:JINJU:stop:37025",
+          "name": "한빛요양병원",
+          "location": {
+            "lat": 35.1709201,
+            "lng": 128.11795402
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:33",
+          "sequence": 33,
+          "stopId": "DEMO:MIN44:JINJU:stop:48012",
+          "name": "호탄대경아파트",
+          "location": {
+            "lat": 35.16454863,
+            "lng": 128.11518602
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:34",
+          "sequence": 34,
+          "stopId": "DEMO:MIN44:JINJU:stop:48010",
+          "name": "삼성아파트",
+          "location": {
+            "lat": 35.16407597,
+            "lng": 128.11267988
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:35",
+          "sequence": 35,
+          "stopId": "DEMO:MIN44:JINJU:stop:47031",
+          "name": "대동아파트",
+          "location": {
+            "lat": 35.16325254,
+            "lng": 128.11106899
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:36",
+          "sequence": 36,
+          "stopId": "DEMO:MIN44:JINJU:stop:47019",
+          "name": "가좌주공아파트후문",
+          "location": {
+            "lat": 35.16179419,
+            "lng": 128.11161438
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:37",
+          "sequence": 37,
+          "stopId": "DEMO:MIN44:JINJU:stop:48001",
+          "name": "개양변전소교차로",
+          "location": {
+            "lat": 35.16025902,
+            "lng": 128.11144533
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:38",
+          "sequence": 38,
+          "stopId": "DEMO:MIN44:JINJU:stop:47021",
+          "name": "정촌초등학교",
+          "location": {
+            "lat": 35.15950471,
+            "lng": 128.10868309
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:39",
+          "sequence": 39,
+          "stopId": "DEMO:MIN44:JINJU:stop:47010",
+          "name": "개양오거리",
+          "location": {
+            "lat": 35.15791999,
+            "lng": 128.1075257
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:40",
+          "sequence": 40,
+          "stopId": "DEMO:MIN44:JINJU:stop:47007",
+          "name": "경상국립대학교가좌캠퍼스후문",
+          "location": {
+            "lat": 35.15524295,
+            "lng": 128.10705044
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:41",
+          "sequence": 41,
+          "stopId": "DEMO:MIN44:JINJU:stop:47004",
+          "name": "경상국립대학교가좌캠퍼스정문",
+          "location": {
+            "lat": 35.15177602,
+            "lng": 128.10449045
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:42",
+          "sequence": 42,
+          "stopId": "DEMO:MIN44:JINJU:stop:47003",
+          "name": "가좌주공그린빌",
+          "location": {
+            "lat": 35.15031952,
+            "lng": 128.10112377
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:43",
+          "sequence": 43,
+          "stopId": "DEMO:MIN44:JINJU:stop:2016",
+          "name": "율곡입구",
+          "location": {
+            "lat": 35.14896962,
+            "lng": 128.09468056
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:44",
+          "sequence": 44,
+          "stopId": "DEMO:MIN44:JINJU:stop:2092",
+          "name": "대동2",
+          "location": {
+            "lat": 35.15036637,
+            "lng": 128.09271302
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:45",
+          "sequence": 45,
+          "stopId": "DEMO:MIN44:JINJU:stop:2090",
+          "name": "대동1",
+          "location": {
+            "lat": 35.15141444,
+            "lng": 128.08992869
+          }
+        },
+        {
+          "routeStopId": "DEMO:MIN44:JINJU:route:120:0:2:46",
+          "sequence": 46,
+          "stopId": "DEMO:MIN44:JINJU:stop:2118",
+          "name": "공영차고지",
+          "location": {
+            "lat": 35.15391257,
+            "lng": 128.08502112
+          }
+        }
+      ]
+    }
+  ]
+}
