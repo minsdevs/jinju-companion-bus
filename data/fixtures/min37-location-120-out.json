@@ -1,0 +1,79 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:37:27.824400+00:00",
+  "fetchedAt": "2026-10-07T07:37:30.114921+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BusLcInfoInqireService/getRouteAcctoBusLcList",
+  "parameters": {
+    "cityCode": "38030",
+    "routeId": "JJB381012010",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": {
+          "item": [
+            {
+              "nodeid": "JJB381247008",
+              "nodenm": "경상국립대학교가좌캠퍼스후문",
+              "nodeord": 7,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5880"
+            },
+            {
+              "nodeid": "JJB381248009",
+              "nodenm": "삼성아파트",
+              "nodeord": 12,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5491"
+            },
+            {
+              "nodeid": "JJB381235006",
+              "nodenm": "진주시청",
+              "nodeord": 20,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5486"
+            },
+            {
+              "nodeid": "JJB381225009",
+              "nodenm": "나불천복개도로교차로",
+              "nodeord": 32,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5447"
+            },
+            {
+              "nodeid": "JJB381225009",
+              "nodenm": "나불천복개도로교차로",
+              "nodeord": 32,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5441"
+            },
+            {
+              "nodeid": "JJB381246003",
+              "nodenm": "진양호삼거리",
+              "nodeord": 45,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5443"
+            }
+          ]
+        },
+        "numOfRows": 100,
+        "pageNo": 1,
+        "totalCount": 6
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

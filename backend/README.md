@@ -2,9 +2,9 @@
 
 진주동행버스 서버입니다. 담당: 민석(backend).
 
-**현재 상태 (MIN-40, 2026-10-07):** 서버 실행, 공개 health, PostgreSQL DB 구조(Flyway migration), 익명 설치 등록·토큰 확인까지 있습니다. 정류장·탑승·평가 API는 계약만 있고 구현 전입니다.
+**현재 상태 (MIN-53, 2026-10-12):** 서버 실행, 공개 health, PostgreSQL DB 구조(Flyway migration), 익명 설치 등록·토큰 확인, 정류장 검색·근처 정류장·노선 경유 정류장·도착 예정·차량 평가 요약/상세 읽기, 푸시 토큰 등록·삭제, 탑승 선택·확인·하차·취소·목적지 변경·복구, 평가 사유·평가 제출 API가 동작합니다. 도착 예정은 **DEMO fixture만** 동작하며 LIVE 실시간 원천(MIN-52)·실제 노선 seed(MIN-44)는 아직 연결되지 않았습니다. 계약 v1의 API는 모두 구현됐고, 하차 알림 발송 로직(MIN-47)은 진행 정보 연결(MIN-57) 전이라 시험으로만 확인했습니다.
 
-- API 계약(원본): [`contracts/openapi.yaml`](../contracts/openapi.yaml) · 읽는 법: [docs/API_DRAFT.md](docs/API_DRAFT.md)
+- API 계약(원본): [`contracts/openapi.yaml`](../contracts/openapi.yaml) · 읽는 법: [docs/API_CONTRACT.md](docs/API_CONTRACT.md)
 - DB 구조: [docs/ERD.md](docs/ERD.md)
 
 ## 준비물
@@ -20,7 +20,7 @@
 ```bash
 cd backend
 ./gradlew test          # 자동 테스트 (Docker 필요)
-./gradlew bootTestRun   # 서버 실행 + 임시 DB (http://localhost:8080, 종료는 Ctrl+C, 종료하면 DB 내용도 사라짐)
+./gradlew bootTestRun   # 서버 실행 + 임시 DB + 시연 데이터 (http://localhost:8080, 종료는 Ctrl+C, 종료하면 DB 내용도 사라짐)
 ```
 
 실제 DB에 연결할 때는 환경변수 `SPRING_DATASOURCE_URL`·`SPRING_DATASOURCE_USERNAME`·`SPRING_DATASOURCE_PASSWORD`를 넣고 `./gradlew bootRun`을 실행합니다. 서버가 시작하면서 migration을 적용합니다. DB 비밀번호는 저장소·채팅에 남기지 않습니다.
@@ -44,6 +44,60 @@ curl -i -X POST http://localhost:8080/api/v1/installations
 curl -i -H "Authorization: Bearer <위에서 받은 token>" http://localhost:8080/api/v1/rides/1
 ```
 
+조회 API(MIN-45)는 bootTestRun이 넣는 시연(DEMO) 노선·정류장으로 확인합니다. 실제 정류장이 아니며 `sourceMode: "DEMO"`로 표시됩니다. ID는 실행마다 달라질 수 있으니 검색·근처 결과의 `stopId`를 사용합니다.
+
+```bash
+T=<위에서 받은 token>
+# 6) 정류장 이름 검색: 200, "시연 대학 앞" 2곳(같은 이름 반대편)
+curl -G -H "Authorization: Bearer $T" --data-urlencode "query=시연 대학" http://localhost:8080/api/v1/stops
+# 7) 근처 정류장: 가까운 순, distanceM(m)
+curl -H "Authorization: Bearer $T" "http://localhost:8080/api/v1/stops/nearby?lat=35.1534&lng=128.09852"
+# 8) 도착 예정: 확인된 차량 1·불확실 2, ETA 순, 평가 요약은 확인된 차량에만
+curl -H "Authorization: Bearer $T" http://localhost:8080/api/v1/stops/<stopId>/arrivals
+# 9) 노선 경유 정류장(목적지 선택): 도착 응답의 routeId와 direction.code 사용
+curl -H "Authorization: Bearer $T" "http://localhost:8080/api/v1/routes/<routeId>/stops?direction=0"
+# 10) 차량 평가 요약: DEMO는 공개 집계 대상이 아니라 NO_RATINGS
+curl -H "Authorization: Bearer $T" "http://localhost:8080/api/v1/vehicles/<vehicleId>/rating-summary?routeId=<routeId>"
+# 11) 오류: 없는 정류장 404 NOT_FOUND, 빈 검색어 400 VALIDATION_ERROR
+curl -i -H "Authorization: Bearer $T" http://localhost:8080/api/v1/stops/999999/arrivals
+curl -i -H "Authorization: Bearer $T" "http://localhost:8080/api/v1/stops?query=%20"
+```
+
+푸시 토큰(MIN-47)은 등록·변경·삭제만 동작합니다. 서버 하차 알림 발송은 아직 없습니다.
+
+```bash
+# 12) 푸시 토큰 등록·변경: 204 (같은 값 재전송도 204)
+curl -i -X PUT -H "Authorization: Bearer $T" -H "Content-Type: application/json" \
+  -d '{"expoPushToken":"ExponentPushToken[test]","platform":"IOS"}' http://localhost:8080/api/v1/installations/me/push-token
+# 13) 삭제: 204 (없어도 204)
+curl -i -X DELETE -H "Authorization: Bearer $T" http://localhost:8080/api/v1/installations/me/push-token
+```
+
+탑승(MIN-49) 흐름: 도착 응답의 `boardingRouteStopId`·`vehicle.vehicleId`와 경유 정류장의 뒤 순서 `routeStopId`를 씁니다.
+
+```bash
+# 14) 선택(SELECTED): 201. 같은 Idempotency-Key로 다시 보내면 200(같은 Ride)
+curl -i -X POST -H "Authorization: Bearer $T" -H "Idempotency-Key: $(uuidgen)" -H "Content-Type: application/json" \
+  -d '{"boardingRouteStopId":"<탑승>","destinationRouteStopId":"<목적지>","candidateVehicleId":"<vehicleId 또는 null>"}' http://localhost:8080/api/v1/rides
+# 15) 앱 재실행 복구: {"ride": {...}} 또는 {"ride": null}
+curl -H "Authorization: Bearer $T" http://localhost:8080/api/v1/rides/active
+# 16) 탑승 확인(RIDING), 하차(COMPLETED), 취소(CANCELLED). 같은 요청을 반복해도 결과는 같음
+curl -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d '{"method":"USER_CONFIRM","deviceLocation":null}' http://localhost:8080/api/v1/rides/<rideId>/board
+curl -X POST -H "Authorization: Bearer $T" http://localhost:8080/api/v1/rides/<rideId>/complete
+curl -X POST -H "Authorization: Bearer $T" http://localhost:8080/api/v1/rides/<rideId>/cancel
+```
+
+평가(MIN-53): 하차(COMPLETED) 뒤에만 제출합니다.
+
+```bash
+# 17) 사유 목록, 평가 제출: 201. 같은 내용 재전송 200, 다른 내용 409
+curl -H "Authorization: Bearer $T" http://localhost:8080/api/v1/rating-reasons
+curl -i -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json" \
+  -d '{"score":2,"reasonCodes":["OTHER"],"otherText":"에어컨이 너무 셌어요"}' http://localhost:8080/api/v1/rides/<rideId>/rating
+```
+
+동작 규칙과 설정 키는 [docs/API_CONTRACT.md](docs/API_CONTRACT.md#min-45-조회-api-동작-규칙-2026-10-12)에 있습니다.
+
 기대 응답 예시:
 
 ```text
@@ -62,9 +116,13 @@ GET /api/... (토큰 X) → 401 {"code":"UNAUTHORIZED","message":"인증 토큰�
 | `src/main/java/.../JinjuBusApplication.java` | 서버 시작점 |
 | `src/main/java/.../auth/` | 설치 토큰 인증 필터(`/api/*`, 설치 등록만 예외)와 토큰 확인 인터페이스 |
 | `src/main/java/.../installation/` | 설치 등록 API, 토큰 발급·해시, DB 토큰 확인 |
+| `src/main/java/.../transit/` | 정류장 검색·근처·노선 경유 정류장·도착 예정 조회, 도착 원천(`ArrivalSource`, LIVE는 MIN-52) |
+| `src/main/java/.../rating/` | 차량(노선 기준) 평가 요약·상세 읽기 |
+| `src/main/java/.../ride/` | 탑승(Ride) 상태 전이·소유권·멱등·GPS 보조 근거 |
+| `src/test/resources/db/demo/`, `src/test/resources/demo/` | bootTestRun 전용 시연 노선·정류장·도착 fixture (운영 migration 아님) |
 | `src/main/resources/db/migration/` | DB migration(`V1__...sql`)과 권한 회수 콜백(`afterMigrate.sql`) |
 | `src/test/.../contract/` | `contracts/openapi.yaml` 계약 테스트 |
 | `src/main/java/.../common/ApiError.java` | 공통 오류 응답 `{code, message}` |
 | `src/main/resources/application.properties` | 포트·health·DB(Flyway) 설정 |
-| `docs/API_DRAFT.md` | API 계약 안내·결정·미확정 목록 |
+| `docs/API_CONTRACT.md` | API 계약 안내·결정·미확정 목록 |
 | `docs/ERD.md` | DB 구조와 접근 경계 |

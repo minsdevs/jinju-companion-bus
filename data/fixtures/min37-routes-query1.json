@@ -1,0 +1,929 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:36:25.076406+00:00",
+  "fetchedAt": "2026-10-07T07:36:25.769478+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BusRouteInfoInqireService/getRouteNoList",
+  "parameters": {
+    "cityCode": "38030",
+    "routeNo": "1",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": {
+          "item": [
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 1105,
+              "routeid": "JJB381300231",
+              "routeno": "2-1",
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": 1105
+            },
+            {
+              "endnodenm": "외율종점",
+              "endvehicletime": 1750,
+              "routeid": "JJB381314010",
+              "routeno": 140,
+              "routetp": "일반버스",
+              "startnodenm": "예상",
+              "startvehicletime": 1015
+            },
+            {
+              "endnodenm": "대초",
+              "endvehicletime": 1820,
+              "routeid": "JJB381314020",
+              "routeno": 140,
+              "routetp": "일반버스",
+              "startnodenm": "외율종점",
+              "startvehicletime": 1120
+            },
+            {
+              "endnodenm": "신기",
+              "endvehicletime": 2044,
+              "routeid": "JJB381314210",
+              "routeno": 142,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": 1020
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2140,
+              "routeid": "JJB381314220",
+              "routeno": 142,
+              "routetp": "일반버스",
+              "startnodenm": "신기",
+              "startvehicletime": 1120
+            },
+            {
+              "endnodenm": "석교(회차지)",
+              "endvehicletime": 2200,
+              "routeid": "JJB381316010",
+              "routeno": 160,
+              "routetp": "일반버스",
+              "startnodenm": "예상",
+              "startvehicletime": 2130
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2247,
+              "routeid": "JJB381316020",
+              "routeno": 160,
+              "routetp": "일반버스",
+              "startnodenm": "석교(회차지)",
+              "startvehicletime": 2217
+            },
+            {
+              "endnodenm": "트레젠웰가/롯데몰",
+              "endvehicletime": 2230,
+              "routeid": "JJB381330130",
+              "routeno": 301,
+              "routetp": "일반버스",
+              "startnodenm": "판문동차고지",
+              "startvehicletime": 2230
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 1040,
+              "routeid": "JJB381400130",
+              "routeno": 1,
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": 1040
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 1545,
+              "routeid": "JJB381400231",
+              "routeno": "2-1",
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": 1545
+            },
+            {
+              "endnodenm": "내율",
+              "endvehicletime": 1820,
+              "routeid": "JJB381414010",
+              "routeno": 140,
+              "routetp": "일반버스",
+              "startnodenm": "예상",
+              "startvehicletime": 1045
+            },
+            {
+              "endnodenm": "예상",
+              "endvehicletime": 1925,
+              "routeid": "JJB381414020",
+              "routeno": 140,
+              "routetp": "일반버스",
+              "startnodenm": "내율",
+              "startvehicletime": 1150
+            },
+            {
+              "endnodenm": "신기",
+              "endvehicletime": 1620,
+              "routeid": "JJB381414210",
+              "routeno": 142,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": 1350
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 1710,
+              "routeid": "JJB381414220",
+              "routeno": 142,
+              "routetp": "일반버스",
+              "startnodenm": "신기",
+              "startvehicletime": 1450
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 1135,
+              "routeid": "JJB381500130",
+              "routeno": 1,
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": 1135
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 1805,
+              "routeid": "JJB381500231",
+              "routeno": "2-1",
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": 1805
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": "0930",
+              "routeid": "JJB381500331",
+              "routeno": "3-1",
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": "0740"
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 1520,
+              "routeid": "JJB381600130",
+              "routeno": 1,
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": 1520
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 1315,
+              "routeid": "JJB381600331",
+              "routeno": "3-1",
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": 1315
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 1635,
+              "routeid": "JJB381700130",
+              "routeno": 1,
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": 1635
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 1745,
+              "routeid": "JJB381800130",
+              "routeno": 1,
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": 1745
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 1235,
+              "routeid": "JJB381900130",
+              "routeno": 1,
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": 1235
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 2055,
+              "routeid": "JJB381000130",
+              "routeno": 1,
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": "0620"
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 1845,
+              "routeid": "JJB381000180",
+              "routeno": 1,
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": 1845
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 1945,
+              "routeid": "JJB381000231",
+              "routeno": "2-1",
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": "0850"
+            },
+            {
+              "endnodenm": "반성터미널",
+              "endvehicletime": 2050,
+              "routeid": "JJB381000331",
+              "routeno": "3-1",
+              "routetp": "일반버스",
+              "startnodenm": "반성터미널",
+              "startvehicletime": "0610"
+            },
+            {
+              "endnodenm": "석교(회차지)",
+              "endvehicletime": 1740,
+              "routeid": "JJB381001010",
+              "routeno": 10,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0620"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 1915,
+              "routeid": "JJB381001020",
+              "routeno": 10,
+              "routetp": "일반버스",
+              "startnodenm": "석교(회차지)",
+              "startvehicletime": "0725"
+            },
+            {
+              "endnodenm": "로컬푸드직매장",
+              "endvehicletime": 1655,
+              "routeid": "JJB381003031",
+              "routeno": "30-1",
+              "routetp": "일반버스",
+              "startnodenm": "로컬푸드직매장",
+              "startvehicletime": "0640"
+            },
+            {
+              "endnodenm": "예상",
+              "endvehicletime": 2135,
+              "routeid": "JJB381011010",
+              "routeno": 110,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0635"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2255,
+              "routeid": "JJB381011020",
+              "routeno": 110,
+              "routetp": "일반버스",
+              "startnodenm": "예상",
+              "startvehicletime": "0740"
+            },
+            {
+              "endnodenm": "예상",
+              "endvehicletime": 2210,
+              "routeid": "JJB381011110",
+              "routeno": 111,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0545"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2235,
+              "routeid": "JJB381011120",
+              "routeno": 111,
+              "routetp": "일반버스",
+              "startnodenm": "예상",
+              "startvehicletime": "0630"
+            },
+            {
+              "endnodenm": "진주역(회차)",
+              "endvehicletime": 2120,
+              "routeid": "JJB381011310",
+              "routeno": 113,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0600"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2200,
+              "routeid": "JJB381011320",
+              "routeno": 113,
+              "routetp": "일반버스",
+              "startnodenm": "진주역",
+              "startvehicletime": "0635"
+            },
+            {
+              "endnodenm": "진양호공원",
+              "endvehicletime": 2230,
+              "routeid": "JJB381012010",
+              "routeno": 120,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0530"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2300,
+              "routeid": "JJB381012020",
+              "routeno": 120,
+              "routetp": "일반버스",
+              "startnodenm": "진양호공원",
+              "startvehicletime": "0620"
+            },
+            {
+              "endnodenm": "봉전종점",
+              "endvehicletime": 2023,
+              "routeid": "JJB381012110",
+              "routeno": 121,
+              "routetp": "일반버스",
+              "startnodenm": "진양호차고지/경해여자고등학교",
+              "startvehicletime": "0703"
+            },
+            {
+              "endnodenm": "진양호차고지/경해여자고등학교",
+              "endvehicletime": 1945,
+              "routeid": "JJB381012120",
+              "routeno": 121,
+              "routetp": "일반버스",
+              "startnodenm": "봉전경로회관",
+              "startvehicletime": "0610"
+            },
+            {
+              "endnodenm": "소곡주차장",
+              "endvehicletime": 1935,
+              "routeid": "JJB381012210",
+              "routeno": 122,
+              "routetp": "일반버스",
+              "startnodenm": "진양호차고지/경해여자고등학교",
+              "startvehicletime": "0923"
+            },
+            {
+              "endnodenm": "진양호차고지/경해여자고등학교",
+              "endvehicletime": 2155,
+              "routeid": "JJB381012220",
+              "routeno": 122,
+              "routetp": "일반버스",
+              "startnodenm": "소곡주차장",
+              "startvehicletime": 1155
+            },
+            {
+              "endnodenm": "죽봉",
+              "endvehicletime": 1315,
+              "routeid": "JJB381012310",
+              "routeno": 123,
+              "routetp": "일반버스",
+              "startnodenm": "진양호차고지/경해여자고등학교",
+              "startvehicletime": 1315
+            },
+            {
+              "endnodenm": "진양호차고지/경해여자고등학교",
+              "endvehicletime": 1410,
+              "routeid": "JJB381012320",
+              "routeno": 123,
+              "routetp": "일반버스",
+              "startnodenm": "죽봉",
+              "startvehicletime": 1410
+            },
+            {
+              "endnodenm": "신촌",
+              "endvehicletime": 2130,
+              "routeid": "JJB381012410",
+              "routeno": 124,
+              "routetp": "일반버스",
+              "startnodenm": "진양호차고지/경해여자고등학교",
+              "startvehicletime": "0625"
+            },
+            {
+              "endnodenm": "진양호차고지/경해여자고등학교",
+              "endvehicletime": 2220,
+              "routeid": "JJB381012420",
+              "routeno": 124,
+              "routetp": "일반버스",
+              "startnodenm": "신촌",
+              "startvehicletime": "0720"
+            },
+            {
+              "endnodenm": "진주역(회차)",
+              "endvehicletime": 2145,
+              "routeid": "JJB381012510",
+              "routeno": 125,
+              "routetp": "일반버스",
+              "startnodenm": "진양호차고지/경해여자고등학교",
+              "startvehicletime": "0900"
+            },
+            {
+              "endnodenm": "진양호차고지/경해여자고등학교",
+              "endvehicletime": 2235,
+              "routeid": "JJB381012520",
+              "routeno": 125,
+              "routetp": "일반버스",
+              "startnodenm": "진주역",
+              "startvehicletime": "0950"
+            },
+            {
+              "endnodenm": "신풍종점",
+              "endvehicletime": 1625,
+              "routeid": "JJB381012610",
+              "routeno": 126,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0805"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 1740,
+              "routeid": "JJB381012620",
+              "routeno": 126,
+              "routetp": "일반버스",
+              "startnodenm": "신풍종점",
+              "startvehicletime": "0630"
+            },
+            {
+              "endnodenm": "덕산아파트/대아중고등학교",
+              "endvehicletime": 2250,
+              "routeid": "JJB381013010",
+              "routeno": 130,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0533"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2300,
+              "routeid": "JJB381013020",
+              "routeno": 130,
+              "routetp": "일반버스",
+              "startnodenm": "덕산아파트/대아중고등학교",
+              "startvehicletime": "0610"
+            },
+            {
+              "endnodenm": "봉전종점",
+              "endvehicletime": 1842,
+              "routeid": "JJB381013110",
+              "routeno": 131,
+              "routetp": "일반버스",
+              "startnodenm": "진양호차고지/경해여자고등학교",
+              "startvehicletime": "0520"
+            },
+            {
+              "endnodenm": "진양호차고지/경해여자고등학교",
+              "endvehicletime": 2125,
+              "routeid": "JJB381013120",
+              "routeno": 131,
+              "routetp": "일반버스",
+              "startnodenm": "봉전경로회관",
+              "startvehicletime": "0800"
+            },
+            {
+              "endnodenm": "소곡",
+              "endvehicletime": 2112,
+              "routeid": "JJB381013210",
+              "routeno": 132,
+              "routetp": "일반버스",
+              "startnodenm": "진양호차고지/경해여자고등학교",
+              "startvehicletime": "0745"
+            },
+            {
+              "endnodenm": "진양호차고지/경해여자고등학교",
+              "endvehicletime": 2030,
+              "routeid": "JJB381013220",
+              "routeno": 132,
+              "routetp": "일반버스",
+              "startnodenm": "소곡",
+              "startvehicletime": "0715"
+            },
+            {
+              "endnodenm": "진주봉원중학교",
+              "endvehicletime": 2150,
+              "routeid": "JJB381013410",
+              "routeno": 134,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0540"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2235,
+              "routeid": "JJB381013420",
+              "routeno": 134,
+              "routetp": "일반버스",
+              "startnodenm": "진주봉원중학교",
+              "startvehicletime": "0625"
+            },
+            {
+              "endnodenm": "외율종점",
+              "endvehicletime": 2150,
+              "routeid": "JJB381014010",
+              "routeno": 140,
+              "routetp": "일반버스",
+              "startnodenm": "예상",
+              "startvehicletime": "0715"
+            },
+            {
+              "endnodenm": "외율종점",
+              "endvehicletime": 2005,
+              "routeid": "JJB381014011",
+              "routeno": "140-1",
+              "routetp": "일반버스",
+              "startnodenm": "심대",
+              "startvehicletime": "0620"
+            },
+            {
+              "endnodenm": "예상",
+              "endvehicletime": 2205,
+              "routeid": "JJB381014020",
+              "routeno": 140,
+              "routetp": "일반버스",
+              "startnodenm": "외율종점",
+              "startvehicletime": "0820"
+            },
+            {
+              "endnodenm": "함촌경로당",
+              "endvehicletime": 2105,
+              "routeid": "JJB381014021",
+              "routeno": "140-1",
+              "routetp": "일반버스",
+              "startnodenm": "외율종점",
+              "startvehicletime": "0755"
+            },
+            {
+              "endnodenm": "장흥",
+              "endvehicletime": 1750,
+              "routeid": "JJB381014110",
+              "routeno": 141,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0527"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 1850,
+              "routeid": "JJB381014120",
+              "routeno": 141,
+              "routetp": "일반버스",
+              "startnodenm": "장흥",
+              "startvehicletime": "0620"
+            },
+            {
+              "endnodenm": "신기",
+              "endvehicletime": 1952,
+              "routeid": "JJB381014210",
+              "routeno": 142,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0845"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2040,
+              "routeid": "JJB381014220",
+              "routeno": 142,
+              "routetp": "일반버스",
+              "startnodenm": "신기",
+              "startvehicletime": "0945"
+            },
+            {
+              "endnodenm": "신풍종점",
+              "endvehicletime": 1915,
+              "routeid": "JJB381014310",
+              "routeno": 143,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": 1105
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2010,
+              "routeid": "JJB381014320",
+              "routeno": 143,
+              "routetp": "일반버스",
+              "startnodenm": "신풍종점",
+              "startvehicletime": 1205
+            },
+            {
+              "endnodenm": "비실종점",
+              "endvehicletime": 1547,
+              "routeid": "JJB381014410",
+              "routeno": 144,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0800"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 1635,
+              "routeid": "JJB381014420",
+              "routeno": 144,
+              "routetp": "일반버스",
+              "startnodenm": "비실종점",
+              "startvehicletime": "0845"
+            },
+            {
+              "endnodenm": "대평면사무소",
+              "endvehicletime": 2105,
+              "routeid": "JJB381014510",
+              "routeno": 145,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0605"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2105,
+              "routeid": "JJB381014520",
+              "routeno": 145,
+              "routetp": "일반버스",
+              "startnodenm": "대평면사무소",
+              "startvehicletime": "0605"
+            },
+            {
+              "endnodenm": "내팔미",
+              "endvehicletime": "0950",
+              "routeid": "JJB381014610",
+              "routeno": 146,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0600"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 1040,
+              "routeid": "JJB381014620",
+              "routeno": 146,
+              "routetp": "일반버스",
+              "startnodenm": "내팔미",
+              "startvehicletime": "0645"
+            },
+            {
+              "endnodenm": "로컬푸드직매장",
+              "endvehicletime": 2210,
+              "routeid": "JJB381015010",
+              "routeno": 150,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0530"
+            },
+            {
+              "endnodenm": "로컬푸드직매장",
+              "endvehicletime": 1955,
+              "routeid": "JJB381015011",
+              "routeno": "150-1",
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0720"
+            },
+            {
+              "endnodenm": "로컬푸드직매장",
+              "endvehicletime": 2155,
+              "routeid": "JJB381015012",
+              "routeno": "150-2",
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0700"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2250,
+              "routeid": "JJB381015020",
+              "routeno": 150,
+              "routetp": "일반버스",
+              "startnodenm": "로컬푸드직매장",
+              "startvehicletime": "0615"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2045,
+              "routeid": "JJB381015021",
+              "routeno": "150-1",
+              "routetp": "일반버스",
+              "startnodenm": "로컬푸드직매장",
+              "startvehicletime": "0540"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2235,
+              "routeid": "JJB381015022",
+              "routeno": "150-2",
+              "routetp": "일반버스",
+              "startnodenm": "로컬푸드직매장",
+              "startvehicletime": "0755"
+            },
+            {
+              "endnodenm": "명신고등학교",
+              "endvehicletime": 2150,
+              "routeid": "JJB381015130",
+              "routeno": 151,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지(기점)",
+              "startvehicletime": "0530"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2210,
+              "routeid": "JJB381015131",
+              "routeno": "151-1",
+              "routetp": "일반버스",
+              "startnodenm": "명신고등학교",
+              "startvehicletime": "0620"
+            },
+            {
+              "endnodenm": "로컬푸드직매장",
+              "endvehicletime": 1950,
+              "routeid": "JJB381015210",
+              "routeno": 152,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0710"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2025,
+              "routeid": "JJB381015220",
+              "routeno": 152,
+              "routetp": "일반버스",
+              "startnodenm": "로컬푸드직매장",
+              "startvehicletime": "0745"
+            },
+            {
+              "endnodenm": "석교(회차지)",
+              "endvehicletime": 2220,
+              "routeid": "JJB381016010",
+              "routeno": 160,
+              "routetp": "일반버스",
+              "startnodenm": "예상",
+              "startvehicletime": "0555"
+            },
+            {
+              "endnodenm": "예상",
+              "endvehicletime": 2152,
+              "routeid": "JJB381016020",
+              "routeno": 160,
+              "routetp": "일반버스",
+              "startnodenm": "석교(회차지)",
+              "startvehicletime": "0550"
+            },
+            {
+              "endnodenm": "공군교육사령부후문",
+              "endvehicletime": 2120,
+              "routeid": "JJB381016110",
+              "routeno": 161,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0605"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2200,
+              "routeid": "JJB381016120",
+              "routeno": 161,
+              "routetp": "일반버스",
+              "startnodenm": "공군교육사령부후문",
+              "startvehicletime": "0645"
+            },
+            {
+              "endnodenm": "진주교도소",
+              "endvehicletime": 2000,
+              "routeid": "JJB381017010",
+              "routeno": 170,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": 1340
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2045,
+              "routeid": "JJB381017020",
+              "routeno": 170,
+              "routetp": "일반버스",
+              "startnodenm": "진주교도소",
+              "startvehicletime": 1430
+            },
+            {
+              "endnodenm": "추계",
+              "endvehicletime": 1800,
+              "routeid": "JJB381017110",
+              "routeno": 171,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0545"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 1845,
+              "routeid": "JJB381017120",
+              "routeno": 171,
+              "routetp": "일반버스",
+              "startnodenm": "추계",
+              "startvehicletime": "0635"
+            },
+            {
+              "endnodenm": "공군교육사령부제1정문",
+              "endvehicletime": 2145,
+              "routeid": "JJB381020011",
+              "routeno": "200-1",
+              "routetp": "일반버스",
+              "startnodenm": "진양호차고지/경해여자고등학교",
+              "startvehicletime": "0545"
+            },
+            {
+              "endnodenm": "진양호차고지/경해여자고등학교",
+              "endvehicletime": 2230,
+              "routeid": "JJB381020021",
+              "routeno": "200-1",
+              "routetp": "일반버스",
+              "startnodenm": "공군교육사령부제1정문",
+              "startvehicletime": "0630"
+            },
+            {
+              "endnodenm": "진양호공원",
+              "endvehicletime": 2143,
+              "routeid": "JJB381021010",
+              "routeno": 210,
+              "routetp": "일반버스",
+              "startnodenm": "공영차고지",
+              "startvehicletime": "0533"
+            },
+            {
+              "endnodenm": "공영차고지",
+              "endvehicletime": 2230,
+              "routeid": "JJB381021020",
+              "routeno": 210,
+              "routetp": "일반버스",
+              "startnodenm": "진양호공원",
+              "startvehicletime": "0630"
+            },
+            {
+              "endnodenm": "신촌",
+              "endvehicletime": 1450,
+              "routeid": "JJB381024110",
+              "routeno": 241,
+              "startnodenm": "진양호차고지/경해여자고등학교",
+              "startvehicletime": "0835"
+            },
+            {
+              "endnodenm": "진양호차고지/경해여자고등학교",
+              "endvehicletime": 1610,
+              "routeid": "JJB381024120",
+              "routeno": 241,
+              "startnodenm": "신촌",
+              "startvehicletime": 1000
+            },
+            {
+              "endnodenm": "로컬푸드직매장",
+              "endvehicletime": 2215,
+              "routeid": "JJB381025110",
+              "routeno": 251,
+              "routetp": "일반버스",
+              "startnodenm": "진양호차고지/경해여자고등학교",
+              "startvehicletime": "0500"
+            },
+            {
+              "endnodenm": "진양호차고지/경해여자고등학교",
+              "endvehicletime": 2310,
+              "routeid": "JJB381025120",
+              "routeno": 251,
+              "routetp": "일반버스",
+              "startnodenm": "로컬푸드직매장",
+              "startvehicletime": "0550"
+            },
+            {
+              "endnodenm": "속사종점",
+              "endvehicletime": 2150,
+              "routeid": "JJB381026110",
+              "routeno": 261,
+              "routetp": "일반버스",
+              "startnodenm": "진양호차고지/경해여자고등학교",
+              "startvehicletime": "0705"
+            }
+          ]
+        },
+        "numOfRows": 100,
+        "pageNo": 1,
+        "totalCount": 170
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

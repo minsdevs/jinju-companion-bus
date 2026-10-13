@@ -1,0 +1,23 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:37:19.763721+00:00",
+  "fetchedAt": "2026-10-07T07:37:25.385178+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList",
+  "parameters": {
+    "cityCode": "38030",
+    "nodeId": "JJB999000083",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": 99,
+        "resultMsg": "가용한 세션이 존재하지 않습니다. (30/30)"
+      },
+      "body": ""
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

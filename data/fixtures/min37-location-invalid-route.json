@@ -1,0 +1,23 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:38:05.994316+00:00",
+  "fetchedAt": "2026-10-07T07:38:11.235403+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BusLcInfoInqireService/getRouteAcctoBusLcList",
+  "parameters": {
+    "cityCode": "38030",
+    "routeId": "MIN37_INVALID_ROUTE",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "response": {
+    "OpenAPI_ServiceResponse": {
+      "cmmMsgHeader": {
+        "errMsg": "HTTP_ERROR",
+        "returnAuthMsg": "HTTP 에러",
+        "returnReasonCode": "04"
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

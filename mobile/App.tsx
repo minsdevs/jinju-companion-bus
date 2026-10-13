@@ -1,6 +1,6 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react';
 import { BackHandler, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { arrivals, arrivalDirections, route, scenarios, type Scenario } from './src/fixtures';
+import { arrivals, arrivalDirections, boardingOccurrence, route, scenarios, type Scenario } from './src/fixtures';
 import { initial, reduce, type Screen } from './src/flow';
 import { mockPermissions, type Permission, type PermissionResult } from './src/permissions';
 import { Button, Card, Notice, RatingSummary, styles, tokens } from './src/ui';
@@ -14,6 +14,7 @@ export default function App() {
   const [searchError, setSearchError] = useState('');
   const [direct, setDirect] = useState(false);
   const [detail, setDetail] = useState(false);
+  const [detailCandidate, setDetailCandidate] = useState(0);
   const [cancel, setCancel] = useState(false);
   const [permission, setPermission] = useState<Permission | null>(null);
   const [permissionResult, setPermissionResult] = useState<PermissionResult>('denied');
@@ -24,6 +25,7 @@ export default function App() {
   const directions = arrivalDirections(data);
   const blocked = ['loading', 'error', 'offline'].includes(scenario);
   const destination = route.stops.find(s => s.routeStopId === flow.destination);
+  const boarding = route.stops.find(s => s.routeStopId === flow.boardingRouteStopId);
   const active = flow.rideStatus === 'SELECTED' || flow.rideStatus === 'RIDING';
   function back() {
     if (permission) setPermission(null);
@@ -86,7 +88,7 @@ export default function App() {
       {searchError ? <Notice>{searchError}</Notice> : null}
       {query && !data.stop.name.includes(query.trim()) ? <Notice>검색 결과가 없어요. 이름을 바꾸거나 다른 시험 상태를 선택해주세요.</Notice> : <>
         <Text style={styles.body}>{data.stop.name}</Text>
-        {!directions.length && <><Notice>현재 도착 정보가 없어요</Notice><Button secondary label="새로고침" onPress={retry} /><Button secondary label="정류장 변경" onPress={() => { setQuery(''); setSearchError(''); stopSearch.current?.focus(); }} /></>}
+        {!directions.length && <><Notice>{data.arrivals.length ? '방향 또는 탑승 위치를 확인할 수 없어요' : '현재 도착 정보가 없어요'}</Notice><Button secondary label="새로고침" onPress={retry} /><Button secondary label="정류장 변경" onPress={() => { setQuery(''); setSearchError(''); stopSearch.current?.focus(); }} /></>}
         {directions.map(direction => <View key={direction.key} style={{ gap: 8 }}>
           <Text style={styles.body}>{direction.routeNo}번 · {direction.label} · DEMO</Text>
           <Button label="이 방향 버스 보기" disabled={blocked || !!searchError} onPress={() => go('buses')} />
@@ -94,21 +96,22 @@ export default function App() {
       </>}
     </Card>}
     {flow.screen === 'buses' && <>
-      <Text style={styles.body}>{directions.map(d => `${d.routeNo}번 · ${d.label}`).join(" / ")}</Text><Text style={styles.muted}>원천 관측 시각 확인 불가 · 시연 수신 시각 2026-10-07 09:00:07</Text>
+      <Text style={styles.body}>{directions.map(d => `${d.routeNo}번 · ${d.label}`).join(' / ')}</Text><Text style={styles.muted}>{data.meta.observedAt ? `시연 관측 시각 ${data.meta.observedAt}` : '원천 관측 시각 확인 불가'} · 시연 수신 시각 {data.meta.fetchedAt}</Text>
       <Button secondary label="다시 불러오기" onPress={retry} />
       {!data.arrivals.length && <Card><Notice>현재 도착 정보가 없어요</Notice><Button label="정류장 변경" onPress={() => go('stops')} /></Card>}
       {data.arrivals.map((bus, index) => <Card key={index}>
         <Text style={styles.body}>{index === 0 ? '첫 번째 후보' : '다음 후보'} · {bus.vehicle?.vehicleNo ?? '차량 확인 불가'}</Text>
         <Text style={styles.body}>도착 예정 시간 확인 불가</Text><RatingSummary summary={bus.ratingSummary} />
-        <Button secondary label={`후보 ${index + 1} 평가 상세`} onPress={() => { dispatch({ type: 'choose', candidate: index }); dispatch({ type: 'screen', screen: 'buses' }); setDetail(true); }} />
-        <Button label={`후보 ${index + 1} 선택`} disabled={blocked} onPress={() => { dispatch({ type: 'choose', candidate: index }); setDirect(false); setQuery(''); }} />
+        {!boardingOccurrence(bus) && <Notice>방향 또는 탑승 위치를 확인할 수 없어 선택할 수 없어요</Notice>}
+        <Button secondary label={`후보 ${index + 1} 평가 상세`} onPress={() => { setDetailCandidate(index); setDetail(true); }} />
+        <Button label={`후보 ${index + 1} 선택`} disabled={blocked || !boardingOccurrence(bus)} onPress={() => { dispatch({ type: 'choose', candidate: index, arrival: bus }); setDirect(false); setQuery(''); }} />
       </Card>)}
-      {detail && <Card><Text style={styles.body}>최근 30일 공개 평가 · DEMO</Text><RatingSummary summary={candidate?.ratingSummary ?? null} /><Text style={styles.muted}>기타 자유글은 공개하지 않아요. 상세 사유 집계는 이 Mock에 없습니다.</Text><Button label="상세 닫기" onPress={() => setDetail(false)} /></Card>}
+      {detail && <Card><Text style={styles.body}>최근 30일 공개 평가 · DEMO</Text><RatingSummary summary={data.arrivals[detailCandidate]?.ratingSummary ?? null} /><Text style={styles.muted}>기타 자유글은 공개하지 않아요. 상세 사유 집계는 이 Mock에 없습니다.</Text><Button label="상세 닫기" onPress={() => setDetail(false)} /></Card>}
     </>}
     {flow.screen === 'destination' && <Card>
       <View style={styles.row}><Button label="이후 정류장 목록" secondary selected={!direct} onPress={() => { setDirect(false); setQuery(''); }} /><Button label="직접 찾기" secondary selected={direct} onPress={() => setDirect(true)} /></View>
       {direct && <><TextInput accessibilityLabel="목적지 이름" placeholder="정류장 이름으로 찾기" value={query} onChangeText={setQuery} style={styles.input} /><Text style={styles.muted}>지도 선택은 실제 지도 연결 후 제공해요. 같은 노선의 이후 정류장만 선택할 수 있어요.</Text></>}
-      {scenario === 'empty' || !filtered.length ? <Notice>이후 정류장을 찾지 못했어요. 검색어를 바꾸거나 뒤로 돌아가세요.</Notice> : filtered.map(stop => <Button secondary selected={flow.destination === stop.routeStopId} key={stop.routeStopId} label={`${stop.name} · ${stop.sequence}번째${stop.sequence <= 14 ? ' (탑승 위치)' : ''}`} onPress={() => dispatch({ type: 'destination', id: stop.routeStopId })} />)}
+      {scenario === 'empty' || !filtered.length ? <Notice>이후 정류장을 찾지 못했어요. 검색어를 바꾸거나 뒤로 돌아가세요.</Notice> : filtered.map(stop => <Button secondary selected={flow.destination === stop.routeStopId} key={stop.routeStopId} label={`${stop.name} · ${stop.sequence}번째${stop.routeStopId === boarding?.routeStopId ? ' (탑승 위치)' : ''}`} onPress={() => dispatch({ type: 'destination', id: stop.routeStopId })} />)}
       <Button label="목적지 확인" disabled={blocked || scenario === 'empty'} onPress={() => dispatch({ type: 'confirm' })} />
     </Card>}
     {flow.screen === 'confirm' && <Card>
@@ -135,7 +138,7 @@ export default function App() {
       <Button secondary label="건너뛰기" onPress={() => go('home')} />
     </Card>}
     {flow.screen === 'done' && <Card><Notice>DEMO 평가 저장을 시험했어요. 실제 서버에 저장하지 않았으며 공개 집계에 포함되지 않아요.</Notice><Button label="지도로 돌아가기" onPress={() => go('home')} /></Card>}
-    <Text style={styles.muted}>이용 상태: {flow.rideStatus ?? '선택 전'} · 데이터 계약 1.0.0-draft.1</Text>
+    <Text style={styles.muted}>이용 상태: {flow.rideStatus ?? '선택 전'} · 데이터 계약 1.0.0</Text>
   </ScrollView>;
 }
 const app = StyleSheet.create({

@@ -1,20 +1,22 @@
 import type { components } from './api.generated';
-import { route } from './fixtures';
+import { boardingOccurrence, route } from './fixtures';
 
 type Schema = components['schemas'];
 export type Screen = 'home' | 'stops' | 'buses' | 'destination' | 'confirm' | 'riding' | 'exit' | 'rating' | 'done';
 export type Draft = { score: number | null; other: boolean; text: string };
 export type Flow = {
   screen: Screen; rideStatus: Schema['RideStatus'] | null; destination: string | null;
+  boardingRouteStopId: string | null;
   rideId: string | null; submittedBody: string | null; candidate: number; editing: boolean; originalDestination: string | null; draft: Draft; error: string | null;
 };
 export const initial: Flow = {
   screen: 'home', rideStatus: null, destination: null, rideId: null, submittedBody: null, candidate: 0, editing: false, originalDestination: null,
+  boardingRouteStopId: null,
   draft: { score: null, other: false, text: '' }, error: null,
 };
 export type Action =
   | { type: 'screen'; screen: Screen }
-  | { type: 'choose'; candidate: number }
+  | { type: 'choose'; candidate: number; arrival: Schema['Arrival'] }
   | { type: 'destination'; id: string }
   | { type: 'edit' } | { type: 'confirm' } | { type: 'board' } | { type: 'complete' }
   | { type: 'cancel' } | { type: 'back' } | { type: 'submit'; unavailable: boolean }
@@ -35,13 +37,18 @@ export function reduce(state: Flow, action: Action): Flow {
   switch (action.type) {
     case 'screen': return { ...state, screen: action.screen, error: null };
     case 'clearError': return { ...state, error: null };
-    case 'choose': return { ...initial, candidate: action.candidate, screen: 'destination', editing: false, destination: null, error: null };
+    case 'choose': {
+      const boarding = boardingOccurrence(action.arrival);
+      if (!boarding) return { ...state, error: '방향과 탑승 위치를 확인할 수 없어 선택할 수 없어요' };
+      return { ...initial, candidate: action.candidate, boardingRouteStopId: boarding.routeStopId, screen: 'destination' };
+    }
     case 'destination': return { ...state, destination: action.id, error: null };
     case 'draft': return { ...state, draft: action.draft, error: null };
     case 'edit': return { ...state, editing: true, originalDestination: state.destination, screen: 'destination', error: null };
     case 'confirm': {
       const stop = route.stops.find(s => s.routeStopId === state.destination);
-      if (!stop || stop.sequence <= route.stops[0].sequence)
+      const boarding = route.stops.find(s => s.routeStopId === state.boardingRouteStopId);
+      if (!boarding || !stop || stop.sequence <= boarding.sequence)
         return { ...state, error: '이 버스가 앞으로 지나는 정류장을 골라주세요' };
       return { ...state, editing: false, rideId: state.rideId ?? '0b9f7a52-41c3-4d7e-9a8b-2c1d3e4f5a6b', rideStatus: state.editing ? 'RIDING' : 'SELECTED', screen: state.editing ? 'riding' : 'confirm', error: null };
     }

@@ -1,0 +1,184 @@
+package io.github.minsdevs.jinjubus.transit;
+
+import java.time.Clock;
+import java.time.Duration;
+import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Service;
+
+import io.github.minsdevs.jinjubus.common.ApiException;
+import io.github.minsdevs.jinjubus.common.Ids;
+import io.github.minsdevs.jinjubus.rating.RatingReadService;
+import io.github.minsdevs.jinjubus.transit.ArrivalSource.ArrivalSnapshot;
+import io.github.minsdevs.jinjubus.transit.ArrivalSource.ArrivalSourceException;
+import io.github.minsdevs.jinjubus.transit.ArrivalSource.SourceArrival;
+import io.github.minsdevs.jinjubus.transit.TransitRepository.RouteDirection;
+import io.github.minsdevs.jinjubus.transit.TransitRepository.RouteRow;
+import io.github.minsdevs.jinjubus.transit.TransitRepository.RouteStopRow;
+import io.github.minsdevs.jinjubus.transit.TransitRepository.StopRow;
+import io.github.minsdevs.jinjubus.transit.TransitRepository.VehicleRow;
+import io.github.minsdevs.jinjubus.transit.TransitViews.Arrival;
+import io.github.minsdevs.jinjubus.transit.TransitViews.DataMeta;
+import io.github.minsdevs.jinjubus.transit.TransitViews.Direction;
+import io.github.minsdevs.jinjubus.transit.TransitViews.FreshnessState;
+import io.github.minsdevs.jinjubus.transit.TransitViews.NoticeCode;
+import io.github.minsdevs.jinjubus.transit.TransitViews.StopArrivals;
+import io.github.minsdevs.jinjubus.transit.TransitViews.VehicleRef;
+
+/**
+ * 정류장 도착 예정(버스 비교 화면). 원천 값을 DB 기준으로 다시 확인한다.
+ * <ul>
+ * <li>DB에 없는 노선(미지원 노선)의 도착은 응답에서 뺀다. routeId를 만들어 채우지 않는다.</li>
+ * <li>방향은 DB route_stop에 같은 (노선, 방향)이 있을 때만 검증된 방향으로 보고, 아니면 null.</li>
+ * <li>탑승 위치(boardingRouteStopId)는 검증된 노선·방향에서 이 정류장의 occurrence가 하나로 정해질 때만.
+ * 두 번 지나는데 원천이 순서를 알려주지 않으면 null(임의로 첫 occurrence를 고르지 않음).</li>
+ * <li>DB에 없는 차량은 vehicle null이며 CONFIRMED도 UNCERTAIN으로 낮춘다. 평가 요약은 CONFIRMED에만 붙인다.</li>
+ * <li>정렬: 같은 노선·방향끼리 묶고, 묶음은 가장 빠른 ETA 순, 묶음 안은 ETA 순. ETA를 모르면 뒤.</li>
+ * </ul>
+ */
+@Service
+public class ArrivalService {
+
+	private final TransitRepository transit;
+
+	private final ArrivalSource source;
+
+	private final RatingReadService ratings;
+
+	private final DataProperties properties;
+
+	private final Clock clock;
+
+	ArrivalService(TransitRepository transit, ArrivalSource source, RatingReadService ratings,
+			DataProperties properties, Clock clock) {
+		this.transit = transit;
+		this.source = source;
+		this.ratings = ratings;
+		this.properties = properties;
+		this.clock = clock;
+	}
+
+	public StopArrivals arrivals(String stopIdParam) {
+		SourceMode mode = properties.sourceMode();
+		StopRow stop = transit.findStop(mode, Ids.parseOrNotFound(stopIdParam)).orElseThrow(ApiException::notFound);
+		ArrivalSnapshot snapshot = fetch(mode, stop.sourceStopId());
+
+		List<SourceArrival> raw = snapshot.arrivals() == null ? List.of() : snapshot.arrivals();
+		Map<String, RouteRow> routes = transit
+			.findRoutesBySourceIds(mode, raw.stream().map(SourceArrival::sourceRouteId).filter(Objects::nonNull)
+				.collect(Collectors.toSet()))
+			.stream()
+			.collect(Collectors.toMap(RouteRow::sourceRouteId, Function.identity()));
+		Set<RouteDirection> knownDirections = new HashSet<>(
+				transit.directionsOf(routes.values().stream().map(RouteRow::id).toList()));
+		Map<RouteDirection, List<RouteStopRow>> occurrences = transit.occurrencesAt(stop.id())
+			.stream()
+			.collect(Collectors.groupingBy(o -> new RouteDirection(o.routeId(), o.direction())));
+		Map<String, VehicleRow> vehicles = transit
+			.findVehiclesByNo(mode, raw.stream().map(SourceArrival::vehicleNo).filter(Objects::nonNull)
+				.collect(Collectors.toSet()))
+			.stream()
+			.collect(Collectors.toMap(VehicleRow::vehicleNo, Function.identity()));
+
+		List<Arrival> arrivals = new ArrayList<>();
+		for (SourceArrival a : raw) {
+			RouteRow route = routes.get(a.sourceRouteId());
+			if (route == null) {
+				continue;
+			}
+			RouteDirection key = new RouteDirection(route.id(), a.direction());
+			Direction direction = a.direction() != null && knownDirections.contains(key)
+					? new Direction(a.direction(), null) : null;
+			String boarding = direction == null ? null : boardingOccurrence(occurrences.get(key), a.stopSequence());
+
+			VehicleRow vehicle = a.vehicleNo() == null ? null : vehicles.get(a.vehicleNo());
+			VehicleMatch match = a.vehicleMatch() == null ? VehicleMatch.UNCERTAIN : a.vehicleMatch();
+			if (match == VehicleMatch.CONFIRMED && vehicle == null) {
+				match = VehicleMatch.UNCERTAIN;
+			}
+			VehicleRef vehicleRef = vehicle == null ? null : new VehicleRef(Ids.format(vehicle.id()), vehicle.vehicleNo());
+			var summary = match == VehicleMatch.CONFIRMED ? ratings.summary(vehicle.id(), route.id()) : null;
+			arrivals.add(new Arrival(Ids.format(route.id()), route.routeNo(), direction, boarding,
+					nonNegative(a.etaSeconds()), nonNegative(a.remainingStops()), vehicleRef, match, summary));
+		}
+
+		FreshnessState freshness = freshness(snapshot.observedAt());
+		Set<NoticeCode> notices = new LinkedHashSet<>();
+		if (freshness == FreshnessState.STALE) {
+			notices.add(NoticeCode.STALE_DATA);
+		}
+		if (arrivals.stream().anyMatch(a -> a.vehicleMatch() != VehicleMatch.CONFIRMED)) {
+			notices.add(NoticeCode.VEHICLE_UNCERTAIN);
+		}
+		DataMeta meta = new DataMeta(mode, freshness, snapshot.observedAt(), snapshot.fetchedAt(),
+				List.copyOf(notices));
+		return new StopArrivals(StopService.view(stop), meta, sortByEta(arrivals));
+	}
+
+	private ArrivalSnapshot fetch(SourceMode mode, String sourceStopId) {
+		try {
+			return source.fetch(mode, sourceStopId);
+		}
+		catch (ArrivalSourceException ex) {
+			if (ex.kind() == ArrivalSourceException.Kind.RATE_LIMITED) {
+				throw ApiException.rateLimited(Math.max(1, ex.retryAfterSeconds()));
+			}
+			throw ApiException.upstreamTimeout();
+		}
+	}
+
+	private static String boardingOccurrence(List<RouteStopRow> candidates, Integer sequence) {
+		if (candidates == null || candidates.isEmpty()) {
+			return null;
+		}
+		if (sequence != null) {
+			return candidates.stream()
+				.filter(c -> c.sequence() == sequence)
+				.findFirst()
+				.map(c -> Ids.format(c.id()))
+				.orElse(null);
+		}
+		return candidates.size() == 1 ? Ids.format(candidates.get(0).id()) : null;
+	}
+
+	private FreshnessState freshness(OffsetDateTime observedAt) {
+		Duration staleAfter = properties.staleAfter();
+		if (observedAt == null || staleAfter == null) {
+			return FreshnessState.UNKNOWN;
+		}
+		Duration age = Duration.between(observedAt, OffsetDateTime.now(clock));
+		return age.compareTo(staleAfter) > 0 ? FreshnessState.STALE : FreshnessState.FRESH;
+	}
+
+	private static Integer nonNegative(Integer value) {
+		return value == null || value < 0 ? null : value;
+	}
+
+	private static List<Arrival> sortByEta(List<Arrival> arrivals) {
+		Comparator<Integer> eta = Comparator.nullsLast(Comparator.naturalOrder());
+		Map<String, Integer> groupFirstEta = new HashMap<>();
+		for (Arrival a : arrivals) {
+			groupFirstEta.merge(group(a), a.etaSeconds() == null ? Integer.MAX_VALUE : a.etaSeconds(), Math::min);
+		}
+		return arrivals.stream()
+			.sorted(Comparator.<Arrival, Integer>comparing(a -> groupFirstEta.get(group(a)))
+				.thenComparing(ArrivalService::group)
+				.thenComparing(Arrival::etaSeconds, eta))
+			.toList();
+	}
+
+	private static String group(Arrival a) {
+		return a.routeId() + "|" + (a.direction() == null ? "" : a.direction().code());
+	}
+}

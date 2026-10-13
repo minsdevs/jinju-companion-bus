@@ -1,0 +1,48 @@
+{
+  "scope": "2026-10-07 MIN-37 request recheck; no ground truth or match certification",
+  "requestComparisons": [
+    {
+      "original": "min37-arrival-110-out-terminal.json",
+      "recheck": "recheck-110-out-arrival.json",
+      "sameEndpoint": true,
+      "sameNonSecretParameters": true,
+      "originalApiOk": false,
+      "recheckApiOk": true,
+      "recheckRows": 3,
+      "fetchedAt": "2026-10-07T07:46:33.995951+00:00"
+    },
+    {
+      "original": "min37-arrival-110-in-terminal.json",
+      "recheck": "recheck-110-in-arrival.json",
+      "sameEndpoint": true,
+      "sameNonSecretParameters": true,
+      "originalApiOk": false,
+      "recheckApiOk": true,
+      "recheckRows": 21,
+      "fetchedAt": "2026-10-07T07:46:35.971651+00:00"
+    }
+  ],
+  "bracket": {
+    "allApiOk": true,
+    "requestStartToLastFetchSeconds": 0.837402,
+    "locationRowsBeforeAfterEqual": true,
+    "locationRows": 6,
+    "arrivalRows": 22,
+    "targetRouteArrivalRows": 1,
+    "locationHasGps": false,
+    "arrivalHasVehicleNo": false,
+    "sourceObservationTimeVerified": false
+  },
+  "originalRequestGroups": {
+    "validLookup": {
+      "requests": 13,
+      "apiOk": 11,
+      "apiErrors": 2
+    },
+    "deliberatelyInvalidOrNoSuchValue": {
+      "requests": 2,
+      "apiErrors": 2
+    },
+    "note": "Counts describe this fixed fixture set; not an uptime estimate."
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "policyVersion": "weighted-halflife7-min5-30d-v1",
+  "halfLifeDays": 7,
+  "formula": "score = sum(s_i * w_i) / sum(w_i), w_i = 2^(-ageDays_i / halfLifeDays), 소수 첫째 자리 HALF_UP",
+  "notes": [
+    "공개 표시는 최근 30일(경계 포함)·공개 자격 평가가 5건 이상일 때만. 이 fixture는 점수 계산만 검사한다.",
+    "7일 반감기는 검증된 값이 아닌 초기 정책이다(MIN-60 검토)."
+  ],
+  "cases": [
+    {
+      "name": "같은 시각이면 단순 평균과 같다",
+      "ratings": [
+        {
+          "score": 5,
+          "ageDays": 0
+        },
+        {
+          "score": 4,
+          "ageDays": 0
+        },
+        {
+          "score": 3,
+          "ageDays": 0
+        },
+        {
+          "score": 4,
+          "ageDays": 0
+        },
+        {
+          "score": 5,
+          "ageDays": 0
+        }
+      ],
+      "expectedScore": "4.2",
+      "unroundedScore": 4.2
+    },
+    {
+      "name": "7일(반감기 1번) 지난 1점은 가중치 0.5",
+      "ratings": [
+        {
+          "score": 5,
+          "ageDays": 0
+        },
+        {
+          "score": 5,
+          "ageDays": 0
+        },
+        {
+          "score": 5,
+          "ageDays": 0
+        },
+        {
+          "score": 5,
+          "ageDays": 0
+        },
+        {
+          "score": 1,
+          "ageDays": 7
+        }
+      ],
+      "expectedScore": "4.6",
+      "unroundedScore": 4.555556
+    },
+    {
+      "name": "14일 지난 5점은 가중치 0.25",
+      "ratings": [
+        {
+          "score": 1,
+          "ageDays": 0
+        },
+        {
+          "score": 1,
+          "ageDays": 0
+        },
+        {
+          "score": 1,
+          "ageDays": 0
+        },
+        {
+          "score": 1,
+          "ageDays": 0
+        },
+        {
+          "score": 5,
+          "ageDays": 14
+        }
+      ],
+      "expectedScore": "1.2",
+      "unroundedScore": 1.235294
+    },
+    {
+      "name": "반올림은 HALF_UP (4.25 → 4.3)",
+      "ratings": [
+        {
+          "score": 4,
+          "ageDays": 0
+        },
+        {
+          "score": 4,
+          "ageDays": 0
+        },
+        {
+          "score": 4,
+          "ageDays": 0
+        },
+        {
+          "score": 5,
+          "ageDays": 0
+        }
+      ],
+      "expectedScore": "4.3",
+      "unroundedScore": 4.25
+    },
+    {
+      "name": "30일 경계 직전의 오래된 평가는 거의 반영되지 않는다",
+      "ratings": [
+        {
+          "score": 3,
+          "ageDays": 29.9
+        },
+        {
+          "score": 5,
+          "ageDays": 0
+        },
+        {
+          "score": 5,
+          "ageDays": 0
+        },
+        {
+          "score": 5,
+          "ageDays": 0
+        },
+        {
+          "score": 5,
+          "ageDays": 0
+        }
+      ],
+      "expectedScore": "5.0",
+      "unroundedScore": 4.97444
+    },
+    {
+      "name": "소수 경과일(0.5일)도 그대로 반영",
+      "ratings": [
+        {
+          "score": 2,
+          "ageDays": 0.5
+        },
+        {
+          "score": 4,
+          "ageDays": 0
+        },
+        {
+          "score": 4,
+          "ageDays": 1
+        },
+        {
+          "score": 5,
+          "ageDays": 3
+        },
+        {
+          "score": 5,
+          "ageDays": 6
+        }
+      ],
+      "expectedScore": "3.9",
+      "unroundedScore": 3.853497
+    }
+  ]
+}

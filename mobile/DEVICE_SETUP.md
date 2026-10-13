@@ -1,8 +1,8 @@
 # MIN-42 iPhone 개발 빌드 준비
 
-희원/mobile · 2026-10-11
+희원/mobile · 최종 확인 2026-10-13
 
-MIN-41 앱 커밋 9bf32d6 기반의 MIN-42 작업이다. 아직 실제 설치 성공 기록이 아니다.
+MIN-41 앱 커밋 9bf32d6에서 시작한 MIN-42 작업이다. iPhone 개발 설치·서명 검증·DEMO 첫 화면 실행을 확인했다. 아래 실패 기록은 해결 과정이며, 실제 알림·서버 연결은 미검증이다.
 
 ## 확인 결과
 
@@ -33,7 +33,7 @@ CocoaPods와 Xcode 개인 계정 서명 준비가 필요하다. 생성된 ios/�
 
 ## 남은 검증
 
-컴파일·서명·설치는 아래 2026-10-11 기록에서 확인했다. 아이폰 DEMO 화면 실행은 흰 화면으로 실패하여 재검증 중이다. 서버 클라이언트와 실제 알림은 연결하지 않았으며 화면의 권한 요청은 Mock이다. 개인 계정 로컬 설치와 원격 푸시 준비는 각각 검증한다. Android 기기 시험은 하지 않았다.
+컴파일·서명·설치 및 실제 아이폰 DEMO 첫 화면 표시는 아래 2026-10-13 기록에서 확인했다. 서버 클라이언트와 실제 알림은 연결하지 않았으며 화면의 권한 요청은 Mock이다. 개인 계정 로컬 설치와 원격 푸시 준비는 각각 검증한다. Android 기기 시험은 하지 않았다.
 
 [Apple Personal Team 안내](https://developer.apple.com/help/account/basics/about-your-developer-account): 무료 개인 기기 시험 가능, 프로비저닝은 7일 후 만료되어 재빌드/설치 필요.
 [Expo 로컬 개발 빌드](https://docs.expo.dev/develop/development-builds/introduction/)
@@ -77,3 +77,9 @@ prebuild 후 생성된 AppDelegate의 `ExpoReactNativeFactoryProvider` 적용과
 React Native core release 재다운로드 후 SHA-1 `4deb283f1b51d5f7dff121d353dadd93c97c43a2`가 공식 배포 헤더와 일치했다. CocoaPods의 Hermes 별도 다운로드가 실패하여, 이미 보관한 동일 버전 파일을 `HERMES_ENGINE_TARBALL_PATH`로 지정해 재시도했다.
 
 Scene 설정 수정본(834605d)이 Xcode 빌드 성공(오류 0, 기존 Expo Dev Launcher 스크립트 경고 1), iPhone 재설치 완료, `codesign --verify --deep --strict` 통과했다. devicectl로 개발 클라이언트 URL을 전달한 앱 실행 요청도 성공했다. 실제 DEMO 첫 화면 표시는 사용자 확인 대기 중이며 서버 연결·시험 알림 수신은 여전히 미검증이다.
+
+이후 사용자가 “DEMO 첫 화면이 보여요”라고 실제 화면 표시를 확인했다. Mac의 LAN 주소 변경도 확인하여 개발 클라이언트를 현재 주소로 다시 열었다. 설치·첫 화면 실행은 확인 완료이며 전체 화면 흐름 회귀 시험이나 실제 알림 수신 성공을 의미하지 않는다.
+
+MIN-51·55·59 인계: 로컬 실행은 위 명령을 사용하고, Mac과 iPhone을 같은 네트워크에 연결한다. 무료 Personal Team으로 개발 설치가 가능하나 7일 프로비저닝 만료 시 다시 빌드·설치한다. 원격 iOS 푸시는 유료 개발자 계정/푸시 자격 증명 및 MIN-47 서버 계약 준비가 필요하다. 현재 계정은 무료이고 실제 알림·토큰 등록·서버 연결은 미실행이다. Android 시험 기기는 확인되지 않았으며 Firebase/FCM 설정 및 Android 실제 수신 시험도 미실행이다. 이 제약은 로컬 화면·권한 거부·오래된 알림 처리 등 독립 구현과 구분한다.
+
+최신 main 병합 시 README의 실행 안내와 기존 재현 순서를 모두 보존했다. 병합 후 main의 기존 테스트 13개 및 typecheck를 다시 실행해 통과했다(이전 14개 기록은 당시 브랜치 기준). 네이티브 빌드 설정은 동일하며 실제 기기에서 확인한 범위는 첫 화면 표시다.

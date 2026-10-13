@@ -19,8 +19,9 @@ import tools.jackson.dataformat.yaml.YAMLMapper;
 
 /**
  * contracts/openapi.yaml을 읽어 JSON Schema(2020-12)로 값을 검사한다. OpenAPI 3.1 스키마는 2020-12와 호환된다.
+ * 다른 패키지의 API 테스트도 실제 응답을 계약과 대조할 때 쓴다.
  */
-final class OpenApiDocument {
+public final class OpenApiDocument {
 
 	static final Path PATH = Path.of("..", "contracts", "openapi.yaml");
 
@@ -39,7 +40,7 @@ final class OpenApiDocument {
 				builder -> builder.schemas(Map.of(BASE, json)));
 	}
 
-	static OpenApiDocument load() throws IOException {
+	public static OpenApiDocument load() throws IOException {
 		return new OpenApiDocument(YAMLMapper.builder().build().readTree(Files.readString(PATH)));
 	}
 
@@ -58,7 +59,7 @@ final class OpenApiDocument {
 	}
 
 	/** 문서 안 JSON pointer 위치의 스키마로 값을 검사해 오류 목록을 돌려준다. */
-	List<Error> validate(String schemaPointer, JsonNode value) {
+	public List<Error> validate(String schemaPointer, JsonNode value) {
 		Schema schema = registry.getSchema(SchemaLocation.of(BASE + "#" + schemaPointer));
 		return schema.validate(JSON.writeValueAsString(value), InputFormat.JSON,
 				context -> context.executionConfig(config -> config.formatAssertionsEnabled(true)));
@@ -68,7 +69,7 @@ final class OpenApiDocument {
 		return validate("/components/schemas/" + schemaName, value);
 	}
 
-	List<Error> validateComponent(String schemaName, String json) {
+	public List<Error> validateComponent(String schemaName, String json) {
 		return validateComponent(schemaName, JSON.readTree(json));
 	}
 

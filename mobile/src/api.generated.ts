@@ -92,8 +92,11 @@ export interface paths {
         };
         /**
          * 정류장 도착 예정 버스 (버스 비교 화면)
-         * @description 같은 노선·방향의 다음 차량끼리 비교할 수 있게 `routeId`+`direction` 별로 묶어 ETA 순으로 줍니다.
-         *     차량이 확인되지 않은 후보(`vehicleMatch` ≠ CONFIRMED)에는 평가 요약을 붙이지 않습니다(`ratingSummary: null`).
+         * @description 확인된 routeId+direction.code로 묶고 알려진 ETA 순으로 줍니다(null ETA는 뒤에 표시).
+         *     노선·방향 메뉴는 direction과 boardingRouteStopId가 모두 있는 후보에서만 만듭니다.
+         *     미확인 방향·탑승 위치는 null로 보존하고 안내만 표시합니다. 임의 방향/첫 정류장으로 대체하거나 Ride를 만들지 않습니다.
+         *     선택 가능한 후보가 없으면 정류장 선택을 유지하고 새로고침·정류장 변경을 제공합니다.
+         *     차량이 확인되지 않은 후보(vehicleMatch ≠ CONFIRMED)에는 평가 요약을 붙이지 않습니다(ratingSummary: null).
          */
         get: operations["getStopArrivals"];
         put?: never;
@@ -375,7 +378,7 @@ export interface components {
             freshnessState: components["schemas"]["FreshnessState"];
             /**
              * Format: date-time
-             * @description 원천이 알려준 관측 시각. 없으면 null (fetchedAt으로 채우지 않음)
+             * @description 원천이 알려준 관측 시각. 없으면 null. fetchedAt·응답 timestamp·수정시각으로 대체하지 않음
              */
             observedAt: string | null;
             /**
@@ -446,27 +449,29 @@ export interface components {
             items: components["schemas"]["Stop"][];
         };
         Direction: {
-            /** @description 원천 방향 값. 정규화는 MIN-44 */
+            /** @description 검증된 원천 방향 코드. 방향명만으로 추정하지 않음 (MIN-44) */
             code: string;
             /** @description 화면 표시용 (예. 진주역 방면) */
             label: string | null;
         };
         VehicleRef: {
             vehicleId: components["schemas"]["Id"];
-            /** @description 차량번호 */
+            /** @description 확인된 차량번호. 원천 내부 ID나 번호판 끝 4자리로 대체하지 않음 */
             vehicleNo: string;
         };
         /**
-         * @description 도착 후보와 실제 차량의 연결 결과. 규칙은 MIN-39/MIN-52
+         * @description 도착 후보와 실제 차량의 연결 결과. 원천 ID 후보 일치만으로 CONFIRMED로 올리지 않음 (MIN-39/MIN-52)
          * @enum {string}
          */
         VehicleMatch: "CONFIRMED" | "UNCERTAIN" | "UNMATCHED";
         Arrival: {
             routeId: components["schemas"]["Id"];
             routeNo: string;
-            direction: components["schemas"]["Direction"];
-            /** @description 이 정류장의 노선 내 위치. Ride 생성과 목적지 목록 기준 */
-            boardingRouteStopId: components["schemas"]["Id"];
+            /** @description 검증된 방향 코드가 없으면 null. 이 경우 노선·방향 선택과 Ride 생성 불가 */
+            direction: components["schemas"]["Direction"] | null;
+            /** @description 검증된 노선·방향 내 정류장 occurrence. 미확인이면 null, Ride 생성 불가 */
+            boardingRouteStopId: components["schemas"]["Id"] | null;
+            /** @description 원천 단위가 확인된 초. Jinju resdlTime처럼 단위 미확인 값은 null */
             etaSeconds: number | null;
             /** @description 버스가 이 정류장까지 남은 정류장 수 */
             remainingStops: number | null;
@@ -827,7 +832,7 @@ export interface operations {
     getRouteStops: {
         parameters: {
             query: {
-                /** @description 도착 정보의 `direction.code` */
+                /** @description 확인된 도착 후보의 direction.code. null이면 호출하지 않음 */
                 direction: string;
             };
             header?: never;

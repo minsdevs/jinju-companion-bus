@@ -1,0 +1,157 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:36:47.676747+00:00",
+  "fetchedAt": "2026-10-07T07:36:47.898746+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BusRouteInfoInqireService/getRouteAcctoThrghSttnList",
+  "parameters": {
+    "cityCode": "38030",
+    "routeId": "JJB381011010",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": {
+          "item": [
+            {
+              "gpslati": 35.15347,
+              "gpslong": 128.08603,
+              "nodeid": "JJB381102088",
+              "nodenm": "공영차고지",
+              "nodeno": "02088",
+              "nodeord": 1,
+              "routeid": "JJB381011010"
+            },
+            {
+              "gpslati": 35.15121,
+              "gpslong": 128.08965,
+              "nodeid": "JJB381102089",
+              "nodenm": "대동1",
+              "nodeno": "02089",
+              "nodeord": 2,
+              "routeid": "JJB381011010"
+            },
+            {
+              "gpslati": 35.15044,
+              "gpslong": 128.09196,
+              "nodeid": "JJB381102091",
+              "nodenm": "대동2",
+              "nodeno": "02091",
+              "nodeord": 3,
+              "routeid": "JJB381011010"
+            },
+            {
+              "gpslati": 35.14843,
+              "gpslong": 128.09528,
+              "nodeid": "JJB381102017",
+              "nodenm": "율곡입구",
+              "nodeno": "02017",
+              "nodeord": 4,
+              "routeid": "JJB381011010"
+            },
+            {
+              "gpslati": 35.14969,
+              "gpslong": 128.10061,
+              "nodeid": "JJB381247002",
+              "nodenm": "가좌주공그린빌",
+              "nodeno": 47002,
+              "nodeord": 5,
+              "routeid": "JJB381011010"
+            },
+            {
+              "gpslati": 35.15,
+              "gpslong": 128.10385,
+              "nodeid": "JJB381247043",
+              "nodenm": "가좌삼거리",
+              "nodeno": 47043,
+              "nodeord": 6,
+              "routeid": "JJB381011010"
+            },
+            {
+              "gpslati": 35.14558,
+              "gpslong": 128.10148,
+              "nodeid": "JJB381247028",
+              "nodenm": "가좌이주단지",
+              "nodeno": 47028,
+              "nodeord": 7,
+              "routeid": "JJB381011010"
+            },
+            {
+              "gpslati": 35.14056,
+              "gpslong": 128.09981,
+              "nodeid": "JJB381103002",
+              "nodenm": "모심",
+              "nodeno": "03002",
+              "nodeord": 8,
+              "routeid": "JJB381011010"
+            },
+            {
+              "gpslati": 35.13553,
+              "gpslong": 128.09759,
+              "nodeid": "JJB381103003",
+              "nodenm": "화동",
+              "nodeno": "03003",
+              "nodeord": 9,
+              "routeid": "JJB381011010"
+            },
+            {
+              "gpslati": 35.12169,
+              "gpslong": 128.09525,
+              "nodeid": "JJB381103007",
+              "nodenm": "목과",
+              "nodeno": "03007",
+              "nodeord": 10,
+              "routeid": "JJB381011010"
+            },
+            {
+              "gpslati": 35.11463,
+              "gpslong": 128.09317,
+              "nodeid": "JJB381103083",
+              "nodenm": "강남",
+              "nodeno": "03083",
+              "nodeord": 11,
+              "routeid": "JJB381011010"
+            },
+            {
+              "gpslati": 35.11453,
+              "gpslong": 128.09629,
+              "nodeid": "JJB381103087",
+              "nodenm": "예하리.강주연못",
+              "nodeno": "03087",
+              "nodeord": 12,
+              "routeid": "JJB381011010"
+            },
+            {
+              "gpslati": 35.11246,
+              "gpslong": 128.09859,
+              "nodeid": "JJB381103017",
+              "nodenm": "강주교회",
+              "nodeno": "03017",
+              "nodeord": 13,
+              "routeid": "JJB381011010"
+            },
+            {
+              "gpslati": 35.11008,
+              "gpslong": 128.10188,
+              "nodeid": "JJB381103019",
+              "nodenm": "예상",
+              "nodeno": "03019",
+              "nodeord": 14,
+              "routeid": "JJB381011010"
+            }
+          ]
+        },
+        "numOfRows": 100,
+        "pageNo": 1,
+        "totalCount": 14
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

@@ -1,0 +1,79 @@
+{
+  "sourceMode": "LIVE",
+  "requestStartedAt": "2026-10-07T07:46:32.911543+00:00",
+  "fetchedAt": "2026-10-07T07:46:33.057543+00:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BusLcInfoInqireService/getRouteAcctoBusLcList",
+  "parameters": {
+    "cityCode": "38030",
+    "routeId": "JJB381012010",
+    "_type": "json",
+    "pageNo": "1",
+    "numOfRows": "100"
+  },
+  "response": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": {
+          "item": [
+            {
+              "nodeid": "JJB381247002",
+              "nodenm": "가좌주공그린빌",
+              "nodeord": 5,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5847"
+            },
+            {
+              "nodeid": "JJB381248011",
+              "nodenm": "호탄대경아파트",
+              "nodeord": 13,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5880"
+            },
+            {
+              "nodeid": "JJB381235010",
+              "nodenm": "상대한보아파트",
+              "nodeord": 18,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5491"
+            },
+            {
+              "nodeid": "JJB381225004",
+              "nodenm": "인사광장/진주성",
+              "nodeord": 29,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5486"
+            },
+            {
+              "nodeid": "JJB381241006",
+              "nodenm": "휴먼시아4단지/평거주공2단지",
+              "nodeord": 40,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5441"
+            },
+            {
+              "nodeid": "JJB381241003",
+              "nodenm": "판문동행정복지센터",
+              "nodeord": 41,
+              "routenm": 120,
+              "routetp": "일반버스",
+              "vehicleno": "경남71자5447"
+            }
+          ]
+        },
+        "numOfRows": 100,
+        "pageNo": 1,
+        "totalCount": 6
+      }
+    }
+  },
+  "scope": "Single page only; no completeness or source observation time inferred"
+}

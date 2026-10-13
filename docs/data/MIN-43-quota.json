@@ -1,0 +1,967 @@
+{
+  "issue": "MIN-43",
+  "sourceMode": "CALCULATED_SCENARIOS",
+  "displayedDailyLimitPerFunction": 10000,
+  "limitEvidenceDate": "2026-10-07 Asia/Seoul account detail; not rechecked today",
+  "actualEnforcementScope": "UNVERIFIED",
+  "todayRemainingQuota": null,
+  "assumptions": [
+    "Four functions enabled: Jinju/TAGO location and arrival; deployment may choose fewer",
+    "Active keys remain constant; ideal shared cache and one in-flight fill per exact provider/function/parameters",
+    "Half-open active window, initial call included, static requests/retries/other consumers excluded",
+    "Intervals are workload scenarios, not recommended polling or production TTL values",
+    "24h rows compare hypothetical usage with a displayed daily limit; actual reset time unknown"
+  ],
+  "scenarios": [
+    {
+      "name": "one-user",
+      "durationSeconds": 7200,
+      "intervalSeconds": 5,
+      "users": 1,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 1440,
+        "jinju-arrival": 1440,
+        "tago-location": 1440,
+        "tago-arrival": 1440
+      },
+      "totalCallsAllFourFunctions": 5760,
+      "jinjuTwoFunctionsCombined": 2880,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-same-keys-shared",
+      "durationSeconds": 7200,
+      "intervalSeconds": 5,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 1440,
+        "jinju-arrival": 1440,
+        "tago-location": 1440,
+        "tago-arrival": 1440
+      },
+      "totalCallsAllFourFunctions": 5760,
+      "jinjuTwoFunctionsCombined": 2880,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-same-keys-unshared",
+      "durationSeconds": 7200,
+      "intervalSeconds": 5,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": false,
+      "callsByFunction": {
+        "jinju-location": 5760,
+        "jinju-arrival": 5760,
+        "tago-location": 5760,
+        "tago-arrival": 5760
+      },
+      "totalCallsAllFourFunctions": 23040,
+      "jinjuTwoFunctionsCombined": 11520,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-distinct-stops",
+      "durationSeconds": 7200,
+      "intervalSeconds": 5,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 1440,
+        "jinju-arrival": 5760,
+        "tago-location": 1440,
+        "tago-arrival": 5760
+      },
+      "totalCallsAllFourFunctions": 14400,
+      "jinjuTwoFunctionsCombined": 7200,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-distinct-routes-and-stops",
+      "durationSeconds": 7200,
+      "intervalSeconds": 5,
+      "users": 4,
+      "distinctRouteKeys": 4,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 5760,
+        "jinju-arrival": 5760,
+        "tago-location": 5760,
+        "tago-arrival": 5760
+      },
+      "totalCallsAllFourFunctions": 23040,
+      "jinjuTwoFunctionsCombined": 11520,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "one-user",
+      "durationSeconds": 7200,
+      "intervalSeconds": 10,
+      "users": 1,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 720,
+        "jinju-arrival": 720,
+        "tago-location": 720,
+        "tago-arrival": 720
+      },
+      "totalCallsAllFourFunctions": 2880,
+      "jinjuTwoFunctionsCombined": 1440,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-same-keys-shared",
+      "durationSeconds": 7200,
+      "intervalSeconds": 10,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 720,
+        "jinju-arrival": 720,
+        "tago-location": 720,
+        "tago-arrival": 720
+      },
+      "totalCallsAllFourFunctions": 2880,
+      "jinjuTwoFunctionsCombined": 1440,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-same-keys-unshared",
+      "durationSeconds": 7200,
+      "intervalSeconds": 10,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": false,
+      "callsByFunction": {
+        "jinju-location": 2880,
+        "jinju-arrival": 2880,
+        "tago-location": 2880,
+        "tago-arrival": 2880
+      },
+      "totalCallsAllFourFunctions": 11520,
+      "jinjuTwoFunctionsCombined": 5760,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-distinct-stops",
+      "durationSeconds": 7200,
+      "intervalSeconds": 10,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 720,
+        "jinju-arrival": 2880,
+        "tago-location": 720,
+        "tago-arrival": 2880
+      },
+      "totalCallsAllFourFunctions": 7200,
+      "jinjuTwoFunctionsCombined": 3600,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-distinct-routes-and-stops",
+      "durationSeconds": 7200,
+      "intervalSeconds": 10,
+      "users": 4,
+      "distinctRouteKeys": 4,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 2880,
+        "jinju-arrival": 2880,
+        "tago-location": 2880,
+        "tago-arrival": 2880
+      },
+      "totalCallsAllFourFunctions": 11520,
+      "jinjuTwoFunctionsCombined": 5760,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "one-user",
+      "durationSeconds": 7200,
+      "intervalSeconds": 15,
+      "users": 1,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 480,
+        "jinju-arrival": 480,
+        "tago-location": 480,
+        "tago-arrival": 480
+      },
+      "totalCallsAllFourFunctions": 1920,
+      "jinjuTwoFunctionsCombined": 960,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-same-keys-shared",
+      "durationSeconds": 7200,
+      "intervalSeconds": 15,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 480,
+        "jinju-arrival": 480,
+        "tago-location": 480,
+        "tago-arrival": 480
+      },
+      "totalCallsAllFourFunctions": 1920,
+      "jinjuTwoFunctionsCombined": 960,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-same-keys-unshared",
+      "durationSeconds": 7200,
+      "intervalSeconds": 15,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": false,
+      "callsByFunction": {
+        "jinju-location": 1920,
+        "jinju-arrival": 1920,
+        "tago-location": 1920,
+        "tago-arrival": 1920
+      },
+      "totalCallsAllFourFunctions": 7680,
+      "jinjuTwoFunctionsCombined": 3840,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-distinct-stops",
+      "durationSeconds": 7200,
+      "intervalSeconds": 15,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 480,
+        "jinju-arrival": 1920,
+        "tago-location": 480,
+        "tago-arrival": 1920
+      },
+      "totalCallsAllFourFunctions": 4800,
+      "jinjuTwoFunctionsCombined": 2400,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-distinct-routes-and-stops",
+      "durationSeconds": 7200,
+      "intervalSeconds": 15,
+      "users": 4,
+      "distinctRouteKeys": 4,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 1920,
+        "jinju-arrival": 1920,
+        "tago-location": 1920,
+        "tago-arrival": 1920
+      },
+      "totalCallsAllFourFunctions": 7680,
+      "jinjuTwoFunctionsCombined": 3840,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "one-user",
+      "durationSeconds": 7200,
+      "intervalSeconds": 30,
+      "users": 1,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 240,
+        "jinju-arrival": 240,
+        "tago-location": 240,
+        "tago-arrival": 240
+      },
+      "totalCallsAllFourFunctions": 960,
+      "jinjuTwoFunctionsCombined": 480,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-same-keys-shared",
+      "durationSeconds": 7200,
+      "intervalSeconds": 30,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 240,
+        "jinju-arrival": 240,
+        "tago-location": 240,
+        "tago-arrival": 240
+      },
+      "totalCallsAllFourFunctions": 960,
+      "jinjuTwoFunctionsCombined": 480,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-same-keys-unshared",
+      "durationSeconds": 7200,
+      "intervalSeconds": 30,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": false,
+      "callsByFunction": {
+        "jinju-location": 960,
+        "jinju-arrival": 960,
+        "tago-location": 960,
+        "tago-arrival": 960
+      },
+      "totalCallsAllFourFunctions": 3840,
+      "jinjuTwoFunctionsCombined": 1920,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-distinct-stops",
+      "durationSeconds": 7200,
+      "intervalSeconds": 30,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 240,
+        "jinju-arrival": 960,
+        "tago-location": 240,
+        "tago-arrival": 960
+      },
+      "totalCallsAllFourFunctions": 2400,
+      "jinjuTwoFunctionsCombined": 1200,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-distinct-routes-and-stops",
+      "durationSeconds": 7200,
+      "intervalSeconds": 30,
+      "users": 4,
+      "distinctRouteKeys": 4,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 960,
+        "jinju-arrival": 960,
+        "tago-location": 960,
+        "tago-arrival": 960
+      },
+      "totalCallsAllFourFunctions": 3840,
+      "jinjuTwoFunctionsCombined": 1920,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "one-user",
+      "durationSeconds": 7200,
+      "intervalSeconds": 60,
+      "users": 1,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 120,
+        "jinju-arrival": 120,
+        "tago-location": 120,
+        "tago-arrival": 120
+      },
+      "totalCallsAllFourFunctions": 480,
+      "jinjuTwoFunctionsCombined": 240,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-same-keys-shared",
+      "durationSeconds": 7200,
+      "intervalSeconds": 60,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 120,
+        "jinju-arrival": 120,
+        "tago-location": 120,
+        "tago-arrival": 120
+      },
+      "totalCallsAllFourFunctions": 480,
+      "jinjuTwoFunctionsCombined": 240,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-same-keys-unshared",
+      "durationSeconds": 7200,
+      "intervalSeconds": 60,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": false,
+      "callsByFunction": {
+        "jinju-location": 480,
+        "jinju-arrival": 480,
+        "tago-location": 480,
+        "tago-arrival": 480
+      },
+      "totalCallsAllFourFunctions": 1920,
+      "jinjuTwoFunctionsCombined": 960,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-distinct-stops",
+      "durationSeconds": 7200,
+      "intervalSeconds": 60,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 120,
+        "jinju-arrival": 480,
+        "tago-location": 120,
+        "tago-arrival": 480
+      },
+      "totalCallsAllFourFunctions": 1200,
+      "jinjuTwoFunctionsCombined": 600,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-distinct-routes-and-stops",
+      "durationSeconds": 7200,
+      "intervalSeconds": 60,
+      "users": 4,
+      "distinctRouteKeys": 4,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 480,
+        "jinju-arrival": 480,
+        "tago-location": 480,
+        "tago-arrival": 480
+      },
+      "totalCallsAllFourFunctions": 1920,
+      "jinjuTwoFunctionsCombined": 960,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "one-user",
+      "durationSeconds": 86400,
+      "intervalSeconds": 5,
+      "users": 1,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 17280,
+        "jinju-arrival": 17280,
+        "tago-location": 17280,
+        "tago-arrival": 17280
+      },
+      "totalCallsAllFourFunctions": 69120,
+      "jinjuTwoFunctionsCombined": 34560,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-same-keys-shared",
+      "durationSeconds": 86400,
+      "intervalSeconds": 5,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 17280,
+        "jinju-arrival": 17280,
+        "tago-location": 17280,
+        "tago-arrival": 17280
+      },
+      "totalCallsAllFourFunctions": 69120,
+      "jinjuTwoFunctionsCombined": 34560,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-same-keys-unshared",
+      "durationSeconds": 86400,
+      "intervalSeconds": 5,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": false,
+      "callsByFunction": {
+        "jinju-location": 69120,
+        "jinju-arrival": 69120,
+        "tago-location": 69120,
+        "tago-arrival": 69120
+      },
+      "totalCallsAllFourFunctions": 276480,
+      "jinjuTwoFunctionsCombined": 138240,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-distinct-stops",
+      "durationSeconds": 86400,
+      "intervalSeconds": 5,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 17280,
+        "jinju-arrival": 69120,
+        "tago-location": 17280,
+        "tago-arrival": 69120
+      },
+      "totalCallsAllFourFunctions": 172800,
+      "jinjuTwoFunctionsCombined": 86400,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-distinct-routes-and-stops",
+      "durationSeconds": 86400,
+      "intervalSeconds": 5,
+      "users": 4,
+      "distinctRouteKeys": 4,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 69120,
+        "jinju-arrival": 69120,
+        "tago-location": 69120,
+        "tago-arrival": 69120
+      },
+      "totalCallsAllFourFunctions": 276480,
+      "jinjuTwoFunctionsCombined": 138240,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "one-user",
+      "durationSeconds": 86400,
+      "intervalSeconds": 10,
+      "users": 1,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 8640,
+        "jinju-arrival": 8640,
+        "tago-location": 8640,
+        "tago-arrival": 8640
+      },
+      "totalCallsAllFourFunctions": 34560,
+      "jinjuTwoFunctionsCombined": 17280,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-same-keys-shared",
+      "durationSeconds": 86400,
+      "intervalSeconds": 10,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 8640,
+        "jinju-arrival": 8640,
+        "tago-location": 8640,
+        "tago-arrival": 8640
+      },
+      "totalCallsAllFourFunctions": 34560,
+      "jinjuTwoFunctionsCombined": 17280,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-same-keys-unshared",
+      "durationSeconds": 86400,
+      "intervalSeconds": 10,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": false,
+      "callsByFunction": {
+        "jinju-location": 34560,
+        "jinju-arrival": 34560,
+        "tago-location": 34560,
+        "tago-arrival": 34560
+      },
+      "totalCallsAllFourFunctions": 138240,
+      "jinjuTwoFunctionsCombined": 69120,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-distinct-stops",
+      "durationSeconds": 86400,
+      "intervalSeconds": 10,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 8640,
+        "jinju-arrival": 34560,
+        "tago-location": 8640,
+        "tago-arrival": 34560
+      },
+      "totalCallsAllFourFunctions": 86400,
+      "jinjuTwoFunctionsCombined": 43200,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-distinct-routes-and-stops",
+      "durationSeconds": 86400,
+      "intervalSeconds": 10,
+      "users": 4,
+      "distinctRouteKeys": 4,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 34560,
+        "jinju-arrival": 34560,
+        "tago-location": 34560,
+        "tago-arrival": 34560
+      },
+      "totalCallsAllFourFunctions": 138240,
+      "jinjuTwoFunctionsCombined": 69120,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "one-user",
+      "durationSeconds": 86400,
+      "intervalSeconds": 15,
+      "users": 1,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 5760,
+        "jinju-arrival": 5760,
+        "tago-location": 5760,
+        "tago-arrival": 5760
+      },
+      "totalCallsAllFourFunctions": 23040,
+      "jinjuTwoFunctionsCombined": 11520,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-same-keys-shared",
+      "durationSeconds": 86400,
+      "intervalSeconds": 15,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 5760,
+        "jinju-arrival": 5760,
+        "tago-location": 5760,
+        "tago-arrival": 5760
+      },
+      "totalCallsAllFourFunctions": 23040,
+      "jinjuTwoFunctionsCombined": 11520,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-same-keys-unshared",
+      "durationSeconds": 86400,
+      "intervalSeconds": 15,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": false,
+      "callsByFunction": {
+        "jinju-location": 23040,
+        "jinju-arrival": 23040,
+        "tago-location": 23040,
+        "tago-arrival": 23040
+      },
+      "totalCallsAllFourFunctions": 92160,
+      "jinjuTwoFunctionsCombined": 46080,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-distinct-stops",
+      "durationSeconds": 86400,
+      "intervalSeconds": 15,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 5760,
+        "jinju-arrival": 23040,
+        "tago-location": 5760,
+        "tago-arrival": 23040
+      },
+      "totalCallsAllFourFunctions": 57600,
+      "jinjuTwoFunctionsCombined": 28800,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-distinct-routes-and-stops",
+      "durationSeconds": 86400,
+      "intervalSeconds": 15,
+      "users": 4,
+      "distinctRouteKeys": 4,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 23040,
+        "jinju-arrival": 23040,
+        "tago-location": 23040,
+        "tago-arrival": 23040
+      },
+      "totalCallsAllFourFunctions": 92160,
+      "jinjuTwoFunctionsCombined": 46080,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "one-user",
+      "durationSeconds": 86400,
+      "intervalSeconds": 30,
+      "users": 1,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 2880,
+        "jinju-arrival": 2880,
+        "tago-location": 2880,
+        "tago-arrival": 2880
+      },
+      "totalCallsAllFourFunctions": 11520,
+      "jinjuTwoFunctionsCombined": 5760,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-same-keys-shared",
+      "durationSeconds": 86400,
+      "intervalSeconds": 30,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 2880,
+        "jinju-arrival": 2880,
+        "tago-location": 2880,
+        "tago-arrival": 2880
+      },
+      "totalCallsAllFourFunctions": 11520,
+      "jinjuTwoFunctionsCombined": 5760,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-same-keys-unshared",
+      "durationSeconds": 86400,
+      "intervalSeconds": 30,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": false,
+      "callsByFunction": {
+        "jinju-location": 11520,
+        "jinju-arrival": 11520,
+        "tago-location": 11520,
+        "tago-arrival": 11520
+      },
+      "totalCallsAllFourFunctions": 46080,
+      "jinjuTwoFunctionsCombined": 23040,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-distinct-stops",
+      "durationSeconds": 86400,
+      "intervalSeconds": 30,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 2880,
+        "jinju-arrival": 11520,
+        "tago-location": 2880,
+        "tago-arrival": 11520
+      },
+      "totalCallsAllFourFunctions": 28800,
+      "jinjuTwoFunctionsCombined": 14400,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-distinct-routes-and-stops",
+      "durationSeconds": 86400,
+      "intervalSeconds": 30,
+      "users": 4,
+      "distinctRouteKeys": 4,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 11520,
+        "jinju-arrival": 11520,
+        "tago-location": 11520,
+        "tago-arrival": 11520
+      },
+      "totalCallsAllFourFunctions": 46080,
+      "jinjuTwoFunctionsCombined": 23040,
+      "anyFunctionAboveDisplayed10000": true,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "one-user",
+      "durationSeconds": 86400,
+      "intervalSeconds": 60,
+      "users": 1,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 1440,
+        "jinju-arrival": 1440,
+        "tago-location": 1440,
+        "tago-arrival": 1440
+      },
+      "totalCallsAllFourFunctions": 5760,
+      "jinjuTwoFunctionsCombined": 2880,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-same-keys-shared",
+      "durationSeconds": 86400,
+      "intervalSeconds": 60,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 1440,
+        "jinju-arrival": 1440,
+        "tago-location": 1440,
+        "tago-arrival": 1440
+      },
+      "totalCallsAllFourFunctions": 5760,
+      "jinjuTwoFunctionsCombined": 2880,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": true
+    },
+    {
+      "name": "four-users-same-keys-unshared",
+      "durationSeconds": 86400,
+      "intervalSeconds": 60,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 1,
+      "sharedCache": false,
+      "callsByFunction": {
+        "jinju-location": 5760,
+        "jinju-arrival": 5760,
+        "tago-location": 5760,
+        "tago-arrival": 5760
+      },
+      "totalCallsAllFourFunctions": 23040,
+      "jinjuTwoFunctionsCombined": 11520,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-distinct-stops",
+      "durationSeconds": 86400,
+      "intervalSeconds": 60,
+      "users": 4,
+      "distinctRouteKeys": 1,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 1440,
+        "jinju-arrival": 5760,
+        "tago-location": 1440,
+        "tago-arrival": 5760
+      },
+      "totalCallsAllFourFunctions": 14400,
+      "jinjuTwoFunctionsCombined": 7200,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    },
+    {
+      "name": "four-users-distinct-routes-and-stops",
+      "durationSeconds": 86400,
+      "intervalSeconds": 60,
+      "users": 4,
+      "distinctRouteKeys": 4,
+      "distinctStopKeys": 4,
+      "sharedCache": true,
+      "callsByFunction": {
+        "jinju-location": 5760,
+        "jinju-arrival": 5760,
+        "tago-location": 5760,
+        "tago-arrival": 5760
+      },
+      "totalCallsAllFourFunctions": 23040,
+      "jinjuTwoFunctionsCombined": 11520,
+      "anyFunctionAboveDisplayed10000": false,
+      "allFourFunctionsWithinHypotheticalShared10000": false
+    }
+  ]
+}

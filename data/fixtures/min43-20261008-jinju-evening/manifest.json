@@ -1,0 +1,255 @@
+{
+  "issue": "MIN-43",
+  "sourceMode": "LIVE",
+  "startedAt": "2026-10-08T09:52:23.790120+00:00",
+  "plannedRounds": 12,
+  "intervalSeconds": 30.0,
+  "providerScope": "jinju",
+  "maximumExternalRequests": 24,
+  "automaticRetries": 0,
+  "scope": "Selected 120 route and cityhall stop; no city-wide or source freshness inference",
+  "attempts": [
+    {
+      "round": 1,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:52:23.790120+00:00",
+      "finishedAt": "2026-10-08T09:52:24.037119+00:00",
+      "processElapsedSeconds": 0.25,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "01-jinju-location.json"
+    },
+    {
+      "round": 1,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:52:24.037119+00:00",
+      "finishedAt": "2026-10-08T09:52:24.856412+00:00",
+      "processElapsedSeconds": 0.813,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "01-jinju-arrival.json"
+    },
+    {
+      "round": 2,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:52:54.857437+00:00",
+      "finishedAt": "2026-10-08T09:52:55.119438+00:00",
+      "processElapsedSeconds": 0.265,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "02-jinju-location.json"
+    },
+    {
+      "round": 2,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:52:55.119438+00:00",
+      "finishedAt": "2026-10-08T09:52:55.903072+00:00",
+      "processElapsedSeconds": 0.782,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "02-jinju-arrival.json"
+    },
+    {
+      "round": 3,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:53:25.903570+00:00",
+      "finishedAt": "2026-10-08T09:53:26.657209+00:00",
+      "processElapsedSeconds": 0.765,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "03-jinju-location.json"
+    },
+    {
+      "round": 3,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:53:26.657209+00:00",
+      "finishedAt": "2026-10-08T09:53:27.415611+00:00",
+      "processElapsedSeconds": 0.75,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "03-jinju-arrival.json"
+    },
+    {
+      "round": 4,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:53:57.416140+00:00",
+      "finishedAt": "2026-10-08T09:53:57.694704+00:00",
+      "processElapsedSeconds": 0.282,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "04-jinju-location.json"
+    },
+    {
+      "round": 4,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:53:57.694704+00:00",
+      "finishedAt": "2026-10-08T09:53:58.527399+00:00",
+      "processElapsedSeconds": 0.828,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "04-jinju-arrival.json"
+    },
+    {
+      "round": 5,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:54:28.528380+00:00",
+      "finishedAt": "2026-10-08T09:54:28.808625+00:00",
+      "processElapsedSeconds": 0.281,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "05-jinju-location.json"
+    },
+    {
+      "round": 5,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:54:28.808625+00:00",
+      "finishedAt": "2026-10-08T09:54:29.681404+00:00",
+      "processElapsedSeconds": 0.875,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "05-jinju-arrival.json"
+    },
+    {
+      "round": 6,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:54:59.682678+00:00",
+      "finishedAt": "2026-10-08T09:54:59.946900+00:00",
+      "processElapsedSeconds": 0.266,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "06-jinju-location.json"
+    },
+    {
+      "round": 6,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:54:59.946900+00:00",
+      "finishedAt": "2026-10-08T09:55:00.753675+00:00",
+      "processElapsedSeconds": 0.812,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "06-jinju-arrival.json"
+    },
+    {
+      "round": 7,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:55:30.754250+00:00",
+      "finishedAt": "2026-10-08T09:55:30.987535+00:00",
+      "processElapsedSeconds": 0.234,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "07-jinju-location.json"
+    },
+    {
+      "round": 7,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:55:30.987535+00:00",
+      "finishedAt": "2026-10-08T09:55:31.887442+00:00",
+      "processElapsedSeconds": 0.891,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "07-jinju-arrival.json"
+    },
+    {
+      "round": 8,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:56:01.888361+00:00",
+      "finishedAt": "2026-10-08T09:56:02.656586+00:00",
+      "processElapsedSeconds": 0.781,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "08-jinju-location.json"
+    },
+    {
+      "round": 8,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:56:02.656586+00:00",
+      "finishedAt": "2026-10-08T09:56:03.563258+00:00",
+      "processElapsedSeconds": 0.907,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "08-jinju-arrival.json"
+    },
+    {
+      "round": 9,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:56:33.564229+00:00",
+      "finishedAt": "2026-10-08T09:56:33.815229+00:00",
+      "processElapsedSeconds": 0.25,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "09-jinju-location.json"
+    },
+    {
+      "round": 9,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:56:33.815229+00:00",
+      "finishedAt": "2026-10-08T09:56:34.673260+00:00",
+      "processElapsedSeconds": 0.859,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "09-jinju-arrival.json"
+    },
+    {
+      "round": 10,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:57:04.673825+00:00",
+      "finishedAt": "2026-10-08T09:57:05.446009+00:00",
+      "processElapsedSeconds": 0.766,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "10-jinju-location.json"
+    },
+    {
+      "round": 10,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:57:05.447008+00:00",
+      "finishedAt": "2026-10-08T09:57:06.350026+00:00",
+      "processElapsedSeconds": 0.906,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "10-jinju-arrival.json"
+    },
+    {
+      "round": 11,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:57:36.350613+00:00",
+      "finishedAt": "2026-10-08T09:57:36.564612+00:00",
+      "processElapsedSeconds": 0.219,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "11-jinju-location.json"
+    },
+    {
+      "round": 11,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:57:36.564612+00:00",
+      "finishedAt": "2026-10-08T09:57:37.972084+00:00",
+      "processElapsedSeconds": 1.406,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "11-jinju-arrival.json"
+    },
+    {
+      "round": 12,
+      "job": "jinju-location",
+      "startedAt": "2026-10-08T09:58:07.973028+00:00",
+      "finishedAt": "2026-10-08T09:58:08.224902+00:00",
+      "processElapsedSeconds": 0.25,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "12-jinju-location.json"
+    },
+    {
+      "round": 12,
+      "job": "jinju-arrival",
+      "startedAt": "2026-10-08T09:58:08.224902+00:00",
+      "finishedAt": "2026-10-08T09:58:09.614691+00:00",
+      "processElapsedSeconds": 1.39,
+      "returnCode": 0,
+      "result": "PROBE_SUCCEEDED",
+      "fixture": "12-jinju-arrival.json"
+    }
+  ],
+  "completedRounds": 12,
+  "finishedAt": "2026-10-08T09:58:09.614691+00:00"
+}
