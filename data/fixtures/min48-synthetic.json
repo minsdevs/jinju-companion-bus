@@ -1,0 +1,2350 @@
+{
+  "kind": "SYNTHETIC_TEST_ONLY",
+  "operatingRecommendations": {
+    "maxDistanceM": null,
+    "maxAccuracyM": null,
+    "maxAgeSeconds": null,
+    "maxSkewSeconds": null,
+    "maxGapSeconds": null,
+    "minimumConsecutiveSamples": null,
+    "minimumMovementM": null,
+    "maxHeadingDifferenceDegrees": null
+  },
+  "cases": [
+    {
+      "input": {
+        "caseId": "single-moving",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "independently-confirmed-demo-only",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "CONFIRMED",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "operating-limits-unset",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "UNVERIFIED",
+        "maxDistanceM": null,
+        "maxAccuracyM": null,
+        "maxAgeSeconds": null,
+        "maxSkewSeconds": null,
+        "maxGapSeconds": null,
+        "minimumConsecutiveSamples": null,
+        "minimumMovementM": null,
+        "maxHeadingDifferenceDegrees": null
+      }
+    },
+    {
+      "input": {
+        "caseId": "test-limits-on-live-rejected",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "LIVE",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "permission-denied",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "denied",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "consent-absent",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": false,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "approximate-location",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_approximate",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "offline-device-estimate",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "offline",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "network-timeout",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "timeout",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "no-current-fix",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": []
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "one-fix-insufficient",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "side-by-side-buses",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              },
+              {
+                "vehicleId": "DEMO-V2",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.153600000000004,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              },
+              {
+                "vehicleId": "DEMO-V2",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.153800000000004,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              },
+              {
+                "vehicleId": "DEMO-V2",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.154,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "stationary-at-stop",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 1
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "poor-device-accuracy",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 100,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 100,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 100,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "bus-time-unverified",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": null,
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": null,
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": null,
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "bus-accuracy-absent",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": null,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": null,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": null,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "direction-mapping-unverified",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": false,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": false,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": false,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "opposite-route-direction",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "2",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "2",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "2",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "reverse-or-turnaround",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 3
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 1
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "stale-samples",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:01:00+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "candidate-disappears",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": []
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "bad-coordinate",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 91,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "negative-accuracy",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": -1,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "mocked-fix",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": true
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.0985,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    },
+    {
+      "input": {
+        "caseId": "far-moving-candidate",
+        "kind": "SYNTHETIC_TEST_ONLY",
+        "sourceMode": "DEMO",
+        "consented": true,
+        "permission": "granted_precise",
+        "network": "online",
+        "evaluatedAt": "2026-10-13T00:00:06+00:00",
+        "identity": {
+          "rideId": "DEMO-RIDE-1",
+          "vehicleId": "DEMO-V1",
+          "routeKey": "DEMO-R1",
+          "direction": "1"
+        },
+        "independentVerification": "UNCERTAIN",
+        "frames": [
+          {
+            "device": {
+              "lat": 35.1535,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:00+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15355,
+                "lng": 128.1085,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:00+00:00",
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1537,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:02+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15375,
+                "lng": 128.1085,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:02+00:00",
+                "sequence": 2
+              }
+            ]
+          },
+          {
+            "device": {
+              "lat": 35.1539,
+              "lng": 128.0985,
+              "accuracyM": 5,
+              "measuredAt": "2026-10-13T00:00:04+00:00",
+              "mocked": false
+            },
+            "candidates": [
+              {
+                "vehicleId": "DEMO-V1",
+                "routeKey": "DEMO-R1",
+                "direction": "1",
+                "directionMappingVerified": true,
+                "lat": 35.15395,
+                "lng": 128.1085,
+                "accuracyM": 5,
+                "observedAt": "2026-10-13T00:00:04+00:00",
+                "sequence": 3
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "state": "SYNTHETIC_TEST_ONLY",
+        "maxDistanceM": 50,
+        "maxAccuracyM": 30,
+        "maxAgeSeconds": 10,
+        "maxSkewSeconds": 2,
+        "maxGapSeconds": 5,
+        "minimumConsecutiveSamples": 3,
+        "minimumMovementM": 10,
+        "maxHeadingDifferenceDegrees": 30
+      }
+    }
+  ]
+}

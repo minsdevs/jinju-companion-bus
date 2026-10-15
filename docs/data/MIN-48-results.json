@@ -1,0 +1,893 @@
+{
+  "issue": "MIN-48",
+  "execution": "Codex AI offline PoC, no OS location access or API calls",
+  "fieldMeasurementState": "PARTIAL_USER_TRANSCRIBED_2026-10-15",
+  "operatingPolicy": {
+    "state": "UNVERIFIED",
+    "maxDistanceM": null,
+    "maxAccuracyM": null,
+    "maxAgeSeconds": null,
+    "maxSkewSeconds": null,
+    "maxGapSeconds": null,
+    "minimumConsecutiveSamples": null,
+    "minimumMovementM": null,
+    "maxHeadingDifferenceDegrees": null
+  },
+  "currentFieldObservation": {
+    "issue": "MIN-56",
+    "asOf": "2026-10-15 Asia/Seoul",
+    "evidenceOrigin": "USER_TRANSCRIBED_CORRECTED",
+    "reportedSessions": 1,
+    "reportedGpsSamples": 6,
+    "reportedOnboardSamples": 4,
+    "originalScreenshotsInspected": 0,
+    "reportedDevice": "Galaxy S26 Ultra / Android16",
+    "publicEligible": false,
+    "sourceObservedAtVerified": false,
+    "sourceAccuracyVerified": false,
+    "reference": "https://github.com/minsdevs/jinju-companion-bus/pull/29"
+  },
+  "historicalSourceAudit": {
+    "source": "MIN-43 2026-10-08 evening Jinju 120/0 public location snapshots",
+    "inputFiles": [
+      "data/fixtures/min43-20261008-jinju-evening/01-jinju-location.json",
+      "data/fixtures/min43-20261008-jinju-evening/02-jinju-location.json",
+      "data/fixtures/min43-20261008-jinju-evening/03-jinju-location.json",
+      "data/fixtures/min43-20261008-jinju-evening/04-jinju-location.json",
+      "data/fixtures/min43-20261008-jinju-evening/05-jinju-location.json",
+      "data/fixtures/min43-20261008-jinju-evening/06-jinju-location.json",
+      "data/fixtures/min43-20261008-jinju-evening/07-jinju-location.json",
+      "data/fixtures/min43-20261008-jinju-evening/08-jinju-location.json",
+      "data/fixtures/min43-20261008-jinju-evening/09-jinju-location.json",
+      "data/fixtures/min43-20261008-jinju-evening/10-jinju-location.json",
+      "data/fixtures/min43-20261008-jinju-evening/11-jinju-location.json",
+      "data/fixtures/min43-20261008-jinju-evening/12-jinju-location.json"
+    ],
+    "sha256Utf8Lf": {
+      "01-jinju-location.json": "c6f329ccf1deeb9d2e4c4047540f0004ad435161dd734358676be1ba1f64f576",
+      "02-jinju-location.json": "72ee7fbeaea29cf36d35f4ca89b0447d7fd874d7d499f500f221b49c52035c3a",
+      "03-jinju-location.json": "f582994baabf581a4f1980fd186c1cddfa6f23d6bc29efe5726724ceac512fb4",
+      "04-jinju-location.json": "53d26c7b188ad7b155df8af46dc9453306af8421d50712a45f24bae10c798ae9",
+      "05-jinju-location.json": "534612e7fae863f5bf165ef4a40b38a74bf7a11eb7ae86f63697383d5a4534a7",
+      "06-jinju-location.json": "060b67b6354edb78082dd0b5e0c2757c69a1427d34994091a7f15e69e28fbccb",
+      "07-jinju-location.json": "844b4b5b630024b0a0f54a9efbad4735e78edad699d23fb83d46ce3360f3bb8d",
+      "08-jinju-location.json": "fe646d42ba906c0605af0d6c1921f95e76fdf7e3a668806aca3fd20b899d08cf",
+      "09-jinju-location.json": "dfd53c235c1da5f6484203755337a122632400bf3d159d581c2045738a33107c",
+      "10-jinju-location.json": "48d8407573c15bb3ef7da5af46f78e7550042255721ab1f4913c51ca4503ebeb",
+      "11-jinju-location.json": "7e3c489557c6d9973df3a0fb9b725ff5a3b7f4737cd3e410544a88762ee7ac6e",
+      "12-jinju-location.json": "b70e0152397f7ae7e41684c04d32cdcbb618283b97c5a3f3ffdc4e4febfa3da8"
+    },
+    "responses": 12,
+    "busRows": 208,
+    "sourceFieldNames": [
+      "altrDtm",
+      "drctNm",
+      "lfbusYn",
+      "lgtd",
+      "lttd",
+      "pasgBstaSrvcId",
+      "vhno"
+    ],
+    "rowsWithCoordinates": 208,
+    "rowsWithAccuracyField": 0,
+    "verifiedObservationTimeRows": 0,
+    "consentedCurrentUserGpsSamples": 0,
+    "independentVehicleTruthCases": 0,
+    "note": "Historical public API fields only. altrDtm meaning/timezone unverified; fetchedAt is not observedAt. No user GPS comparison performed."
+  },
+  "syntheticResults": [
+    {
+      "caseId": "single-moving",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "SUPPORTS_ONLY",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "SUPPORTS"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "SYNTHETIC_GEOMETRY_SUPPORTS_ONLY"
+      ],
+      "diagnostics": {
+        "sampleCount": 3,
+        "lastDistanceM": 5.56,
+        "nominalLastDistanceBandM": [
+          0,
+          15.56
+        ],
+        "maximumAgeSeconds": 6.0,
+        "maximumSkewSeconds": 0.0,
+        "maximumAccuracyM": 5,
+        "note": "Nominal uncertainty radii only; no guaranteed spatial bound or vehicle identity",
+        "deviceEndpointTravelM": 44.478,
+        "busEndpointTravelM": 44.478,
+        "endpointHeadingDifferenceDegrees": 0.0
+      },
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "independently-confirmed-demo-only",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "SUPPORTS_ONLY",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "CONFIRMED",
+        "gpsEvidence": "SUPPORTS"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "SYNTHETIC_GEOMETRY_SUPPORTS_ONLY"
+      ],
+      "diagnostics": {
+        "sampleCount": 3,
+        "lastDistanceM": 5.56,
+        "nominalLastDistanceBandM": [
+          0,
+          15.56
+        ],
+        "maximumAgeSeconds": 6.0,
+        "maximumSkewSeconds": 0.0,
+        "maximumAccuracyM": 5,
+        "note": "Nominal uncertainty radii only; no guaranteed spatial bound or vehicle identity",
+        "deviceEndpointTravelM": 44.478,
+        "busEndpointTravelM": 44.478,
+        "endpointHeadingDifferenceDegrees": 0.0
+      },
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "operating-limits-unset",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "OPERATING_THRESHOLDS_UNVERIFIED"
+      ],
+      "diagnostics": {
+        "sampleCount": 3,
+        "lastDistanceM": 5.56,
+        "nominalLastDistanceBandM": [
+          0,
+          15.56
+        ],
+        "maximumAgeSeconds": 6.0,
+        "maximumSkewSeconds": 0.0,
+        "maximumAccuracyM": 5,
+        "note": "Nominal uncertainty radii only; no guaranteed spatial bound or vehicle identity"
+      },
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "UNVERIFIED"
+    },
+    {
+      "caseId": "test-limits-on-live-rejected",
+      "sourceMode": "LIVE",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "REJECT_INPUT",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "TEST_THRESHOLDS_FORBIDDEN_FOR_LIVE",
+        "CURRENT_G1_FAIL_FOR_LIVE"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "permission-denied",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "UNAVAILABLE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "PERMISSION_DENIED_OR_UNKNOWN"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "consent-absent",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "UNAVAILABLE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "NO_LOCATION_CONSENT"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "approximate-location",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "APPROXIMATE_LOCATION"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "offline-device-estimate",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "OFFLINE_OR_NETWORK_FAILURE"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY",
+      "displayLabel": "기기 추정"
+    },
+    {
+      "caseId": "network-timeout",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "OFFLINE_OR_NETWORK_FAILURE"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY",
+      "displayLabel": "위치 비교 대기"
+    },
+    {
+      "caseId": "no-current-fix",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "UNAVAILABLE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "NO_CURRENT_DEVICE_FIX"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "one-fix-insufficient",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "INSUFFICIENT_CONSECUTIVE_SAMPLES"
+      ],
+      "diagnostics": {
+        "sampleCount": 1,
+        "lastDistanceM": 5.56,
+        "nominalLastDistanceBandM": [
+          0,
+          15.56
+        ],
+        "maximumAgeSeconds": 6.0,
+        "maximumSkewSeconds": 0.0,
+        "maximumAccuracyM": 5,
+        "note": "Nominal uncertainty radii only; no guaranteed spatial bound or vehicle identity"
+      },
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "side-by-side-buses",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "MULTIPLE_NEARBY_CANDIDATES"
+      ],
+      "diagnostics": {
+        "sampleCount": 3,
+        "lastDistanceM": 5.56,
+        "nominalLastDistanceBandM": [
+          0,
+          15.56
+        ],
+        "maximumAgeSeconds": 6.0,
+        "maximumSkewSeconds": 0.0,
+        "maximumAccuracyM": 5,
+        "note": "Nominal uncertainty radii only; no guaranteed spatial bound or vehicle identity"
+      },
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "stationary-at-stop",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "STATIONARY_OR_MOVEMENT_INCONCLUSIVE"
+      ],
+      "diagnostics": {
+        "sampleCount": 3,
+        "lastDistanceM": 5.56,
+        "nominalLastDistanceBandM": [
+          0,
+          15.56
+        ],
+        "maximumAgeSeconds": 6.0,
+        "maximumSkewSeconds": 0.0,
+        "maximumAccuracyM": 5,
+        "note": "Nominal uncertainty radii only; no guaranteed spatial bound or vehicle identity",
+        "deviceEndpointTravelM": 0.0,
+        "busEndpointTravelM": 0.0
+      },
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "poor-device-accuracy",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "ACCURACY_TOO_POOR_FOR_TEST_POLICY"
+      ],
+      "diagnostics": {
+        "sampleCount": 3,
+        "lastDistanceM": 5.56,
+        "nominalLastDistanceBandM": [
+          0,
+          110.56
+        ],
+        "maximumAgeSeconds": 6.0,
+        "maximumSkewSeconds": 0.0,
+        "maximumAccuracyM": 100,
+        "note": "Nominal uncertainty radii only; no guaranteed spatial bound or vehicle identity"
+      },
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "bus-time-unverified",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "BUS_OBSERVATION_TIME_OR_ACCURACY_UNKNOWN"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "bus-accuracy-absent",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "BUS_OBSERVATION_TIME_OR_ACCURACY_UNKNOWN"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "direction-mapping-unverified",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "SOURCE_DIRECTION_MAPPING_UNVERIFIED"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "opposite-route-direction",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "TARGET_ROUTE_OR_DIRECTION_MISMATCH"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "reverse-or-turnaround",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "REVERSE_OR_TURNAROUND_PROGRESS"
+      ],
+      "diagnostics": {
+        "sampleCount": 3,
+        "lastDistanceM": 5.56,
+        "nominalLastDistanceBandM": [
+          0,
+          15.56
+        ],
+        "maximumAgeSeconds": 6.0,
+        "maximumSkewSeconds": 0.0,
+        "maximumAccuracyM": 5,
+        "note": "Nominal uncertainty radii only; no guaranteed spatial bound or vehicle identity"
+      },
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "stale-samples",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "STALE_OR_ASYNCHRONOUS_TEST_SAMPLES"
+      ],
+      "diagnostics": {
+        "sampleCount": 3,
+        "lastDistanceM": 5.56,
+        "nominalLastDistanceBandM": [
+          0,
+          15.56
+        ],
+        "maximumAgeSeconds": 60.0,
+        "maximumSkewSeconds": 0.0,
+        "maximumAccuracyM": 5,
+        "note": "Nominal uncertainty radii only; no guaranteed spatial bound or vehicle identity"
+      },
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "candidate-disappears",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "TARGET_MISSING_OR_AMBIGUOUS"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "bad-coordinate",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "REJECT_INPUT",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "INVALID_INPUT"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "negative-accuracy",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "REJECT_INPUT",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "INVALID_INPUT"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "mocked-fix",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "HOLD",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "INCONCLUSIVE"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "MOCKED_DEVICE_FIX"
+      ],
+      "diagnostics": {},
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "caseId": "far-moving-candidate",
+      "sourceMode": "DEMO",
+      "identity": {
+        "rideId": "DEMO-RIDE-1",
+        "vehicleId": "DEMO-V1",
+        "routeKey": "DEMO-R1",
+        "direction": "1"
+      },
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "decision": "GEOMETRY_CONTRADICTS",
+      "verification": {
+        "method": "USER_CONFIRM",
+        "result": "UNCERTAIN",
+        "gpsEvidence": "CONTRADICTS"
+      },
+      "publicEligible": false,
+      "reasonCodes": [
+        "DISTANCE_CONTRADICTS_TEST_POLICY"
+      ],
+      "diagnostics": {
+        "sampleCount": 3,
+        "lastDistanceM": 909.157,
+        "nominalLastDistanceBandM": [
+          899.157,
+          919.157
+        ],
+        "maximumAgeSeconds": 6.0,
+        "maximumSkewSeconds": 0.0,
+        "maximumAccuracyM": 5,
+        "note": "Nominal uncertainty radii only; no guaranteed spatial bound or vehicle identity",
+        "deviceEndpointTravelM": 44.478,
+        "busEndpointTravelM": 44.478,
+        "endpointHeadingDifferenceDegrees": 0.0
+      },
+      "rawDeviceCoordinatesRetained": false,
+      "policyState": "SYNTHETIC_TEST_ONLY"
+    }
+  ],
+  "syntheticDecisionCounts": {
+    "SUPPORTS_ONLY": 2,
+    "HOLD": 19,
+    "REJECT_INPUT": 3,
+    "GEOMETRY_CONTRADICTS": 1
+  },
+  "nfcSyntheticResults": [
+    {
+      "caseId": "test-mapping",
+      "decision": "TEST_MAPPING_ONLY",
+      "verificationResult": "UNCERTAIN",
+      "publicEligible": false,
+      "reasonCode": "STATIC_TAG_CAN_BE_COPIED_OR_REPLAYED"
+    },
+    {
+      "caseId": "disabled",
+      "decision": "HOLD",
+      "verificationResult": "UNCERTAIN",
+      "publicEligible": false,
+      "reasonCode": "P1_DISABLED"
+    },
+    {
+      "caseId": "unsupported",
+      "decision": "HOLD",
+      "verificationResult": "UNCERTAIN",
+      "publicEligible": false,
+      "reasonCode": "DEVICE_UNSUPPORTED_OR_UNVERIFIED"
+    },
+    {
+      "caseId": "no-installation-permit",
+      "decision": "HOLD",
+      "verificationResult": "UNCERTAIN",
+      "publicEligible": false,
+      "reasonCode": "INSTALLATION_PERMISSION_NOT_SECURED"
+    },
+    {
+      "caseId": "offline",
+      "decision": "HOLD",
+      "verificationResult": "UNCERTAIN",
+      "publicEligible": false,
+      "reasonCode": "SERVER_MAPPING_UNAVAILABLE"
+    },
+    {
+      "caseId": "revoked-or-unknown",
+      "decision": "HOLD",
+      "verificationResult": "UNCERTAIN",
+      "publicEligible": false,
+      "reasonCode": "TAG_MAPPING_MISSING_OR_REVOKED"
+    },
+    {
+      "caseId": "wrong-vehicle",
+      "decision": "HOLD",
+      "verificationResult": "UNCERTAIN",
+      "publicEligible": false,
+      "reasonCode": "SERVER_TAG_MAPPING_TARGET_MISMATCH"
+    },
+    {
+      "caseId": "same-tag-replayed",
+      "decision": "TEST_MAPPING_ONLY",
+      "verificationResult": "UNCERTAIN",
+      "publicEligible": false,
+      "reasonCode": "STATIC_TAG_CAN_BE_COPIED_OR_REPLAYED"
+    },
+    {
+      "caseId": "live-unsupported",
+      "decision": "HOLD",
+      "verificationResult": "UNCERTAIN",
+      "publicEligible": false,
+      "reasonCode": "NFC_LIVE_NOT_AUTHORIZED"
+    }
+  ],
+  "ratingRetryChecks": {
+    "sameEnvelope": {
+      "decision": "UNCHANGED"
+    },
+    "gpsAttemptsVehicleChange": {
+      "decision": "REJECT_IDENTITY_MUTATION"
+    },
+    "bodyChanged": {
+      "decision": "REJECT_PAYLOAD_MUTATION"
+    }
+  },
+  "limitations": [
+    "All GPS comparison locations in this report are synthetic, raw coordinates omitted from results",
+    "This report's GPS comparisons remain synthetic; the separate MIN-56 partial field transcript does not establish independent vehicle truth or operating limits",
+    "No numeric production threshold or GPS/NFC vehicle identity certification",
+    "Current BoardRideRequest lacks measurement time; Backend GPS compares boarding stop, not moving bus",
+    "No Backend/Mobile/real-device integration executed; existing Ride/rating identity never modified"
+  ]
+}
