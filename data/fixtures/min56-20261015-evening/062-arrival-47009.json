@@ -1,0 +1,57 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-15T11:21:00.374919+00:00",
+  "fetchedAt": "2026-10-15T11:21:01.144742+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBstaArrival",
+  "parameters": {
+    "bstaSrvcId": "47009"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261015202102",
+    "totalCount": 4,
+    "bstaArrival": [
+      {
+        "routeNo": "130",
+        "suptNo": "0",
+        "vhno": "5478",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 4,
+        "resdlTime": 274,
+        "drctNm": "덕산아파트/대아중고등학교"
+      },
+      {
+        "routeNo": "134",
+        "suptNo": "0",
+        "vhno": "5421",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 6,
+        "resdlTime": 421,
+        "drctNm": "진주봉원중학교"
+      },
+      {
+        "routeNo": "140-1",
+        "suptNo": "0",
+        "vhno": "5797",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 4,
+        "resdlTime": 323,
+        "drctNm": "외율종점"
+      },
+      {
+        "routeNo": "161",
+        "suptNo": "0",
+        "vhno": "5890",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 6,
+        "resdlTime": 303,
+        "drctNm": "공군교육사령부후문"
+      }
+    ]
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

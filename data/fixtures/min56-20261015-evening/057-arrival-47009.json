@@ -1,0 +1,30 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-15T11:16:00.380452+00:00",
+  "fetchedAt": "2026-10-15T11:16:00.658815+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBstaArrival",
+  "parameters": {
+    "bstaSrvcId": "47009"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261015201601",
+    "totalCount": 1,
+    "bstaArrival": [
+      {
+        "routeNo": "140-1",
+        "suptNo": "0",
+        "vhno": "5797",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 8,
+        "resdlTime": 595,
+        "drctNm": "외율종점"
+      }
+    ]
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

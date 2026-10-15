@@ -1,0 +1,25 @@
+{
+  "issue": "MIN-56",
+  "kind": "PUBLIC_API_PREFLIGHT_NOT_FIELD_GPS",
+  "attempts": [
+    {
+      "slot": 1,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-15T10:04:36.952416+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-15T10:04:37.224413+00:00",
+      "fixture": "001-location-130-0.json"
+    },
+    {
+      "slot": 1,
+      "job": "arrival-47009",
+      "requestStartedAt": "2026-10-15T10:04:37.224413+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-15T10:04:37.690414+00:00",
+      "fixture": "001-arrival-47009.json"
+    }
+  ],
+  "completedSlots": 1,
+  "actualUserGpsSamples": 0,
+  "status": "SLOT_COMPLETE"
+}
