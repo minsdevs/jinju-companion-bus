@@ -106,7 +106,13 @@ def report():
     changed_identity = dict(rating, vehicleId="DEMO-V2")
     changed_body = dict(rating, body={"score": 1, "reasonCodes": ["DEMO_REASON"]})
     return {"issue": "MIN-48", "execution": "Codex AI offline PoC, no OS location access or API calls",
-            "fieldMeasurementState": "NOT_AVAILABLE_USER_CONFIRMED_2026-10-13", "operatingPolicy": UNVERIFIED_POLICY,
+            "fieldMeasurementState": "PARTIAL_USER_TRANSCRIBED_2026-10-15", "operatingPolicy": UNVERIFIED_POLICY,
+            "currentFieldObservation": {"issue": "MIN-56", "asOf": "2026-10-15 Asia/Seoul",
+                "evidenceOrigin": "USER_TRANSCRIBED_CORRECTED", "reportedSessions": 1,
+                "reportedGpsSamples": 6, "reportedOnboardSamples": 4, "originalScreenshotsInspected": 0,
+                "reportedDevice": "Galaxy S26 Ultra / Android16", "publicEligible": False,
+                "sourceObservedAtVerified": False, "sourceAccuracyVerified": False,
+                "reference": "https://github.com/minsdevs/jinju-companion-bus/pull/29"},
             "historicalSourceAudit": historical_source_audit(), "syntheticResults": results,
             "syntheticDecisionCounts": dict(Counter(r["decision"] for r in results)),
             "nfcSyntheticResults": [nfc_evaluate(c) for c in nfc_cases()],
@@ -114,7 +120,7 @@ def report():
                                   "gpsAttemptsVehicleChange": check_retry_envelope(rating, changed_identity),
                                   "bodyChanged": check_retry_envelope(rating, changed_body)},
             "limitations": ["All GPS comparison locations in this report are synthetic, raw coordinates omitted from results",
-                            "Only historical bus source-field availability is measured; current-user GPS/accuracy/vehicle truth and NFC hardware/permission are unavailable",
+                            "This report's GPS comparisons remain synthetic; the separate MIN-56 partial field transcript does not establish independent vehicle truth or operating limits",
                             "No numeric production threshold or GPS/NFC vehicle identity certification",
                             "Current BoardRideRequest lacks measurement time; Backend GPS compares boarding stop, not moving bus",
                             "No Backend/Mobile/real-device integration executed; existing Ride/rating identity never modified"]}
@@ -124,4 +130,4 @@ if __name__ == "__main__":
     target = HERE.parent / "docs/data/MIN-48-results.json"
     target.write_text(json.dumps(report(), ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     (HERE / "fixtures/min48-synthetic.json").write_text(json.dumps(synthetic_cases(), ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-    print("Saved synthetic MIN-48 fixtures and report; current user GPS samples=0")
+    print("Saved synthetic MIN-48 fixtures and report; separate MIN-56 user-transcribed GPS samples=6, original screens uninspected")

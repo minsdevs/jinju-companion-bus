@@ -1,7 +1,7 @@
 {
   "issue": "MIN-48",
   "execution": "Codex AI offline PoC, no OS location access or API calls",
-  "fieldMeasurementState": "NOT_AVAILABLE_USER_CONFIRMED_2026-10-13",
+  "fieldMeasurementState": "PARTIAL_USER_TRANSCRIBED_2026-10-15",
   "operatingPolicy": {
     "state": "UNVERIFIED",
     "maxDistanceM": null,
@@ -12,6 +12,20 @@
     "minimumConsecutiveSamples": null,
     "minimumMovementM": null,
     "maxHeadingDifferenceDegrees": null
+  },
+  "currentFieldObservation": {
+    "issue": "MIN-56",
+    "asOf": "2026-10-15 Asia/Seoul",
+    "evidenceOrigin": "USER_TRANSCRIBED_CORRECTED",
+    "reportedSessions": 1,
+    "reportedGpsSamples": 6,
+    "reportedOnboardSamples": 4,
+    "originalScreenshotsInspected": 0,
+    "reportedDevice": "Galaxy S26 Ultra / Android16",
+    "publicEligible": false,
+    "sourceObservedAtVerified": false,
+    "sourceAccuracyVerified": false,
+    "reference": "https://github.com/minsdevs/jinju-companion-bus/pull/29"
   },
   "historicalSourceAudit": {
     "source": "MIN-43 2026-10-08 evening Jinju 120/0 public location snapshots",
@@ -871,7 +885,7 @@
   },
   "limitations": [
     "All GPS comparison locations in this report are synthetic, raw coordinates omitted from results",
-    "Only historical bus source-field availability is measured; current-user GPS/accuracy/vehicle truth and NFC hardware/permission are unavailable",
+    "This report's GPS comparisons remain synthetic; the separate MIN-56 partial field transcript does not establish independent vehicle truth or operating limits",
     "No numeric production threshold or GPS/NFC vehicle identity certification",
     "Current BoardRideRequest lacks measurement time; Backend GPS compares boarding stop, not moving bus",
     "No Backend/Mobile/real-device integration executed; existing Ride/rating identity never modified"

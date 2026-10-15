@@ -33,7 +33,7 @@ Data 작업 결과는 코드와 같은 저장소에 Markdown으로 남깁니다.
 - [MIN-39 · 차량 식별·도착 매칭 검증](../docs/data/MIN-39.md)
 - [MIN-43 · 시간 특성·호출 예산 검증](../docs/data/MIN-43.md)
 - [MIN-44 · 정적 노선·정류장 정규화와 반복 seed](../docs/data/MIN-44.md)
-- [MIN-48 · GPS 보조 근거·NFC 조건 조사(현장 실측 대기)](../docs/data/MIN-48.md)
+- [MIN-48 · GPS 보조 근거·NFC 조건 조사(추가 현장 검증 대기)](../docs/data/MIN-48.md)
 - [MIN-52 · 차량 후보·정류장 진행 계산과 실패 재생](../docs/data/MIN-52.md)
 - [MIN-60 · 최근 평가 가중치·최소 5건 정책 검증](../docs/data/MIN-60.md)
 

@@ -1,21 +1,24 @@
 {
   "issue": "MIN-48",
   "worker": "현준/data; execution Codex AI",
-  "date": "2026-10-13 Asia/Seoul",
+  "date": "2026-10-16 Asia/Seoul",
   "status": "PARTIAL_RESEARCH_FIELD_EXPERIMENT_PENDING",
   "decision": "HOLD_LIVE_GPS_CONFIRMATION_NFC_DISABLED",
   "g1Decision": "FAIL_FOR_LIVE",
   "userConfirmedAvailability": {
-    "fieldGpsMeasurementPossibleNow": false,
-    "deviceOs": null,
+    "fieldGpsMeasurementPossibleNow": null,
+    "lastAdditionalRideUnavailableReportedAt": "2026-10-15 Asia/Seoul",
+    "deviceOs": "Android16 (user reported)",
     "nfcTestTag": "NOT_SECURED",
     "installationPermission": "NOT_SECURED"
   },
-  "actualConsentedUserGpsSamples": 0,
+  "actualConsentedUserGpsSamples": 6,
+  "gpsEvidenceOrigin": "USER_TRANSCRIBED_CORRECTED_MIN-56_2026-10-15",
+  "originalGpsScreenshotsInspected": 0,
   "actualPhysicalNfcReads": 0,
   "operatingSettings": [
-    {"key": "jinjubus.gps.evidence-max-distance-m", "value": null, "state": "UNVERIFIED", "reason": "현장 거리/오연결 실측 없음; 현재 서버는 버스가 아니라 정류장과 비교"},
-    {"key": "jinjubus.gps.max-accuracy-m", "value": null, "state": "UNVERIFIED", "reason": "기기/OS/실측 오차 미확보; API 버스 accuracy 없음"}
+    {"key": "jinjubus.gps.evidence-max-distance-m", "value": null, "state": "UNVERIFIED", "reason": "단일 전사 관찰만 확보, 복수 환경/오연결 근거 부족; 현재 서버는 정류장과 비교"},
+    {"key": "jinjubus.gps.max-accuracy-m", "value": null, "state": "UNVERIFIED", "reason": "기기/OS 사용자 보고 확보; API 버스 accuracy/독립 실제 오차 미확인"}
   ],
   "measurementPrerequisitesNotApiConfig": {
     "minimumConsecutiveSamples": null,
@@ -44,7 +47,7 @@
     "purchaseOrPaidBuildPerformed": false
   },
   "remainingRequiredAction": [
-    {"owner": "현준/data", "action": "동의된 현재 GPS·기기/OS·accuracy/측정시각과 독립 차량 정답이 가능한 현장 실험", "resumeWhen": "사용자가 현장 측정 가능한 시점/기기 준비 및 원천 버스 관측시각·오차/방향 의미 근거 확보", "scope": "한대/복수/정차/오차/권한/통신 사례를 실측표에 추가; 전체 경로 저장하지 않음"},
+    {"owner": "현준/data", "action": "다른 시간대/방향·복수차량·큰 오차·권한/통신 조건의 추가 현장 실험", "resumeWhen": "사용자가 추가 관찰 가능한 일정을 정하고 같은 시간대 원천 수집을 준비했을 때", "scope": "기기/OS와 첫 전사6건은 확보됨; 추가 조건만 실측표에 보완하고 전체 경로는 저장하지 않음"},
     {"owner": "민석/backend MIN-49/57", "action": "정류장 근접 evidence와 버스 교차확인 evidence를 구분하고 시각/원천 정보 전달 방법을 검토", "resumeWhen": "현재 BoardRideRequest의 measurement time 부재를 검토할 때; 숫자 확정 없이 INCONCLUSIVE 유지"},
     {"owner": "희원/mobile MIN-50/64", "action": "동의·정밀/대략·거부·오프라인 UI 및 실기기 측정 준비; NFC는 조건 충족한 선택 PoC만", "resumeWhen": "기기·권한·native dependency가 실제 준비될 때"}
   ]

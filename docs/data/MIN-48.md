@@ -1,8 +1,10 @@
 # MIN-48 · GPS 보조 확인·NFC 조건 조사 / ADR-048
 
-현준/data · 2026-10-13 Asia/Seoul · 실행 주체 현준 요청의 Codex AI · **부분 진행, In Progress**
+현준/data · 최초2026-10-13 / 갱신2026-10-16 Asia/Seoul · 실행 주체 현준 요청의 Codex AI · **부분 진행, In Progress**
 
-**결정: LIVE GPS 확인 보류, NFC 선택 기능 비활성.** GPS 근접·동행이나 정적 NFC 태그 매핑을 차량 신원/실제 탑승 인증으로 쓰지 않는다. 현재 사용자는 현장 GPS 측정이 어렵고 기기 OS·태그·설치 허가가 미확보라고 답했다. 동의된 현재 GPS 실측 0건, 물리 NFC 읽기 0건이다. 현장 실측이 필요한 첫 완료 조건은 아직 충족되지 않았다. 다른 팀원 승인/회신을 기다리는 상태와 구분한다.
+**결정: LIVE GPS 확인 보류, NFC 선택 기능 비활성.** GPS 근접·동행이나 정적 NFC 태그 매핑을 차량 신원/실제 탑승 인증으로 쓰지 않는다. 10/15 MIN-56에서 사용자 수정 전사 GPS6건(차내4)·실제1회 탑승 보고와 Galaxy S26 Ultra/Android16 사용자 보고를 확보했다. 원본 화면 미열람, 물리 NFC 읽기0·태그/설치 허가 미확보다. 다른 방향/시간대·복수차량·큰 오차·권한/통신 실제 조건은 미완료다. 10/15 추가 탑승 불가 보고를 유지하며 새 일정은 미정이다. 다른 팀원 승인/회신을 기다리는 상태와 구분한다.
+
+10/16에는 최신 main `2b1d527`을 병합해 MIN-52/60과 한 버전에서 검사했다. 아래10/13 측정표의GPS0건은 해당 과거 원본 감사의 결과다. 현재 부분 현장 결과는 [MIN-56 PR29](https://github.com/minsdevs/jinju-companion-bus/pull/29)·별도 집계를 따른다. 이 보고서의25개 GPS 비교는 계속 합성이며 실제 전사6건과 합산하지 않는다. 운영값은null/UNVERIFIED·G1 FAIL_FOR_LIVE다.
 
 근거는 [MIN-48](https://linear.app/minsdevs/issue/MIN-48), Linear 00/01의 Q51/Q63, [MIN-37](MIN-37.md)·[MIN-39](MIN-39.md)·[MIN-43](MIN-43.md), 최신 main `67a80c8`의 MIN-49 구현·OpenAPI1.0.0이다. 브랜치 `data/MIN-48-gps-nfc-evidence`는 최신 origin/main에서 시작했다. 다른 Part 코드·API/DB 계약·운영 설정은 변경하지 않았다.
 
@@ -27,7 +29,7 @@ python -B -m unittest discover -s data -p 'test_*.py'
 
 첫 명령은 합성 fixture/파생 보고서를 재생성한다. 향후 동의된 입력을 메모리에서만 처리하려면 `python -B data/gps_crosscheck.py --ephemeral-stdin`에 일시적 JSON 배치를 전달한다. 프로그램은 최대16프레임/100,000문자의 도구 상한을 두고 raw 좌표·전체 경로를 파일/표준출력/로그에 남기지 않는다. 이 상한은 운영 수집 주기·표본 수 권고가 아니다. 현재 운영 policy가 UNVERIFIED이므로 이 경로도 LIVE 긍정 판정을 하지 않는다. 개인 GPS 원본을 Git·Linear·채팅에 올리지 않는다.
 
-## 측정표: 실제 자료와 합성 시험
+## 10/13 측정표: 당시 실제 자료와 합성 시험
 
 추가 공공 API 요청은0회다. MIN-43의 10/08 저녁 Jinju120/0 공개 위치12응답을 다시 읽었고 입력 파일별 UTF-8 LF SHA-256을 보고서에 기록했다. 과거 버스 좌표와 현재 사용자 위치를 같은 시각 자료처럼 비교하지 않았다.
 
@@ -85,7 +87,7 @@ PoC의 measuredAt/bus observedAt/accuracy/sequence/directionMappingVerified는 *
 
 ## NFC 도입 조건과 제한
 
-NFC는 P1 선택 PoC이며 현재 Backend는 NFC 탑승 요청을400으로 거부한다. 사용자는 테스트 태그·기기 OS·버스 설치 허가를 확보하지 못했다. 실제 태그 읽기/기기 호환/설치/복제 시험·결제·태그 구매는 수행하지 않았다. 지금 조사에는 구매가 필요하지 않다.
+NFC는 P1 선택 PoC이며 현재 Backend는 NFC 탑승 요청을400으로 거부한다. 10/13에는 기기 OS도 미확보였으나10/15 Android16 사용자 보고를 확보했다. 테스트 태그·버스 설치 허가는 여전히 미확보다. 실제 태그 읽기/기기 호환/설치/복제 시험·결제·태그 구매는 수행하지 않았다. 지금 조사에는 구매가 필요하지 않다.
 
 | 항목 | 조사 결과/진행 조건 |
 | --- | --- |
@@ -99,7 +101,7 @@ NFC는 P1 선택 PoC이며 현재 Backend는 NFC 탑승 요청을400으로 거�
 
 NFC 합성 조건9개는 활성/미지원/허가 없음/오프라인/폐기/다른 차량 매핑/같은 태그 재사용/LIVE 미승인을 재생한다. 정상 매핑과 같은 태그 재사용도 TEST_MAPPING_ONLY·UNCERTAIN·publicEligible=false다. 이는 NFC가 실제 버스에 설치되었다거나 실제 탑승을 확인했다는 주장이 아니다.
 
-## 실행 결과와 남은 필수 확인
+## 10/13 최초 실행 결과와 남은 필수 확인
 
 Data 전체 **74개 unittest가 통과했다.** 이 중 새 GPS/NFC12개 및 stdin 출력 검사1개는 합성/오프라인이다. 원본 프로필12응답/208행·좌표208/accuracy0/검증된 관측시각0을 대조했다. raw 좌표 없는 출력과 임의 중첩 metadata 제외, 입력/rideId/vehicleId 불변, 운영값 미확정, 복수 후보/정차/오차/권한/오프라인 보류, 시간/진행 오류와 재시도 변경 거부를 확인했다. 파생 보고서/합성 fixture 2파일은 재생성 전후 byte가 동일했다. 계약 예시의 기존 요청 필드·필수 필드·rating 경로·score 범위와 알려진 로컬 인증값 미포함도 검사했다. 이는 전체 JSON Schema 검증이나 HTTP/실기기 통합 시험을 대신하지 않는다.
 
@@ -112,4 +114,8 @@ Data 전체 **74개 unittest가 통과했다.** 이 중 새 GPS/NFC12개 및 std
 - **희원/mobile MIN-50/64:** 동의·정밀/대략·거부·오프라인 표시와 immutable 평가 재시도를 실기기에서 검사한다. NFC는 태그/허가/native 환경 확보 후 선택 PoC만 한다.
 - **석환/platform MIN-68:** 인계된 합성 실패 fixture를 재생하되 이를 실기기 성공으로 합산하지 않는다.
 
-확인 순서: `python -B data/gps_cases.py` → `MIN-48-results.json`의 실제0건/합성25개 구분 → side-by-side/stationary/offline 사례의 HOLD와 고정 ID 확인 → 전체 unittest → decision JSON의 null 설정/재개 조건 확인. 현장 실측이 없으므로 MIN-48을 Done으로 바꾸거나 LIVE 지원을 승인하지 않는다. MIN-52의 독립 fixture 준비는 가능하지만 MIN-48의 실측·운영값 부재를 그대로 보존해야 한다.
+확인 순서: `python -B data/gps_cases.py` → `MIN-48-results.json`의 과거 source audit·합성25개·별도 MIN-56 전사6건 구분 → side-by-side/stationary/offline 사례의 HOLD와 고정 ID 확인 → 전체 unittest → decision JSON의 null 설정/재개 조건 확인. 필수 현장 조건이 남아 MIN-48은 In Progress이며 LIVE 지원을 승인하지 않는다. MIN-52의 계산 실험은10/15 main/Done이며 MIN-48의 운영값 미확정을 그대로 유지했다.
+
+## 10/16 통합 검사·산출물 병합
+
+최신 main2b1d527의 MIN-52/60과 합쳐 **Data90개 unittest가 통과**했다. 개인 GPS 좌표/개별 촬영 시각은 추가하지 않고 MIN-56의1회/6전사 표본·원본 미열람·Android16 사용자 보고만 참조했다. report의 historicalSourceAudit GPS0은10/08 원본 감사의 한정된 결과이며 currentFieldObservation의6과 구분한다. 25개 GPS·9개 NFC 합성 결과와 운영null 정책은 동일하다. 코드·조사·현재 부분 증거를 PR25로 main에 인계하며, PR 병합이 MIN-48의 현장 완료나 실제 NFC 성공을 뜻하지 않는다. 추가 현장 일정은 미정이고 남은 행동/담당/재개 조건을 Linear에 유지한다.
