@@ -1,0 +1,1289 @@
+{
+  "formatVersion": 1,
+  "issue": "MIN-63",
+  "snapshotDate": "2026-10-16 Asia/Seoul",
+  "worker": "현준/data; execution Codex AI",
+  "baseDataCommit": "dcd021269edd6e80310052c2fa1ad3d58e36eb37",
+  "g1Decision": "FAIL_FOR_LIVE",
+  "ratingPolicyVersion": "weighted-halflife7-min5-30d-v1",
+  "fieldEvidence": {
+    "origin": "USER_TRANSCRIBED_CORRECTED_2026-10-15",
+    "reportedRides": 1,
+    "reportedGpsSamples": 6,
+    "onboardSamples": 4,
+    "locationSnapshots": 85,
+    "arrivalSnapshots": 85,
+    "toolConfirmedVehicleMatches": 0,
+    "publicEligible": false,
+    "originalPhoneScreenshotsInspected": 0,
+    "personalGpsTraceInBundle": false
+  },
+  "limitations": [
+    "Integrity verification is not source freshness, physical testing or API/DB deployment",
+    "Saved public responses, DEMO/synthetic inputs and derived reports keep their original evidence scope",
+    "GPS distance recalculation needs separately consented temporary input; raw personal GPS is not bundled",
+    "MIN-48 and MIN-56 physical acceptance remains incomplete; no operating GPS/polling thresholds confirmed"
+  ],
+  "files": [
+    {
+      "path": "backend/src/main/java/io/github/minsdevs/jinjubus/rating/RatingProperties.java",
+      "sha256Utf8Lf": "98418f83354162f87b14d32a7b5bb96707460ef628d56ea6fb59ff9c7545beb7"
+    },
+    {
+      "path": "backend/src/main/java/io/github/minsdevs/jinjubus/rating/RatingReadRepository.java",
+      "sha256Utf8Lf": "b491deb8819901425005472f2e6c9f0344df5ab3add8060357e0806f0bd9e4b8"
+    },
+    {
+      "path": "backend/src/main/java/io/github/minsdevs/jinjubus/rating/RatingReadService.java",
+      "sha256Utf8Lf": "bcb26dd6e3dfb6138fabdd3bb8c0e2cdadc384e234bd7e5988bd94e7c33913e7"
+    },
+    {
+      "path": "backend/src/test/resources/rating/weighted-score-cases.json",
+      "sha256Utf8Lf": "e1b02abe8247feb8d976cb12c80c25e21930d8577c367a7fc8afcecfae6e37d4"
+    },
+    {
+      "path": "contracts/openapi.yaml",
+      "sha256Utf8Lf": "28ea3159a43d552a6f4bf6e1bf1072e62f70e1705affa5ec4d1e9dc9a6696c37"
+    },
+    {
+      "path": "data/arrival_match_poc.py",
+      "sha256Utf8Lf": "a923f73b44bb4ee6db3f5ab7d644fa4b896c09c381d02758b383643b5c544352"
+    },
+    {
+      "path": "data/collect_min56_130.py",
+      "sha256Utf8Lf": "4264bd5263e6043b2024d2a8a5990446689ff191bb4985ec1933592a6717e119"
+    },
+    {
+      "path": "data/collect_temporal_samples.py",
+      "sha256Utf8Lf": "20b6b397b028c8cad37b8948e64e466292f463d9a59e5b6763c160a0babeed60"
+    },
+    {
+      "path": "data/field_observation_audit.py",
+      "sha256Utf8Lf": "8efccbe1e461b2f06b668b8cfb27f79d1cd2383561dc36588f7930a4a667add2"
+    },
+    {
+      "path": "data/fixtures/min37-arrival-110-in-terminal.json",
+      "sha256Utf8Lf": "cf60d381d4950adafe1449f8b67a73645ee29dd2dfad982db21b0f19702049d7"
+    },
+    {
+      "path": "data/fixtures/min37-arrival-110-out-terminal.json",
+      "sha256Utf8Lf": "0307f2e1cc180161097623377b7efa96d48325c553d31e8ea1cb9ce1d0b2e6ff"
+    },
+    {
+      "path": "data/fixtures/min37-arrival-120-cityhall.json",
+      "sha256Utf8Lf": "57a9c0d2a16632e7c0cab8fcf03b2ac5f575df139e4856d0f57213ad85476165"
+    },
+    {
+      "path": "data/fixtures/min37-cities.json",
+      "sha256Utf8Lf": "d48cd14489ebc62b576289cfd51eb817d1a8eaa6684af9a245fd77344519f4e6"
+    },
+    {
+      "path": "data/fixtures/min37-location-110-in.json",
+      "sha256Utf8Lf": "dde9ee163ec1df40a107676a6fc33c12053509345be9ee581a033bc08d206cda"
+    },
+    {
+      "path": "data/fixtures/min37-location-110-out.json",
+      "sha256Utf8Lf": "7ec507a2d591bcfae547ac635e091516fa3e18870c550bc95ba0a2710a566727"
+    },
+    {
+      "path": "data/fixtures/min37-location-120-out.json",
+      "sha256Utf8Lf": "68c02d47440575dfa8e2eedf0b25d5d10d1c818db5fd981a0c161afe24b8f6f1"
+    },
+    {
+      "path": "data/fixtures/min37-location-invalid-route.json",
+      "sha256Utf8Lf": "34845ebc6bd057d1d4b398ad9e47ab415c7087f628444ad5040d69c5e8c5ff9d"
+    },
+    {
+      "path": "data/fixtures/min37-nearby-public-stop.json",
+      "sha256Utf8Lf": "fd14c35869df794af0d2e087548529bb59383fca6dddb87eeb53a3436a7a9227"
+    },
+    {
+      "path": "data/fixtures/min37-route-110-out.json",
+      "sha256Utf8Lf": "ef8baefd61ffa61ebe5b9d7aaf177e4ee6b4b6a9b23f4c765193f5e77f00f935"
+    },
+    {
+      "path": "data/fixtures/min37-routes-empty-query.json",
+      "sha256Utf8Lf": "718a853a58464d999456a786d62cafb234d7c1a785560fdc36e8e16e53b7a1cb"
+    },
+    {
+      "path": "data/fixtures/min37-routes-query1.json",
+      "sha256Utf8Lf": "f83fef3502ca8e57eaa20a66d6e6bf6de86ac1037a4a74e31a42738b10031676"
+    },
+    {
+      "path": "data/fixtures/min37-stops-110-in.json",
+      "sha256Utf8Lf": "622df534681abc57dec5cb7ae3a946427b4f48e2e2799571b8302c2b74f3202b"
+    },
+    {
+      "path": "data/fixtures/min37-stops-110-out.json",
+      "sha256Utf8Lf": "30c999ecb243de77507b65368fff95c82ae8851885a90c27093fd32b6e91dac7"
+    },
+    {
+      "path": "data/fixtures/min37-stops-120-out.json",
+      "sha256Utf8Lf": "ba7b6d33bbc2276f21aea022b70c13b4ab84da5a8fa5e8de6b00c25b93551b2a"
+    },
+    {
+      "path": "data/fixtures/min39-jinju-110-bracket-after.json",
+      "sha256Utf8Lf": "176cf4877342aef9e62967d5051dfcfb5e5e07481fcf40d201ae6a221f14ccc9"
+    },
+    {
+      "path": "data/fixtures/min39-jinju-110-bracket-before.json",
+      "sha256Utf8Lf": "bf862eda68dff08d1ba89af4a9884d12cdeff0343b337c02a9bfc447516b4c92"
+    },
+    {
+      "path": "data/fixtures/min39-jinju-120-bracket-after.json",
+      "sha256Utf8Lf": "0c5bac9f868c28df4d75c70ace6b77fefab38cfdd67ef82e9f12620caf2247fc"
+    },
+    {
+      "path": "data/fixtures/min39-jinju-120-bracket-before.json",
+      "sha256Utf8Lf": "5a8410376871accdedabf00070ea121a27d45e0c7c72d513ab5bc849fd3fd54e"
+    },
+    {
+      "path": "data/fixtures/min39-jinju-arrival-2118.json",
+      "sha256Utf8Lf": "e2f66a8c47d83facab4cd8ce593649aa7d7c4ca60e0c456e6707a8f69fdcf9d2"
+    },
+    {
+      "path": "data/fixtures/min39-jinju-arrival-35005.json",
+      "sha256Utf8Lf": "4dcbcad385a9717c87dfa87828018d16903f5fb591d3dc4955832aadcd651da0"
+    },
+    {
+      "path": "data/fixtures/min39-jinju-arrival-35006.json",
+      "sha256Utf8Lf": "f83313e9ee0ce0d465e57114fad0ba24e99fc5e4fe6df8a23c4bd3d8039a2a82"
+    },
+    {
+      "path": "data/fixtures/min39-jinju-location-110-0.json",
+      "sha256Utf8Lf": "b68e01e865112b1230619b4c029f0d7fca68645a3773f7701f17d322763182c6"
+    },
+    {
+      "path": "data/fixtures/min39-jinju-location-120-0-before.json",
+      "sha256Utf8Lf": "76f82361cc6f4bd5232d538fb764363a16fe19332e6f2bf52775dc54abcec7c3"
+    },
+    {
+      "path": "data/fixtures/min39-jinju-routes-http-error.json",
+      "sha256Utf8Lf": "5b393307552aa749bdda37fe77b3a80b5540745305dac025ca1a28b4be200b79"
+    },
+    {
+      "path": "data/fixtures/min39-jinju-routes.json",
+      "sha256Utf8Lf": "10fa1882d679d47c8bf832cc98fa4410e12538732a0abccd562b927f12c7da69"
+    },
+    {
+      "path": "data/fixtures/min39-jinju-stops-110-0.json",
+      "sha256Utf8Lf": "839cd25ae5647f81019ca13629fc8801304f947e564b684d51e293bf85f70a67"
+    },
+    {
+      "path": "data/fixtures/min39-jinju-stops-120-0.json",
+      "sha256Utf8Lf": "1fe320854d3af55c60091298d8dbc6affeba92d608e8c4fa0c3941ffb3006021"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-evening/01-jinju-arrival.json",
+      "sha256Utf8Lf": "e7a687d700d693b1c06efb1204fd2c6db073ec8b9922dfb74782afc2f1884cfc"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-evening/01-jinju-location.json",
+      "sha256Utf8Lf": "5f08888c2101d5ce6bbcccf662c5a89b465e14057a729e3e3f54321f5a3980ee"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-evening/01-tago-arrival.json",
+      "sha256Utf8Lf": "a407526db541b7bf6ba5de6acfd9fb5edc9a717c82e8a13ae00424d7509eb661"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-evening/01-tago-location.json",
+      "sha256Utf8Lf": "2406e9fc87ef0f49737cc7ff63f0db823b53f7111c51eb2ddf7866f09b94dfb0"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-evening/02-jinju-arrival.json",
+      "sha256Utf8Lf": "ab588e978c58536135b3853139840768542ed99edd7d131427fb767ddd1f6cd9"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-evening/02-jinju-location.json",
+      "sha256Utf8Lf": "ee11f8db2ddfed6841bd5be628a9b2e3685648e79bc5038f9dee954c1e0174f3"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-evening/02-tago-location.json",
+      "sha256Utf8Lf": "4cb522896ea55a0a547755796c1ab4c6067b5c50991bf9dc4320b1c9c5c7df8d"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-evening/manifest.json",
+      "sha256Utf8Lf": "cdfc2a27c5c801205abca0031c927cc320e9a094f4c772daaf6b227f7cb76bd3"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/01-jinju-arrival.json",
+      "sha256Utf8Lf": "178fc6c6cc7b503205ef0e508273862e4e3b4efe15cdbe3a220ba7d66f122b95"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/01-jinju-location.json",
+      "sha256Utf8Lf": "c6f329ccf1deeb9d2e4c4047540f0004ad435161dd734358676be1ba1f64f576"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/02-jinju-arrival.json",
+      "sha256Utf8Lf": "fcdb88af4125daf5122939ad0848a8ef23f96ef7fb4f9930882d56ada4964ec7"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/02-jinju-location.json",
+      "sha256Utf8Lf": "72ee7fbeaea29cf36d35f4ca89b0447d7fd874d7d499f500f221b49c52035c3a"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/03-jinju-arrival.json",
+      "sha256Utf8Lf": "096b7b6649761e8490db76874d270c2ad96965484fff835eaf97c3df3580872d"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/03-jinju-location.json",
+      "sha256Utf8Lf": "f582994baabf581a4f1980fd186c1cddfa6f23d6bc29efe5726724ceac512fb4"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/04-jinju-arrival.json",
+      "sha256Utf8Lf": "334d2c4a5be8805ffb568e19e1a19222c938d324b6e6a99784bf24a27a10d7d5"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/04-jinju-location.json",
+      "sha256Utf8Lf": "53d26c7b188ad7b155df8af46dc9453306af8421d50712a45f24bae10c798ae9"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/05-jinju-arrival.json",
+      "sha256Utf8Lf": "b9330ec6bdf56eaff4057f258570364c379c0962e5aa0101b464263a47b54baf"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/05-jinju-location.json",
+      "sha256Utf8Lf": "534612e7fae863f5bf165ef4a40b38a74bf7a11eb7ae86f63697383d5a4534a7"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/06-jinju-arrival.json",
+      "sha256Utf8Lf": "f5a12e9e7685e32d7b1aab6d37b0951f74c61a4f7fef437135ffe4856bd530be"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/06-jinju-location.json",
+      "sha256Utf8Lf": "060b67b6354edb78082dd0b5e0c2757c69a1427d34994091a7f15e69e28fbccb"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/07-jinju-arrival.json",
+      "sha256Utf8Lf": "c45015d5a2dd9fac87cad69d63370bc38362e7dac45bf95828f9bb654534657d"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/07-jinju-location.json",
+      "sha256Utf8Lf": "844b4b5b630024b0a0f54a9efbad4735e78edad699d23fb83d46ce3360f3bb8d"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/08-jinju-arrival.json",
+      "sha256Utf8Lf": "d59d20efe5fc26b8792fdd31b73e0d97fcaace8de13a15dda6ce6f117242eb5a"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/08-jinju-location.json",
+      "sha256Utf8Lf": "fe646d42ba906c0605af0d6c1921f95e76fdf7e3a668806aca3fd20b899d08cf"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/09-jinju-arrival.json",
+      "sha256Utf8Lf": "5d32c71bb91cda8367e6734c522a6dcbf57324571a38079fc50ce08cb251845b"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/09-jinju-location.json",
+      "sha256Utf8Lf": "dfd53c235c1da5f6484203755337a122632400bf3d159d581c2045738a33107c"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/10-jinju-arrival.json",
+      "sha256Utf8Lf": "6cef854e5236a384f21ecfe71ce0f264134bc6df1e0a54c12cdeb9f1f1acbe08"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/10-jinju-location.json",
+      "sha256Utf8Lf": "48d8407573c15bb3ef7da5af46f78e7550042255721ab1f4913c51ca4503ebeb"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/11-jinju-arrival.json",
+      "sha256Utf8Lf": "98e039dc484a6eaaa8409c386740226b509df1dee39a35c6a147539dfdcc052a"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/11-jinju-location.json",
+      "sha256Utf8Lf": "7e3c489557c6d9973df3a0fb9b725ff5a3b7f4737cd3e410544a88762ee7ac6e"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/12-jinju-arrival.json",
+      "sha256Utf8Lf": "bcf9116bb1ef85a8e7fbd3f33b7a05ceeeb0f7ae442e69c07a8f88c2d6d0bcd0"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/12-jinju-location.json",
+      "sha256Utf8Lf": "b70e0152397f7ae7e41684c04d32cdcbb618283b97c5a3f3ffdc4e4febfa3da8"
+    },
+    {
+      "path": "data/fixtures/min43-20261008-jinju-evening/manifest.json",
+      "sha256Utf8Lf": "7fb2a93035ce211c071b62b3f7114946aec2e14d20a26eed9db60f39298ad175"
+    },
+    {
+      "path": "data/fixtures/min44-destinations.json",
+      "sha256Utf8Lf": "18c6610fa66d0209c4806cc736105e3fb2dee58160f1a32ded49aedd09a9a41e"
+    },
+    {
+      "path": "data/fixtures/min44-synthetic.json",
+      "sha256Utf8Lf": "86a4e062a7d55f6c54da7587f479ae431ebea474951b8d7a21cd52d9fd2b0708"
+    },
+    {
+      "path": "data/fixtures/min48-contract-examples.json",
+      "sha256Utf8Lf": "ca26f168ee3421f8ab4730c0208123968174ae9df3b73ea3e7ed6b1c48aeabac"
+    },
+    {
+      "path": "data/fixtures/min48-synthetic.json",
+      "sha256Utf8Lf": "6d9ddb946c7d00ff1d60b250db6e7d6766c423c2c7aa5193e4af82735964fe51"
+    },
+    {
+      "path": "data/fixtures/min52-synthetic.json",
+      "sha256Utf8Lf": "a1735c3c7df959e57bf0d4ef64bd03d7a12582f66a501f6faba6039aad54a39c"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/001-arrival-47009.json",
+      "sha256Utf8Lf": "8d5232c45b3b8cea25b8535f55bce7fd5de5238e5c4390aa92af620f04afdbd0"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/001-location-130-0.json",
+      "sha256Utf8Lf": "aeb2fa5da02fcb20026deb9fb70c3077776d7770c25e21eec2c7c87ef36b1e2f"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/002-arrival-47009.json",
+      "sha256Utf8Lf": "facf12a30a6cc8e1512a3534f66f1a8a00103e4656d1740625a447c92858b8c2"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/002-location-130-0.json",
+      "sha256Utf8Lf": "a4dcd6c53d12732b79818b5b501ab759de189967df6a25087bd87fbf2c338836"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/003-arrival-47009.json",
+      "sha256Utf8Lf": "320de17e29bf07c4debee83a91f2fdeae90869c861e01c6394e04507a620c1fc"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/003-location-130-0.json",
+      "sha256Utf8Lf": "d3afc334c4c4361e1ec64aff3001a10fa5839dd72aa2d4cf462995bee2e1d0b9"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/004-arrival-47009.json",
+      "sha256Utf8Lf": "bfc4456c7040b1fc305f76af0816d0b41b489d5c1dd6fcfa0fe196af80135238"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/004-location-130-0.json",
+      "sha256Utf8Lf": "2f79198a464ffa4c6089af108fb299ec939c7e6b071e6bd20f1c59924ec95af2"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/005-arrival-47009.json",
+      "sha256Utf8Lf": "bb73daf79ac9ac213abf815864032b6644d60b70476c667200d75ce224a2b1f8"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/005-location-130-0.json",
+      "sha256Utf8Lf": "752acf1623697287fa9dac44ebcde952562bf229dd7c51affe631fd74b7919b5"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/006-arrival-47009.json",
+      "sha256Utf8Lf": "b5ef85591259065ef90462a7de261ed05e6ef01a710e0de0b7462d8698d8a8c0"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/006-location-130-0.json",
+      "sha256Utf8Lf": "e9b83ca20e7b1fb138c8499dbbd777e5e028a65262cc660b22a91dfa9eba93e9"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/007-arrival-47009.json",
+      "sha256Utf8Lf": "73631ffdcfc5e4ccee16d722509efdbf933ad05f9f220e1dafd53c9c72d93558"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/007-location-130-0.json",
+      "sha256Utf8Lf": "832b9d38a639580d9df350e04ddc6bab808f2a64a460e8b0d3f3c2e57b6f6e4f"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/008-arrival-47009.json",
+      "sha256Utf8Lf": "c77cedf7fcc5be973ae84f99396529b4eff629967836f29a6de6c1578de74074"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/008-location-130-0.json",
+      "sha256Utf8Lf": "47a62026a999db6cd96b22b98ea773a8a70b98aa5cd944ad21604b1974972842"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/009-arrival-47009.json",
+      "sha256Utf8Lf": "62118bad7b38982aab36a80eeffdac5a860b3ffe140b84ef76980350f93856a6"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/009-location-130-0.json",
+      "sha256Utf8Lf": "0fbbcd15f2fe9bd4a8f13c7dd5c78e32f906bdc7c39d63bad47c9f9d5d639bff"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/010-arrival-47009.json",
+      "sha256Utf8Lf": "d1bb817088796550ef32feb16baaf6e3ac2125bfbafc87bf0187261743299db0"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/010-location-130-0.json",
+      "sha256Utf8Lf": "b2dbdec2e1573884e4ec34aa87095ffdde02f1b8d2ca87439fb11f65c0134be3"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/011-arrival-47009.json",
+      "sha256Utf8Lf": "981c6cf9d7d711926ed6f0301bd1ee45a73df7426ebfcfb184c444fb1a8339ee"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/011-location-130-0.json",
+      "sha256Utf8Lf": "4fe15edd8d8454a538a1cbec17a9c95b4cb09c0169f2914c37ce449366a5f54b"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/012-arrival-47009.json",
+      "sha256Utf8Lf": "d8ad051074492e507046a21e43062eda5fdab5dbf9f9089f7a8f0dab645b1bac"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/012-location-130-0.json",
+      "sha256Utf8Lf": "b22d2e0cb2a68be6a2fe7e5adea92dc92685ddbccce7e14bbae48a88a4dec13e"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/013-arrival-47009.json",
+      "sha256Utf8Lf": "9cd9067b117cc0f91b82638baf2650c88e59b715bda2dc72e24ac0b610c2fed8"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/013-location-130-0.json",
+      "sha256Utf8Lf": "8662ca42d82b6f8593dd435d5a3f5f6702d65f7ea2c47cec1dc1e6435cccbad9"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/014-arrival-47009.json",
+      "sha256Utf8Lf": "c19c176a8db89a20df753448793865779a7fc874645554e22b3e9af85706f980"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/014-location-130-0.json",
+      "sha256Utf8Lf": "5f792b1322ea89c48c73cd3ad37beee386a53a95c12da9aae2497c7aa0e16f43"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/015-arrival-47009.json",
+      "sha256Utf8Lf": "53bb26080542181feb4480c6dada7bb77dffe480c8e7f776ef91c496143c016a"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/015-location-130-0.json",
+      "sha256Utf8Lf": "26fb9b2e52c40d8c1d6af7eda53a7a71771f422340d71dabf15089b77042ea38"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/016-arrival-47009.json",
+      "sha256Utf8Lf": "ff8bb59bd62f1056b04b9cd7893b9d5d5e060d5573de524c671124a531534388"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/016-location-130-0.json",
+      "sha256Utf8Lf": "d18fdc9df11b1587908b97e405cb481af84f61fcff27618fb174ce5a8b9bfe7a"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/017-arrival-47009.json",
+      "sha256Utf8Lf": "dbde02881e2a057282acb8c29e608b012934a756daabb0b0ce5821eaa2e6d26b"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/017-location-130-0.json",
+      "sha256Utf8Lf": "a360f5036520d309304f5b4a3d5936b28d65c469943e4bd4433467d6c3bd775a"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/018-arrival-47009.json",
+      "sha256Utf8Lf": "71cb065e32eba1395fd59764da4b879d92515bde16d9ce63447e93d27501097b"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/018-location-130-0.json",
+      "sha256Utf8Lf": "c46b8e9b17f9671bc7b5132249a4871b2786f177417b167400a12fc70d50742b"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/019-arrival-47009.json",
+      "sha256Utf8Lf": "0b6545d796dee52af7b5dbd707fd2e954fc5c4d0726138980d5af83359737434"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/019-location-130-0.json",
+      "sha256Utf8Lf": "5945cd6120de80ba04c0fc544e6e21eae1e3b7ce5be1f51c781d63dea30b5f22"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/020-arrival-47009.json",
+      "sha256Utf8Lf": "d238342e05811961a8c2860c901483262acfffe55d9ede97533886f832fa92d9"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/020-location-130-0.json",
+      "sha256Utf8Lf": "1b0a5a37e62886734c7df807dcc79eed3fd7b489a8db3f000cfebb87de10935f"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/021-arrival-47009.json",
+      "sha256Utf8Lf": "5ced3888859e1a975d3b3074c031002da5443a979ce19925622183d5a5951f20"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/021-location-130-0.json",
+      "sha256Utf8Lf": "2c71ff68c74b5db12009212a0b0533435cb239264ff3cd8c02c93d741a8f3960"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/022-arrival-47009.json",
+      "sha256Utf8Lf": "62b6493026bc8a2e18c151364188fd959776e87fa1b0a36f749d34a12648c463"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/022-location-130-0.json",
+      "sha256Utf8Lf": "4c9f203033b062e275aa61ad1f782040779d1e6d861388131c71196e5005c1da"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/023-arrival-47009.json",
+      "sha256Utf8Lf": "aa6ddfc80f24677c356530c97346e23b9e8ed1075652c0c9d9fc6ddea6af8bde"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/023-location-130-0.json",
+      "sha256Utf8Lf": "fcc9a626604032a0c0439c618ab3fd14f74016e0fabf2afc2b577972e0cf0f5a"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/024-arrival-47009.json",
+      "sha256Utf8Lf": "6a3928741068cc22092bda9a0081547980a1510bee595cae14b82cef8e866b3c"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/024-location-130-0.json",
+      "sha256Utf8Lf": "16c384c034114f8c992894998ee2470c315190e1813dcee44b250fe01ec412e6"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/025-arrival-47009.json",
+      "sha256Utf8Lf": "156dd80863d45b31f7da32f4ce9557b30b3aeaf5228850bf50f9498727cd7fc9"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/025-location-130-0.json",
+      "sha256Utf8Lf": "d22cbf9042fe3c4e9b531f211fbb9461ec0a6b70904702abb570b3c189a8caf3"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/026-arrival-47009.json",
+      "sha256Utf8Lf": "cccc48c26330fd8fc2c0f4f94dff460022d9711a2d56dbdde9ce2e80059e1d37"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/026-location-130-0.json",
+      "sha256Utf8Lf": "224dd91d9795032abfcdcd1d62268442642f3c05df3393925f5d1d5cca3bf315"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/027-arrival-47009.json",
+      "sha256Utf8Lf": "562e5005c2ba5e369ab194c0d6e49165af07354f62def00db6e2039a7005b8d3"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/027-location-130-0.json",
+      "sha256Utf8Lf": "21b1ca426742bc58c2216edce5dcfa35606a35f33c1417f3f0cbbc816e520af8"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/028-arrival-47009.json",
+      "sha256Utf8Lf": "efb004d035dbd4a7e9c47fc6f6dc91eb5353c9afcedabaf237f50bb008480122"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/028-location-130-0.json",
+      "sha256Utf8Lf": "a9fa2def37b3900887299b936cc1bd0b8321c192f33b38a6608820a66f487977"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/029-arrival-47009.json",
+      "sha256Utf8Lf": "064ce3aa19c8b4e027427f0e62a1ec15f73c190b8a114d5b43f0736b43f6a2b5"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/029-location-130-0.json",
+      "sha256Utf8Lf": "b348059ce13b865cdad073c337ae46f15405ffdbeb976c5c2b9f9864d4c25278"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/030-arrival-47009.json",
+      "sha256Utf8Lf": "b4d9d156f68d09b8fc30edd6fe95da4ec3b2db44f0287c9cda7c1bca1560cc72"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/030-location-130-0.json",
+      "sha256Utf8Lf": "811ebb2d22f40dc6d96c6051d575fa65343fcf9eedd255f9f99b13a8e92d5d42"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/031-arrival-47009.json",
+      "sha256Utf8Lf": "4490fed6449c1c92f01df73199239576adf6c2f5be4ab01bbed519f2c0b8f282"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/031-location-130-0.json",
+      "sha256Utf8Lf": "b91b340a35b33c4e99935266c16909ca2a5134bd2ba32bef443ddf6dcbf73a30"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/032-arrival-47009.json",
+      "sha256Utf8Lf": "b796df02492faed66281db9a87a37377e0385ef691d4ea8b7671e6ed18058f14"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/032-location-130-0.json",
+      "sha256Utf8Lf": "af1d72c843bf7c6fc1e74a3b0e42dfd14e9c2aceb7dc324108d1639869cbc13d"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/033-arrival-47009.json",
+      "sha256Utf8Lf": "f270bf36d37009fe1291ab6203213e9c7804f9f37e83351a30db96a309a0daff"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/033-location-130-0.json",
+      "sha256Utf8Lf": "eef411c63bfe493c3e0f8d275081ea54c4f18b232b16770d4e10445db548aa33"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/034-arrival-47009.json",
+      "sha256Utf8Lf": "d202019466cd2771f1693fa2f821b4b4ff6fa2e3120153d23957624aa1315c00"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/034-location-130-0.json",
+      "sha256Utf8Lf": "41f17a974f21319bb5918f0dfc85b7aeedc71b9b1b4a1becee7aecbb1beb1478"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/035-arrival-47009.json",
+      "sha256Utf8Lf": "78056f32071c4330b51a40c78880d0849a9e804e28a0b4956835742b926e1f8e"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/035-location-130-0.json",
+      "sha256Utf8Lf": "fb2df25c44ad08ba1f4176a40cbc64109a7bb24e1b241e22bfb18b7ff1aea5bf"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/036-arrival-47009.json",
+      "sha256Utf8Lf": "de355c045c1f0bfaf000222976c76733bbf07d53a8664b2eeb3449f943bbee15"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/036-location-130-0.json",
+      "sha256Utf8Lf": "d32e4f9fa7aba70ab1c9ed3be22c41630d2be82dd786e6614838f3e3418d4dd5"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/037-arrival-47009.json",
+      "sha256Utf8Lf": "fe3c526bc051cead6d784bc2c7f78bdcc2a321082049e378abf3466ece87fa41"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/037-location-130-0.json",
+      "sha256Utf8Lf": "56f442ebc0f350e57a74189e92306f6e828bb6d1e5c21440cb2da95e31fb169d"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/038-arrival-47009.json",
+      "sha256Utf8Lf": "ddc2577ede44e08124c58cfcad5d3dc95d6e73207f69af58b30a5f7d3257cc98"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/038-location-130-0.json",
+      "sha256Utf8Lf": "799fa4f9e9e838f9ec6a2597491079b2d54258517cc91cdb38f5f2c004b34ac3"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/039-arrival-47009.json",
+      "sha256Utf8Lf": "7bb01ac7cbf57e9311f061bb0cb1dc2f58ad32c36ab11e1296010803167157f3"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/039-location-130-0.json",
+      "sha256Utf8Lf": "e97d13d6853cddaa2f026f4515fae523407e70fd9688db94fe34162b1138bc0d"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/040-arrival-47009.json",
+      "sha256Utf8Lf": "36db0a7507b6d51de5110168e974bb531de490e8ba248e4278a0b72ce68c59a3"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/040-location-130-0.json",
+      "sha256Utf8Lf": "78c86b8edf976162ba040bbd44760f39aacbdc56a6a2b407285fdd7f0206554f"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/041-arrival-47009.json",
+      "sha256Utf8Lf": "8847b5f04f1251ca29dd4c566dd11ab8110ee9b46e2292be580ce9d6e00c00f6"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/041-location-130-0.json",
+      "sha256Utf8Lf": "9e1c6ad1da7e117d3cd405fa04a24b25f2cbce09ca8517aa350d9a7fd31466e8"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/042-arrival-47009.json",
+      "sha256Utf8Lf": "b34379b2b8cda0866df13d0d96a6a7cb9ebb847ff08eb9a1490fa8c7741acf87"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/042-location-130-0.json",
+      "sha256Utf8Lf": "4ada4b657ffb65c17cc3a9abd976a368381dcf2b459a3e00d2b8f16f062eefcb"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/043-arrival-47009.json",
+      "sha256Utf8Lf": "2b2e3f1ba2872db94b15772ae84d3ec42cfb6f1ca285c7130bedbc6ec4a36fe4"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/043-location-130-0.json",
+      "sha256Utf8Lf": "393fcaecec8439fb401991e6b15e500850b6dc9f3628879a8991708eda6a207a"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/044-arrival-47009.json",
+      "sha256Utf8Lf": "8bf0821ee4f15a0c3223d7ef6616e683e11c97f16bb7f899d7d0db4d3add063f"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/044-location-130-0.json",
+      "sha256Utf8Lf": "ed3b14bd475f2e1dcfa9d0ea5a4f660c51b34cd4fe660ba4c65c6abf6954264f"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/045-arrival-47009.json",
+      "sha256Utf8Lf": "8f9f2013e4553e7ed353ce92fc04212b3ed9384bcd9e313da465f2c11b550251"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/045-location-130-0.json",
+      "sha256Utf8Lf": "32af8da2b504c455987d22508807f0e7958e398540475c3a9d7f09287beece1a"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/046-arrival-47009.json",
+      "sha256Utf8Lf": "fd30d090bdf80e252007961370a14d15c8b5b6bf241c5961763674d1272e40a7"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/046-location-130-0.json",
+      "sha256Utf8Lf": "284a4c3234759fa5aa93b39518e6b88baae5dc1421da74ef31dc5c4aad3635f8"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/047-arrival-47009.json",
+      "sha256Utf8Lf": "e4404aacee1282e55e75789d05899e501970182b33c2450cce18b8c511118b2e"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/047-location-130-0.json",
+      "sha256Utf8Lf": "209a17e5dd9062453f6f8a3311fae8ce89e5354119c26003df6ae7643b8109d6"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/048-arrival-47009.json",
+      "sha256Utf8Lf": "dc36d3fb48fe0620f9127e2f56920596d3291d8e864ae6ba037390273effb4f1"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/048-location-130-0.json",
+      "sha256Utf8Lf": "2dc0603e4bc21961c78110e36b9f78ef854b8e8cf7a8bb28254f708d437912f5"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/049-arrival-47009.json",
+      "sha256Utf8Lf": "74d571ec619a99593d8c3982ae32a8bdebe43c2dc194405bf14b9045388ef772"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/049-location-130-0.json",
+      "sha256Utf8Lf": "1ddcdeae139a8b8c116f1ce34dc69932e0be04d4eb45555b3621e208e7c8a9a5"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/050-arrival-47009.json",
+      "sha256Utf8Lf": "b4b93ccdef2b826c82769b9bba8808977cbe68bf4a879c586468a4e00badae58"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/050-location-130-0.json",
+      "sha256Utf8Lf": "ece5ab4a40d701e533986d3ffcf5f7d1c03618d2f20951238a32e9864764382e"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/051-arrival-47009.json",
+      "sha256Utf8Lf": "0ebfbf0b0fff14eda6c03b9ed1c814392c21f1d1ec209e6cfaef0b5b2301f345"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/051-location-130-0.json",
+      "sha256Utf8Lf": "525f53e86f3c3a46a6029d42e3e1e51239cc78291b89ea855737ea40af01e3c2"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/052-arrival-47009.json",
+      "sha256Utf8Lf": "f6e74c5eed8485249bf18c1fa1d936333c42bc060b0dd89bd1377b1c47de7ba9"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/052-location-130-0.json",
+      "sha256Utf8Lf": "b9bb34273840bdf5c24376bb1deabafbb27a0a875faaf45016b3a5510bb82f95"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/053-arrival-47009.json",
+      "sha256Utf8Lf": "4ff447a3cd7ef5bcf57803241c1ee4d3ed89267eed156414cbc54fa4235d698b"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/053-location-130-0.json",
+      "sha256Utf8Lf": "35c661e93ed79bd21e5718c2447f471a6b9ce5c31eb5716fbcf943d514189bbb"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/054-arrival-47009.json",
+      "sha256Utf8Lf": "59c4b5096f87a01c45da015be95d568dfc59730491fefb5e04f6a608fb9738b5"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/054-location-130-0.json",
+      "sha256Utf8Lf": "6c0791b6f8192072645dc2fc7ce8ce3891996a26813eef7802cd3ce99f7295cc"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/055-arrival-47009.json",
+      "sha256Utf8Lf": "d2559ac4e22fde6a05f1778da096586b0457461ebd8ab8636560d2393212b842"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/055-location-130-0.json",
+      "sha256Utf8Lf": "b4c4ebf7a396bdef3d5a28a309168875461bbcf3c59d3725ad705cb7d0d57a83"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/056-arrival-47009.json",
+      "sha256Utf8Lf": "156a7046002651eabb0797618aec9423b86873d70a93a575837909ba3efe1170"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/056-location-130-0.json",
+      "sha256Utf8Lf": "678446f5b3bb5237c3f44f23e4bce76a1eb43d8488071f93aa495f2ccc01af49"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/057-arrival-47009.json",
+      "sha256Utf8Lf": "c72bb8a55929b04c9bd77448d1e5431f726335203a63fdc3f7c9afd73b078757"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/057-location-130-0.json",
+      "sha256Utf8Lf": "55ec517ae1bae52089d5d5248c4de5b5b2a1ad8b9a08ee2d3f2ba94996042f7f"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/058-arrival-47009.json",
+      "sha256Utf8Lf": "0d8d7752a3c3ff941e71744274301bceaf1fbf19f683d12b9ac0bcf17449bf90"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/058-location-130-0.json",
+      "sha256Utf8Lf": "58c5b61fb8ccb112658b6785379ded852d1b5fd4ac4bfe11f6dcd9f6c6c3cb14"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/059-arrival-47009.json",
+      "sha256Utf8Lf": "6631fc9bd7505b011052ace3efd733d837228171210cad858c65cd1a9dba7d71"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/059-location-130-0.json",
+      "sha256Utf8Lf": "8622e80a457538ba7b90df9b458f244cabc66bf99ba084fcb2d542e845ea56bc"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/060-arrival-47009.json",
+      "sha256Utf8Lf": "48c2b8ab6ed2c1a9487cdc94623afa115c54313bb712c69da7243c77b545a585"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/060-location-130-0.json",
+      "sha256Utf8Lf": "15442ce233f600cd1797fa24d3cd01036d37ff07c2ee5bd7b21345984a930711"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/061-arrival-47009.json",
+      "sha256Utf8Lf": "516711a7af8c32ed2ece87496b13eae50d85ec1d98d910bb1c06ca03fb0808c2"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/061-location-130-0.json",
+      "sha256Utf8Lf": "4e55ae43f1609d6c926f9d3bc9f93b410bc5e482e7102dd2aca89b43a74e7168"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/062-arrival-47009.json",
+      "sha256Utf8Lf": "412fd889b7a52ec0b62c9e5c59f755659bca3eba38328c3b87073a00baa3f3f4"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/062-location-130-0.json",
+      "sha256Utf8Lf": "ee2973b2849b1e8d38a0ccefb6485be195fc8f6e621662612f6e6375dc175ed3"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/063-arrival-47009.json",
+      "sha256Utf8Lf": "0d471199cdc19cc5dc565f537003d95cb7416c25bbb7decbd785c319db9ccb74"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/063-location-130-0.json",
+      "sha256Utf8Lf": "0a239679f022a325cb1d5ad9ab3be1b93da8db09b97a5a05a9442b1c9277fb51"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/064-arrival-47009.json",
+      "sha256Utf8Lf": "f0fc4541a43144fb89e9cad6db3950af1e21e8fc2cb39fc7cba506a0e5b292c5"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/064-location-130-0.json",
+      "sha256Utf8Lf": "1638af61a1fbf5209e43687027a8662cda563b2cbb66e18d7b379c609902eed3"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/065-arrival-47009.json",
+      "sha256Utf8Lf": "27865f22b3af3973397bcd626b40a37e253a52af376a29098a433432593c1415"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/065-location-130-0.json",
+      "sha256Utf8Lf": "26642a60d438e4fc34529fedbb77c0e819d7f7a8963d0c76683f5cd4e7d86e40"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/066-arrival-47009.json",
+      "sha256Utf8Lf": "19296952c6091b4bcfce298d33dc758a2dd0303d2b2c3ef3acd97f07e89f095c"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/066-location-130-0.json",
+      "sha256Utf8Lf": "3ea3a11258aa9386f11622c12bae076189fdc34df24e39ed219150c65682885e"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/067-arrival-47009.json",
+      "sha256Utf8Lf": "74c1a6319265f1111fc9e16efe0d5f10154b4371f02fdefe9164a1e76cd359f3"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/067-location-130-0.json",
+      "sha256Utf8Lf": "7757a5808405f0be195090102b52ca36fca79ad57f5ef2c70020bd122342deb8"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/068-arrival-47009.json",
+      "sha256Utf8Lf": "c2de9a0bc470de8bb0f8d5257ee874a211680b9240296557eca3fc6517b4675a"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/068-location-130-0.json",
+      "sha256Utf8Lf": "5a5ab19c42f25191d13615153b0d4e5f0b99a786b38cb57c3a7bbbd9e6fd56bb"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/069-arrival-47009.json",
+      "sha256Utf8Lf": "c2714419349e343975155147b260c6e3d19be8532e507d97efdfe0bd3c0a47e8"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/069-location-130-0.json",
+      "sha256Utf8Lf": "090163019504e9751d88126c555d835a8ffdf6a38a059c4d384b4a61f5476189"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/070-arrival-47009.json",
+      "sha256Utf8Lf": "690ca55857e83c7d56aef44921cd56dc09e11e94c3244d7622affb690e6f481a"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/070-location-130-0.json",
+      "sha256Utf8Lf": "f320de0eb9f51837c9c0ffad0213ecf087e14d0f7a588a3331271db6c9ae3917"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/071-arrival-47009.json",
+      "sha256Utf8Lf": "ff83bdae0b4c6d340198e7cc44241cb9d7687c1f787d2a25acd25e243a978c4f"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/071-location-130-0.json",
+      "sha256Utf8Lf": "795f1b4b3ce0f9981c18912a241ac53c304daba8f60f4d255182f1d66fa5cf97"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/072-arrival-47009.json",
+      "sha256Utf8Lf": "3e19ea55036c3abc5387c1d3651e6d85032d05e2054ab5dd0cbab51dc4387427"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/072-location-130-0.json",
+      "sha256Utf8Lf": "b0e304219fad64b4edb3cc6e9794f04270b33207eee66c3e14ed45050d2d7cec"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/073-arrival-47009.json",
+      "sha256Utf8Lf": "acb576b425de551cd0f86d662c095b92fe641902dc8cab6c28315884fff69703"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/073-location-130-0.json",
+      "sha256Utf8Lf": "abbb009486d1d3d829bee7ea765343a3350b42a02377711a24c2a5a4157bdbb7"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/074-arrival-47009.json",
+      "sha256Utf8Lf": "2a3f93f84c2315c37191de1d41cdc1999a57bee2d4d66a2d06a6aad01ad2afb3"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/074-location-130-0.json",
+      "sha256Utf8Lf": "05a7eee744df925a365ccfddffe0f98fce431325daf9b53cc3be640403bc6df9"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/075-arrival-47009.json",
+      "sha256Utf8Lf": "954d45033ab7e7a0cf45f835925f8474368d3e9501d8d75f8a043848d0f2d4d0"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/075-location-130-0.json",
+      "sha256Utf8Lf": "8e4fbe69cc0aafe807115ad31d90908d2b4d21b6afbb9436f9ddda25d8a2c9b6"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/076-arrival-47009.json",
+      "sha256Utf8Lf": "1781986354d001579d542b3e58892d3ade913a18a57fab7751b00a848913f580"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/076-location-130-0.json",
+      "sha256Utf8Lf": "7fe3fbac3cb0d26bb610e00e52f0c65f49e8ac885dfd496351fda4f424247abf"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/077-arrival-47009.json",
+      "sha256Utf8Lf": "0f82ea7c56b00d502e33c022f0f05b45bff03c2de887391709e74c168ef8bf5b"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/077-location-130-0.json",
+      "sha256Utf8Lf": "fb6a05234a6a7781a86f747d647406a7490494bd87f2c9649d0e5c96041b506a"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/078-arrival-47009.json",
+      "sha256Utf8Lf": "f721b91d1ad2abba7f25b67c2e49815cfb2d5b65cf7d60cc7c2609dde9674f21"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/078-location-130-0.json",
+      "sha256Utf8Lf": "466cc07781e8ea0fa99b9460c283cdc75e574fe95deb17dc2fc2c1bd63ea4429"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/079-arrival-47009.json",
+      "sha256Utf8Lf": "2680ab7843e3b1191a3b6cb2471c32ec5c32d050b5a073ca53991441e95e5743"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/079-location-130-0.json",
+      "sha256Utf8Lf": "c047190a0b09ee0a7846e3d1880d6a2bef8c896427693e23fb14ddecb197ba83"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/080-arrival-47009.json",
+      "sha256Utf8Lf": "bc751769a6391ad98c866b8fc2e22f96908e2701b212aa27154c12bb6b1c6659"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/080-location-130-0.json",
+      "sha256Utf8Lf": "6880cba62258c93e7344083664312b0756edd645cb787ece5a9849c25b7b4075"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/081-arrival-47009.json",
+      "sha256Utf8Lf": "0ba80d8a3547811ae4fea2f5559ba8d9d4249c8684db1f83c7dda911b16e87e4"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/081-location-130-0.json",
+      "sha256Utf8Lf": "cfbcf7519a36c709587fc9a45a730daefbb4a6a780a21df6c232d0628c20a258"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/082-arrival-47009.json",
+      "sha256Utf8Lf": "4dcbe0f1a42c326a270004dd912ab43ab7a22bcf8fd2ac4c6d4146cb7927ab4d"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/082-location-130-0.json",
+      "sha256Utf8Lf": "f1eee88ee0f6379b7dca59f2d797fcd1761c820499c66b1a617db8bd03a23df7"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/083-arrival-47009.json",
+      "sha256Utf8Lf": "31bd10bdd5b457c095f82cdf5798e9cc24f05b9cc834fd4b91b9fdc181c1f4dc"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/083-location-130-0.json",
+      "sha256Utf8Lf": "7dfb97ea0999f1bcf0585bc4fc42b4aa356ca472a698ae8895a21297b0fe457a"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/084-arrival-47009.json",
+      "sha256Utf8Lf": "f39cb4dc04315e46bcf0ed0f33110d49aed0e3569859a5d2c5aeb106407b891d"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/084-location-130-0.json",
+      "sha256Utf8Lf": "4c5589b1153732c4be667416d5065f3df610758c13676f1ba1a10de2ae481702"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/085-arrival-47009.json",
+      "sha256Utf8Lf": "7cece0a7c333e12a25e773eb9223a4e7640d9974638bc6b30d49e48765f77006"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/085-location-130-0.json",
+      "sha256Utf8Lf": "a15e717aa67b10d9f9e7fd12a1f56c738c2717d606c801177b176b0cdccfb7be"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-evening/manifest.json",
+      "sha256Utf8Lf": "a93c24d2a50dd8f82c92c1d3435beacdfaf1ec8a4f3b002a7c2bde6de52fb3bb"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-preflight/basic-route-check/001-arrival-47009.json",
+      "sha256Utf8Lf": "92b99604270177166dcb48d43b4132f117dfb625218b4fccdf6750b7016abbe1"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-preflight/basic-route-check/001-location-130-0.json",
+      "sha256Utf8Lf": "a18a50424403888e6a661bc0fd4f44271ba66b912d09d557dbfda106ca37c6c6"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-preflight/basic-route-check/manifest.json",
+      "sha256Utf8Lf": "5abad4b4b6fae76254e6f6230ca94c4ac919ae2911faa06e290fc06cb114659b"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-preflight/jinju-routes.json",
+      "sha256Utf8Lf": "08194c7b832960b1704e7fa4e0fed61398e6c9f211148315591dd505de265645"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-preflight/jinju-stops-130-0.json",
+      "sha256Utf8Lf": "817bf11a4ceae1fa1e30055e7b4d59f71c192d24294ab61dd4eb177225e90ff5"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-preflight/probe-check/001-location-130-0.json",
+      "sha256Utf8Lf": "8c4eb4e597cf15ada9e3ceaa851e162524ac174c9e1b7a12b11f9d79d10554ec"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-preflight/probe-check/001-location-130-1.json",
+      "sha256Utf8Lf": "ddf534ea2d2f0d1d5d5a32b8ab31d25b221bf1b47c8921d9786ae3d795d30272"
+    },
+    {
+      "path": "data/fixtures/min56-20261015-preflight/probe-check/manifest.json",
+      "sha256Utf8Lf": "158885ee16c51ac6e8d41750732e0753720feae9ddf8037df192607c907787c8"
+    },
+    {
+      "path": "data/fixtures/min60-synthetic.json",
+      "sha256Utf8Lf": "88085bf5fc07f151723b4de1b720b64334d9daeeefcf663beab73bd69b7ea826"
+    },
+    {
+      "path": "data/fixtures/recheck-110-in-arrival.json",
+      "sha256Utf8Lf": "10025385318eab1dac5b4db64959d3d966f5a8d02cfa00c8016d8c56f4b77018"
+    },
+    {
+      "path": "data/fixtures/recheck-110-out-arrival.json",
+      "sha256Utf8Lf": "8ad3c1e9f80bc93913b38a6dc16c872109c0d225afbfa670ba56304b46bd5974"
+    },
+    {
+      "path": "data/fixtures/recheck-120-arrival.json",
+      "sha256Utf8Lf": "b36d60e573ac7d9bf2e15d854f65ffd8e0c5fcb7ae487de6031c6d12417d89bc"
+    },
+    {
+      "path": "data/fixtures/recheck-120-location-after.json",
+      "sha256Utf8Lf": "f09171de0d49f05f1a0bcbfa19ab6350d4c1951b153d4335e43ff2acd9edd65a"
+    },
+    {
+      "path": "data/fixtures/recheck-120-location-before.json",
+      "sha256Utf8Lf": "cd3a4439a39de485f4f9eca48a7d742ca8eabbd3fa6e76292b6238b3bf89174b"
+    },
+    {
+      "path": "data/fixtures/validation-auth-execution-note.json",
+      "sha256Utf8Lf": "15898d36fa6a21ea87474d1db1648d9d77d5a3872d1a7b0d7a72f4c3517c7a87"
+    },
+    {
+      "path": "data/fixtures/validation-empty-search.json",
+      "sha256Utf8Lf": "aad57b41e940b04f3d52cd46e09fca49265a6d5fd0c99ff4da82c27ad2c98320"
+    },
+    {
+      "path": "data/gps_cases.py",
+      "sha256Utf8Lf": "8b4e3e354860b6d6c25ea41d15fa5892502a58e182ba9b32419e3a99909a5c0b"
+    },
+    {
+      "path": "data/gps_crosscheck.py",
+      "sha256Utf8Lf": "9c83f43935652371bde80bb4e357d5ecd174ca761cbdd7327e35dd63beb770c0"
+    },
+    {
+      "path": "data/handoff_bundle.py",
+      "sha256Utf8Lf": "069e2706177940280ba43c08e173bad75352a19b35f97fa6abbf06ec405d8c6c"
+    },
+    {
+      "path": "data/jinju_probe.py",
+      "sha256Utf8Lf": "8cd64b8644f8505e825694f563ec2414160c71ff6890b19ed97b69fbd982cb0c"
+    },
+    {
+      "path": "data/MIN-37-inspect.ipynb",
+      "sha256Utf8Lf": "d6978fb6fd8acf0724292f112543e97bf4af9d2bb2eee31b1de9871574d06d24"
+    },
+    {
+      "path": "data/MIN-43-inspect.ipynb",
+      "sha256Utf8Lf": "b5dd301edc4ac98e7c6995f4b3a8308d0856e525f11a61daca838368bdc54e09"
+    },
+    {
+      "path": "data/min39_cases.py",
+      "sha256Utf8Lf": "fab53f3491dfcf854150a80413999b0a765dd83e5bbd7946b51172999dc7059c"
+    },
+    {
+      "path": "data/profile_fixtures.py",
+      "sha256Utf8Lf": "dd5911d0f41b213e91a971628a0947355d8f9bc2a3ca74bc6f22c63b8777636d"
+    },
+    {
+      "path": "data/progress_cases.py",
+      "sha256Utf8Lf": "540486a2782f30a784ac6c5095aeb5a01db61dfd87dcb56121cd4834fc0ba318"
+    },
+    {
+      "path": "data/progress_poc.py",
+      "sha256Utf8Lf": "cf6899da27aa55af4c43ab2d74fc2a12e531bdd96a00eadf8501495863656d16"
+    },
+    {
+      "path": "data/quota_budget.py",
+      "sha256Utf8Lf": "539eb7a11fc59017e0c1f6b6e18f70bf2e895ad7d33ad0a2c983a615e4346be2"
+    },
+    {
+      "path": "data/rating_policy_cases.py",
+      "sha256Utf8Lf": "28fc406007cd2473fc1eac6bb11baa943b89f452538f714d021572e11830bffa"
+    },
+    {
+      "path": "data/rating_policy_poc.py",
+      "sha256Utf8Lf": "4d02d89714e1ba73a9c271e4f9257f02f25e2c49f449d7d41b90f1a44dd61c87"
+    },
+    {
+      "path": "data/README.md",
+      "sha256Utf8Lf": "82b5c40957f91c55914287579d8125f22604c1e1460b13e00bc047451640e1d7"
+    },
+    {
+      "path": "data/recheck_request_audit.py",
+      "sha256Utf8Lf": "f5fff580c297d8e8e8b2a229cc8728dbe4eb99c7923b7a6a71a51af873b46892"
+    },
+    {
+      "path": "data/seed_static.py",
+      "sha256Utf8Lf": "8890289149c5fc6a950a9630862d5564bcbede1ee16e7293baed78d38d17f01d"
+    },
+    {
+      "path": "data/seeds/min44/static-seed.json",
+      "sha256Utf8Lf": "7b0035d45a5181bf492965717b120a68fcce6f911467dfe44fb49bf573e2586a"
+    },
+    {
+      "path": "data/seeds/min44/upsert-static.sql",
+      "sha256Utf8Lf": "be274e12c9052a1f35d4e4e3341828419c515aa2e2f84f78510a3912bbefb69a"
+    },
+    {
+      "path": "data/static_normalization.py",
+      "sha256Utf8Lf": "777a0246e069a7ff2fe16df7674d25c05ea4b4be0b442191848c4c5699bfeb54"
+    },
+    {
+      "path": "data/tago_probe.py",
+      "sha256Utf8Lf": "10f3c51778b6e1cf0d1218c0241b0037c79fe7c58acdd99616558c6ab7fcc5cc"
+    },
+    {
+      "path": "data/temporal_metrics.py",
+      "sha256Utf8Lf": "fe2054235c979e0485a8cd73423d9fb21d46b93b81f4184653bfaafe6e28a0ff"
+    },
+    {
+      "path": "data/test_arrival_match_poc.py",
+      "sha256Utf8Lf": "0e5dcb2c2af2227c356f72abec029c50000da441d288b52dfe6b1071d9c21d32"
+    },
+    {
+      "path": "data/test_field_collection.py",
+      "sha256Utf8Lf": "d88367e5b832f4dba7cce2c90550e84e63f0ef3e5742c88a78243bd94928864d"
+    },
+    {
+      "path": "data/test_field_observation_audit.py",
+      "sha256Utf8Lf": "ccb8499e1f35881291710c675a461448f46dbac143998c69348151457948c8d8"
+    },
+    {
+      "path": "data/test_gps_crosscheck.py",
+      "sha256Utf8Lf": "aa9f91c15a25920083b1b4103ef4c4c82d9d408e991d4d2db911ded76a2251f1"
+    },
+    {
+      "path": "data/test_jinju_probe.py",
+      "sha256Utf8Lf": "fbb9be5a3869c1dceebe0a17ee566aa131bda35bfd6cfe9be197ff1d26575f32"
+    },
+    {
+      "path": "data/test_progress_poc.py",
+      "sha256Utf8Lf": "303935e78c5e61b7e30f01a406145a5b6e7264f4121e80fc3bc9c718e6ccbb10"
+    },
+    {
+      "path": "data/test_rating_policy_poc.py",
+      "sha256Utf8Lf": "d75e4f46302298a8523354b9ea50a2651904298d2efe9a83910f20513e57d324"
+    },
+    {
+      "path": "data/test_static_seed.py",
+      "sha256Utf8Lf": "43938efb06eb2c6f7a35bed10f2814b76609fc882862aa9bea98826b2a12dbe3"
+    },
+    {
+      "path": "data/test_tago_probe.py",
+      "sha256Utf8Lf": "c017a77debae4cecdbd90c715c2ce404393001e2d8712f0d80e938bf136a55b3"
+    },
+    {
+      "path": "data/test_temporal_collection.py",
+      "sha256Utf8Lf": "bf262acfc3fe4124f35d53e2f272f4094a2a00af04fac67c429a7f43b67d1532"
+    },
+    {
+      "path": "data/test_temporal_metrics.py",
+      "sha256Utf8Lf": "5f0a9c55d5fb894c7d2250e5bd977ef86d2d23387debe8174f567c7f8ce48e9a"
+    },
+    {
+      "path": "docs/data/MIN-37-profile.json",
+      "sha256Utf8Lf": "0b701f37316a1ce7ace2db7e18b6b5e6dfcfe4405c5a275401fddc216236dc44"
+    },
+    {
+      "path": "docs/data/MIN-37-recheck.json",
+      "sha256Utf8Lf": "f7326aa7967372aa87330d1ceedf9e05dbbcb9bb79cf4df5e5864ee93a33963a"
+    },
+    {
+      "path": "docs/data/MIN-37.md",
+      "sha256Utf8Lf": "01a99db9e65c2d03e9f2937685f4def2bdf3a8b231d72cae2a11b950fe27dbe1"
+    },
+    {
+      "path": "docs/data/MIN-39-cases.json",
+      "sha256Utf8Lf": "93dcaac408007a54f78b19f46a82dc6e2a76917e315b839c246df8a37b328d46"
+    },
+    {
+      "path": "docs/data/MIN-39.md",
+      "sha256Utf8Lf": "4c931179bc1c28b4968aca7df3c85a1cf0aa337cf335be152bd932d10dd3a38f"
+    },
+    {
+      "path": "docs/data/MIN-43-metrics.json",
+      "sha256Utf8Lf": "3e157f9da66f2ea2d80dec49c2096b253e4bdc32ba716fcdaeb97907f5ae08c6"
+    },
+    {
+      "path": "docs/data/MIN-43-policy.json",
+      "sha256Utf8Lf": "483439de8fc1e33a0e73acb1b2d6a4a73e9b81c03bc9e4d7ddc2f45c27ce3e42"
+    },
+    {
+      "path": "docs/data/MIN-43-quota.json",
+      "sha256Utf8Lf": "66a1f0f553f627d6302e4647d8e83c6fae7a4e48a50908b1be5a783744e2839f"
+    },
+    {
+      "path": "docs/data/MIN-43.md",
+      "sha256Utf8Lf": "b427371ed69ec29aaf55751a5a5ddafdb912de622af38382c5ae211ba2eadce5"
+    },
+    {
+      "path": "docs/data/MIN-44-validation.json",
+      "sha256Utf8Lf": "fbc2930e7a7967cc4e20f6519e2af26fd6b856de768909d59f15154f5af7391c"
+    },
+    {
+      "path": "docs/data/MIN-44.md",
+      "sha256Utf8Lf": "f720e0fc594d683317c1a6f095cd771685ebcb6410f5bbdc0d16aa00333682e2"
+    },
+    {
+      "path": "docs/data/MIN-48-decision.json",
+      "sha256Utf8Lf": "41953968efc0efba0338d7eab77428b0868837718a6e9790680a22c75d22a251"
+    },
+    {
+      "path": "docs/data/MIN-48-results.json",
+      "sha256Utf8Lf": "a1aba330a2e5ea8b02516c95c700519e3dbbb9fa154816e36bcc89a311f34e64"
+    },
+    {
+      "path": "docs/data/MIN-48.md",
+      "sha256Utf8Lf": "3fb540e023b4a2739ed71d0a972662e3dedf39cf4eb8fd3650dbba13a4b11453"
+    },
+    {
+      "path": "docs/data/MIN-52-results.json",
+      "sha256Utf8Lf": "d3ae3149a1a46fe7f37281fdc229dbf8ff58d2dbec15c9a75d777ab5f18abd8f"
+    },
+    {
+      "path": "docs/data/MIN-52.md",
+      "sha256Utf8Lf": "b0e145265c79f050b144a5ff7682ace912d5a0ae045854633b989648a5d574bf"
+    },
+    {
+      "path": "docs/data/MIN-56-results.json",
+      "sha256Utf8Lf": "2dd8c9103c168577be78144c146d717c24c2e90f8952e10212de16e2e0f25723"
+    },
+    {
+      "path": "docs/data/MIN-56.md",
+      "sha256Utf8Lf": "1fdf08456a6da248be0db7710c0d08659f6038a27cb60ff34c6739d5401df968"
+    },
+    {
+      "path": "docs/data/MIN-60-results.json",
+      "sha256Utf8Lf": "500fa7c45e58f3596bab8682febdaef91e2349ba460925bbc362bfdf38b32b3d"
+    },
+    {
+      "path": "docs/data/MIN-60.md",
+      "sha256Utf8Lf": "f88301bc843707b354bdf63cf7d4da45b47f5fd55ae8935221f53c4b87bf7faf"
+    },
+    {
+      "path": "docs/data/MIN-63.md",
+      "sha256Utf8Lf": "ebf519570aa2aeea52c9003fad42c8c9d5d6bde5d0af9b8eb98c53bf0e56460b"
+    }
+  ]
+}
