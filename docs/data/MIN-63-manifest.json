@@ -1247,7 +1247,7 @@
     },
     {
       "path": "docs/data/MIN-48-decision.json",
-      "sha256Utf8Lf": "e6c6e6838ab91e67c1c7f20be97618bb5001385f938acfd81dc90344ab446259"
+      "sha256Utf8Lf": "4ce9349fd90f36a70e9a5edeecb4317400dda3840ee11e6ae3e4384bac38d042"
     },
     {
       "path": "docs/data/MIN-48-results.json",
@@ -1255,7 +1255,7 @@
     },
     {
       "path": "docs/data/MIN-48.md",
-      "sha256Utf8Lf": "7b2547e985a0ed687e63b1a33951053c8a416551bf02240afe6e60eb64bcbb02"
+      "sha256Utf8Lf": "03c5f7850c29c4224bac7451987690de6fb1cc173ac4b4d278fa015ab1baa55d"
     },
     {
       "path": "docs/data/MIN-52-results.json",
@@ -1271,7 +1271,7 @@
     },
     {
       "path": "docs/data/MIN-56.md",
-      "sha256Utf8Lf": "1fdf08456a6da248be0db7710c0d08659f6038a27cb60ff34c6739d5401df968"
+      "sha256Utf8Lf": "f4f4c295f02ccc7c7c8adf2ad4b3baeed056a56f7c7365fe8dca8303eab9801e"
     },
     {
       "path": "docs/data/MIN-60-results.json",
@@ -1283,7 +1283,7 @@
     },
     {
       "path": "docs/data/MIN-63.md",
-      "sha256Utf8Lf": "29ba8fb707025a894102abfbf9b43d7cd97ce63526b11039119a53307bd53c3e"
+      "sha256Utf8Lf": "f8a197fb91bc4f0f4853c1a1410bf71f5e3f80744a6f4ac6c85ca6e2d013ec68"
     }
   ]
 }
