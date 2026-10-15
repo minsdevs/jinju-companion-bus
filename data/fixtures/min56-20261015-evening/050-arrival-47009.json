@@ -1,0 +1,48 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-15T11:09:00.403144+00:00",
+  "fetchedAt": "2026-10-15T11:09:00.713058+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBstaArrival",
+  "parameters": {
+    "bstaSrvcId": "47009"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261015200901",
+    "totalCount": 3,
+    "bstaArrival": [
+      {
+        "routeNo": "130",
+        "suptNo": "0",
+        "vhno": "5405",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 0,
+        "resdlTime": 14,
+        "drctNm": "덕산아파트/대아중고등학교"
+      },
+      {
+        "routeNo": "140-1",
+        "suptNo": "0",
+        "vhno": "5797",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 16,
+        "resdlTime": 1157,
+        "drctNm": "외율종점"
+      },
+      {
+        "routeNo": "160",
+        "suptNo": "0",
+        "vhno": "5840",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 4,
+        "resdlTime": 330,
+        "drctNm": "석교"
+      }
+    ]
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

@@ -1,0 +1,530 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-15T09:54:12.110333+00:00",
+  "fetchedAt": "2026-10-15T09:54:12.770051+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getRouteBsta",
+  "parameters": {
+    "routeNo": "130",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261015185413",
+    "totalCount": 1,
+    "routeBsta": {
+      "routeNo": "130",
+      "suptNo": "0",
+      "bsta": [
+        {
+          "drct": "1",
+          "sqno": 1,
+          "bstaSrvcId": 2088,
+          "bstaNm": "공영차고지",
+          "lgtd": 128.08602739,
+          "lttd": 35.1534729
+        },
+        {
+          "drct": "1",
+          "sqno": 2,
+          "bstaSrvcId": 2089,
+          "bstaNm": "대동1",
+          "lgtd": 128.08964619,
+          "lttd": 35.15121418
+        },
+        {
+          "drct": "1",
+          "sqno": 3,
+          "bstaSrvcId": 2091,
+          "bstaNm": "대동2",
+          "lgtd": 128.09195683,
+          "lttd": 35.15044079
+        },
+        {
+          "drct": "1",
+          "sqno": 4,
+          "bstaSrvcId": 2017,
+          "bstaNm": "율곡입구",
+          "lgtd": 128.0952824,
+          "lttd": 35.14843241
+        },
+        {
+          "drct": "1",
+          "sqno": 5,
+          "bstaSrvcId": 47002,
+          "bstaNm": "가좌주공그린빌",
+          "lgtd": 128.10060771,
+          "lttd": 35.14968653
+        },
+        {
+          "drct": "1",
+          "sqno": 6,
+          "bstaSrvcId": 47005,
+          "bstaNm": "경상국립대학교가좌캠퍼스정문",
+          "lgtd": 128.10569112,
+          "lttd": 35.1527182
+        },
+        {
+          "drct": "1",
+          "sqno": 7,
+          "bstaSrvcId": 47008,
+          "bstaNm": "경상국립대학교가좌캠퍼스후문",
+          "lgtd": 128.1073825,
+          "lttd": 35.15545173
+        },
+        {
+          "drct": "1",
+          "sqno": 8,
+          "bstaSrvcId": 47009,
+          "bstaNm": "개양오거리",
+          "lgtd": 128.10773483,
+          "lttd": 35.1577626
+        },
+        {
+          "drct": "1",
+          "sqno": 9,
+          "bstaSrvcId": 47013,
+          "bstaNm": "가좌주공아파트",
+          "lgtd": 128.10664817,
+          "lttd": 35.16200415
+        },
+        {
+          "drct": "1",
+          "sqno": 10,
+          "bstaSrvcId": 47015,
+          "bstaNm": "연암공과대학교",
+          "lgtd": 128.1060075,
+          "lttd": 35.16453815
+        },
+        {
+          "drct": "1",
+          "sqno": 11,
+          "bstaSrvcId": 19012,
+          "bstaNm": "금호석류/은빛한보아파트",
+          "lgtd": 128.09461944,
+          "lttd": 35.17205256
+        },
+        {
+          "drct": "1",
+          "sqno": 12,
+          "bstaSrvcId": 19010,
+          "bstaNm": "한주럭키타운아파트",
+          "lgtd": 128.0926527,
+          "lttd": 35.17601126
+        },
+        {
+          "drct": "1",
+          "sqno": 13,
+          "bstaSrvcId": 20013,
+          "bstaNm": "진주남중학교/제일병원",
+          "lgtd": 128.09084392,
+          "lttd": 35.17968684
+        },
+        {
+          "drct": "1",
+          "sqno": 14,
+          "bstaSrvcId": 20012,
+          "bstaNm": "진주세무서",
+          "lgtd": 128.08967346,
+          "lttd": 35.18205428
+        },
+        {
+          "drct": "1",
+          "sqno": 15,
+          "bstaSrvcId": 20011,
+          "bstaNm": "천전시장",
+          "lgtd": 128.08824658,
+          "lttd": 35.18495578
+        },
+        {
+          "drct": "1",
+          "sqno": 16,
+          "bstaSrvcId": 17001,
+          "bstaNm": "ABL생명",
+          "lgtd": 128.08729542,
+          "lttd": 35.18690212
+        },
+        {
+          "drct": "1",
+          "sqno": 17,
+          "bstaSrvcId": 28002,
+          "bstaNm": "농협중앙지점",
+          "lgtd": 128.08483662,
+          "lttd": 35.19209539
+        },
+        {
+          "drct": "1",
+          "sqno": 18,
+          "bstaSrvcId": 27003,
+          "bstaNm": "중앙시장(국민은행)",
+          "lgtd": 128.08367032,
+          "lttd": 35.19521532
+        },
+        {
+          "drct": "1",
+          "sqno": 19,
+          "bstaSrvcId": 33002,
+          "bstaNm": "갤러리아백화점",
+          "lgtd": 128.08186508,
+          "lttd": 35.19714897
+        },
+        {
+          "drct": "1",
+          "sqno": 20,
+          "bstaSrvcId": 34012,
+          "bstaNm": "상봉현장민원실",
+          "lgtd": 128.07930304,
+          "lttd": 35.19832325
+        },
+        {
+          "drct": "1",
+          "sqno": 21,
+          "bstaSrvcId": 34011,
+          "bstaNm": "진주여자고등학교",
+          "lgtd": 128.07807249,
+          "lttd": 35.20013456
+        },
+        {
+          "drct": "1",
+          "sqno": 22,
+          "bstaSrvcId": 34009,
+          "bstaNm": "진주여자고등학교사거리",
+          "lgtd": 128.07597143,
+          "lttd": 35.19963951
+        },
+        {
+          "drct": "1",
+          "sqno": 23,
+          "bstaSrvcId": 34006,
+          "bstaNm": "상봉아파트",
+          "lgtd": 128.07157871,
+          "lttd": 35.19855184
+        },
+        {
+          "drct": "1",
+          "sqno": 24,
+          "bstaSrvcId": 34004,
+          "bstaNm": "진주보건대학교/경진고등학교",
+          "lgtd": 128.0688643,
+          "lttd": 35.19774888
+        },
+        {
+          "drct": "1",
+          "sqno": 25,
+          "bstaSrvcId": 34001,
+          "bstaNm": "서부농협하나로마트",
+          "lgtd": 128.0687132,
+          "lttd": 35.19564568
+        },
+        {
+          "drct": "1",
+          "sqno": 26,
+          "bstaSrvcId": 24001,
+          "bstaNm": "오죽광장",
+          "lgtd": 128.0687942,
+          "lttd": 35.19365534
+        },
+        {
+          "drct": "1",
+          "sqno": 27,
+          "bstaSrvcId": 44011,
+          "bstaNm": "이현상가",
+          "lgtd": 128.06532374,
+          "lttd": 35.19253451
+        },
+        {
+          "drct": "1",
+          "sqno": 28,
+          "bstaSrvcId": 44009,
+          "bstaNm": "촉석초등학교사거리",
+          "lgtd": 128.06294992,
+          "lttd": 35.19194023
+        },
+        {
+          "drct": "1",
+          "sqno": 29,
+          "bstaSrvcId": 44006,
+          "bstaNm": "이현주공아파트",
+          "lgtd": 128.05970887,
+          "lttd": 35.19114169
+        },
+        {
+          "drct": "1",
+          "sqno": 30,
+          "bstaSrvcId": 44004,
+          "bstaNm": "대아중고등학교",
+          "lgtd": 128.0580899,
+          "lttd": 35.19075477
+        },
+        {
+          "drct": "1",
+          "sqno": 31,
+          "bstaSrvcId": 44001,
+          "bstaNm": "덕산아파트/대아중고등학교",
+          "lgtd": 128.05703492,
+          "lttd": 35.18834849
+        },
+        {
+          "drct": "2",
+          "sqno": 1,
+          "bstaSrvcId": 44002,
+          "bstaNm": "덕산아파트/대아중고등학교",
+          "lgtd": 128.0575676,
+          "lttd": 35.1877287
+        },
+        {
+          "drct": "2",
+          "sqno": 2,
+          "bstaSrvcId": 44003,
+          "bstaNm": "대아중고등학교",
+          "lgtd": 128.0586604,
+          "lttd": 35.19072275
+        },
+        {
+          "drct": "2",
+          "sqno": 3,
+          "bstaSrvcId": 44005,
+          "bstaNm": "이현주공아파트",
+          "lgtd": 128.06033161,
+          "lttd": 35.19111596
+        },
+        {
+          "drct": "2",
+          "sqno": 4,
+          "bstaSrvcId": 44010,
+          "bstaNm": "촉석초등학교사거리",
+          "lgtd": 128.06303023,
+          "lttd": 35.19178405
+        },
+        {
+          "drct": "2",
+          "sqno": 5,
+          "bstaSrvcId": 44012,
+          "bstaNm": "이현상가",
+          "lgtd": 128.06554729,
+          "lttd": 35.19241763
+        },
+        {
+          "drct": "2",
+          "sqno": 6,
+          "bstaSrvcId": 25001,
+          "bstaNm": "오죽광장",
+          "lgtd": 128.068885,
+          "lttd": 35.19342611
+        },
+        {
+          "drct": "2",
+          "sqno": 7,
+          "bstaSrvcId": 34002,
+          "bstaNm": "서부농협하나로마트",
+          "lgtd": 128.0690185,
+          "lttd": 35.19550083
+        },
+        {
+          "drct": "2",
+          "sqno": 8,
+          "bstaSrvcId": 34003,
+          "bstaNm": "진주보건대학교/경진고등학교",
+          "lgtd": 128.06943007,
+          "lttd": 35.19777093
+        },
+        {
+          "drct": "2",
+          "sqno": 9,
+          "bstaSrvcId": 34005,
+          "bstaNm": "상봉아파트",
+          "lgtd": 128.07183774,
+          "lttd": 35.19841885
+        },
+        {
+          "drct": "2",
+          "sqno": 10,
+          "bstaSrvcId": 34008,
+          "bstaNm": "진주여자고등학교사거리",
+          "lgtd": 128.07602956,
+          "lttd": 35.19946774
+        },
+        {
+          "drct": "2",
+          "sqno": 11,
+          "bstaSrvcId": 34010,
+          "bstaNm": "진주여자고등학교",
+          "lgtd": 128.07790214,
+          "lttd": 35.19991526
+        },
+        {
+          "drct": "2",
+          "sqno": 12,
+          "bstaSrvcId": 34013,
+          "bstaNm": "상봉현장민원실",
+          "lgtd": 128.07919015,
+          "lttd": 35.19808992
+        },
+        {
+          "drct": "2",
+          "sqno": 13,
+          "bstaSrvcId": 33001,
+          "bstaNm": "갤러리아백화점",
+          "lgtd": 128.08150987,
+          "lttd": 35.19685922
+        },
+        {
+          "drct": "2",
+          "sqno": 14,
+          "bstaSrvcId": 27002,
+          "bstaNm": "중앙시장(우리은행)",
+          "lgtd": 128.08367829,
+          "lttd": 35.19457532
+        },
+        {
+          "drct": "2",
+          "sqno": 15,
+          "bstaSrvcId": 28001,
+          "bstaNm": "농협중앙지점",
+          "lgtd": 128.08468527,
+          "lttd": 35.19186015
+        },
+        {
+          "drct": "2",
+          "sqno": 16,
+          "bstaSrvcId": 17002,
+          "bstaNm": "ABL생명",
+          "lgtd": 128.08691237,
+          "lttd": 35.18719849
+        },
+        {
+          "drct": "2",
+          "sqno": 17,
+          "bstaSrvcId": 17009,
+          "bstaNm": "천전시장",
+          "lgtd": 128.08818661,
+          "lttd": 35.18457552
+        },
+        {
+          "drct": "2",
+          "sqno": 18,
+          "bstaSrvcId": 17010,
+          "bstaNm": "진주세무서",
+          "lgtd": 128.08914073,
+          "lttd": 35.18264943
+        },
+        {
+          "drct": "2",
+          "sqno": 19,
+          "bstaSrvcId": 17011,
+          "bstaNm": "진주남중학교/제일병원",
+          "lgtd": 128.09053817,
+          "lttd": 35.17980902
+        },
+        {
+          "drct": "2",
+          "sqno": 20,
+          "bstaSrvcId": 19009,
+          "bstaNm": "한주럭키타운아파트",
+          "lgtd": 128.09232566,
+          "lttd": 35.17618095
+        },
+        {
+          "drct": "2",
+          "sqno": 21,
+          "bstaSrvcId": 19011,
+          "bstaNm": "세란병원",
+          "lgtd": 128.0931407,
+          "lttd": 35.17453998
+        },
+        {
+          "drct": "2",
+          "sqno": 22,
+          "bstaSrvcId": 19013,
+          "bstaNm": "금호석류/은빛한보아파트",
+          "lgtd": 128.09463429,
+          "lttd": 35.17152291
+        },
+        {
+          "drct": "2",
+          "sqno": 23,
+          "bstaSrvcId": 47016,
+          "bstaNm": "연암공과대학교",
+          "lgtd": 128.1059018,
+          "lttd": 35.16402763
+        },
+        {
+          "drct": "2",
+          "sqno": 24,
+          "bstaSrvcId": 47014,
+          "bstaNm": "가좌주공아파트",
+          "lgtd": 128.10662545,
+          "lttd": 35.16133964
+        },
+        {
+          "drct": "2",
+          "sqno": 25,
+          "bstaSrvcId": 47010,
+          "bstaNm": "개양오거리",
+          "lgtd": 128.1075257,
+          "lttd": 35.15791999
+        },
+        {
+          "drct": "2",
+          "sqno": 26,
+          "bstaSrvcId": 47007,
+          "bstaNm": "경상국립대학교가좌캠퍼스후문",
+          "lgtd": 128.10705044,
+          "lttd": 35.15524295
+        },
+        {
+          "drct": "2",
+          "sqno": 27,
+          "bstaSrvcId": 47004,
+          "bstaNm": "경상국립대학교가좌캠퍼스정문",
+          "lgtd": 128.10449045,
+          "lttd": 35.15177602
+        },
+        {
+          "drct": "2",
+          "sqno": 28,
+          "bstaSrvcId": 47003,
+          "bstaNm": "가좌주공그린빌",
+          "lgtd": 128.10112377,
+          "lttd": 35.15031952
+        },
+        {
+          "drct": "2",
+          "sqno": 29,
+          "bstaSrvcId": 2016,
+          "bstaNm": "율곡입구",
+          "lgtd": 128.09468056,
+          "lttd": 35.14896962
+        },
+        {
+          "drct": "2",
+          "sqno": 30,
+          "bstaSrvcId": 2092,
+          "bstaNm": "대동2",
+          "lgtd": 128.09271302,
+          "lttd": 35.15036637
+        },
+        {
+          "drct": "2",
+          "sqno": 31,
+          "bstaSrvcId": 2090,
+          "bstaNm": "대동1",
+          "lgtd": 128.08992869,
+          "lttd": 35.15141444
+        },
+        {
+          "drct": "2",
+          "sqno": 32,
+          "bstaSrvcId": 2118,
+          "bstaNm": "공영차고지",
+          "lgtd": 128.08502112,
+          "lttd": 35.15391257
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}
