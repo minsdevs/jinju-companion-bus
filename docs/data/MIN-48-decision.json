@@ -6,9 +6,20 @@
   "decision": "HOLD_LIVE_GPS_CONFIRMATION_NFC_DISABLED",
   "g1Decision": "FAIL_FOR_LIVE",
   "userConfirmedAvailability": {
-    "fieldGpsMeasurementPossibleNow": false,
+    "fieldGpsMeasurementPossibleNow": null,
     "availabilityReportedAt": "2026-10-16 Asia/Seoul",
-    "availabilityScope": "외출 불가; 실내/창가 휴대폰 상태 확인 가능",
+    "availabilityScope": "확인 시점 실내 휴대폰 시험 완료; 이후10/16 낮/저녁 정류장20분 관찰 가능·시각 미정. 새 GPS 측정 여부는 미확인",
+    "nextObservationPlan": {
+      "kind": "STATIONARY_BUS_OBSERVATION",
+      "durationMinutes": 20,
+      "stopName": "개양오거리",
+      "directionHint": "가좌주공아파트 방향",
+      "publicSourceStopId": 47009,
+      "plannedStartAt": null,
+      "requiresAdditionalRide": false,
+      "newGpsSamplesRequested": false,
+      "collectorStarted": false
+    },
     "lastAdditionalRideUnavailableReportedAt": "2026-10-15 Asia/Seoul",
     "deviceOs": "Android16 (user reported)",
     "nfcTestTag": "NOT_SECURED",
