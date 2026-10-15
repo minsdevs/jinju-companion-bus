@@ -108,6 +108,8 @@ curl -i -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json
   -d '{"score":2,"reasonCodes":["OTHER"],"otherText":"에어컨이 너무 셌어요"}' http://localhost:8080/api/v1/rides/<rideId>/rating
 ```
 
+공개 집계 정책은 `weighted-halflife7-min5-30d-v1`(7일 반감기·5건부터 공개·최근 30일 경계 포함)입니다. Data MIN-60 검토 결과 그대로 유지하며, `RatingSyntheticCasesTests`가 Data의 경계·제외 20사례(`../data/fixtures/min60-synthetic.json`)를 실제 DB에 넣어 공개 요약과 대조합니다. 같은 Ride의 다른 평가는 저장 단계에서 409로 거부되므로 처음 평가만 집계됩니다.
+
 동작 규칙과 설정 키는 [docs/API_CONTRACT.md](docs/API_CONTRACT.md#min-45-조회-api-동작-규칙-2026-10-12)에 있습니다.
 
 기대 응답 예시:
