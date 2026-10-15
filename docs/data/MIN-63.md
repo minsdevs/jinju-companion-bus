@@ -1,0 +1,81 @@
+# MIN-63 · 10/16 Data 검증 자료 종합 인계
+
+현준/data · 2026-10-16 Asia/Seoul · 현준 요청의 Codex AI 실행
+
+**검증 도구·공개 원본·샘플·계산 규칙·지원 제한을 한 main 버전으로 인계한다.** MIN-60은 PR31/main/Done, MIN-52는 PR30/main/Done이다. MIN-48(PR25)·MIN-56(PR29)은 도구/부분 증거를 main에 병합했으며 필수 현장 조건이 남아 **In Progress**다. 종합 인계 완료가 현장 완료·G1 통과·앱 실기기 성공을 뜻하지 않는다.
+
+이 브랜치는 모든 Data 산출물이 포함된 최신 main `dcd021269edd6e80310052c2fa1ad3d58e36eb37`에서 시작했다. 다른 Part/API/DB/운영 설정·CI는 변경하지 않았다. 수신자의 승인·대조 회신을 기다리는 조건은 없다.
+
+## 먼저 실행할 명령
+
+저장소 루트, Python3.11.9 표준 라이브러리만 필요하다. 아래 기본 명령은 공공 API·개인 GPS·키·DB에 접근하지 않는다.
+
+```powershell
+python -B data/handoff_bundle.py
+python -B -m unittest discover -s data -p 'test_*.py'
+python -B data/seed_static.py
+```
+
+첫 명령은 [MIN-63-manifest.json](MIN-63-manifest.json)의 파일 목록·UTF-8 LF SHA-256·고정 근거 metadata를 대조한다. 변경이 있으면 실패하며 source/원본을 자동으로 고치거나 최신이라고 표시하지 않는다. 새 근거를 검토·기록한 후에만 `python -B data/handoff_bundle.py --write`로 명시적으로 manifest를 갱신한다. Git CRLF/LF 차이는 해시에 영향을 주지 않는다. 이 무결성 검사는 원천 최신성·실측 정확도·운영 지원 승인이 아니다.
+
+고정 계산/실패 결과를 재생성하려면 다음을 실행한다. 생성 JSON은 합성/파생 자료이며 과거 원본을 덮어쓰지 않는다.
+
+```powershell
+python -B data/gps_cases.py
+python -B data/progress_cases.py
+python -B data/rating_policy_cases.py
+python -B data/handoff_bundle.py
+```
+
+현재 버전에서 위3개 generator 결과는 재실행 byte가 동일했다. 정적 seed를 파일로 재생성하거나 원천 시간 분석을 별도 출력하려면 각 아래 이슈의 명령을 따른다. `tago_probe.py`·`jinju_probe.py`·`collect_*`는 실제 API 호출 도구이므로 위 오프라인 재현과 구분한다. 이 인계에서 새 API 요청은0회다.
+
+## 인계 목록과 결과
+
+| 영역 | 읽을 기록·실행 자료 | 현재 검증 범위 / 제한 |
+| --- | --- | --- |
+| 원천·필드 사전 | [MIN-37](MIN-37.md), 원본 `data/fixtures/`, `profile_fixtures.py`·`recheck_request_audit.py` | 공식 TAGO/Jinju 요청/오류 원본과 필드 확인. 현재 최신 차량 정보 보장 아님 |
+| 도착↔차량 후보 | [MIN-39](MIN-39.md), [결과](MIN-39-cases.json), `min39_cases.py` | 원형 provider/route/vehicle ID·시각 bracket 대조. 독립 실차 정확도/도시 전체 ID 유일성 미검증 |
+| 시간·호출 예산 | [MIN-43](MIN-43.md), [정책](MIN-43-policy.json), [측정](MIN-43-metrics.json), [호출 시나리오](MIN-43-quota.json) | 수신 간격/지연과 계산 예산. 운영 polling/TTL/timeout/stale 임계값null. 현재 잔여 quota/실제 제한·초기화 미확인 |
+| 정적 노선·정류장 | [MIN-44](MIN-44.md), [seed](../../data/seeds/min44/static-seed.json), [SQL](../../data/seeds/min44/upsert-static.sql), [목적지 DEMO](../../data/fixtures/min44-destinations.json) | Jinju110/0·120/0, route2/stop111/occurrence121. 로컬 SQLite 반복 적용/FK 검사. 이 인계는 운영 DB 적용/실시간 차량 연결 성공이 아님 |
+| GPS·NFC | [MIN-48](MIN-48.md), [판정](MIN-48-decision.json), [결과](MIN-48-results.json), `gps_crosscheck.py`·`gps_cases.py` | GPS25/NFC9 합성·신원 승격 금지·고정 Ride 재시도. 별도 전사6건 확보; 추가 실제 조건/물리 NFC 미실행 |
+| 후보·정류장 계산 | [MIN-52](MIN-52.md), [결과](MIN-52-results.json), `progress_poc.py`·`progress_cases.py` | 저장 공개 원본 재생4개 모두HOLD, 합성37개(정상DEMO4/보류28/입력거부5). 정적 산술은 실제 remainingStops/ETA 인증이 아님 |
+| 실제 관찰 부분 근거 | [MIN-56](MIN-56.md), [집계](MIN-56-results.json), `field_observation_audit.py`, [수집 manifest](../../data/fixtures/min56-20261015-evening/manifest.json) | 130번1회 사용자 보고·수정 전사GPS6건/차내4. 위치85+도착85 성공·해시171개. 단일 방향/차량/시간대·원본 폰 화면 미열람 |
+| 평가 수식·5건 | [MIN-60](MIN-60.md), [결과](MIN-60-results.json), `rating_policy_poc.py`·`rating_policy_cases.py` | Backend 손계산6개·경계20개. 기존7일/5건/30일/HALF_UP 유지. 실제 공개평가0건·통계 최적/신뢰도 보장 아님 |
+
+공개 API의 정적 좌표·차량 좌표는 원본 근거이고, 합성 fixture는 분기 시험 입력이며, 사용자 전사본의 집계는 별도 관찰 근거다. 서로 합산해서 실제 탑승/매칭 성공 건수를 늘리지 않는다.
+
+## Backend와 Mobile에 넘기는 규칙
+
+- provider/sourceMode/route/vehicle ID를 함께 구분한다. Jinju 내부 원천 키와 DB UUID, 같은 이름·다른ID 정류장, 반대 방향과 같은 정류장의 재방문 occurrence를 합치지 않는다.
+- `fetchedAt`은 수신시각이다. Jinju timestamp는 응답시각 원형, altrDtm은 의미/타임존 미검증 원형이며 observedAt으로 승격하지 않는다. `resdlTime`은 단위 미확인이므로 초/ETA로 변환하지 않는다. 버스 accuracy도 미확인이다.
+- 정적 drct1/2와 차량 drctNm의 전체 대응은 미확인이다. 명시적으로 선택한 노선·방향의 이후 occurrence에서만 목적지를 계산한다. 모호/소실/점프/회차/지연은 보류하고 가까운 다른 차량으로 Ride/평가 대상을 바꾸지 않는다.
+- GPS 근접·동행과 정적 NFC 매핑은 차량 신원 인증이 아니다. G1 FAIL_FOR_LIVE·미확인 차량 공개평가 제외를 유지한다. NFC는P1 선택 조건 조사이며 태그 구매/설치/물리 성공을 요구하거나 주장하지 않았다.
+- 공개평가 분자/분모는 같은 노선+차량의LIVE·COMPLETED·CONFIRMED·publicEligible·최근30일 경계 포함 조건을 만족한 평가만이다. 0건 NO_RATINGS,1~4건 INSUFFICIENT/score=null,5건부터 PUBLISHED. 정책 `weighted-halflife7-min5-30d-v1` 유지,14일/단순 평균은 비교용이다.
+- 오프라인 GPS는‘기기 추정’이며 평가 재시도와 별개다. 동일 rideId·원래 차량·평가 본문을 보존한다. 다른 본문409/동시쓰기/소유권·앱 실제 큐는 서버·앱에서 실제 검증할 범위다.
+
+130은 사용자가 지정한 관찰 노선이다. 기존110/120 앱·DB seed 지원을130/전체 진주로 확대하지 않았다. Data PoC 입력의 추가 측정시각/방향/accuracy는 Data 검증 형식이며 HTTP DTO 필드를 임의 추가하지 않았다.
+
+## 실제 확보 수와 재현 한계
+
+현장 실행·전사는 현준, 분석·수집·검사는 현준 요청의 Codex AI다. 실제1회 탑승 보고, 수정 전사GPS6건(차내4·승차 전/하차 후2), API170건 성공을 확보했다. 도구의 차량 확정은0건이며 반복 API875행/85응답/6GPS를 독립 매칭875건/85건·6회 탑승으로 세지 않는다. 프로젝트30매칭·6탑승 목표는 미달이다.
+
+개인 GPS 좌표·개별 촬영/승하차 시각의 경로는 Git/Linear/공유 manifest에 저장하지 않았다. 공개 API170파일+정적 원본의 해시·정적 순서·집계는 저장 자료로 대조 가능하다. 사용자 GPS↔원천 거리 전체 재계산은 동의된 개별 입력을 메모리/stdin에 일시 재제공해야 하며 **이 묶음만으로는 불가**하다. 원본 폰 스크린샷도 직접 확인하지 않았다. 재현 가능한 합성 fixture와 공개 원본 검사·재현 불가한 개인 원본 범위를 구분한다.
+
+MIN-48/56의 남은 행동은 현준/data의 다른 시간대/방향·복수차량·큰 오차·권한/통신 실제 조건 보완이다. 직전10/15 추가 탑승 불가 보고와 새 일정 미정을 보존한다. 추가 관찰 가능한 일정 및 같은 시간대 원천 수집 준비 시 재개한다. 현재 마감일을 바꾸거나 자동 주말 이월하지 않았다. 원천시각/오차/ID 의미는 실제 근거가 확보될 때 재검증하고 미확인을 정상값으로 채우지 않는다.
+
+## 오늘 실행한 검사·인계 대상
+
+통합 Data99개 unittest를 통과했다. MIN-60 작업에서 Codex AI가 기존 Backend RatingPolicyCasesTest를 실행해 JUnit1개·내부 손계산6사례 성공을 확인했다. Backend 전체 DB/HTTP·앱·실기기·알림·NFC·새 현장 시험은 실행하지 않았다. 각 이슈의 과거74/70/69/77/90 검사는 해당 날짜/브랜치 결과이며99와 중복 합산하지 않는다.
+
+인계 도구는 manifest 파일/해시 일치 및 JSON 구조를 확인한다. 아래 실행 결과와 실제 PR/main 버전은 Linear에도 연결한다. 합성/오프라인 검사는 앱 실기기 통과로 표시하지 않는다.
+
+| 받는 기존 이슈 | 전달 범위 |
+| --- | --- |
+| 민석 Backend MIN-57 | 원천/정규화·후보/occurrence·진행·시간/오차 공백·정적 seed·실패 fixture. 운영 적용/실차 연결은 Backend 실행 |
+| 희원 Mobile MIN-58·59, 관련MIN-55 | 실제/DEMO/기기 추정·보류/소실 문구·고정 Ride 재시도·개인정보/미지원·실제 통합/알림 시험 절차 |
+| 석환 Platform MIN-68 | 위 명령/manifest·버전·실패 fixture·현장 부족·기기 미실행 목록을 마지막 QA에서 재생 |
+| 현준 Data MIN-66·70 | 10/19~30 데이터 의문 요청 시 근거 확인/영역 수정.10/30 이 묶음·추가 지원 기록 전달/백업 점검 |
+
+### 인계 무결성 실행 기록
+
+Codex AI가315개 파일의 해시/JSON 구조·고정 근거 metadata를 검증해 PASS를 확인했다. 손상 digest·누락 파일·G1 주장 변경을 메모리 사본에 넣은3개 실패 사례는 모두 거부했다. 3개 generator를 개별 프로세스로 두 번 실행해6개 산출물 byte 동일을 확인했고 이 문서의 저장소 파일 링크도 모두 확인했다. `seed_static.py` 로컬 SQLite2회 적용은2/111/121·행/ID 불변·고아FK0이었다. 종합 자료 인계와 미완료 현장 이슈의 상태를 별도로 유지한다. manifest의315개는 파일 수이며 실차 관찰/매칭/검사 수가 아니다.
