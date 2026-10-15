@@ -1,0 +1,1363 @@
+{
+  "kind": "SYNTHETIC_TEST_ONLY_NOT_API_RESPONSE",
+  "policyVersion": "weighted-halflife7-min5-30d-v1",
+  "now": "2026-10-16T09:00:00+09:00",
+  "routeId": "SYNTHETIC-ROUTE",
+  "vehicleId": "SYNTHETIC-VEHICLE",
+  "cases": [
+    {
+      "id": "empty",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [],
+      "expected": {
+        "publicCount": 0,
+        "displayState": "NO_RATINGS",
+        "score": null,
+        "excludedCounts": {}
+      }
+    },
+    {
+      "id": "four-hidden",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {}
+      }
+    },
+    {
+      "id": "five-published",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 5,
+        "displayState": "PUBLISHED",
+        "score": 4.0,
+        "excludedCounts": {}
+      }
+    },
+    {
+      "id": "half-up-not-bankers",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 5,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-5",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-6",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-7",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 5,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 8,
+        "displayState": "PUBLISHED",
+        "score": 4.3,
+        "excludedCounts": {}
+      }
+    },
+    {
+      "id": "exact-30-days-included",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-09-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 5,
+        "displayState": "PUBLISHED",
+        "score": 4.0,
+        "excludedCounts": {}
+      }
+    },
+    {
+      "id": "outside-30-days-excluded",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-09-15T23:59:59.999999+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "OUTSIDE_30_DAYS": 1
+        }
+      }
+    },
+    {
+      "id": "future-excluded",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T12:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "FUTURE_RATING": 1
+        }
+      }
+    },
+    {
+      "id": "uncertain-cannot-be-fifth",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "UNCERTAIN",
+          "publicEligible": true,
+          "score": 1,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "VEHICLE_NOT_CONFIRMED": 1
+        }
+      }
+    },
+    {
+      "id": "unmatched-cannot-be-fifth",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "UNMATCHED",
+          "publicEligible": true,
+          "score": 1,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "VEHICLE_NOT_CONFIRMED": 1
+        }
+      }
+    },
+    {
+      "id": "cancelled-cannot-be-fifth",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "CANCELLED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 1,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "RIDE_NOT_COMPLETED": 1
+        }
+      }
+    },
+    {
+      "id": "riding-cannot-be-fifth",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "RIDING",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 1,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "RIDE_NOT_COMPLETED": 1
+        }
+      }
+    },
+    {
+      "id": "demo-cannot-be-fifth",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "DEMO",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 1,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "DEMO_DATA": 1
+        }
+      }
+    },
+    {
+      "id": "private-cannot-be-fifth",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": false,
+          "score": 1,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "PUBLIC_INELIGIBLE": 1
+        }
+      }
+    },
+    {
+      "id": "other-route-cannot-be-fifth",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "OTHER",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 1,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "OTHER_ROUTE": 1
+        }
+      }
+    },
+    {
+      "id": "other-vehicle-cannot-be-fifth",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "OTHER",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 1,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "OTHER_VEHICLE": 1
+        }
+      }
+    },
+    {
+      "id": "identical-retry-counted-once",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 5,
+        "displayState": "PUBLISHED",
+        "score": 4.0,
+        "excludedCounts": {
+          "DUPLICATE_RETRY": 1
+        }
+      }
+    },
+    {
+      "id": "conflicting-duplicate-not-first-wins",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 1,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "CONFLICTING_DUPLICATE_RIDE": 2
+        }
+      }
+    },
+    {
+      "id": "malformed-not-fifth",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 4,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": true,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "INVALID_RECORD": 1
+        }
+      }
+    },
+    {
+      "id": "recent-high-seven",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 5,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 5,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 1,
+          "createdAt": "2026-10-02T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 1,
+          "createdAt": "2026-10-02T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 1,
+          "createdAt": "2026-09-18T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 5,
+        "displayState": "PUBLISHED",
+        "score": 4.1,
+        "excludedCounts": {}
+      }
+    },
+    {
+      "id": "recent-low-seven",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "ratings": [
+        {
+          "rideId": "SYNTHETIC-RIDE-0",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 1,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-1",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 1,
+          "createdAt": "2026-10-16T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-2",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 5,
+          "createdAt": "2026-10-02T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-3",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 5,
+          "createdAt": "2026-10-02T00:00:00+00:00"
+        },
+        {
+          "rideId": "SYNTHETIC-RIDE-4",
+          "routeId": "SYNTHETIC-ROUTE",
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "sourceMode": "LIVE",
+          "rideStatus": "COMPLETED",
+          "verificationResult": "CONFIRMED",
+          "publicEligible": true,
+          "score": 5,
+          "createdAt": "2026-09-18T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "publicCount": 5,
+        "displayState": "PUBLISHED",
+        "score": 1.9,
+        "excludedCounts": {}
+      }
+    }
+  ]
+}
