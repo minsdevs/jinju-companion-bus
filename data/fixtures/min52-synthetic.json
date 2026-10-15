@@ -1,0 +1,2491 @@
+{
+  "kind": "SYNTHETIC_TEST_ONLY_NOT_API_RESPONSE",
+  "issue": "MIN-52",
+  "sharedSeed": {
+    "formatVersion": 1,
+    "issue": "MIN-44",
+    "provider": "JINJU",
+    "sourceMode": "DEMO",
+    "usage": "STATIC_PREPARATION_ONLY",
+    "liveRideConfirmationAllowed": false,
+    "observedAt": null,
+    "freshnessState": "UNKNOWN",
+    "directionLabelMapping": null,
+    "routes": [
+      {
+        "source_mode": "DEMO",
+        "source_route_id": "JINJU:route:SYNTHETIC:00",
+        "route_no": "SYNTHETIC",
+        "name": null
+      }
+    ],
+    "stops": [
+      {
+        "source_mode": "DEMO",
+        "source_stop_id": "JINJU:stop:0001",
+        "name": "Same stop's name",
+        "latitude": 35.1,
+        "longitude": 128.1
+      },
+      {
+        "source_mode": "DEMO",
+        "source_stop_id": "JINJU:stop:0002",
+        "name": "Same stop's name",
+        "latitude": 35.1001,
+        "longitude": 128.1001
+      },
+      {
+        "source_mode": "DEMO",
+        "source_stop_id": "JINJU:stop:0003",
+        "name": "Unknown coordinates",
+        "latitude": null,
+        "longitude": null
+      }
+    ],
+    "routeStops": [
+      {
+        "route_source_id": "JINJU:route:SYNTHETIC:00",
+        "direction": "1",
+        "stop_sequence": 1,
+        "stop_source_id": "JINJU:stop:0001"
+      },
+      {
+        "route_source_id": "JINJU:route:SYNTHETIC:00",
+        "direction": "1",
+        "stop_sequence": 2,
+        "stop_source_id": "JINJU:stop:0002"
+      },
+      {
+        "route_source_id": "JINJU:route:SYNTHETIC:00",
+        "direction": "1",
+        "stop_sequence": 3,
+        "stop_source_id": "JINJU:stop:0001"
+      },
+      {
+        "route_source_id": "JINJU:route:SYNTHETIC:00",
+        "direction": "2",
+        "stop_sequence": 1,
+        "stop_source_id": "JINJU:stop:0002"
+      },
+      {
+        "route_source_id": "JINJU:route:SYNTHETIC:00",
+        "direction": "2",
+        "stop_sequence": 2,
+        "stop_source_id": "JINJU:stop:0003"
+      }
+    ],
+    "tablesSha256": "58ae2c967c92ac9c759e1190e6cac1c463dafd6071c59f6554a76c34f082da4b"
+  },
+  "cases": [
+    {
+      "id": "forward-one-stop",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "DEMO_PROGRESS_OK",
+        "reason": null,
+        "remainingStopsDiagnostic": 1
+      }
+    },
+    {
+      "id": "at-destination",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0001",
+              "sequence": 3,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "DEMO_PROGRESS_OK",
+        "reason": null,
+        "remainingStopsDiagnostic": 0
+      }
+    },
+    {
+      "id": "stationary-new-observation",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0001",
+              "sequence": 1,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1,
+                128.1
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "DEMO_PROGRESS_OK",
+        "reason": null,
+        "remainingStopsDiagnostic": 2
+      }
+    },
+    {
+      "id": "repeated-stop-without-occurrence",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0001",
+              "sequence": null,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SOURCE_OCCURRENCE_MISSING_OR_AMBIGUOUS",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "wrong-direction",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "2",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "DIRECTION_CHANGED_OR_WRONG_DIRECTION",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "turnaround-direction-switch",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 1,
+              "directionCode": "2",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "DIRECTION_CHANGED_OR_WRONG_DIRECTION",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "reverse-sequence",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 3,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "REVERSE_PROGRESS_OR_TURNAROUND_NO_WRAP",
+        "remainingStopsDiagnostic": 1
+      }
+    },
+    {
+      "id": "spatial-jump",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                37.1,
+                128.1
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SPATIAL_JUMP",
+        "remainingStopsDiagnostic": 1
+      }
+    },
+    {
+      "id": "sequence-jump",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0001",
+              "sequence": 3,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 1
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SEQUENCE_JUMP",
+        "remainingStopsDiagnostic": 0
+      }
+    },
+    {
+      "id": "selected-vehicle-disappears",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-B",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SELECTED_VEHICLE_MISSING_NO_REPLACEMENT",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "empty-location-response",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": []
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SELECTED_VEHICLE_MISSING_NO_REPLACEMENT",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "duplicate-source-id",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            },
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "MULTIPLE_CANDIDATES_OR_DUPLICATE_ID",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "parallel-unselected-candidates",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": null,
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            },
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-B",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": null,
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "MULTIPLE_CANDIDATES_OR_DUPLICATE_ID",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "one-unselected-candidate",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": null,
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": null,
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "USER_SELECTION_MISSING",
+        "remainingStopsDiagnostic": 1
+      }
+    },
+    {
+      "id": "selected-with-nearby-other-bus",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            },
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-B",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "DEMO_PROGRESS_OK",
+        "reason": null,
+        "remainingStopsDiagnostic": 1
+      }
+    },
+    {
+      "id": "source-stale",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T13:59:00+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SOURCE_STALE",
+        "remainingStopsDiagnostic": 1
+      }
+    },
+    {
+      "id": "receipt-stale",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:01:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "RECEIPT_STALE",
+        "remainingStopsDiagnostic": 1
+      }
+    },
+    {
+      "id": "observation-time-unknown",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": null,
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SOURCE_OBSERVED_AT_UNKNOWN",
+        "remainingStopsDiagnostic": 1
+      }
+    },
+    {
+      "id": "direction-mapping-unknown",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": null,
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SOURCE_DIRECTION_MAPPING_UNVERIFIED",
+        "remainingStopsDiagnostic": 1
+      }
+    },
+    {
+      "id": "duplicate-observation-time",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:00+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SOURCE_TIME_DUPLICATE_OR_REVERSED",
+        "remainingStopsDiagnostic": 1
+      }
+    },
+    {
+      "id": "reversed-receipt-time",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T13:59:59+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "RECEIPT_DUPLICATE_OR_REVERSED",
+        "remainingStopsDiagnostic": 1
+      }
+    },
+    {
+      "id": "future-source-time",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:20+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SOURCE_OBSERVATION_IN_FUTURE",
+        "remainingStopsDiagnostic": 1
+      }
+    },
+    {
+      "id": "coordinates-missing",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": null
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "BUS_COORDINATES_UNKNOWN",
+        "remainingStopsDiagnostic": 1
+      }
+    },
+    {
+      "id": "unknown-stop-id",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:MISSING",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SOURCE_OCCURRENCE_MISSING_OR_AMBIGUOUS",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "past-destination",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 2
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0001",
+              "sequence": 3,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "DESTINATION_PASSED_NO_AUTOMATIC_COMPLETION",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "before-boarding",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 2,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0001",
+              "sequence": 1,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "BEFORE_BOARDING_OCCURRENCE",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "cross-provider-row",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "TAGO",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "FOREIGN_ROUTE_PROVIDER_OR_MODE_ROWS_EXCLUDED",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "cross-mode-row",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "LIVE",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "FOREIGN_ROUTE_PROVIDER_OR_MODE_ROWS_EXCLUDED",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "other-route-row",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:OTHER:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "FOREIGN_ROUTE_PROVIDER_OR_MODE_ROWS_EXCLUDED",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "boolean-sequence",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": true,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "REJECT_INPUT",
+        "reason": "INVALID_INPUT_OR_POLICY",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "invalid-coordinates",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                91,
+                128
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "REJECT_INPUT",
+        "reason": "INVALID_INPUT_OR_POLICY",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "naive-time",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "REJECT_INPUT",
+        "reason": "INVALID_INPUT_OR_POLICY",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "destination-not-later",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 1
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "REJECT_INPUT",
+        "reason": "INVALID_INPUT_OR_POLICY",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "previous-vehicle-mismatch",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-B",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "REJECT_INPUT",
+        "reason": "INVALID_INPUT_OR_POLICY",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "upstream-timeout",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [],
+          "availability": "UPSTREAM_TIMEOUT"
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SOURCE_UNAVAILABLE",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "network-unavailable",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:06+00:00",
+          "rows": [],
+          "availability": "NETWORK_UNAVAILABLE"
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SOURCE_UNAVAILABLE",
+        "remainingStopsDiagnostic": null
+      }
+    },
+    {
+      "id": "future-receipt",
+      "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+      "input": {
+        "context": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "boardSequence": 1,
+          "destinationSequence": 3
+        },
+        "snapshot": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "fetchedAt": "2026-10-15T14:00:20+00:00",
+          "rows": [
+            {
+              "provider": "JINJU",
+              "sourceMode": "DEMO",
+              "routeSourceId": "JINJU:route:SYNTHETIC:00",
+              "vehicleNo": "DEMO-BUS-A",
+              "stopSourceId": "JINJU:stop:0002",
+              "sequence": 2,
+              "directionCode": "1",
+              "directionLabel": "Synthetic direction 1",
+              "observedAt": "2026-10-15T14:00:05+00:00",
+              "point": [
+                35.1001,
+                128.1001
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "provider": "JINJU",
+          "sourceMode": "DEMO",
+          "routeSourceId": "JINJU:route:SYNTHETIC:00",
+          "direction": "1",
+          "rideId": "DEMO-RIDE-52",
+          "selectedVehicleNo": "DEMO-BUS-A",
+          "sequence": 1,
+          "observedAt": "2026-10-15T14:00:00+00:00",
+          "fetchedAt": "2026-10-15T14:00:01+00:00",
+          "point": [
+            35.1,
+            128.1
+          ]
+        },
+        "now": "2026-10-15T14:00:10+00:00",
+        "policy": {
+          "kind": "SYNTHETIC_TEST_ONLY",
+          "maxSourceAgeSeconds": 30,
+          "maxReceiptAgeSeconds": 30,
+          "maxStepDistanceM": 1000,
+          "maxSequenceStep": 2
+        }
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "RECEIPT_TIME_IN_FUTURE",
+        "remainingStopsDiagnostic": 1
+      }
+    }
+  ]
+}
