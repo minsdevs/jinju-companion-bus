@@ -1,0 +1,152 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-16T09:04:05.120152+00:00",
+  "fetchedAt": "2026-10-16T09:04:05.229150+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "130",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261016180406",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "130",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5419",
+          "lfbusYn": "Y",
+          "lgtd": 128.0903,
+          "lttd": 35.18032,
+          "pasgBstaSrvcId": 17011,
+          "altrDtm": "20261016180244",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5430",
+          "lfbusYn": "Y",
+          "lgtd": 128.10314,
+          "lttd": 35.1508,
+          "pasgBstaSrvcId": 47002,
+          "altrDtm": "20261016180155",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5431",
+          "lfbusYn": "Y",
+          "lgtd": 128.08372,
+          "lttd": 35.19477,
+          "pasgBstaSrvcId": 27003,
+          "altrDtm": "20261016180321",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5446",
+          "lfbusYn": "Y",
+          "lgtd": 128.09442,
+          "lttd": 35.17238,
+          "pasgBstaSrvcId": 19012,
+          "altrDtm": "20261016180342",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5448",
+          "lfbusYn": "Y",
+          "lgtd": 128.08499,
+          "lttd": 35.15335,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261016174443",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5452",
+          "lfbusYn": "N",
+          "lgtd": 128.06831,
+          "lttd": 35.19347,
+          "pasgBstaSrvcId": 24001,
+          "altrDtm": "20261016180258",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5478",
+          "lfbusYn": "Y",
+          "lgtd": 128.10687,
+          "lttd": 35.15489,
+          "pasgBstaSrvcId": 47007,
+          "altrDtm": "20261016180318",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5479",
+          "lfbusYn": "Y",
+          "lgtd": 128.08486,
+          "lttd": 35.19151,
+          "pasgBstaSrvcId": 28001,
+          "altrDtm": "20261016180358",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5405",
+          "lfbusYn": "Y",
+          "lgtd": 128.08489,
+          "lttd": 35.15332,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261016175633",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5422",
+          "lfbusYn": "Y",
+          "lgtd": 128.06266,
+          "lttd": 35.19188,
+          "pasgBstaSrvcId": 44009,
+          "altrDtm": "20261016180215",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5444",
+          "lfbusYn": "Y",
+          "lgtd": 128.08503,
+          "lttd": 35.1534,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261016174103",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5485",
+          "lfbusYn": "N",
+          "lgtd": 128.08843,
+          "lttd": 35.18445,
+          "pasgBstaSrvcId": 20011,
+          "altrDtm": "20261016180349",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5429",
+          "lfbusYn": "Y",
+          "lgtd": 128.08195,
+          "lttd": 35.19702,
+          "pasgBstaSrvcId": 33001,
+          "altrDtm": "20261016180332",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5472",
+          "lfbusYn": "N",
+          "lgtd": 128.06491,
+          "lttd": 35.19232,
+          "pasgBstaSrvcId": 44012,
+          "altrDtm": "20261016180304",
+          "drctNm": "공영차고지"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}
