@@ -1,0 +1,57 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-16T12:58:16.305173+00:00",
+  "fetchedAt": "2026-10-16T12:58:16.566875+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBstaArrival",
+  "parameters": {
+    "bstaSrvcId": "47009"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261016215816",
+    "totalCount": 4,
+    "bstaArrival": [
+      {
+        "routeNo": "120",
+        "suptNo": "0",
+        "vhno": "5832",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 0,
+        "resdlTime": 14,
+        "drctNm": "진양호공원"
+      },
+      {
+        "routeNo": "123",
+        "suptNo": "0",
+        "vhno": "5608",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 6,
+        "resdlTime": 345,
+        "drctNm": "진양호차고지/경해여자고등학교"
+      },
+      {
+        "routeNo": "134",
+        "suptNo": "0",
+        "vhno": "5403",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 3,
+        "resdlTime": 251,
+        "drctNm": "진주봉원중학교"
+      },
+      {
+        "routeNo": "140",
+        "suptNo": "0",
+        "vhno": "5813",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 0,
+        "resdlTime": 14,
+        "drctNm": "외율종점"
+      }
+    ]
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

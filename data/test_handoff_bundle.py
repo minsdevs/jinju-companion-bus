@@ -71,6 +71,12 @@ class HandoffEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "UNREVIEWED_FIELD_EVIDENCE_CLAIM"):
             handoff_bundle.build()
 
+    def test_stationary_claims_must_match_source_recalculation(self):
+        self.write("docs/data/MIN-56-stationary-results.json", {"reportedBusEvents": 30})
+        with patch("stationary_observation_audit.build", return_value={"reportedBusEvents": 10}):
+            with self.assertRaisesRegex(ValueError, "STATIONARY_EVIDENCE_MISMATCH"):
+                handoff_bundle.build()
+
 
 if __name__ == "__main__":
     unittest.main()

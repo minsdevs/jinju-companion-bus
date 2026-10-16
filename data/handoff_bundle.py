@@ -65,6 +65,15 @@ def build():
             "collectionStatus": collection["status"], "collectionSuccessfulRequests": len(successes),
             "collectionLocationSnapshots": sum(a["job"] == "location-130-0" for a in successes),
             "collectionArrivalSnapshots": sum(a["job"].startswith("arrival-") for a in successes)})
+    stationary = None
+    stationary_path = ROOT / "docs/data/MIN-56-stationary-results.json"
+    if stationary_path.is_file():
+        from stationary_observation_audit import build as rebuild_stationary
+        stationary = json.loads(stationary_path.read_text(encoding="utf-8"))
+        if stationary != rebuild_stationary():
+            raise ValueError("STATIONARY_EVIDENCE_MISMATCH")
+        stationary = {k: stationary[k] for k in ("stationaryObservationSessions", "reportedBusEvents",
+            "correspondenceCounts", "collections", "additionalRides", "additionalGpsSamples", "publicEligible")}
     return {"formatVersion": 2, "issue": "MIN-63", "snapshotDate": "2026-10-16 Asia/Seoul",
         "worker": "현준/data; execution Codex AI", "baseDataCommit": "f26430119e8db53cf35697a160eb9b0cb49cad8d",
         "g1Decision": "FAIL_FOR_LIVE", "ratingPolicyVersion": "weighted-halflife7-min5-30d-v1",
@@ -74,12 +83,13 @@ def build():
                 "collectionSuccessfulRequests", "collectionLocationSnapshots", "collectionArrivalSnapshots")},
             "toolConfirmedVehicleMatches": 0, "publicEligible": False,
             "originalPhoneScreenshotsInspected": 0, "personalGpsTraceInBundle": False},
+        "stationaryFieldEvidence": stationary,
         "limitations": ["Integrity verification is not source freshness, physical testing or API/DB deployment",
             "Saved public responses, DEMO/synthetic inputs and derived reports keep their original evidence scope",
             "GPS distance recalculation needs separately consented temporary input; raw personal GPS is not bundled",
             "No operating GPS/polling thresholds confirmed; source observation time/accuracy and city-wide identity unverified",
             "Two reported rides are not six app Ride scenarios; 12 GPS points are not 30 verified matching cases",
-            "Stationary 20-minute observation, exact side-by-side/independent large-error calibration and project app/NFC device tests unexecuted"],
+            "Stationary observation is separate from rides/GPS; full-plate identity, exact side-by-side/large-error calibration and project app/NFC device tests unverified"],
         "files": inventory()}
 
 

@@ -1,0 +1,106 @@
+{
+  "issue": "MIN-56",
+  "evidenceOrigin": "USER_REPORTED_STATIONARY_PUBLIC_BUS_OBSERVATIONS",
+  "dateKst": "2026-10-16",
+  "timezone": "Asia/Seoul",
+  "agreedStopName": "개양오거리",
+  "agreedDirectionHint": "가좌주공아파트 방향",
+  "plannedSourceStopId": "47009",
+  "observationStartAtReported": "2026-10-16T21:55+09:00",
+  "observationEndAtReported": "2026-10-16T22:15+09:00",
+  "observationCompletedReported": true,
+  "timePrecision": "MINUTE",
+  "originalPhotosInspected": false,
+  "fullPlatesProvided": false,
+  "duplicateRestatementExcluded": "210/5856 at21:56 repeated in the six-row batch; retained once",
+  "events": [
+    {
+      "orderReported": 1,
+      "arrivalMinuteKst": "21:56",
+      "routeNo": "210",
+      "plateSuffix": "5856",
+      "fullPlate": null,
+      "stopOrPass": null
+    },
+    {
+      "orderReported": 2,
+      "arrivalMinuteKst": "21:57",
+      "routeNo": "130",
+      "plateSuffix": "5446",
+      "fullPlate": null,
+      "stopOrPass": null
+    },
+    {
+      "orderReported": 3,
+      "arrivalMinuteKst": "21:58",
+      "routeNo": "120",
+      "plateSuffix": "5832",
+      "fullPlate": null,
+      "stopOrPass": null
+    },
+    {
+      "orderReported": 4,
+      "arrivalMinuteKst": "21:58",
+      "routeNo": "122",
+      "plateSuffix": "5587",
+      "fullPlate": null,
+      "stopOrPass": null
+    },
+    {
+      "orderReported": 5,
+      "arrivalMinuteKst": "21:59",
+      "routeNo": "140",
+      "plateSuffix": "5813",
+      "fullPlate": null,
+      "stopOrPass": null
+    },
+    {
+      "orderReported": 6,
+      "arrivalMinuteKst": "22:00",
+      "routeNo": "134",
+      "plateSuffix": "5403",
+      "fullPlate": null,
+      "stopOrPass": null
+    },
+    {
+      "orderReported": 7,
+      "arrivalMinuteKst": "22:04",
+      "routeNo": "123",
+      "plateSuffix": "5608",
+      "fullPlate": null,
+      "stopOrPass": null
+    },
+    {
+      "orderReported": 8,
+      "arrivalMinuteKst": "22:10",
+      "routeNo": "160",
+      "plateSuffix": "5809",
+      "fullPlate": null,
+      "stopOrPass": null
+    },
+    {
+      "orderReported": 9,
+      "arrivalMinuteKst": "22:12",
+      "routeNo": null,
+      "routeNoGuess": "120",
+      "routeLabelReported": "120?",
+      "plateSuffix": "5838",
+      "fullPlate": null,
+      "stopOrPass": null
+    },
+    {
+      "orderReported": 10,
+      "arrivalMinuteKst": "22:13",
+      "routeNo": "130",
+      "plateSuffix": "5430",
+      "fullPlate": null,
+      "stopOrPass": null
+    }
+  ],
+  "limitations": [
+    "Reported order follows submitted list; same-minute inter-vehicle order not separately verified",
+    "No seconds, full plates or stop/pass states supplied; do not infer from source",
+    "Source correspondence is not ride identity confirmation or city-wide full-plate mapping",
+    "This is a single stationary observation, not six rides; raw personal GPS is absent"
+  ]
+}

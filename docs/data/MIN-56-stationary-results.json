@@ -1,0 +1,703 @@
+{
+  "issue": "MIN-56",
+  "evidenceOrigin": "USER_REPORTED_STATIONARY_PUBLIC_BUS_OBSERVATIONS",
+  "observationWindowReported": {
+    "startAt": "2026-10-16T21:55+09:00",
+    "endAt": "2026-10-16T22:15+09:00",
+    "durationMinutes": 20.0,
+    "timePrecision": "MINUTE",
+    "clockCalibrationVerified": false
+  },
+  "stationaryObservationSessions": 1,
+  "reportedBusEvents": 10,
+  "correspondenceCounts": {
+    "REPORTED_ROUTE_SUFFIX_CORROBORATED": 8,
+    "NOT_SEEN_IN_CAPTURED_ARRIVALS": 1,
+    "REPORTED_ROUTE_UNCERTAIN": 1
+  },
+  "collections": [
+    {
+      "sourceDirectory": "data/fixtures/min56-20261016-213816-stationary",
+      "status": "WINDOW_FINISHED",
+      "successfulRequests": 60,
+      "requestedStartAt": "2026-10-16T21:38:16+09:00",
+      "requestedEndAt": "2026-10-16T22:08:16+09:00",
+      "finishedAt": "2026-10-16T13:07:16.622097+00:00",
+      "arrivalFrames": 30,
+      "locationFrames": 30
+    },
+    {
+      "sourceDirectory": "data/fixtures/min56-20261016-220816-stationary-continuation",
+      "status": "WINDOW_FINISHED",
+      "successfulRequests": 20,
+      "requestedStartAt": "2026-10-16T22:08:16+09:00",
+      "requestedEndAt": "2026-10-16T22:18:16+09:00",
+      "finishedAt": "2026-10-16T13:17:16.642129+00:00",
+      "arrivalFrames": 10,
+      "locationFrames": 10
+    }
+  ],
+  "reviewArrivalSnapshots": 28,
+  "reviewReceiptSelection": {
+    "from": "2026-10-16T21:50:00+09:00",
+    "through": "2026-10-16T22:20:00+09:00",
+    "paddingMinutes": 5,
+    "note": "Offline selection only; not a validated freshness or match tolerance"
+  },
+  "events": [
+    {
+      "orderReported": 1,
+      "arrivalMinuteKst": "21:56",
+      "routeNo": "210",
+      "plateSuffix": "5856",
+      "fullPlate": null,
+      "stopOrPass": null,
+      "sourceCorrespondence": "REPORTED_ROUTE_SUFFIX_CORROBORATED",
+      "matchingResponseRows": 6,
+      "sourceRoutesForReportedSuffix": [
+        "210"
+      ],
+      "candidateKeys": [
+        "JINJU/210/0/5856"
+      ],
+      "firstCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/013-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:50:16.680478+00:00",
+        "sourceRouteNo": "210",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 3
+      },
+      "lastCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/018-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:55:17.145099+00:00",
+        "sourceRouteNo": "210",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "lastZeroRemainingStopsReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/018-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:55:17.145099+00:00",
+        "sourceRouteNo": "210",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestCandidateReceiptToReportedMinuteStart": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/018-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:55:17.145099+00:00",
+        "sourceRouteNo": "210",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestReceiptOffsetFromMinuteStartSeconds": -42.855,
+      "supportingFixtures": [
+        "data/fixtures/min56-20261016-213816-stationary/013-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/014-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/015-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/016-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/017-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/018-arrival-47009.json"
+      ],
+      "fullPlateIdentityVerified": false,
+      "rideConfirmation": "NOT_TESTED",
+      "publicEligible": false
+    },
+    {
+      "orderReported": 2,
+      "arrivalMinuteKst": "21:57",
+      "routeNo": "130",
+      "plateSuffix": "5446",
+      "fullPlate": null,
+      "stopOrPass": null,
+      "sourceCorrespondence": "REPORTED_ROUTE_SUFFIX_CORROBORATED",
+      "matchingResponseRows": 8,
+      "sourceRoutesForReportedSuffix": [
+        "130"
+      ],
+      "candidateKeys": [
+        "JINJU/130/0/5446"
+      ],
+      "firstCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/013-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:50:16.680478+00:00",
+        "sourceRouteNo": "130",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 6
+      },
+      "lastCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/020-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:57:17.078811+00:00",
+        "sourceRouteNo": "130",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "lastZeroRemainingStopsReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/020-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:57:17.078811+00:00",
+        "sourceRouteNo": "130",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestCandidateReceiptToReportedMinuteStart": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/020-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:57:17.078811+00:00",
+        "sourceRouteNo": "130",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestReceiptOffsetFromMinuteStartSeconds": 17.079,
+      "supportingFixtures": [
+        "data/fixtures/min56-20261016-213816-stationary/013-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/014-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/015-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/016-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/017-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/018-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/019-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/020-arrival-47009.json"
+      ],
+      "fullPlateIdentityVerified": false,
+      "rideConfirmation": "NOT_TESTED",
+      "publicEligible": false
+    },
+    {
+      "orderReported": 3,
+      "arrivalMinuteKst": "21:58",
+      "routeNo": "120",
+      "plateSuffix": "5832",
+      "fullPlate": null,
+      "stopOrPass": null,
+      "sourceCorrespondence": "REPORTED_ROUTE_SUFFIX_CORROBORATED",
+      "matchingResponseRows": 8,
+      "sourceRoutesForReportedSuffix": [
+        "120"
+      ],
+      "candidateKeys": [
+        "JINJU/120/0/5832"
+      ],
+      "firstCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/014-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:51:17.715676+00:00",
+        "sourceRouteNo": "120",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 6
+      },
+      "lastCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/021-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:58:16.566875+00:00",
+        "sourceRouteNo": "120",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "lastZeroRemainingStopsReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/021-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:58:16.566875+00:00",
+        "sourceRouteNo": "120",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestCandidateReceiptToReportedMinuteStart": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/021-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:58:16.566875+00:00",
+        "sourceRouteNo": "120",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestReceiptOffsetFromMinuteStartSeconds": 16.567,
+      "supportingFixtures": [
+        "data/fixtures/min56-20261016-213816-stationary/014-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/015-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/016-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/017-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/018-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/019-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/020-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/021-arrival-47009.json"
+      ],
+      "fullPlateIdentityVerified": false,
+      "rideConfirmation": "NOT_TESTED",
+      "publicEligible": false
+    },
+    {
+      "orderReported": 4,
+      "arrivalMinuteKst": "21:58",
+      "routeNo": "122",
+      "plateSuffix": "5587",
+      "fullPlate": null,
+      "stopOrPass": null,
+      "sourceCorrespondence": "NOT_SEEN_IN_CAPTURED_ARRIVALS",
+      "matchingResponseRows": 0,
+      "sourceRoutesForReportedSuffix": [],
+      "candidateKeys": [],
+      "firstCandidateReceipt": null,
+      "lastCandidateReceipt": null,
+      "lastZeroRemainingStopsReceipt": null,
+      "closestCandidateReceiptToReportedMinuteStart": null,
+      "closestReceiptOffsetFromMinuteStartSeconds": null,
+      "supportingFixtures": [],
+      "fullPlateIdentityVerified": false,
+      "rideConfirmation": "NOT_TESTED",
+      "publicEligible": false
+    },
+    {
+      "orderReported": 5,
+      "arrivalMinuteKst": "21:59",
+      "routeNo": "140",
+      "plateSuffix": "5813",
+      "fullPlate": null,
+      "stopOrPass": null,
+      "sourceCorrespondence": "REPORTED_ROUTE_SUFFIX_CORROBORATED",
+      "matchingResponseRows": 10,
+      "sourceRoutesForReportedSuffix": [
+        "140"
+      ],
+      "candidateKeys": [
+        "JINJU/140/0/5813"
+      ],
+      "firstCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/013-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:50:16.680478+00:00",
+        "sourceRouteNo": "140",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 12
+      },
+      "lastCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/022-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:59:16.620146+00:00",
+        "sourceRouteNo": "140",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "lastZeroRemainingStopsReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/022-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:59:16.620146+00:00",
+        "sourceRouteNo": "140",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestCandidateReceiptToReportedMinuteStart": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/022-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:59:16.620146+00:00",
+        "sourceRouteNo": "140",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestReceiptOffsetFromMinuteStartSeconds": 16.62,
+      "supportingFixtures": [
+        "data/fixtures/min56-20261016-213816-stationary/013-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/014-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/015-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/016-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/017-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/018-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/019-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/020-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/021-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/022-arrival-47009.json"
+      ],
+      "fullPlateIdentityVerified": false,
+      "rideConfirmation": "NOT_TESTED",
+      "publicEligible": false
+    },
+    {
+      "orderReported": 6,
+      "arrivalMinuteKst": "22:00",
+      "routeNo": "134",
+      "plateSuffix": "5403",
+      "fullPlate": null,
+      "stopOrPass": null,
+      "sourceCorrespondence": "REPORTED_ROUTE_SUFFIX_CORROBORATED",
+      "matchingResponseRows": 11,
+      "sourceRoutesForReportedSuffix": [
+        "134"
+      ],
+      "candidateKeys": [
+        "JINJU/134/0/5403"
+      ],
+      "firstCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/013-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:50:16.680478+00:00",
+        "sourceRouteNo": "134",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 9
+      },
+      "lastCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/023-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:00:16.643754+00:00",
+        "sourceRouteNo": "134",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "lastZeroRemainingStopsReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/023-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:00:16.643754+00:00",
+        "sourceRouteNo": "134",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestCandidateReceiptToReportedMinuteStart": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/023-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:00:16.643754+00:00",
+        "sourceRouteNo": "134",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestReceiptOffsetFromMinuteStartSeconds": 16.644,
+      "supportingFixtures": [
+        "data/fixtures/min56-20261016-213816-stationary/013-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/014-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/015-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/016-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/017-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/018-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/019-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/020-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/021-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/022-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/023-arrival-47009.json"
+      ],
+      "fullPlateIdentityVerified": false,
+      "rideConfirmation": "NOT_TESTED",
+      "publicEligible": false
+    },
+    {
+      "orderReported": 7,
+      "arrivalMinuteKst": "22:04",
+      "routeNo": "123",
+      "plateSuffix": "5608",
+      "fullPlate": null,
+      "stopOrPass": null,
+      "sourceCorrespondence": "REPORTED_ROUTE_SUFFIX_CORROBORATED",
+      "matchingResponseRows": 15,
+      "sourceRoutesForReportedSuffix": [
+        "123"
+      ],
+      "candidateKeys": [
+        "JINJU/123/0/5608"
+      ],
+      "firstCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/013-arrival-47009.json",
+        "fetchedAt": "2026-10-16T12:50:16.680478+00:00",
+        "sourceRouteNo": "123",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 7
+      },
+      "lastCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/027-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:04:16.521624+00:00",
+        "sourceRouteNo": "123",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "lastZeroRemainingStopsReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/027-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:04:16.521624+00:00",
+        "sourceRouteNo": "123",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestCandidateReceiptToReportedMinuteStart": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/027-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:04:16.521624+00:00",
+        "sourceRouteNo": "123",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestReceiptOffsetFromMinuteStartSeconds": 16.522,
+      "supportingFixtures": [
+        "data/fixtures/min56-20261016-213816-stationary/013-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/014-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/015-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/016-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/017-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/018-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/019-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/020-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/021-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/022-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/023-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/024-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/025-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/026-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/027-arrival-47009.json"
+      ],
+      "fullPlateIdentityVerified": false,
+      "rideConfirmation": "NOT_TESTED",
+      "publicEligible": false
+    },
+    {
+      "orderReported": 8,
+      "arrivalMinuteKst": "22:10",
+      "routeNo": "160",
+      "plateSuffix": "5809",
+      "fullPlate": null,
+      "stopOrPass": null,
+      "sourceCorrespondence": "REPORTED_ROUTE_SUFFIX_CORROBORATED",
+      "matchingResponseRows": 10,
+      "sourceRoutesForReportedSuffix": [
+        "160"
+      ],
+      "candidateKeys": [
+        "JINJU/160/0/5809"
+      ],
+      "firstCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/023-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:00:16.643754+00:00",
+        "sourceRouteNo": "160",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 13
+      },
+      "lastCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-220816-stationary-continuation/002-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:09:16.576204+00:00",
+        "sourceRouteNo": "160",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "lastZeroRemainingStopsReceipt": {
+        "fixture": "data/fixtures/min56-20261016-220816-stationary-continuation/002-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:09:16.576204+00:00",
+        "sourceRouteNo": "160",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestCandidateReceiptToReportedMinuteStart": {
+        "fixture": "data/fixtures/min56-20261016-220816-stationary-continuation/002-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:09:16.576204+00:00",
+        "sourceRouteNo": "160",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestReceiptOffsetFromMinuteStartSeconds": -43.424,
+      "supportingFixtures": [
+        "data/fixtures/min56-20261016-213816-stationary/023-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/024-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/025-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/026-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/027-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/028-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/029-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/030-arrival-47009.json",
+        "data/fixtures/min56-20261016-220816-stationary-continuation/001-arrival-47009.json",
+        "data/fixtures/min56-20261016-220816-stationary-continuation/002-arrival-47009.json"
+      ],
+      "fullPlateIdentityVerified": false,
+      "rideConfirmation": "NOT_TESTED",
+      "publicEligible": false
+    },
+    {
+      "orderReported": 9,
+      "arrivalMinuteKst": "22:12",
+      "routeNo": null,
+      "routeNoGuess": "120",
+      "routeLabelReported": "120?",
+      "plateSuffix": "5838",
+      "fullPlate": null,
+      "stopOrPass": null,
+      "sourceCorrespondence": "REPORTED_ROUTE_UNCERTAIN",
+      "matchingResponseRows": 7,
+      "sourceRoutesForReportedSuffix": [
+        "120"
+      ],
+      "candidateKeys": [
+        "JINJU/120/0/5838"
+      ],
+      "firstCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/029-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:06:16.596773+00:00",
+        "sourceRouteNo": "120",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 6
+      },
+      "lastCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-220816-stationary-continuation/005-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:12:16.581686+00:00",
+        "sourceRouteNo": "120",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "lastZeroRemainingStopsReceipt": {
+        "fixture": "data/fixtures/min56-20261016-220816-stationary-continuation/005-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:12:16.581686+00:00",
+        "sourceRouteNo": "120",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestCandidateReceiptToReportedMinuteStart": {
+        "fixture": "data/fixtures/min56-20261016-220816-stationary-continuation/005-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:12:16.581686+00:00",
+        "sourceRouteNo": "120",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestReceiptOffsetFromMinuteStartSeconds": 16.582,
+      "supportingFixtures": [
+        "data/fixtures/min56-20261016-213816-stationary/029-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/030-arrival-47009.json",
+        "data/fixtures/min56-20261016-220816-stationary-continuation/001-arrival-47009.json",
+        "data/fixtures/min56-20261016-220816-stationary-continuation/002-arrival-47009.json",
+        "data/fixtures/min56-20261016-220816-stationary-continuation/003-arrival-47009.json",
+        "data/fixtures/min56-20261016-220816-stationary-continuation/004-arrival-47009.json",
+        "data/fixtures/min56-20261016-220816-stationary-continuation/005-arrival-47009.json"
+      ],
+      "fullPlateIdentityVerified": false,
+      "rideConfirmation": "NOT_TESTED",
+      "publicEligible": false
+    },
+    {
+      "orderReported": 10,
+      "arrivalMinuteKst": "22:13",
+      "routeNo": "130",
+      "plateSuffix": "5430",
+      "fullPlate": null,
+      "stopOrPass": null,
+      "sourceCorrespondence": "REPORTED_ROUTE_SUFFIX_CORROBORATED",
+      "matchingResponseRows": 7,
+      "sourceRoutesForReportedSuffix": [
+        "130"
+      ],
+      "candidateKeys": [
+        "JINJU/130/0/5430"
+      ],
+      "firstCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-213816-stationary/029-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:06:16.596773+00:00",
+        "sourceRouteNo": "130",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 3
+      },
+      "lastCandidateReceipt": {
+        "fixture": "data/fixtures/min56-20261016-220816-stationary-continuation/005-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:12:16.581686+00:00",
+        "sourceRouteNo": "130",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "lastZeroRemainingStopsReceipt": {
+        "fixture": "data/fixtures/min56-20261016-220816-stationary-continuation/005-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:12:16.581686+00:00",
+        "sourceRouteNo": "130",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestCandidateReceiptToReportedMinuteStart": {
+        "fixture": "data/fixtures/min56-20261016-220816-stationary-continuation/005-arrival-47009.json",
+        "fetchedAt": "2026-10-16T13:12:16.581686+00:00",
+        "sourceRouteNo": "130",
+        "sourceSuptNo": "0",
+        "remainingStopsRaw": 0
+      },
+      "closestReceiptOffsetFromMinuteStartSeconds": -43.418,
+      "supportingFixtures": [
+        "data/fixtures/min56-20261016-213816-stationary/029-arrival-47009.json",
+        "data/fixtures/min56-20261016-213816-stationary/030-arrival-47009.json",
+        "data/fixtures/min56-20261016-220816-stationary-continuation/001-arrival-47009.json",
+        "data/fixtures/min56-20261016-220816-stationary-continuation/002-arrival-47009.json",
+        "data/fixtures/min56-20261016-220816-stationary-continuation/003-arrival-47009.json",
+        "data/fixtures/min56-20261016-220816-stationary-continuation/004-arrival-47009.json",
+        "data/fixtures/min56-20261016-220816-stationary-continuation/005-arrival-47009.json"
+      ],
+      "fullPlateIdentityVerified": false,
+      "rideConfirmation": "NOT_TESTED",
+      "publicEligible": false
+    }
+  ],
+  "sourceHashesUtf8Lf": {
+    "data/fixtures/min56-20261016-213816-stationary/001-arrival-47009.json": "9c9dcc76e05b847eab2ba75132cf0708df5386ff638af87c3b788a28d4deb21e",
+    "data/fixtures/min56-20261016-213816-stationary/001-location-130-0.json": "e0bd3728f704a8cb633a3d8cb76955b156b8cf5b497db806395fd3e5a63b94f6",
+    "data/fixtures/min56-20261016-213816-stationary/002-arrival-47009.json": "3b847640e6ae980365a841449aa9d85567a7907db890d30f6eb84f5651150c0a",
+    "data/fixtures/min56-20261016-213816-stationary/002-location-130-0.json": "fb4b8a0c030bbd8c7597cc30127dfa8f49247194c199eb6409e4b645e678f311",
+    "data/fixtures/min56-20261016-213816-stationary/003-arrival-47009.json": "140e4182f7bde88536e9bfd048a68f5929d600ec5b2e38a16a17caa63ce0e076",
+    "data/fixtures/min56-20261016-213816-stationary/003-location-130-0.json": "312dc9208789757152a5751e5aa37adc3336f743bd4473bc9b6cf395fa778801",
+    "data/fixtures/min56-20261016-213816-stationary/004-arrival-47009.json": "34a4134ccaf023265ddff6f2cf24503dfaf15cb7167c81f527e37b9c892d7682",
+    "data/fixtures/min56-20261016-213816-stationary/004-location-130-0.json": "7fec5e5703d9f6c50bdb94bccfe1933e281c3c0f669af4820861f55d6f9c7728",
+    "data/fixtures/min56-20261016-213816-stationary/005-arrival-47009.json": "4b1e45b3ab0b006cd2d7be571544a428f3acf4f6083360de4a3650b65f8bb729",
+    "data/fixtures/min56-20261016-213816-stationary/005-location-130-0.json": "1558c32a0e8dc7bc54d1fd9f27dd9cd9c20ef5f9038c5ee45625b40928944ce2",
+    "data/fixtures/min56-20261016-213816-stationary/006-arrival-47009.json": "e289042a8853a6352f59e65a020e2bd1b3cad3f48959ee626a3a2a0e2aea3d32",
+    "data/fixtures/min56-20261016-213816-stationary/006-location-130-0.json": "1088a8c010648d7aea405d376485294e31ecb81a1b28f05eb90b4a9f517ce2ef",
+    "data/fixtures/min56-20261016-213816-stationary/007-arrival-47009.json": "ba133dbe68da5d23bd08e8f5bffe936e8ed7cf5834acbbfb415c5e02ce68bdc2",
+    "data/fixtures/min56-20261016-213816-stationary/007-location-130-0.json": "77a2880f86687d37dc8c259f48867c4b6b675887957588cbf3b19a2d5cd27adc",
+    "data/fixtures/min56-20261016-213816-stationary/008-arrival-47009.json": "0ff0b15bf9c09f06dc4ac4c03ae7bfab67b2c032119cb8e4fbc1c49429a43d9f",
+    "data/fixtures/min56-20261016-213816-stationary/008-location-130-0.json": "32027e712895af196cc86b8ad94da12139c0b2efeefcf9761875e199bd88ab6b",
+    "data/fixtures/min56-20261016-213816-stationary/009-arrival-47009.json": "6583f5dd1318b1e70c5995b907eec06b91cfe4cfa0862363bc347513d03dfee5",
+    "data/fixtures/min56-20261016-213816-stationary/009-location-130-0.json": "0963954b43bf52ac41bf289237dc780615b1eb5a7e005a7344b906ae0fd4e732",
+    "data/fixtures/min56-20261016-213816-stationary/010-arrival-47009.json": "fd07275114623ffa3e80f2647e4874fd01e99ef9e1b0e1cb9e16ecc2256b82b2",
+    "data/fixtures/min56-20261016-213816-stationary/010-location-130-0.json": "c2b707790c1f427c66f13c7ba06b282058cf3cad11732998b4ca471c33ce6cf4",
+    "data/fixtures/min56-20261016-213816-stationary/011-arrival-47009.json": "1de4a3e97acb2a6d65dc13ffc2544f6f3e65e1c8edbbdac3f91ec5a780ea7981",
+    "data/fixtures/min56-20261016-213816-stationary/011-location-130-0.json": "9b9e3995709b07a7b9bca4a8b03ed101c2ee209b6c93199ce6319709e5c7d9df",
+    "data/fixtures/min56-20261016-213816-stationary/012-arrival-47009.json": "d8ee912080e734e19cdc8f6746c164aa25e640a3f964ee5f70f349efd2ccb130",
+    "data/fixtures/min56-20261016-213816-stationary/012-location-130-0.json": "aa86213202c76b514ce7e7a23d871f9f97910bd32ebfe922cf3c67a08997c8b7",
+    "data/fixtures/min56-20261016-213816-stationary/013-arrival-47009.json": "dba45a798fea0cf2d743d3c040215dcf6a274bdf3d6f526067362148845a8244",
+    "data/fixtures/min56-20261016-213816-stationary/013-location-130-0.json": "c79e69526727c0e8132d2712189a64d9bb9bc713e47e17b80fd2a4a126e4d3f7",
+    "data/fixtures/min56-20261016-213816-stationary/014-arrival-47009.json": "547172ba49bf590347670be7656b609439c2afcbfd519e305fbbcc0538b98bc9",
+    "data/fixtures/min56-20261016-213816-stationary/014-location-130-0.json": "22631abf3fd2e041b2ae1135b7cd1119e2ae81d1a1df631b1b787916a4b7c6f1",
+    "data/fixtures/min56-20261016-213816-stationary/015-arrival-47009.json": "1a2f5b815876b2e1ee9e1822374adc8c8022d4346e7f4c73c619da5023903074",
+    "data/fixtures/min56-20261016-213816-stationary/015-location-130-0.json": "09718a9677606f72357c483700af7f8239265fb0af6e4ee169dc05aa4a6782d9",
+    "data/fixtures/min56-20261016-213816-stationary/016-arrival-47009.json": "fc8dea0a0dc59774dddfaad49b1ef217e101045aaddf1c67df2162e29815af64",
+    "data/fixtures/min56-20261016-213816-stationary/016-location-130-0.json": "6ab6d78e6db98727b60fe50337d4f3e8776387b3b8170359b365851ec3815de6",
+    "data/fixtures/min56-20261016-213816-stationary/017-arrival-47009.json": "070bb0973a18db03a8eb5a58a0c1e8de724bd30b66a58b2758e8c8bb4cf92ce1",
+    "data/fixtures/min56-20261016-213816-stationary/017-location-130-0.json": "0d01b62d2066b34145ac590c115d58edd2474f26a03827eb26d22d1a6ebb702d",
+    "data/fixtures/min56-20261016-213816-stationary/018-arrival-47009.json": "ee1169e1f48ea45a0a9ec1c8fd8529fc7168433594eea4f5a3189b344abed552",
+    "data/fixtures/min56-20261016-213816-stationary/018-location-130-0.json": "9eb368c3735c4a9d81053537040fecc5cfcc976da6983bff7a637068bf17c59d",
+    "data/fixtures/min56-20261016-213816-stationary/019-arrival-47009.json": "248e87acc36d105ba15e7c1f2b9be76951458f9f0ac3f9bb897d4da0eecda4ac",
+    "data/fixtures/min56-20261016-213816-stationary/019-location-130-0.json": "c954a5c3eadd2989aa458ff10c4255802f44c099788370b0a3ba691a7ab69531",
+    "data/fixtures/min56-20261016-213816-stationary/020-arrival-47009.json": "2f1f9b08a63ea733d2ae3e7e520a119b786c4b775c90c398ac3114f4eaac1b49",
+    "data/fixtures/min56-20261016-213816-stationary/020-location-130-0.json": "c10e18013b919ff48c6b10c425c6d5dc4658dcc49418ccedda54bd9b98a959be",
+    "data/fixtures/min56-20261016-213816-stationary/021-arrival-47009.json": "741399aea784b7c60e540fbb1e0ed8ed196f55e1142fe9044dea2edc85cb39eb",
+    "data/fixtures/min56-20261016-213816-stationary/021-location-130-0.json": "d1d50552ca039cb06d1ac0fd6e04986413a556c47772dfa73022c70acc1f0914",
+    "data/fixtures/min56-20261016-213816-stationary/022-arrival-47009.json": "dbda093fa6d1b70197260e54de8e09adaef36cac1401a5625c44212326e7f600",
+    "data/fixtures/min56-20261016-213816-stationary/022-location-130-0.json": "b08cafc394141069510f4a4fbdaa4825f12bb16fb9d3a8ee43f6a2b5368994d8",
+    "data/fixtures/min56-20261016-213816-stationary/023-arrival-47009.json": "4cedee8351fab8b25e5f99388bec3e83e350f8b462729d40afbccdcf9efcf11f",
+    "data/fixtures/min56-20261016-213816-stationary/023-location-130-0.json": "62f9d9a1299f0439e3c5addd58b9a5695f1c76f4843dfca0e1c5fb0be077b212",
+    "data/fixtures/min56-20261016-213816-stationary/024-arrival-47009.json": "2cd1fc563ea4b61d4192dd6d36b5886f0bc06addd74ef718178f3e2c6849e0ed",
+    "data/fixtures/min56-20261016-213816-stationary/024-location-130-0.json": "2ad29de3e6ab99937ba97a6f531d4cdc3e7688d7744c6cbbb78ccaa85ec1ebb4",
+    "data/fixtures/min56-20261016-213816-stationary/025-arrival-47009.json": "b30e97b8c5590a51b460900c19301035df25c1cd1901eb311c46778272194f5f",
+    "data/fixtures/min56-20261016-213816-stationary/025-location-130-0.json": "dbd4d111cf91614267bca353161a003c24b0ee6c62576762a3505e746eddc395",
+    "data/fixtures/min56-20261016-213816-stationary/026-arrival-47009.json": "cb0f4777dc27915719dc0400fc32c313958cbf77e5493e51a5d807b81dc7c683",
+    "data/fixtures/min56-20261016-213816-stationary/026-location-130-0.json": "95b4a182ba16c30aaa622fadc8875d1f00a48f9c484c06dc6102bb97eb3a5a6a",
+    "data/fixtures/min56-20261016-213816-stationary/027-arrival-47009.json": "67cfd8e58195c149365d261eefed4d3e7df24abdd05562f035d1bf97d717a794",
+    "data/fixtures/min56-20261016-213816-stationary/027-location-130-0.json": "37f3ab99b946fc11f2041fe0999034afab3451fd211b458dc08cc561a71292a3",
+    "data/fixtures/min56-20261016-213816-stationary/028-arrival-47009.json": "e4b91bcd441ef85f7ad51fe7e0ab8aee664e509040809ac8bb58458b84171074",
+    "data/fixtures/min56-20261016-213816-stationary/028-location-130-0.json": "26d6e05f2d32a7e0a296be6afd0fe8b95e84ecb061698a3c4205d8cd9f1305ad",
+    "data/fixtures/min56-20261016-213816-stationary/029-arrival-47009.json": "49b1f1e3ea29da0861a09da78d1e7028e0688569e2eb6682f543b9bd3b74636e",
+    "data/fixtures/min56-20261016-213816-stationary/029-location-130-0.json": "058ea77677dab91b2618edb3425f3882c8d3bf6e3748dc7f8b2e07f2795fd989",
+    "data/fixtures/min56-20261016-213816-stationary/030-arrival-47009.json": "bcacbb83f34d900d69d6c885eeab712ceb116efc7a1de14a603f7884cc708b43",
+    "data/fixtures/min56-20261016-213816-stationary/030-location-130-0.json": "21d0468f0a4126ec9bdc2bc1ba3c34e1071898db1bd2f23c41c0cd213f600177",
+    "data/fixtures/min56-20261016-213816-stationary/manifest.json": "704f4e6fdff779541a589750542f5683ddd8d3ed143128260fcce089a5c5f6f0",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/001-arrival-47009.json": "da06339ae0c2f0fde66f306852707df0f63940f0ea2bf3a16cad7b2c90169f8b",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/001-location-130-0.json": "84b6ee13eaa8ba5e3bc2052034c59896c14bcb06cb88fb6c08a569ebb1b8d688",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/002-arrival-47009.json": "ba6ac53e3aa9f6226eaf09c24f21622fd49760519fc666f85a8934cde7ac7538",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/002-location-130-0.json": "cf934c1ec28cc3cc658abe8a33df26dd4f8f24b53d1f8fc7789599f1aeb9a100",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/003-arrival-47009.json": "338584180461b5f37c473b8c9f8f70e6b0ba6df4866b38f8a880e9070bf47cb8",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/003-location-130-0.json": "286d3eaf514fce0dfbb538aeeea70401b9a9e295a134bf5b27f6c93947e7878e",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/004-arrival-47009.json": "dfc46e59eb342f9537b4f7c2d867535dd68e394527a809d1d83b162c1ce4cec1",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/004-location-130-0.json": "ec27018b3418dd862e218a0b10255ae7cd5fe4de0bfbde47ae21357578bfffe8",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/005-arrival-47009.json": "4c1f8c9295123420145969776d50539ff9949d0309f8bb693708a126b6bb3921",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/005-location-130-0.json": "84e674b7dd84a9c8d5dc54421fe5b5bef0b9f907b7e27ee576c6419e48087a5c",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/006-arrival-47009.json": "d7bb336826319bd534e00f113f8e44e5066c3cab2f4c0ae4f16bb17ce1abcb1a",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/006-location-130-0.json": "a279838dec5b15862788c6fb80bc73206b3433d566f87be6f5655e4b787e6b7d",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/007-arrival-47009.json": "86fa132f829a9560e4d45846d332eb9c0c04b86810a41c4e5cd6dd8697e9bf71",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/007-location-130-0.json": "60a7fbc249343aa22934adc2df09d909d064d09c31b1fc88a6bcfb76fc4fbf70",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/008-arrival-47009.json": "05e7a651120f75c9f2ff539434948818e5869b354c8f4cb4f86ee3e965fd4b09",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/008-location-130-0.json": "58852bc2af37ffe193f58e391072f9d3d4770380b973391b222a52ecf107840f",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/009-arrival-47009.json": "b66e4ba910f0dfcb10684b7c729f584f57ef55319199409a031860c6abda7480",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/009-location-130-0.json": "1ee21fac0cdca4042bf0189e64f4f56e75add5f83146418e2a3eab4b89ad82e8",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/010-arrival-47009.json": "c750fff39d07c1b443f05cc7c776e98d59af6c018608ed0f32fc0ffe44cf6772",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/010-location-130-0.json": "b12fecec7528f640254697566f5923e7550f27f49723a49a2e676dbc8b0133a1",
+    "data/fixtures/min56-20261016-220816-stationary-continuation/manifest.json": "49a342b32ed0cb3fe79a626cc2fdb337fe3fb786b5ea89c46a8a4a070c8f9dd3",
+    "data/fixtures/min56-stationary-observations.json": "ae43661f571e6e9334e704d8444e4368c7ea3bb9697412ebac1e953b30a2f36c"
+  },
+  "verifiedWrongVehicleAssignments": null,
+  "matchingAccuracyRate": null,
+  "additionalRides": 0,
+  "additionalGpsSamples": 0,
+  "publicEligible": false,
+  "limitations": [
+    "User-reported minute timestamps and partial plates; original photos not inspected",
+    "Source route/suffix corroboration does not prove city-wide full-plate identity or a CONFIRMED ride",
+    "Missing arrival candidate may reflect sampling, source omission, different service or reporting error; cause unknown",
+    "Unknown route is not filled from source even if its suffix has one candidate",
+    "Repeated source frames are not independent field events; this stationary session is not an app Ride",
+    "No simultaneous side-by-side GPS trial, independent large-error measurement, app integration or NFC read added",
+    "Source observedAt/accuracy and ETA units unverified; no actual arrival latency calculated"
+  ]
+}
