@@ -2,7 +2,7 @@
   "issue": "MIN-48",
   "worker": "현준/data; execution Codex AI",
   "date": "2026-10-16 Asia/Seoul",
-  "status": "DATA_RESEARCH_COMPLETE_LIVE_CONFIRMATION_UNSUPPORTED",
+  "status": "IN_PROGRESS_PENDING_FIELD_VERIFICATION",
   "decision": "HOLD_LIVE_GPS_CONFIRMATION_NFC_DISABLED",
   "g1Decision": "FAIL_FOR_LIVE",
   "userConfirmedAvailability": {
@@ -28,7 +28,7 @@
         "publicSourceStopId": 47009,
         "plannedStartAt": null,
         "collectorStarted": false,
-        "state": "NOT_EXECUTED_SUPPLEMENTAL_PLAN",
+        "state": "PLANNED_PENDING_USER_DEPARTURE",
         "fixedIssueCompletionRequirement": false,
         "purpose": "Additional observed full plates and stop-arrival API correspondence; no independent multi-vehicle mapping claimed yet"
       },
@@ -167,6 +167,12 @@
     "purchaseOrPaidBuildPerformed": false
   },
   "remainingRequiredAction": [
+    {
+      "owner": "현준/data + Codex AI",
+      "action": "Separate stationary full-plate/route/arrival observation and source correspondence audit; reassess unexecuted physical cases before completion",
+      "resumeCondition": "User departure notice; bounded collector verified running",
+      "status": "PENDING"
+    },
     {
       "owner": "민석/backend MIN-49/57",
       "action": "정류장 근접 evidence와 버스 교차확인 evidence를 구분하고 시각/원천 정보 전달 방법을 검토",

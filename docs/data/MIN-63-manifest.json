@@ -1673,6 +1673,10 @@
       "sha256Utf8Lf": "be274e12c9052a1f35d4e4e3341828419c515aa2e2f84f78510a3912bbefb69a"
     },
     {
+      "path": "data/source_identity_audit.py",
+      "sha256Utf8Lf": "a5937e6a6476bc427ea9889af48d6030a62b2e6968e54f10c2edbae73a6113d4"
+    },
+    {
       "path": "data/static_normalization.py",
       "sha256Utf8Lf": "777a0246e069a7ff2fe16df7674d25c05ea4b4be0b442191848c4c5699bfeb54"
     },
@@ -1715,6 +1719,10 @@
     {
       "path": "data/test_rating_policy_poc.py",
       "sha256Utf8Lf": "d75e4f46302298a8523354b9ea50a2651904298d2efe9a83910f20513e57d324"
+    },
+    {
+      "path": "data/test_source_identity_audit.py",
+      "sha256Utf8Lf": "1dc395284f157849bf963e2fabab3c095936856f250d593c2d8c3971736a7139"
     },
     {
       "path": "data/test_static_seed.py",
@@ -1778,7 +1786,7 @@
     },
     {
       "path": "docs/data/MIN-48-decision.json",
-      "sha256Utf8Lf": "f2a79013db1b69b247b82361ef7f19a4b73b31a15a950b61dcd2ae9c909d4e29"
+      "sha256Utf8Lf": "cf7d31d01ba34fd3fecf829b8334d2e9645fc2e8a84f3d12e589b8cdfcbd1ac2"
     },
     {
       "path": "docs/data/MIN-48-results.json",
@@ -1786,7 +1794,7 @@
     },
     {
       "path": "docs/data/MIN-48.md",
-      "sha256Utf8Lf": "8c1a77330b32e65f40a7e6ad1a135875f771c523fd072b5ff65812cb354ff036"
+      "sha256Utf8Lf": "a1e267e557368c2cfdb65270964656368dc9a12521b4d24d6bca7b3ca567534b"
     },
     {
       "path": "docs/data/MIN-52-results.json",
@@ -1805,8 +1813,12 @@
       "sha256Utf8Lf": "209c8b45941618c58bbf27adecfa59d3dfeb7d59c849e7734564b90685ba5de8"
     },
     {
+      "path": "docs/data/MIN-56-source-profile.json",
+      "sha256Utf8Lf": "b780916cbd7b7738d416f146dc3c3d6454a4845e13d3fecf4f6762e1d4b0842a"
+    },
+    {
       "path": "docs/data/MIN-56.md",
-      "sha256Utf8Lf": "d3bb89c5f613a60f19e3db22c56fff06c3fd44ed69349ef2706a2c914e766803"
+      "sha256Utf8Lf": "81f9eee55296c1a1a33b203fab86dfd090f8548e046dc474372ee9d82edb44b1"
     },
     {
       "path": "docs/data/MIN-60-results.json",
@@ -1818,7 +1830,7 @@
     },
     {
       "path": "docs/data/MIN-63.md",
-      "sha256Utf8Lf": "0c6865c44ea6f7cb87f2959fb135de4933b15862e01bba9a57a8b498104102a8"
+      "sha256Utf8Lf": "4b9d09196bc30a3cc2f87fe0d0828bbdda3bd9edb3985fb12fd479f003de01d6"
     }
   ]
 }
