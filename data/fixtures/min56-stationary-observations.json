@@ -10,7 +10,7 @@
   "observationEndAtReported": "2026-10-16T22:15+09:00",
   "observationCompletedReported": true,
   "timePrecision": "MINUTE",
-  "originalPhotosInspected": false,
+  "originalPhotosInspected": true,
   "fullPlatesProvided": false,
   "duplicateRestatementExcluded": "210/5856 at21:56 repeated in the six-row batch; retained once",
   "events": [
@@ -44,7 +44,22 @@
       "routeNo": "122",
       "plateSuffix": "5587",
       "fullPlate": null,
-      "stopOrPass": null
+      "stopOrPass": null,
+      "photoEvidence": {
+        "fileName": "20261016_215855.jpg",
+        "sha256": "50e068a0c0431fdf5fcce7bf919da32f2bcb86f0a8d7a7d3eedb896d2e1e1adb",
+        "visualReadBy": "Codex AI",
+        "routeNoVisible": "122",
+        "plateSuffixVisible": "5587",
+        "fullPlateVerified": false,
+        "destinationTextVerified": false,
+        "captureTimeExif": "2026-10-16T21:58:55+09:00",
+        "captureTimeIsArrivalTime": false,
+        "cameraClockCalibrated": false,
+        "originalImageInRepository": false,
+        "gpsMetadataReadOrRetained": false,
+        "stopOrPassInferred": false
+      }
     },
     {
       "orderReported": 5,
@@ -99,8 +114,10 @@
   ],
   "limitations": [
     "Reported order follows submitted list; same-minute inter-vehicle order not separately verified",
-    "No seconds, full plates or stop/pass states supplied; do not infer from source",
+    "Arrival timestamps remain minute precision; one photo EXIF capture time is separate. Full plates and stop/pass states remain unverified",
     "Source correspondence is not ride identity confirmation or city-wide full-plate mapping",
     "This is a single stationary observation, not six rides; raw personal GPS is absent"
-  ]
+  ],
+  "originalPhotosInspectedCount": 1,
+  "stopOrPassUserReport": "MEMORY_UNCERTAIN"
 }
