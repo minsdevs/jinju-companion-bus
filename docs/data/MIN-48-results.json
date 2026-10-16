@@ -807,6 +807,42 @@
       "policyState": "SYNTHETIC_TEST_ONLY"
     }
   ],
+  "userReportedIndoorQualityObservation": {
+    "date": "2026-10-16 Asia/Seoul",
+    "origin": "USER_REPORTED_GPSTEST_UI",
+    "physicalOperator": "현준/data",
+    "environment": "INDOOR_USER_REPORTED",
+    "trials": 1,
+    "readings": [
+      {
+        "orderReported": 1,
+        "hAccuracyM": 8.3,
+        "vAccuracyM": 5.9
+      },
+      {
+        "orderReported": 2,
+        "hAccuracyM": 25.0,
+        "vAccuracyM": 7.3
+      }
+    ],
+    "reportedAppTimeDifferenceSeconds": 20,
+    "subsequentTimeUpdatingReported": false,
+    "horizontalAccuracyEstimateDegraded": true,
+    "horizontalEstimateIncreaseM": 16.7,
+    "verticalEstimateIncreaseM": 1.4,
+    "full20_40_60SecondProtocolVerified": false,
+    "elapsedWallTimeVerified": false,
+    "clockCalibrationVerified": false,
+    "permissionAndNetworkUnchangedRequested": true,
+    "permissionAndNetworkUnchangedIndependentlyVerified": false,
+    "originalScreenshotsInspected": 0,
+    "positionCoordinatesCollected": false,
+    "exactAppTimesPersisted": false,
+    "independentTrueGpsErrorMeasured": false,
+    "operatingAccuracyCutoffEstablished": false,
+    "projectAppIntegrationTested": false,
+    "note": "Two reported accuracy estimates followed by stopped app Time; do not interpret25m as measured position error or infer cause of update loss"
+  },
   "syntheticDecisionCounts": {
     "SUPPORTS_ONLY": 2,
     "HOLD": 19,

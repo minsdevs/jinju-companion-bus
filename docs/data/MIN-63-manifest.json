@@ -1982,7 +1982,7 @@
     },
     {
       "path": "data/gps_cases.py",
-      "sha256Utf8Lf": "0e22987f64ff6084dd6729b0a276d97bad3687a47e81b05ecaa6552722080f31"
+      "sha256Utf8Lf": "3994313ceeea3d423777e301601a22f9c22cb78add13a72b996c025db92e32ae"
     },
     {
       "path": "data/gps_crosscheck.py",
@@ -2174,15 +2174,15 @@
     },
     {
       "path": "docs/data/MIN-48-decision.json",
-      "sha256Utf8Lf": "9abb6ca793971fd6ce07bbfd9119e9c39261382330ff1c4b2e419d33a02ecf94"
+      "sha256Utf8Lf": "9c86d4dba979282abf69907326dd6dc741b7d8e796cd3c8a114a3e98b362cfca"
     },
     {
       "path": "docs/data/MIN-48-results.json",
-      "sha256Utf8Lf": "c2186d48e05d74a3db944f4f360a9393c68549fd1312f3ff94b6e4fc5ec9a15d"
+      "sha256Utf8Lf": "5028be1d3fd00fa0706c65fd8cba41e796efbe131126b8e292bbd1d32226aa6b"
     },
     {
       "path": "docs/data/MIN-48.md",
-      "sha256Utf8Lf": "e33c37b1cfbbf6a613a1c1bdf0add98af0468b2c35ab42e4b37223441fa23e61"
+      "sha256Utf8Lf": "10421cc5ecb429acfcdbd8c22cf3c08fe79edd08658b1b50544ec6d94ccfa8bb"
     },
     {
       "path": "docs/data/MIN-52-results.json",
@@ -2222,7 +2222,7 @@
     },
     {
       "path": "docs/data/MIN-63.md",
-      "sha256Utf8Lf": "34e0614eb284ff7e2533b8704e207fd253e7e658e2b8f54a628bc339b8d5a154"
+      "sha256Utf8Lf": "42183b984d88ea557dd9dc4ddfa67d57712baa1fee6dd84690ac9795e0ee6aef"
     }
   ]
 }

@@ -107,6 +107,7 @@ def report():
     changed_body = dict(rating, body={"score": 1, "reasonCodes": ["DEMO_REASON"]})
     field_reports = [json.loads((HERE.parent / "docs/data" / name).read_text(encoding="utf-8"))
                      for name in ("MIN-56-results.json", "MIN-56-reverse-results.json")]
+    decision = json.loads((HERE.parent / "docs/data/MIN-48-decision.json").read_text(encoding="utf-8"))
     return {"issue": "MIN-48", "execution": "Codex AI offline PoC, no OS location access or API calls",
             "fieldMeasurementState": "USER_TRANSCRIBED_TWO_SESSIONS_2026-10-15_16", "operatingPolicy": UNVERIFIED_POLICY,
             "currentFieldObservation": {"issue": "MIN-56", "asOf": "2026-10-16 Asia/Seoul",
@@ -119,6 +120,7 @@ def report():
                 "sourceObservedAtVerified": False, "sourceAccuracyVerified": False,
                 "references": ["docs/data/MIN-56-results.json", "docs/data/MIN-56-reverse-results.json"]},
             "historicalSourceAudit": historical_source_audit(), "syntheticResults": results,
+            "userReportedIndoorQualityObservation": decision["deviceStatusObservation"].get("indoorQualityDegradationObservation"),
             "syntheticDecisionCounts": dict(Counter(r["decision"] for r in results)),
             "nfcSyntheticResults": [nfc_evaluate(c) for c in nfc_cases()],
             "ratingRetryChecks": {"sameEnvelope": check_retry_envelope(rating, deepcopy(rating)),

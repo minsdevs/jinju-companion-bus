@@ -2,13 +2,13 @@
   "issue": "MIN-48",
   "worker": "현준/data; execution Codex AI",
   "date": "2026-10-16 Asia/Seoul",
-  "status": "IN_PROGRESS_GPS_PHYSICAL_CASES_UNVERIFIED",
+  "status": "IN_PROGRESS_PENDING_CONTEMPORANEOUS_MULTI_BUS_GPS_TRIAL",
   "decision": "HOLD_LIVE_GPS_CONFIRMATION_NFC_DISABLED",
   "g1Decision": "FAIL_FOR_LIVE",
   "userConfirmedAvailability": {
     "fieldGpsMeasurementPossibleNow": null,
     "availabilityReportedAt": "2026-10-16 Asia/Seoul",
-    "availabilityScope": "10/16 reverse ride and six typed GPS samples received; separate stationary observation not started",
+    "availabilityScope": "Two reported rides, completed stationary observation, two original GPS screens reviewed; user currently indoors with GPSTest available",
     "nextObservationPlan": {
       "kind": "REVERSE_RIDE_OBSERVATION_COMPLETED",
       "fromStopName": "진주남중학교/제일병원",
@@ -67,7 +67,7 @@
   },
   "actualConsentedUserGpsSamples": 12,
   "gpsEvidenceOrigin": "USER_TRANSCRIBED_TWO_SESSIONS_2026-10-15_16",
-  "originalGpsScreenshotsInspected": 0,
+  "originalGpsScreenshotsInspected": 2,
   "actualPhysicalNfcReads": 0,
   "deviceStatusObservation": {
     "date": "2026-10-16 Asia/Seoul",
@@ -122,7 +122,51 @@
     "newGpsCoordinateSamplesCollected": 0,
     "rawPersonalCoordinatesStored": false,
     "publicEligible": false,
-    "note": "GPSTest state reports are separate from two rides/12 typed GPS points; no project Ride/queue/device integration verification"
+    "note": "GPSTest state reports are separate from two rides/12 typed GPS points; no project Ride/queue/device integration verification",
+    "indoorQualityDegradationObservation": {
+      "date": "2026-10-16 Asia/Seoul",
+      "origin": "USER_REPORTED_GPSTEST_UI",
+      "physicalOperator": "현준/data",
+      "environment": "INDOOR_USER_REPORTED",
+      "trials": 1,
+      "readings": [
+        {
+          "orderReported": 1,
+          "hAccuracyM": 8.3,
+          "vAccuracyM": 5.9
+        },
+        {
+          "orderReported": 2,
+          "hAccuracyM": 25.0,
+          "vAccuracyM": 7.3
+        }
+      ],
+      "reportedAppTimeDifferenceSeconds": 20,
+      "subsequentTimeUpdatingReported": false,
+      "horizontalAccuracyEstimateDegraded": true,
+      "horizontalEstimateIncreaseM": 16.7,
+      "verticalEstimateIncreaseM": 1.4,
+      "full20_40_60SecondProtocolVerified": false,
+      "elapsedWallTimeVerified": false,
+      "clockCalibrationVerified": false,
+      "permissionAndNetworkUnchangedRequested": true,
+      "permissionAndNetworkUnchangedIndependentlyVerified": false,
+      "originalScreenshotsInspected": 0,
+      "positionCoordinatesCollected": false,
+      "exactAppTimesPersisted": false,
+      "independentTrueGpsErrorMeasured": false,
+      "operatingAccuracyCutoffEstablished": false,
+      "projectAppIntegrationTested": false,
+      "note": "Two reported accuracy estimates followed by stopped app Time; do not interpret25m as measured position error or infer cause of update loss"
+    },
+    "earlierMultiBusSceneTimingCheck": {
+      "origin": "USER_REPORTED_RECALL",
+      "otherBusesStillPresentAtExistingAfterAlightGpsCapture": false,
+      "otherBusesHadAlreadyLeft": true,
+      "sceneMediaInspected": false,
+      "earlierArrivalOrderStillValid": true,
+      "newPhysicalGpsTrialExecuted": false
+    }
   },
   "operatingSettings": [
     {
@@ -173,9 +217,9 @@
   "remainingRequiredAction": [
     {
       "owner": "현준/data + Codex AI",
-      "action": "Two original GPS screens reviewed and multiple source-candidate distances compared; exact side-by-side physical condition and large-error/quality-degradation physical condition still unverified",
-      "resumeCondition": "Consented temporary device GPS and concurrent candidates with reviewable measurement-time/accuracy evidence; preserve unknown source fields",
-      "status": "GPS_PHYSICAL_CASES_UNVERIFIED"
+      "action": "One contemporaneous multi-bus physical GPS comparison remains: user confirms other buses had left before existing GPS capture. Original-screen/source-candidate diagnostics and indoor quality-degradation report are recorded.",
+      "resumeCondition": "At a chosen public stop, observe two or more buses together and capture current GPSTest Time/accuracy with route/plate observations while bounded source collection is running; do not infer missed co-presence from earlier arrival order",
+      "status": "UNEXECUTED_CONTEMPORANEOUS_MULTI_BUS_GPS_TRIAL"
     },
     {
       "owner": "민석/backend MIN-49/57",
@@ -214,7 +258,11 @@
     "originalGpsScreenshotsInspected": 2,
     "multipleSourceCandidateDistanceComparisonExecuted": true,
     "reviewedScreenSamplesWithCloserOtherSourceCandidate": 2,
-    "multipleSourceCandidateComparisonReport": "docs/data/MIN-56-reverse-results.json"
+    "multipleSourceCandidateComparisonReport": "docs/data/MIN-56-reverse-results.json",
+    "indoorAccuracyDegradationUserReported": true,
+    "indoorReportedAccuracyThenTimeStopped": true,
+    "physicalMultiBusSceneDuringExistingGpsCaptureReported": false,
+    "otherBusesDepartedBeforeExistingGpsCaptureReported": true
   },
   "conditionalDataRevalidation": {
     "owner": "현준/data MIN-66",
