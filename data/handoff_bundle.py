@@ -73,7 +73,8 @@ def build():
         if stationary != rebuild_stationary():
             raise ValueError("STATIONARY_EVIDENCE_MISMATCH")
         stationary = {k: stationary[k] for k in ("stationaryObservationSessions", "reportedBusEvents",
-            "correspondenceCounts", "collections", "additionalRides", "additionalGpsSamples", "publicEligible")}
+            "correspondenceCounts", "collections", "additionalRides", "additionalGpsSamples", "publicEligible",
+            "originalPhotosInspectedCount", "stopOrPassUserReport")}
     return {"formatVersion": 2, "issue": "MIN-63", "snapshotDate": "2026-10-16 Asia/Seoul",
         "worker": "현준/data; execution Codex AI", "baseDataCommit": "f26430119e8db53cf35697a160eb9b0cb49cad8d",
         "g1Decision": "FAIL_FOR_LIVE", "ratingPolicyVersion": "weighted-halflife7-min5-30d-v1",

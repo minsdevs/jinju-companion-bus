@@ -1,0 +1,78 @@
+{
+  "issue": "MIN-56",
+  "origin": "USER_PHOTO_VISUAL_REVIEW_AND_POST_OBSERVATION_STATIC_RECHECK",
+  "photoEvidence": {
+    "fileName": "20261016_215855.jpg",
+    "sha256": "50e068a0c0431fdf5fcce7bf919da32f2bcb86f0a8d7a7d3eedb896d2e1e1adb",
+    "visualReadBy": "Codex AI",
+    "routeNoVisible": "122",
+    "plateSuffixVisible": "5587",
+    "fullPlateVerified": false,
+    "destinationTextVerified": false,
+    "captureTimeExif": "2026-10-16T21:58:55+09:00",
+    "captureTimeIsArrivalTime": false,
+    "cameraClockCalibrated": false,
+    "originalImageInRepository": false,
+    "gpsMetadataReadOrRetained": false,
+    "stopOrPassInferred": false
+  },
+  "allCapturedArrivalFramesInspected": 40,
+  "route122RowsInCapturedArrivals": 0,
+  "suffix5587RowsInCapturedArrivals": 0,
+  "captureTimeReceiptBrackets": [
+    {
+      "side": "before",
+      "fixture": "data/fixtures/min56-20261016-213816-stationary/021-arrival-47009.json",
+      "fetchedAt": "2026-10-16T12:58:16.566875+00:00",
+      "targetRouteSuffixRows": 0
+    },
+    {
+      "side": "after",
+      "fixture": "data/fixtures/min56-20261016-213816-stationary/022-arrival-47009.json",
+      "fetchedAt": "2026-10-16T12:59:16.620146+00:00",
+      "targetRouteSuffixRows": 0
+    }
+  ],
+  "postObservationStaticRechecks": [
+    {
+      "fixture": "data/fixtures/min56-20261016-photo-recheck/route-122-0.json",
+      "routeNo": "122",
+      "suptNo": "0",
+      "fetchedAt": "2026-10-16T13:44:02.006324+00:00",
+      "stop47009Occurrences": [
+        {
+          "direction": "2",
+          "sequence": 16,
+          "stopId": "47009"
+        }
+      ]
+    },
+    {
+      "fixture": "data/fixtures/min56-20261016-photo-recheck/route-122-1.json",
+      "routeNo": "122",
+      "suptNo": "1",
+      "fetchedAt": "2026-10-16T13:44:04.553350+00:00",
+      "stop47009Occurrences": [
+        {
+          "direction": "2",
+          "sequence": 16,
+          "stopId": "47009"
+        }
+      ]
+    }
+  ],
+  "sourceHashesUtf8Lf": {
+    "data/fixtures/min56-20261016-photo-recheck/route-122-0.json": "852a9b96887320507ac19ce09dfb34f5620adba9fa1873a82599a4493fe998e2",
+    "data/fixtures/min56-20261016-photo-recheck/route-122-1.json": "0c8a273e0b99dacc858e2884d49fa5d8e38dbddf0c7a924543c46c12fa5e5b5f"
+  },
+  "additionalPublicRequests": 2,
+  "conclusion": "PHOTO_CORROBORATED_BUS_OBSERVATION_NOT_SEEN_IN_CAPTURED_STOP_ARRIVALS",
+  "sourceOmissionCause": "UNVERIFIED",
+  "limitations": [
+    "Visual route/suffix corroboration excludes treating the transcription as unsupported; full plate/destination/direction not established from glare",
+    "Static responses were fetched after the observation and do not reconstruct the historical arrival response",
+    "No continuous or high-frequency sampling; source omission, cadence, direction/off-service conditions remain unverified",
+    "A single photo cannot establish whether the bus stopped at the observed stop",
+    "Original photo remains local; public artifact contains selected evidence description/hash, no original image or GPS metadata"
+  ]
+}

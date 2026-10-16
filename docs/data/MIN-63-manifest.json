@@ -91,7 +91,9 @@
     ],
     "additionalRides": 0,
     "additionalGpsSamples": 0,
-    "publicEligible": false
+    "publicEligible": false,
+    "originalPhotosInspectedCount": 1,
+    "stopOrPassUserReport": "MEMORY_UNCERTAIN"
   },
   "limitations": [
     "Integrity verification is not source freshness, physical testing or API/DB deployment",
@@ -1447,6 +1449,14 @@
       "sha256Utf8Lf": "49a342b32ed0cb3fe79a626cc2fdb337fe3fb786b5ea89c46a8a4a070c8f9dd3"
     },
     {
+      "path": "data/fixtures/min56-20261016-photo-recheck/route-122-0.json",
+      "sha256Utf8Lf": "852a9b96887320507ac19ce09dfb34f5620adba9fa1873a82599a4493fe998e2"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-photo-recheck/route-122-1.json",
+      "sha256Utf8Lf": "0c8a273e0b99dacc858e2884d49fa5d8e38dbddf0c7a924543c46c12fa5e5b5f"
+    },
+    {
       "path": "data/fixtures/min56-20261016-reverse-171905/001-arrival-17011.json",
       "sha256Utf8Lf": "a6876c61efc22f44fe0f1caa89c3497c765ec04874004441662b9b36139b8731"
     },
@@ -1931,8 +1941,12 @@
       "sha256Utf8Lf": "22c11a4520ad02dd55fe9f7b6aef8a2e2e73fbb5c3f3272e0eed2004705c55eb"
     },
     {
+      "path": "data/fixtures/min56-photo-audit.json",
+      "sha256Utf8Lf": "c5348f62f7a836dc767e0227b7b1f2cee9758ba6ef37686a34e992b35d2fc09e"
+    },
+    {
       "path": "data/fixtures/min56-stationary-observations.json",
-      "sha256Utf8Lf": "ae43661f571e6e9334e704d8444e4368c7ea3bb9697412ebac1e953b30a2f36c"
+      "sha256Utf8Lf": "a13378ac4fa13670a5d39b26427cc564bf65346bc1eb4f5b8472dd8077c8e17d"
     },
     {
       "path": "data/fixtures/min60-synthetic.json",
@@ -1976,7 +1990,7 @@
     },
     {
       "path": "data/handoff_bundle.py",
-      "sha256Utf8Lf": "7e00ec315c18a5b3642f69b6a9a5019e7ddc02a0310473cb370bc3dbdd07109a"
+      "sha256Utf8Lf": "c773c4d4b26f42d6d6428d65b6263a402b80b50e5633a7cc9d0093c2424436b0"
     },
     {
       "path": "data/jinju_probe.py",
@@ -2048,7 +2062,7 @@
     },
     {
       "path": "data/stationary_observation_audit.py",
-      "sha256Utf8Lf": "40e02b722132a78bb8ca646134d8a528f42986ee20e6a5d1ad9fbefdf6a9945b"
+      "sha256Utf8Lf": "31441c20f9f866a9ae50aca94c6568d20ebdb77cf177e471ae07f5d5a77bd1b7"
     },
     {
       "path": "data/tago_probe.py",
@@ -2192,11 +2206,11 @@
     },
     {
       "path": "docs/data/MIN-56-stationary-results.json",
-      "sha256Utf8Lf": "cc6fefc48f63aa90d28ce8cb8cba72c0c3c8f5d60d32838e1e5d34a185ed1c4f"
+      "sha256Utf8Lf": "7bd8b7468e622f54959e87d9012da89038fd0af6d5bb3fc208f834d21f5fce06"
     },
     {
       "path": "docs/data/MIN-56.md",
-      "sha256Utf8Lf": "21272cfaad81040adb5c02e2096a55b0770df562c51969826997ecc81aaabd58"
+      "sha256Utf8Lf": "5271f24b9f3cb9a0a9901ccade804e486d56719990a768df0a85e1ea99354897"
     },
     {
       "path": "docs/data/MIN-60-results.json",
@@ -2208,7 +2222,7 @@
     },
     {
       "path": "docs/data/MIN-63.md",
-      "sha256Utf8Lf": "2c6a68ac8019a9314c237dd729960a57830981edadcb28ca4c7e950e5eb060b7"
+      "sha256Utf8Lf": "8117762bb33fa1a2c3e23169e5e9b1eb60f9db5c4fb0fe91302b2647a7768756"
     }
   ]
 }
