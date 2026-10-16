@@ -18,12 +18,12 @@
     "asOf": "2026-10-16 Asia/Seoul",
     "evidenceOrigins": [
       "USER_TRANSCRIBED_CORRECTED_2026-10-15",
-      "USER_TRANSCRIBED_2026-10-16"
+      "USER_TRANSCRIBED_WITH_TWO_ORIGINAL_GPS_SCREENS_REVIEWED_2026-10-16"
     ],
     "reportedSessions": 2,
     "reportedGpsSamples": 12,
     "reportedOnboardSamples": 8,
-    "originalScreenshotsInspected": 0,
+    "originalScreenshotsInspected": 2,
     "reportedDevice": "Galaxy S26 Ultra / Android16",
     "publicEligible": false,
     "sourceObservedAtVerified": false,

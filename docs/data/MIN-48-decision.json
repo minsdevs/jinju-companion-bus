@@ -173,7 +173,7 @@
   "remainingRequiredAction": [
     {
       "owner": "현준/data + Codex AI",
-      "action": "Stationary source audit complete; GPS comparison with multiple simultaneous candidates and large-error physical cases remain unverified",
+      "action": "Two original GPS screens reviewed and multiple source-candidate distances compared; exact side-by-side physical condition and large-error/quality-degradation physical condition still unverified",
       "resumeCondition": "Consented temporary device GPS and concurrent candidates with reviewable measurement-time/accuracy evidence; preserve unknown source fields",
       "status": "GPS_PHYSICAL_CASES_UNVERIFIED"
     },
@@ -210,7 +210,11 @@
       "REPORTED_ROUTE_SUFFIX_CORROBORATED": 8,
       "NOT_SEEN_IN_CAPTURED_ARRIVALS": 1,
       "REPORTED_ROUTE_UNCERTAIN": 1
-    }
+    },
+    "originalGpsScreenshotsInspected": 2,
+    "multipleSourceCandidateDistanceComparisonExecuted": true,
+    "reviewedScreenSamplesWithCloserOtherSourceCandidate": 2,
+    "multipleSourceCandidateComparisonReport": "docs/data/MIN-56-reverse-results.json"
   },
   "conditionalDataRevalidation": {
     "owner": "현준/data MIN-66",

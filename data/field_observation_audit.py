@@ -117,6 +117,7 @@ def audit(packet, source_dir, stop_path, *, static_direction="1", arrival_stop_i
                "phase": "ONBOARD" if board <= at <= alight else "BEFORE_OR_AFTER_RIDE",
                "qualityFlags": flags, "receiptBrackets": [],
                "verificationResult": "UNCERTAIN", "publicEligible": False}
+        out["screenReviewed"] = sample.get("screenReviewed") is True
         if previous:
             seconds = (at-previous[0]).total_seconds()
             out["secondsSincePreviousCapture"] = seconds
@@ -131,6 +132,16 @@ def audit(packet, source_dir, stop_path, *, static_direction="1", arrival_stop_i
                 b.update(distanceToReportedDeviceFixM=round(distance(point, (row["lttd"], row["lgtd"])), 3),
                          sourcePassedStopId=str(row.get("pasgBstaSrvcId")), sourceDirectionName=row.get("drctNm"),
                          sourceAltrDtmRaw=row.get("altrDtm"))
+                # Compare source candidates without selecting a different identity.
+                label = row.get("drctNm")
+                others = [r for r in frame["response"]["busLoc"]["bus"]
+                          if label and r.get("drctNm") == label and str(r.get("vhno")) != suffix]
+                other_distances = [(str(r.get("vhno")), distance(point, (r["lttd"], r["lgtd"]))) for r in others]
+                b["sameSourceDirectionLabelCandidateCount"] = len(others) + 1
+                b["closerOtherSourceCandidates"] = sum(d < distance(point, (row["lttd"], row["lgtd"])) for _, d in other_distances)
+                if other_distances:
+                    other_id, other_distance = min(other_distances, key=lambda v: v[1])
+                    b.update(closestOtherSourceSuffix=other_id, closestOtherSourceDistanceM=round(other_distance, 3))
             out["receiptBrackets"].append(b)
         if len(out["receiptBrackets"]) != 2:
             flags.append("RECEIPT_WINDOW_NOT_BRACKETED")
@@ -224,6 +235,17 @@ def share_summary(result):
         allBracketedTargetIdsUnique=bool(samples) and all(len(s["receiptBrackets"]) == 2
             and all(b["targetIdRowCount"] == 1 for b in s["receiptBrackets"]) for s in samples),
         userCoordinatesPersisted=False, individualGpsTimelinePersisted=False, publicEligible=False)
+    reviewed = [s for s in samples if s.get("screenReviewed")]
+    if reviewed:
+        comparisons = [b for s in reviewed for b in s["receiptBrackets"] if "closestOtherSourceDistanceM" in b]
+        public["reviewedScreenCandidateComparison"] = {
+            "reviewedSamples": len(reviewed), "receiptComparisons": len(comparisons),
+            "comparisonsWithCloserOtherCandidate": sum(b["closerOtherSourceCandidates"] > 0 for b in comparisons),
+            "closestOtherSourceSuffixCounts": dict(Counter(b["closestOtherSourceSuffix"] for b in comparisons)),
+            "targetDistanceM": extent([b["distanceToReportedDeviceFixM"] for b in comparisons]),
+            "closestOtherDistanceM": extent([b["closestOtherSourceDistanceM"] for b in comparisons]),
+            "sourceDirectionLabelCandidateCount": extent([b["sameSourceDirectionLabelCandidateCount"] for b in comparisons]),
+            "note": "Two receipt comparisons per screen are correlated, asynchronous diagnostics; no physical side-by-side, true GPS error or automatic identity proof"}
     return public
 
 
