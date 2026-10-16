@@ -45,7 +45,11 @@ def bracket(frames, at):
            [("before", before[-1]), ("after", after[0])] if before and after else []
 
 
-def audit(packet, source_dir, stop_path):
+def audit(packet, source_dir, stop_path, *, static_direction="1", arrival_stop_id=47009,
+          receipt_cutoff=None, corrected_transcription=False):
+    if (static_direction, arrival_stop_id) not in (("1", 47009), ("2", 17011)):
+        raise ValueError("DIRECTION_OR_ORIGIN_OUTSIDE_REVIEWED_SCOPE")
+    cutoff = timestamp(receipt_cutoff) if receipt_cutoff else None
     if packet["routeNo"] != "130":
         raise ValueError("OUTSIDE_REVIEWED_ROUTE")
     suffix = re.search(r"(\d{4})$", packet["plate"].replace(" ", ""))
@@ -58,9 +62,14 @@ def audit(packet, source_dir, stop_path):
     route = json.loads(stop_path.read_text(encoding="utf-8"))["response"]["routeBsta"]
     if str(route["routeNo"]) != "130" or str(route["suptNo"]) != "0" or not 1 <= len(packet["samples"]) <= 16:
         raise ValueError("STATIC_SCOPE_OR_SAMPLE_COUNT_INVALID")
-    stops = {s["bstaNm"]: s for s in route["bsta"] if str(s["drct"]) == "1"}
+    direction_stops = [s for s in route["bsta"] if str(s["drct"]) == static_direction]
+    name_counts = Counter(s["bstaNm"] for s in direction_stops)
+    stops = {s["bstaNm"]: s for s in direction_stops}
     paths = sorted(source_dir.glob("*-location-130-0.json"))
     frames = [(p, json.loads(p.read_text(encoding="utf-8"))) for p in paths]
+    if cutoff:
+        frames = [f for f in frames if timestamp(f[1]["fetchedAt"]) <= cutoff]
+        paths = [p for p, f in frames]
     frames.sort(key=lambda f: timestamp(f[1]["fetchedAt"]))
     rows = []
     for p, f in frames:
@@ -71,6 +80,8 @@ def audit(packet, source_dir, stop_path):
         rows.extend(f["response"]["busLoc"]["bus"])
     results, seen, duplicates, previous = [], set(), 0, None
     for sample in packet["samples"]:
+        if name_counts[sample["stopName"]] != 1:
+            raise ValueError("MISSING_OR_AMBIGUOUS_STATIC_STOP_NAME")
         stop = stops[sample["stopName"]]
         at = timestamp(sample["capturedAt"])
         gps_at = timestamp(sample["gpsTimeReportedAt"])
@@ -99,7 +110,7 @@ def audit(packet, source_dir, stop_path):
         if previous and stop["sqno"] <= previous[2]:
             flags.append("NON_INCREASING_STATIC_SEQUENCE")
         out = {"stopName": stop["bstaNm"], "sourceStopId": str(stop["bstaSrvcId"]),
-               "staticDirection": "1", "staticSequence": stop["sqno"], "reportedState": state,
+               "staticDirection": static_direction, "staticSequence": stop["sqno"], "reportedState": state,
                "captureTimeReported": at.isoformat(), "gpsTimeUserReported": gps_at.isoformat(),
                "hAccuracyM": accuracy, "vAccuracyM": vertical,
                "distanceToPublicStopPointM": round(distance(point, (stop["lttd"], stop["lgtd"])), 3),
@@ -130,25 +141,42 @@ def audit(packet, source_dir, stop_path):
             out["nearestReceiptBusDistanceM"] = nearest.get("distanceToReportedDeviceFixM")
         results.append(out)
         previous = (at, point, stop["sqno"])
-    arrivals = [(p, json.loads(p.read_text(encoding="utf-8"))) for p in sorted(source_dir.glob("*-arrival-47009.json"))]
+    arrivals = [(p, json.loads(p.read_text(encoding="utf-8")))
+                for p in sorted(source_dir.glob(f"*-arrival-{arrival_stop_id}.json"))]
+    if cutoff:
+        arrivals = [f for f in arrivals if timestamp(f[1]["fetchedAt"]) <= cutoff]
     arrivals.sort(key=lambda f: timestamp(f[1]["fetchedAt"]))
+    arrival_rows = []
+    for p, frame in arrivals:
+        if (frame.get("sourceMode") != "LIVE" or frame.get("provider") != "JINJU"
+                or frame.get("parameters") != {"bstaSrvcId": str(arrival_stop_id)}
+                or str(frame["response"].get("resultCode")) != "200"):
+            raise ValueError("ARRIVAL_SCOPE_MISMATCH")
+        arrival_rows.extend(frame["response"]["bstaArrival"])
+
+    def is_target_arrival(row):
+        return (str(row.get("routeNo")), str(row.get("suptNo")), str(row.get("vhno"))) == ("130", "0", suffix)
+
     boarding_arrivals = []
     for side, (p, frame) in bracket(arrivals, board):
-        if frame.get("parameters") != {"bstaSrvcId": "47009"} or frame.get("provider") != "JINJU":
-            raise ValueError("ARRIVAL_SCOPE_MISMATCH")
-        candidates = [r for r in frame["response"]["bstaArrival"]
-                      if (str(r.get("routeNo")), str(r.get("suptNo")), str(r.get("vhno"))) == ("130", "0", suffix)]
+        candidates = [r for r in frame["response"]["bstaArrival"] if is_target_arrival(r)]
         boarding_arrivals.append({"side": side, "fixture": p.relative_to(ROOT).as_posix(),
             "fetchedAt": frame["fetchedAt"], "exactRouteAndVehicleRows": len(candidates),
             "resdlTimeRaw": [r.get("resdlTime") for r in candidates], "resdlTimeUnit": "UNVERIFIED"})
-    return {"issue": "MIN-56", "evidenceOrigin": "USER_TRANSCRIBED_CORRECTED_2026-10-15",
+    origin = "USER_TRANSCRIBED_CORRECTED" if corrected_transcription else "USER_TRANSCRIBED"
+    return {"issue": "MIN-56", "evidenceOrigin": f"{origin}_{board.date().isoformat()}",
+            "sourceStaticDirection": static_direction, "sourceOriginStopId": str(arrival_stop_id),
+            "sourceReceiptCutoff": cutoff.isoformat() if cutoff else None,
             "routeNo": "130", "sourceSuptNo": "0", "reportedPlate": packet["plate"], "sourceVehicleSuffixCandidate": suffix,
             "deviceReported": {k: packet["device"][k] for k in ("model", "androidVersion")},
             "boardAtReported": board.isoformat(), "alightAtReported": alight.isoformat(),
             "reportedRideDurationSeconds": (alight-board).total_seconds(),
             "inputSamples": len(packet["samples"]), "distinctSamples": len(results), "duplicateSamplesExcluded": duplicates,
             "samples": results, "locationSnapshots": len(frames), "locationRows": len(rows),
-            "arrivalSnapshots": len(arrivals), "boardingArrivalBrackets": boarding_arrivals,
+            "arrivalSnapshots": len(arrivals), "arrivalRows": len(arrival_rows),
+            "targetArrivalRows": sum(is_target_arrival(r) for r in arrival_rows),
+            "targetArrivalSnapshots": sum(any(is_target_arrival(r) for r in f["response"]["bstaArrival"]) for p, f in arrivals),
+            "boardingArrivalBrackets": boarding_arrivals,
             "targetIdSnapshots": sum(sum(str(r.get("vhno")) == suffix for r in f["response"]["busLoc"]["bus"]) == 1 for p, f in frames),
             "sourceFieldNames": sorted({k for r in rows for k in r}),
             "sourceHashesUtf8Lf": {p.name: hashlib.sha256(p.read_text(encoding="utf-8").encode()).hexdigest()
@@ -162,7 +190,7 @@ def audit(packet, source_dir, stop_path):
                             "Receipt-bracket device/bus distances are asynchronous diagnostics, not a guaranteed bound or identity proof",
                             "Last four plate digits match a source candidate, not proven city-wide unique mapping",
                             "Before-board and after-alight locations are not onboard co-movement samples",
-                            "One reported ride does not establish 30 matching cases/6 rides or side-by-side, denied/offline coverage"]}
+                            "One reported ride does not establish 30 matching cases/6 Ride scenarios or all physical failure conditions"]}
 
 
 def share_summary(result):
@@ -174,11 +202,14 @@ def share_summary(result):
         return {"minimum": min(values), "maximum": max(values)} if values else None
 
     public_keys = ("issue", "evidenceOrigin", "routeNo", "sourceSuptNo", "sourceVehicleSuffixCandidate",
+                   "sourceStaticDirection", "sourceOriginStopId", "sourceReceiptCutoff",
                    "reportedRideDurationSeconds", "inputSamples", "distinctSamples", "duplicateSamplesExcluded",
-                   "locationSnapshots", "locationRows", "arrivalSnapshots", "targetIdSnapshots",
+                   "locationSnapshots", "locationRows", "arrivalSnapshots", "arrivalRows", "targetArrivalRows",
+                   "targetArrivalSnapshots", "targetIdSnapshots",
                    "sourceFieldNames", "sourceHashesUtf8Lf", "operatingThresholds", "g1Decision", "decision", "limitations")
     public = {k: result[k] for k in public_keys}
     public.update(reportedDevice=result["deviceReported"], observationSessions=1,
+        boardingArrivalTargetRows={b["side"]: b["exactRouteAndVehicleRows"] for b in result["boardingArrivalBrackets"]},
         sampleStateCounts=dict(Counter(s["reportedState"] for s in samples)),
         sampleQualityFlagCounts=dict(Counter(flag for s in samples for flag in s["qualityFlags"])),
         hAccuracyM=extent([s["hAccuracyM"] for s in samples]),
@@ -190,7 +221,8 @@ def share_summary(result):
         onboardAbsoluteReceiptOffsetSeconds=extent([abs(s["nearestReceiptOffsetSeconds"]) for s in onboard
                                                     if s.get("nearestReceiptOffsetSeconds") is not None]),
         allSamplesReceiptBracketed=all(len(s["receiptBrackets"])==2 for s in samples),
-        allBracketedTargetIdsUnique=all(b["targetIdRowCount"]==1 for s in samples for b in s["receiptBrackets"]),
+        allBracketedTargetIdsUnique=bool(samples) and all(len(s["receiptBrackets"]) == 2
+            and all(b["targetIdRowCount"] == 1 for b in s["receiptBrackets"]) for s in samples),
         userCoordinatesPersisted=False, individualGpsTimelinePersisted=False, publicEligible=False)
     return public
 
@@ -199,12 +231,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-dir", type=Path, required=True)
     parser.add_argument("--stops", type=Path, required=True)
+    parser.add_argument("--static-direction", choices=("1", "2"), default="1")
+    parser.add_argument("--arrival-stop-id", type=int, choices=(47009, 17011), default=47009)
+    parser.add_argument("--through-receipt-at")
+    parser.add_argument("--corrected-transcription", action="store_true")
     args = parser.parse_args()
     try:
         raw = sys.stdin.read(100_001)
         if len(raw) > 100_000:
             raise ValueError("INPUT_TOO_LARGE")
-        result = audit(json.loads(raw), args.source_dir.resolve(), args.stops.resolve())
+        result = audit(json.loads(raw), args.source_dir.resolve(), args.stops.resolve(),
+            static_direction=args.static_direction, arrival_stop_id=args.arrival_stop_id,
+            receipt_cutoff=args.through_receipt_at, corrected_transcription=args.corrected_transcription)
         print(json.dumps(share_summary(result), ensure_ascii=False, indent=2, allow_nan=False))
     except (ValueError, KeyError, TypeError, AttributeError, OverflowError, OSError):
         print(json.dumps({"decision": "REJECT_INPUT", "rawDeviceCoordinatesRetained": False}))

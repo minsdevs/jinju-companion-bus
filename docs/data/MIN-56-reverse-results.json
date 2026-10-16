@@ -1,0 +1,167 @@
+{
+  "issue": "MIN-56",
+  "evidenceOrigin": "USER_TRANSCRIBED_2026-10-16",
+  "routeNo": "130",
+  "sourceSuptNo": "0",
+  "sourceVehicleSuffixCandidate": "5444",
+  "sourceStaticDirection": "2",
+  "sourceOriginStopId": "17011",
+  "sourceReceiptCutoff": "2026-10-16T17:40:00+09:00",
+  "reportedRideDurationSeconds": 667.0,
+  "inputSamples": 6,
+  "distinctSamples": 6,
+  "duplicateSamplesExcluded": 0,
+  "locationSnapshots": 21,
+  "locationRows": 287,
+  "arrivalSnapshots": 21,
+  "arrivalRows": 277,
+  "targetArrivalRows": 4,
+  "targetArrivalSnapshots": 4,
+  "targetIdSnapshots": 21,
+  "sourceFieldNames": [
+    "altrDtm",
+    "drctNm",
+    "lfbusYn",
+    "lgtd",
+    "lttd",
+    "pasgBstaSrvcId",
+    "vhno"
+  ],
+  "sourceHashesUtf8Lf": {
+    "001-location-130-0.json": "d2568e5b27cf69ff6e1b7c7312b8f8342d70af69f9590f21503a7891161bbe48",
+    "002-location-130-0.json": "673563ea7229b37a34326741d64b8009e73f7a89fe721dcb69dddf186938a7da",
+    "003-location-130-0.json": "c0ef21a146451ecdb56f7c4a35626d29600eb9c5f4fcaafca13bb3fedba6ab8b",
+    "004-location-130-0.json": "52f2179994ebbbba8aebbbf909eb57ad801b9c4fd886e9ccebfe74d48f45e499",
+    "005-location-130-0.json": "955b75d8af2ad3a2e00cd91d4f04780b200434df863e6a6b944f2ecec6d89ecb",
+    "006-location-130-0.json": "af22dc6e8a8268416933c43b230d632e1d1c84e311b4b29243db3453a6e45b03",
+    "007-location-130-0.json": "90b879c4140b7268d325fe9aced7a8c284430b1fab88bc6ab94b13fcbe7116a6",
+    "008-location-130-0.json": "3b4f238a3e1a0a6ccc65e5e7833cf2a168b1f2d86027230e71b66db338e89c36",
+    "009-location-130-0.json": "09107447ac7524d96ee8320f018e3487481e3bb793174cefca38b535dd2345eb",
+    "010-location-130-0.json": "d7be6559029a7669d6a1e746c7964e75f7c496137b657362d4beffbec852da2f",
+    "011-location-130-0.json": "331e6fb37f8d33ba171e7c972fb83f6b776c9dc5c5d97a631d6316dc6f0b01cc",
+    "012-location-130-0.json": "950ac7a830007ba35786d4ed8d8347cf1880f11a554e02fb80f9fe7be622b1ea",
+    "013-location-130-0.json": "4a89631c914b0b7b64911295bac68a46945c88d6c973c212786ec459d959890b",
+    "014-location-130-0.json": "e27b1d4b33ff6db4012c698a52e61c542dcf7a1eb09028bfb6ddba1ed0e0f999",
+    "015-location-130-0.json": "4dd06698a09075a319f750ca6dc5849a16239408df5234826d22a23334e3f7d5",
+    "016-location-130-0.json": "92dce77afdfa2326f392c137ebb9dc79e1ef845d626607b680f166278db56462",
+    "017-location-130-0.json": "53b6f1267fea9fcb7b6e977229dbb63d5653aa323e5772c4a808fe94ea572e9f",
+    "018-location-130-0.json": "5fd157aaf2a8d7eed6fe59c7bce52831a1afa5fc44abb3bcf7aeca56d9e46090",
+    "019-location-130-0.json": "4fbe2c86811fa1a8660619b1363ce78acf9f1f18b5bfc16a1a23d99734496ff8",
+    "020-location-130-0.json": "6769cfbffe2feac3521e9c736c52da165a5b19882188b4832547659041405599",
+    "021-location-130-0.json": "db6dc0bad64a9593021313363680b888c7621d0efe4e91c3d3566cf5a2d2a93c",
+    "001-arrival-17011.json": "a6876c61efc22f44fe0f1caa89c3497c765ec04874004441662b9b36139b8731",
+    "002-arrival-17011.json": "52238ca875f8c135291e1f7e02dac6b4b5f2c9a8d09bfe4b7f0ea39313215468",
+    "003-arrival-17011.json": "5c95a95ab52f08119a8ff335df0864335354487d243b87450794dcee8c140abe",
+    "004-arrival-17011.json": "dc76e548fd3ad33b25bffee83bfda9ae7b7d5f476e84a95f4c6c61779ccdc9af",
+    "005-arrival-17011.json": "f56e9dc08a39db006e44b55762bf38ca1c15b917a2f8c0bf1522d53135e97776",
+    "006-arrival-17011.json": "06835ea7ba30be35e7f6b0f5b23b2a0ca81e98e480c5d6cae675c50d653e358c",
+    "007-arrival-17011.json": "2b414f100d682336a4578235a8705a2dcc39fcb120a34eeded23d7b5f6cf5d4f",
+    "008-arrival-17011.json": "cd7375158ca726b109927a5a68f285214753be516eb9d713f626a01b66cd5bf0",
+    "009-arrival-17011.json": "46e530c588c3e82611e05fb3788be4bb9f3f20fcc9fa861fcfff58d956e319aa",
+    "010-arrival-17011.json": "a974b906354bddfa9c556a0fa5deee407d3ecbef60f496b218a04a089f12ac1a",
+    "011-arrival-17011.json": "d4049e397f01a285b6cb5f5174024289e37c6688569d4c086c37ab7891717427",
+    "012-arrival-17011.json": "a5eb7cca0bf3829fd1c92b60eac54bd96cd5fd60105e531486425d5680169d81",
+    "013-arrival-17011.json": "470d0cead0b7b7259d0b425492f41c7080378f90535709963a395e43369219b0",
+    "014-arrival-17011.json": "0f7b25d72659a0e596c6798899d5d0d4fd3ff544136e3793ac7aa50412e72eed",
+    "015-arrival-17011.json": "b167cae9dbffd365d0acf21c95f6a7552640288bbf6e04cc46c6364dbf8b5059",
+    "016-arrival-17011.json": "23daab961d6a1290b09f92297348c07c37759814a24ec3eff2402f430989614c",
+    "017-arrival-17011.json": "83b77958962299051c2aa5f0321cae43cd9c96de2aa3bd0ed2ccd66400bfe830",
+    "018-arrival-17011.json": "f6eee2fada2877b953148d24bd42000b93aa211d15c1424dc6446ded03a89e4d",
+    "019-arrival-17011.json": "64560d0497fd0d1bdd1d01306b72c95872abc6997080860a08cbf53ace93bce8",
+    "020-arrival-17011.json": "e397fe045d0d88aa9e4cf9c294a8b1d484e15723765f250f9d6a7d2f616fe1b3",
+    "021-arrival-17011.json": "0607c2507f0a7c65f8897f1853cc4ba72e7df4d06f51d2010d02f832d116a6ff",
+    "jinju-stops-130-0.json": "817bf11a4ceae1fa1e30055e7b4d59f71c192d24294ab61dd4eb177225e90ff5"
+  },
+  "operatingThresholds": "UNVERIFIED",
+  "g1Decision": "FAIL_FOR_LIVE",
+  "decision": "HOLD_FOR_LIVE_CONFIRMATION",
+  "limitations": [
+    "Original phone screenshots were not inspected; times/OS/device/plate/states are user-transcribed reports",
+    "Reported app Time treated as Asia/Seoul per user statement, no OS/GNSS clock calibration performed",
+    "Bus source altrDtm semantics/timezone/accuracy remain unverified; fetchedAt is receipt time only",
+    "Distances to public stop coordinates are proximity diagnostics, not independently measured GPS error",
+    "Receipt-bracket device/bus distances are asynchronous diagnostics, not a guaranteed bound or identity proof",
+    "Last four plate digits match a source candidate, not proven city-wide unique mapping",
+    "Before-board and after-alight locations are not onboard co-movement samples",
+    "One reported ride does not establish 30 matching cases/6 Ride scenarios or all physical failure conditions"
+  ],
+  "reportedDevice": {
+    "model": "Galaxy S26 Ultra",
+    "androidVersion": "Android16"
+  },
+  "observationSessions": 1,
+  "boardingArrivalTargetRows": {
+    "before": 0,
+    "after": 0
+  },
+  "sampleStateCounts": {
+    "BEFORE_BOARD": 1,
+    "STOPPED": 3,
+    "PASSING": 1,
+    "AFTER_ALIGHT": 1
+  },
+  "sampleQualityFlagCounts": {},
+  "hAccuracyM": {
+    "minimum": 3.8,
+    "maximum": 10.1
+  },
+  "vAccuracyM": {
+    "minimum": 2.5,
+    "maximum": 7.1
+  },
+  "publicStopPointDistanceM": {
+    "minimum": 7.08,
+    "maximum": 27.501
+  },
+  "onboardSamples": 4,
+  "onboardNearestReceiptDistanceM": {
+    "minimum": 49.757,
+    "maximum": 405.124
+  },
+  "onboardAbsoluteReceiptOffsetSeconds": {
+    "minimum": 18.243,
+    "maximum": 23.737
+  },
+  "allSamplesReceiptBracketed": true,
+  "allBracketedTargetIdsUnique": true,
+  "userCoordinatesPersisted": false,
+  "individualGpsTimelinePersisted": false,
+  "publicEligible": false,
+  "sourceDirectory": "data/fixtures/min56-20261016-reverse-171905",
+  "staticSource": "data/fixtures/min56-20261015-preflight/jinju-stops-130-0.json",
+  "reportedPlateCompleteness": "PARTIAL_USER_REPORTED",
+  "fullPlateIndependentlyVerified": false,
+  "deviceReportBasis": "User-reported device/OS; original screenshots not inspected",
+  "contextObservations": {
+    "origin": "USER_REPORTED_NO_ORIGINAL_MEDIA_INSPECTED",
+    "traffic": "Congestion increased from around Yeonam Institute of Technology; no causal delay quantified",
+    "otherBusAheadUntilYeonam": {
+      "routeNoReported": "390",
+      "vehicleSuffixReported": "5585",
+      "independentSourceAssociationVerified": false,
+      "sourceRouteSuffixSeenInReviewedArrivals": true,
+      "sourceArrivalRowOccurrences": 4,
+      "relativePositionToOwnBusVerifiedBySource": false
+    },
+    "arrivalOrderAtGaeyangAndRoadFrontToRearConfirmedByUser": [
+      {
+        "routeNoReported": "130",
+        "vehiclePlateReported": null,
+        "role": "FRONT"
+      },
+      {
+        "routeNoReported": "13?",
+        "vehiclePlateReported": null,
+        "routeNoCertain": false,
+        "role": "MIDDLE"
+      },
+      {
+        "routeNoReported": "130",
+        "vehicleSuffixReported": "5444",
+        "role": "USER_REPORTED_BOARDED_BUS_REAR"
+      }
+    ],
+    "unknownFrontPlatesFilledFromApi": false,
+    "sameRouteNearbyVehiclesSceneReported": true
+  }
+}

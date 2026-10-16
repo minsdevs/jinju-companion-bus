@@ -80,6 +80,60 @@ class ObservationAuditTests(unittest.TestCase):
             packet['samples'][0][key]=value
             with self.assertRaises(ValueError): audit.audit(packet,self.sources,self.stops)
 
+    def test_reverse_direction_uses_opposite_stop_and_origin_arrival(self):
+        static=json.loads(self.stops.read_text(encoding='utf-8'))
+        static['response']['routeBsta']['bsta'].append(
+            {'drct':'2','bstaNm':'S1','sqno':19,'bstaSrvcId':17011,'lttd':35.01,'lgtd':128.01})
+        self.stops.write_text(json.dumps(static),encoding='utf-8')
+        self.packet['samples'][0].update(lat=35.01,lng=128.01)
+        frame={'sourceMode':'LIVE','provider':'JINJU','parameters':{'bstaSrvcId':'17011'},
+               'fetchedAt':'2026-10-15T10:00:00+00:00',
+               'response':{'resultCode':'200','bstaArrival':[{'routeNo':'130','suptNo':'0','vhno':'5444','resdlTime':123}]}}
+        (self.sources/'001-arrival-17011.json').write_text(json.dumps(frame),encoding='utf-8')
+        result=audit.audit(self.packet,self.sources,self.stops,static_direction='2',arrival_stop_id=17011)
+        self.assertEqual(result['samples'][0]['distanceToPublicStopPointM'],0)
+        self.assertEqual(result['samples'][0]['sourceStopId'],'17011')
+        self.assertEqual(result['sourceStaticDirection'],'2')
+        self.assertEqual(result['boardingArrivalBrackets'][0]['exactRouteAndVehicleRows'],1)
+        self.assertEqual(result['targetArrivalRows'],1)
+        self.assertEqual(audit.share_summary(result)['boardingArrivalTargetRows'],{'before':1,'after':1})
+        self.assertFalse(result['samples'][0]['publicEligible'])
+
+    def test_direction_origin_mismatch_is_rejected(self):
+        for direction,stop in [('1',17011),('2',47009),('3',17011)]:
+            with self.subTest(direction=direction,stop=stop), self.assertRaises(ValueError):
+                audit.audit(self.packet,self.sources,self.stops,static_direction=direction,arrival_stop_id=stop)
+
+    def test_receipt_cutoff_keeps_reviewed_snapshot_stable(self):
+        frame=json.loads((self.sources/'002-location-130-0.json').read_text(encoding='utf-8'))
+        frame['fetchedAt']='2026-10-15T10:02:00+00:00'
+        (self.sources/'003-location-130-0.json').write_text(json.dumps(frame),encoding='utf-8')
+        result=audit.audit(self.packet,self.sources,self.stops,receipt_cutoff='2026-10-15T19:01:00+09:00')
+        self.assertEqual(result['locationSnapshots'],2)
+        self.assertNotIn('003-location-130-0.json',result['sourceHashesUtf8Lf'])
+        self.assertTrue(audit.share_summary(result)['allBracketedTargetIdsUnique'])
+
+    def test_empty_source_is_not_reported_as_unique_matched_brackets(self):
+        for path in self.sources.glob('*.json'): path.unlink()
+        summary=audit.share_summary(audit.audit(self.packet,self.sources,self.stops))
+        self.assertFalse(summary['allSamplesReceiptBracketed'])
+        self.assertFalse(summary['allBracketedTargetIdsUnique'])
+
+    def test_evidence_origin_uses_observation_date(self):
+        self.packet['boardAt']='2026-10-16T19:00:00+09:00'
+        self.packet['alightAt']='2026-10-16T19:02:00+09:00'
+        result=audit.audit(self.packet,self.sources,self.stops)
+        self.assertEqual(result['evidenceOrigin'],'USER_TRANSCRIBED_2026-10-16')
+
+    def test_same_name_repeated_within_direction_requires_explicit_disambiguation(self):
+        static=json.loads(self.stops.read_text(encoding='utf-8'))
+        duplicate=deepcopy(static['response']['routeBsta']['bsta'][0])
+        duplicate.update(bstaSrvcId=2,sqno=2)
+        static['response']['routeBsta']['bsta'].append(duplicate)
+        self.stops.write_text(json.dumps(static),encoding='utf-8')
+        with self.assertRaisesRegex(ValueError,'AMBIGUOUS_STATIC_STOP_NAME'):
+            audit.audit(self.packet,self.sources,self.stops)
+
 
 if __name__ == '__main__':
     unittest.main()

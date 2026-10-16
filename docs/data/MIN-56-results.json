@@ -4,6 +4,9 @@
   "routeNo": "130",
   "sourceSuptNo": "0",
   "sourceVehicleSuffixCandidate": "5444",
+  "sourceStaticDirection": "1",
+  "sourceOriginStopId": "47009",
+  "sourceReceiptCutoff": null,
   "reportedRideDurationSeconds": 496.0,
   "inputSamples": 6,
   "distinctSamples": 6,
@@ -11,6 +14,9 @@
   "locationSnapshots": 85,
   "locationRows": 875,
   "arrivalSnapshots": 85,
+  "arrivalRows": 339,
+  "targetArrivalRows": 5,
+  "targetArrivalSnapshots": 5,
   "targetIdSnapshots": 85,
   "sourceFieldNames": [
     "altrDtm",
@@ -205,13 +211,17 @@
     "Receipt-bracket device/bus distances are asynchronous diagnostics, not a guaranteed bound or identity proof",
     "Last four plate digits match a source candidate, not proven city-wide unique mapping",
     "Before-board and after-alight locations are not onboard co-movement samples",
-    "One reported ride does not establish 30 matching cases/6 rides or side-by-side, denied/offline coverage"
+    "One reported ride does not establish 30 matching cases/6 Ride scenarios or all physical failure conditions"
   ],
   "reportedDevice": {
     "model": "Galaxy S26 Ultra",
-    "androidVersion": "16"
+    "androidVersion": "Android16"
   },
   "observationSessions": 1,
+  "boardingArrivalTargetRows": {
+    "before": 1,
+    "after": 0
+  },
   "sampleStateCounts": {
     "BEFORE_BOARD": 1,
     "PASSING": 2,
@@ -244,5 +254,10 @@
   "allBracketedTargetIdsUnique": true,
   "userCoordinatesPersisted": false,
   "individualGpsTimelinePersisted": false,
-  "publicEligible": false
+  "publicEligible": false,
+  "sourceDirectory": "data/fixtures/min56-20261015-evening",
+  "staticSource": "data/fixtures/min56-20261015-preflight/jinju-stops-130-0.json",
+  "reportedPlateCompleteness": "FULL_USER_REPORTED",
+  "fullPlateIndependentlyVerified": false,
+  "deviceReportBasis": "User-reported device/OS; original screenshots not inspected"
 }

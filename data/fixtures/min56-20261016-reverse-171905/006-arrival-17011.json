@@ -1,0 +1,138 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-16T08:24:05.849014+00:00",
+  "fetchedAt": "2026-10-16T08:24:06.434817+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBstaArrival",
+  "parameters": {
+    "bstaSrvcId": "17011"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261016172407",
+    "totalCount": 13,
+    "bstaArrival": [
+      {
+        "routeNo": "130",
+        "suptNo": "0",
+        "vhno": "5448",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 3,
+        "resdlTime": 255,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "140",
+        "suptNo": "0",
+        "vhno": "5798",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 5,
+        "resdlTime": 481,
+        "drctNm": "예상"
+      },
+      {
+        "routeNo": "142",
+        "suptNo": "0",
+        "vhno": "5846",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 34,
+        "resdlTime": 1810,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "145",
+        "suptNo": "0",
+        "vhno": "5851",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 17,
+        "resdlTime": 1051,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "250",
+        "suptNo": "0",
+        "vhno": "5641",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 5,
+        "resdlTime": 432,
+        "drctNm": "로컬푸드직매장"
+      },
+      {
+        "routeNo": "251",
+        "suptNo": "0",
+        "vhno": "5589",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 3,
+        "resdlTime": 255,
+        "drctNm": "로컬푸드직매장"
+      },
+      {
+        "routeNo": "253",
+        "suptNo": "0",
+        "vhno": "5879",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 6,
+        "resdlTime": 607,
+        "drctNm": "농산물도매시장/산업인력공단"
+      },
+      {
+        "routeNo": "280",
+        "suptNo": "0",
+        "vhno": "5657",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 18,
+        "resdlTime": 1342,
+        "drctNm": "한국국제대"
+      },
+      {
+        "routeNo": "290",
+        "suptNo": "0",
+        "vhno": "5564",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 5,
+        "resdlTime": 431,
+        "drctNm": "진주노인요양병원"
+      },
+      {
+        "routeNo": "341",
+        "suptNo": "0",
+        "vhno": "5413",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 9,
+        "resdlTime": 944,
+        "drctNm": "판문동차고지"
+      },
+      {
+        "routeNo": "344",
+        "suptNo": "0",
+        "vhno": "5482",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 1,
+        "resdlTime": 156,
+        "drctNm": "판문동차고지"
+      },
+      {
+        "routeNo": "352",
+        "suptNo": "0",
+        "vhno": "5825",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 11,
+        "resdlTime": 892,
+        "drctNm": "농산물도매시장/산업인력공단"
+      },
+      {
+        "routeNo": "390",
+        "suptNo": "0",
+        "vhno": "5643",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 21,
+        "resdlTime": 1614,
+        "drctNm": "금곡종점"
+      }
+    ]
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

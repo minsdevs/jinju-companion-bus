@@ -1,18 +1,59 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "issue": "MIN-63",
   "snapshotDate": "2026-10-16 Asia/Seoul",
   "worker": "현준/data; execution Codex AI",
-  "baseDataCommit": "dcd021269edd6e80310052c2fa1ad3d58e36eb37",
+  "baseDataCommit": "f26430119e8db53cf35697a160eb9b0cb49cad8d",
   "g1Decision": "FAIL_FOR_LIVE",
   "ratingPolicyVersion": "weighted-halflife7-min5-30d-v1",
   "fieldEvidence": {
-    "origin": "USER_TRANSCRIBED_CORRECTED_2026-10-15",
-    "reportedRides": 1,
-    "reportedGpsSamples": 6,
-    "onboardSamples": 4,
-    "locationSnapshots": 85,
-    "arrivalSnapshots": 85,
+    "sessions": [
+      {
+        "report": "docs/data/MIN-56-results.json",
+        "origin": "USER_TRANSCRIBED_CORRECTED_2026-10-15",
+        "sourceDirectory": "data/fixtures/min56-20261015-evening",
+        "staticDirection": "1",
+        "originStopId": "47009",
+        "analysisReceiptCutoff": null,
+        "reportedRides": 1,
+        "reportedGpsSamples": 6,
+        "onboardSamples": 4,
+        "analysisLocationSnapshots": 85,
+        "analysisArrivalSnapshots": 85,
+        "analysisLocationRows": 875,
+        "collectionStatus": "WINDOW_FINISHED",
+        "collectionSuccessfulRequests": 170,
+        "collectionLocationSnapshots": 85,
+        "collectionArrivalSnapshots": 85
+      },
+      {
+        "report": "docs/data/MIN-56-reverse-results.json",
+        "origin": "USER_TRANSCRIBED_2026-10-16",
+        "sourceDirectory": "data/fixtures/min56-20261016-reverse-171905",
+        "staticDirection": "2",
+        "originStopId": "17011",
+        "analysisReceiptCutoff": "2026-10-16T17:40:00+09:00",
+        "reportedRides": 1,
+        "reportedGpsSamples": 6,
+        "onboardSamples": 4,
+        "analysisLocationSnapshots": 21,
+        "analysisArrivalSnapshots": 21,
+        "analysisLocationRows": 287,
+        "collectionStatus": "WINDOW_FINISHED",
+        "collectionSuccessfulRequests": 120,
+        "collectionLocationSnapshots": 60,
+        "collectionArrivalSnapshots": 60
+      }
+    ],
+    "reportedRides": 2,
+    "reportedGpsSamples": 12,
+    "onboardSamples": 8,
+    "analysisLocationSnapshots": 106,
+    "analysisArrivalSnapshots": 106,
+    "analysisLocationRows": 1162,
+    "collectionSuccessfulRequests": 290,
+    "collectionLocationSnapshots": 145,
+    "collectionArrivalSnapshots": 145,
     "toolConfirmedVehicleMatches": 0,
     "publicEligible": false,
     "originalPhoneScreenshotsInspected": 0,
@@ -22,7 +63,9 @@
     "Integrity verification is not source freshness, physical testing or API/DB deployment",
     "Saved public responses, DEMO/synthetic inputs and derived reports keep their original evidence scope",
     "GPS distance recalculation needs separately consented temporary input; raw personal GPS is not bundled",
-    "MIN-48 and MIN-56 physical acceptance remains incomplete; no operating GPS/polling thresholds confirmed"
+    "No operating GPS/polling thresholds confirmed; source observation time/accuracy and city-wide identity unverified",
+    "Two reported rides are not six app Ride scenarios; 12 GPS points are not 30 verified matching cases",
+    "Stationary 20-minute observation, exact side-by-side/independent large-error calibration and project app/NFC device tests unexecuted"
   ],
   "files": [
     {
@@ -59,7 +102,7 @@
     },
     {
       "path": "data/field_observation_audit.py",
-      "sha256Utf8Lf": "8efccbe1e461b2f06b668b8cfb27f79d1cd2383561dc36588f7930a4a667add2"
+      "sha256Utf8Lf": "7e329262615cd2fe0644711afd6c62ff6e5909812f5180a262e385874286115d"
     },
     {
       "path": "data/fixtures/min37-arrival-110-in-terminal.json",
@@ -1042,6 +1085,490 @@
       "sha256Utf8Lf": "158885ee16c51ac6e8d41750732e0753720feae9ddf8037df192607c907787c8"
     },
     {
+      "path": "data/fixtures/min56-20261016-reverse-171905/001-arrival-17011.json",
+      "sha256Utf8Lf": "a6876c61efc22f44fe0f1caa89c3497c765ec04874004441662b9b36139b8731"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/001-location-130-0.json",
+      "sha256Utf8Lf": "d2568e5b27cf69ff6e1b7c7312b8f8342d70af69f9590f21503a7891161bbe48"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/002-arrival-17011.json",
+      "sha256Utf8Lf": "52238ca875f8c135291e1f7e02dac6b4b5f2c9a8d09bfe4b7f0ea39313215468"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/002-location-130-0.json",
+      "sha256Utf8Lf": "673563ea7229b37a34326741d64b8009e73f7a89fe721dcb69dddf186938a7da"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/003-arrival-17011.json",
+      "sha256Utf8Lf": "5c95a95ab52f08119a8ff335df0864335354487d243b87450794dcee8c140abe"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/003-location-130-0.json",
+      "sha256Utf8Lf": "c0ef21a146451ecdb56f7c4a35626d29600eb9c5f4fcaafca13bb3fedba6ab8b"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/004-arrival-17011.json",
+      "sha256Utf8Lf": "dc76e548fd3ad33b25bffee83bfda9ae7b7d5f476e84a95f4c6c61779ccdc9af"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/004-location-130-0.json",
+      "sha256Utf8Lf": "52f2179994ebbbba8aebbbf909eb57ad801b9c4fd886e9ccebfe74d48f45e499"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/005-arrival-17011.json",
+      "sha256Utf8Lf": "f56e9dc08a39db006e44b55762bf38ca1c15b917a2f8c0bf1522d53135e97776"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/005-location-130-0.json",
+      "sha256Utf8Lf": "955b75d8af2ad3a2e00cd91d4f04780b200434df863e6a6b944f2ecec6d89ecb"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/006-arrival-17011.json",
+      "sha256Utf8Lf": "06835ea7ba30be35e7f6b0f5b23b2a0ca81e98e480c5d6cae675c50d653e358c"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/006-location-130-0.json",
+      "sha256Utf8Lf": "af22dc6e8a8268416933c43b230d632e1d1c84e311b4b29243db3453a6e45b03"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/007-arrival-17011.json",
+      "sha256Utf8Lf": "2b414f100d682336a4578235a8705a2dcc39fcb120a34eeded23d7b5f6cf5d4f"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/007-location-130-0.json",
+      "sha256Utf8Lf": "90b879c4140b7268d325fe9aced7a8c284430b1fab88bc6ab94b13fcbe7116a6"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/008-arrival-17011.json",
+      "sha256Utf8Lf": "cd7375158ca726b109927a5a68f285214753be516eb9d713f626a01b66cd5bf0"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/008-location-130-0.json",
+      "sha256Utf8Lf": "3b4f238a3e1a0a6ccc65e5e7833cf2a168b1f2d86027230e71b66db338e89c36"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/009-arrival-17011.json",
+      "sha256Utf8Lf": "46e530c588c3e82611e05fb3788be4bb9f3f20fcc9fa861fcfff58d956e319aa"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/009-location-130-0.json",
+      "sha256Utf8Lf": "09107447ac7524d96ee8320f018e3487481e3bb793174cefca38b535dd2345eb"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/010-arrival-17011.json",
+      "sha256Utf8Lf": "a974b906354bddfa9c556a0fa5deee407d3ecbef60f496b218a04a089f12ac1a"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/010-location-130-0.json",
+      "sha256Utf8Lf": "d7be6559029a7669d6a1e746c7964e75f7c496137b657362d4beffbec852da2f"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/011-arrival-17011.json",
+      "sha256Utf8Lf": "d4049e397f01a285b6cb5f5174024289e37c6688569d4c086c37ab7891717427"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/011-location-130-0.json",
+      "sha256Utf8Lf": "331e6fb37f8d33ba171e7c972fb83f6b776c9dc5c5d97a631d6316dc6f0b01cc"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/012-arrival-17011.json",
+      "sha256Utf8Lf": "a5eb7cca0bf3829fd1c92b60eac54bd96cd5fd60105e531486425d5680169d81"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/012-location-130-0.json",
+      "sha256Utf8Lf": "950ac7a830007ba35786d4ed8d8347cf1880f11a554e02fb80f9fe7be622b1ea"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/013-arrival-17011.json",
+      "sha256Utf8Lf": "470d0cead0b7b7259d0b425492f41c7080378f90535709963a395e43369219b0"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/013-location-130-0.json",
+      "sha256Utf8Lf": "4a89631c914b0b7b64911295bac68a46945c88d6c973c212786ec459d959890b"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/014-arrival-17011.json",
+      "sha256Utf8Lf": "0f7b25d72659a0e596c6798899d5d0d4fd3ff544136e3793ac7aa50412e72eed"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/014-location-130-0.json",
+      "sha256Utf8Lf": "e27b1d4b33ff6db4012c698a52e61c542dcf7a1eb09028bfb6ddba1ed0e0f999"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/015-arrival-17011.json",
+      "sha256Utf8Lf": "b167cae9dbffd365d0acf21c95f6a7552640288bbf6e04cc46c6364dbf8b5059"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/015-location-130-0.json",
+      "sha256Utf8Lf": "4dd06698a09075a319f750ca6dc5849a16239408df5234826d22a23334e3f7d5"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/016-arrival-17011.json",
+      "sha256Utf8Lf": "23daab961d6a1290b09f92297348c07c37759814a24ec3eff2402f430989614c"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/016-location-130-0.json",
+      "sha256Utf8Lf": "92dce77afdfa2326f392c137ebb9dc79e1ef845d626607b680f166278db56462"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/017-arrival-17011.json",
+      "sha256Utf8Lf": "83b77958962299051c2aa5f0321cae43cd9c96de2aa3bd0ed2ccd66400bfe830"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/017-location-130-0.json",
+      "sha256Utf8Lf": "53b6f1267fea9fcb7b6e977229dbb63d5653aa323e5772c4a808fe94ea572e9f"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/018-arrival-17011.json",
+      "sha256Utf8Lf": "f6eee2fada2877b953148d24bd42000b93aa211d15c1424dc6446ded03a89e4d"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/018-location-130-0.json",
+      "sha256Utf8Lf": "5fd157aaf2a8d7eed6fe59c7bce52831a1afa5fc44abb3bcf7aeca56d9e46090"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/019-arrival-17011.json",
+      "sha256Utf8Lf": "64560d0497fd0d1bdd1d01306b72c95872abc6997080860a08cbf53ace93bce8"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/019-location-130-0.json",
+      "sha256Utf8Lf": "4fbe2c86811fa1a8660619b1363ce78acf9f1f18b5bfc16a1a23d99734496ff8"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/020-arrival-17011.json",
+      "sha256Utf8Lf": "e397fe045d0d88aa9e4cf9c294a8b1d484e15723765f250f9d6a7d2f616fe1b3"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/020-location-130-0.json",
+      "sha256Utf8Lf": "6769cfbffe2feac3521e9c736c52da165a5b19882188b4832547659041405599"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/021-arrival-17011.json",
+      "sha256Utf8Lf": "0607c2507f0a7c65f8897f1853cc4ba72e7df4d06f51d2010d02f832d116a6ff"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/021-location-130-0.json",
+      "sha256Utf8Lf": "db6dc0bad64a9593021313363680b888c7621d0efe4e91c3d3566cf5a2d2a93c"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/022-arrival-17011.json",
+      "sha256Utf8Lf": "df956bb2d21b0d6a166c64b4de79e9c9024f8d11ec54c057b5f3232585003bfa"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/022-location-130-0.json",
+      "sha256Utf8Lf": "11f18396e259fb92336b2526a02428bbdb08348af7d3342b85bdf66b0e4eae3f"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/023-arrival-17011.json",
+      "sha256Utf8Lf": "428d998ca1d734ac100047d0d01b14cad93b7a731085903c00ce78f62a50d834"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/023-location-130-0.json",
+      "sha256Utf8Lf": "89269141a03d3c803246ef86a9358fb4162da1ab36bb636996897546aca5ce15"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/024-arrival-17011.json",
+      "sha256Utf8Lf": "924272109ee657520bb27c45d59912203600223cfc6aac58a7ee621e38b69259"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/024-location-130-0.json",
+      "sha256Utf8Lf": "6aa039853d7622de30b3d1884bfb535b420838357d8531f3c4e9c05cb40edc32"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/025-arrival-17011.json",
+      "sha256Utf8Lf": "47d16c32193d9d50505576d9e959da6ae8bf85d3ebb380cbd5fe9f174e2b98e6"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/025-location-130-0.json",
+      "sha256Utf8Lf": "a72caaca3d95862aa6efed6fd77bd725e9e7d417ffe39e6aabef08ac93b6d531"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/026-arrival-17011.json",
+      "sha256Utf8Lf": "dfa97b16f7673aa585de6d1b85e99c18191b7fb1d9e7f651f923d261afd3c837"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/026-location-130-0.json",
+      "sha256Utf8Lf": "ce5bb48164ea218e48c33a561151966a0b9668e574b8e6732a55daf30defa276"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/027-arrival-17011.json",
+      "sha256Utf8Lf": "31c7f21bee85469b896e78ff7b076a925046266832bd4955c7df7b04e65ccc27"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/027-location-130-0.json",
+      "sha256Utf8Lf": "955339ba51f52a3e0da379dd95dab7030cb9ad03f08eee0e2a515fc397de8821"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/028-arrival-17011.json",
+      "sha256Utf8Lf": "2c6bbefca82b14b4091d2efdd93df03fbb55dfa5300a2af46616fe0ba3f5936d"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/028-location-130-0.json",
+      "sha256Utf8Lf": "b29a6d3638ad7e3f4c5e1a840832c4b3d2890e1a8d1eddc4e07682fedab6c4d2"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/029-arrival-17011.json",
+      "sha256Utf8Lf": "04bf238d8ef6b455d7bed4bc9827ad18364b6258e2bf3c444f2fece7be1a6650"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/029-location-130-0.json",
+      "sha256Utf8Lf": "f438068749c96d64ab891f44147f1623756146123c67a624e465836559debd7d"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/030-arrival-17011.json",
+      "sha256Utf8Lf": "774c70dcb0c6ffc1a652498bb53d8aff58c34fae6d23683c1a2d4e85a7846dd8"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/030-location-130-0.json",
+      "sha256Utf8Lf": "b3e3220b5167955fa1f8f7ad61d5bcd334a11f7142117769536aa654543c9c2b"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/031-arrival-17011.json",
+      "sha256Utf8Lf": "8ec5bf2ad9a7fac81e97a81a11719424f0259c64e3d825efc63e5f6aa16bc0aa"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/031-location-130-0.json",
+      "sha256Utf8Lf": "9c26e1ec08d1892d6e1d87d5ac1092e140cd8527ec6ad7ee90b6b71db8773c09"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/032-arrival-17011.json",
+      "sha256Utf8Lf": "126fb8737ac201ebe72c4b5b729e4af033196d43defa38d07a4d749b8509ca85"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/032-location-130-0.json",
+      "sha256Utf8Lf": "82804d6f9bc4cd7f2666aebcdf4fe6d37462374bd1eb0b359625ce037eb575d6"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/033-arrival-17011.json",
+      "sha256Utf8Lf": "a450cb02bb13b5ad9d2308517eb8995e1ea453b889d02bb32424bd5e0a578f28"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/033-location-130-0.json",
+      "sha256Utf8Lf": "a74d53192759b3760f55c56530fb36bc7f22ef51d1b47f5978792f0281474845"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/034-arrival-17011.json",
+      "sha256Utf8Lf": "ad54d36c8086d18f092dfa066a2edc4c5f5209c41710f7c4401703cda43c2be8"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/034-location-130-0.json",
+      "sha256Utf8Lf": "086f6be05872833cd5d7a5d2c7d083b5319e4e203ba0d92a6856b2155a5811d3"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/035-arrival-17011.json",
+      "sha256Utf8Lf": "7951b1b0a71358ee77b367b02e980818ff4b295f3943adb46b4938e517bbc34c"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/035-location-130-0.json",
+      "sha256Utf8Lf": "4b0b87d388bf0650580263d7e20182cb31dd6ca24f1e953fb0f192cde4c61cb3"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/036-arrival-17011.json",
+      "sha256Utf8Lf": "4092e95c9ec682bdd9c167fdd68f1a1487c39a10d6d2aacca9019357c384d955"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/036-location-130-0.json",
+      "sha256Utf8Lf": "9778f01b323e0ca400504363cc1327c4bf4e2712868e88c9e7a3035ad665b638"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/037-arrival-17011.json",
+      "sha256Utf8Lf": "7ce1861f3fd908c38130f0c2cea0655f4a0830793cd66c6ba005300e85acfbd3"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/037-location-130-0.json",
+      "sha256Utf8Lf": "28d51039b907cbe99f13c413c8f9537172e62a8db9e8d31dea6ff76dcbd7b2ab"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/038-arrival-17011.json",
+      "sha256Utf8Lf": "c9dd844439e8f90d669317e1df7c0325d83764aa73d45eda0f37833ba0ddb098"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/038-location-130-0.json",
+      "sha256Utf8Lf": "3d42b71ddba66997861ecadfaab65e44d3d1a830eade8b648e4724278d1364a9"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/039-arrival-17011.json",
+      "sha256Utf8Lf": "8ae92ca756e2db9027d745d454d823a4f2039dc32eaf6925526e789c8f35792b"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/039-location-130-0.json",
+      "sha256Utf8Lf": "fd167ad89db2b95f607462e3a3ab333e70410cb9e235cb5e6ca1fb05aed8a40d"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/040-arrival-17011.json",
+      "sha256Utf8Lf": "bba51171bd92104a4b4a7c7a02ca2536750cd84760c275f643d34a1d6a433120"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/040-location-130-0.json",
+      "sha256Utf8Lf": "acdfeee0698083d642d0222b964110823a525fa4e084ee55b6519912f02a7294"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/041-arrival-17011.json",
+      "sha256Utf8Lf": "06573dfdc90c4e80265ebf74c34cee05e7aa6d0e223d23f81cf8365a30a10814"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/041-location-130-0.json",
+      "sha256Utf8Lf": "8f3343721b6e7d9ae1d805a81621c9532c82e7cf0bc5fb9c549de4e320886fbd"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/042-arrival-17011.json",
+      "sha256Utf8Lf": "a96065812af9c2dc31f2e5e105fc81a915358fae98deae840571d5089d7b1437"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/042-location-130-0.json",
+      "sha256Utf8Lf": "4b57b54c0d45e244c3dd9904610335968180944a4101f9e62b94bde2f51ad0f1"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/043-arrival-17011.json",
+      "sha256Utf8Lf": "96ee2c07db50292c7fe7c23030703f8babe4dfedd36c328ba97077689a6c5f24"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/043-location-130-0.json",
+      "sha256Utf8Lf": "06057726452a4e207a5a6e45f6a25fe5d47251c347eecae2d21462d1a46f2c7c"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/044-arrival-17011.json",
+      "sha256Utf8Lf": "730105840a703f05e0ff39bfafc79beebb1727dc5c55a14999ab052fd2453df4"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/044-location-130-0.json",
+      "sha256Utf8Lf": "ad39f09b97b2e5dc3e5a938b492b3a08b370a1ffa60559514b364a4dd9f1e4de"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/045-arrival-17011.json",
+      "sha256Utf8Lf": "60a9f2461e2e58735bd6f9418869b72ecc42d261e900e6ad944e4e543ce2ab21"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/045-location-130-0.json",
+      "sha256Utf8Lf": "07b6a06bc2af95171e357048c196169141b5e2604beb6729a2fedb1a992e1d04"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/046-arrival-17011.json",
+      "sha256Utf8Lf": "faae7111ccd7fc940cf8d2db13338565668598effe13fbbd85155011c5c918e9"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/046-location-130-0.json",
+      "sha256Utf8Lf": "25817863f7494b6f7d0110647ad0bb60195b55eb672f008c49c8524dcac056ee"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/047-arrival-17011.json",
+      "sha256Utf8Lf": "ccdc05f75d39b249f2263b2bd0a42a6100933403762670deb326cf12a8413f36"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/047-location-130-0.json",
+      "sha256Utf8Lf": "e8a68dd848ca4316cdabb0d711453c58aed79c8fca0671be7fd3e41a3f04d033"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/048-arrival-17011.json",
+      "sha256Utf8Lf": "2fc0f9e10d6c4c00cb5bc42e36354ab7e61410a810b366bc43376f9d60c86788"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/048-location-130-0.json",
+      "sha256Utf8Lf": "d6ea8c030d564b81ad396fae13f740aa3c48b150fa524c775a7e1e6e7745d389"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/049-arrival-17011.json",
+      "sha256Utf8Lf": "aba4e4eca1c50bab4e0f941f9847172f26876dbad82c612048e924aa2d9e84ab"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/049-location-130-0.json",
+      "sha256Utf8Lf": "80a6b8622591b0d488853c0c79ef622fb62586a891c99012a12f5029d05fbd0a"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/050-arrival-17011.json",
+      "sha256Utf8Lf": "8ca3e29028f077e7ebe701ed8b04a46de066f8b014beaeb598d3880f645aef25"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/050-location-130-0.json",
+      "sha256Utf8Lf": "515ee5c440aaa56ea9726d151c7146ffd86cd0a9ab9fb94c822f27c4dfb4ede3"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/051-arrival-17011.json",
+      "sha256Utf8Lf": "c6010b098e359501b458183a768407bffbf86c772bf5b5f7ffa2844100968c52"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/051-location-130-0.json",
+      "sha256Utf8Lf": "caa503d0520bd61239b8fd756800102079fc15e731ff22b20504ffeaf1574120"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/052-arrival-17011.json",
+      "sha256Utf8Lf": "d0199715e84bd81ec32c55d1f99978c67301c953eef184085a1e90ec38d540ba"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/052-location-130-0.json",
+      "sha256Utf8Lf": "db130a5b2c9c98116bbb3da3c1f7d08266430fef7e86024103b0baa27939d982"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/053-arrival-17011.json",
+      "sha256Utf8Lf": "4afbe64e1c543b6130df9e8d99096ed81bf2fe0746fa3d26d9e7b8781cf688e5"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/053-location-130-0.json",
+      "sha256Utf8Lf": "18f092a9ac400e0cf06fe47903a7f1cadb7463a7a0997cfe788ae7c65e8bf5c4"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/054-arrival-17011.json",
+      "sha256Utf8Lf": "68b401b3bd2bd3b91c0bf5c1b9fde5b8b5da4808e2d11f186cc8dea4a969a658"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/054-location-130-0.json",
+      "sha256Utf8Lf": "8a35f749851642865d6739a3102ff93b3dc9d58a493c9cd2834f0616b02a9591"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/055-arrival-17011.json",
+      "sha256Utf8Lf": "7af68e956925e539522e69bdae8aed8c1eaa5aefe5e9fad9cf7b31b269c70b83"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/055-location-130-0.json",
+      "sha256Utf8Lf": "0546282f6ca195021e3c95f3092dac522daf7db161c763e3738a02d8fff72843"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/056-arrival-17011.json",
+      "sha256Utf8Lf": "f684fa2ae85a8af524fd1dc0a03e887cf08d8b5acdc7e493ec609658bee41f3f"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/056-location-130-0.json",
+      "sha256Utf8Lf": "111b2cf8d6b07fd41e9238f0a8113e26882b78fabef73ba09cfb897f5fd2d62f"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/057-arrival-17011.json",
+      "sha256Utf8Lf": "923a9c4799d5860744b67bf20b2a70a0ed3f739446412ec4abe51f038bb8aa77"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/057-location-130-0.json",
+      "sha256Utf8Lf": "3ce983291cea794d54dd2a5553bb7c19173f162dc373c1da44bd9ec5e6daa394"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/058-arrival-17011.json",
+      "sha256Utf8Lf": "2bb2a94fbc1f0056ad5bfad8f1a0c43c4182cce638d3192866f27a9dbdc6bc95"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/058-location-130-0.json",
+      "sha256Utf8Lf": "7ef907fbccd75a010c3a3ad8501a2bb90c3ad55c591ddb5586a7680785406273"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/059-arrival-17011.json",
+      "sha256Utf8Lf": "7803452b6133ff5e780a5168bb29f5616c9cc6189bd90612329620ff02280e35"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/059-location-130-0.json",
+      "sha256Utf8Lf": "b60413a763d4ca5640d031281c588e446937d249c77bf9424ea7fb0a50a5577b"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/060-arrival-17011.json",
+      "sha256Utf8Lf": "cd84326b0e219a00cd80696245b3acf637d651196b5408c9dc437dd2f55d2470"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/060-location-130-0.json",
+      "sha256Utf8Lf": "380f7c547fe09611edbf5c952138a83ac30ddb32920365a4650ab56106d8c88f"
+    },
+    {
+      "path": "data/fixtures/min56-20261016-reverse-171905/manifest.json",
+      "sha256Utf8Lf": "22c11a4520ad02dd55fe9f7b6aef8a2e2e73fbb5c3f3272e0eed2004705c55eb"
+    },
+    {
       "path": "data/fixtures/min60-synthetic.json",
       "sha256Utf8Lf": "88085bf5fc07f151723b4de1b720b64334d9daeeefcf663beab73bd69b7ea826"
     },
@@ -1075,7 +1602,7 @@
     },
     {
       "path": "data/gps_cases.py",
-      "sha256Utf8Lf": "8b4e3e354860b6d6c25ea41d15fa5892502a58e182ba9b32419e3a99909a5c0b"
+      "sha256Utf8Lf": "4bb16761653b740c9a5fb9fbce6e798cdffef5c75d95fc57cc097d86dc06c847"
     },
     {
       "path": "data/gps_crosscheck.py",
@@ -1083,7 +1610,7 @@
     },
     {
       "path": "data/handoff_bundle.py",
-      "sha256Utf8Lf": "069e2706177940280ba43c08e173bad75352a19b35f97fa6abbf06ec405d8c6c"
+      "sha256Utf8Lf": "d9472b22fd7c94d488b9867924c84613e3e68b5d42a3f9580e299740f50bd58b"
     },
     {
       "path": "data/jinju_probe.py",
@@ -1127,7 +1654,7 @@
     },
     {
       "path": "data/README.md",
-      "sha256Utf8Lf": "82b5c40957f91c55914287579d8125f22604c1e1460b13e00bc047451640e1d7"
+      "sha256Utf8Lf": "4ed8049cec5fb0be3227b42c3321703a91850845aa81995a2cf22e612ec4a018"
     },
     {
       "path": "data/recheck_request_audit.py",
@@ -1167,11 +1694,15 @@
     },
     {
       "path": "data/test_field_observation_audit.py",
-      "sha256Utf8Lf": "ccb8499e1f35881291710c675a461448f46dbac143998c69348151457948c8d8"
+      "sha256Utf8Lf": "63f374cd36db5589c2c346d974f3043626f310897f6b0449f7745ea96e29f515"
     },
     {
       "path": "data/test_gps_crosscheck.py",
       "sha256Utf8Lf": "aa9f91c15a25920083b1b4103ef4c4c82d9d408e991d4d2db911ded76a2251f1"
+    },
+    {
+      "path": "data/test_handoff_bundle.py",
+      "sha256Utf8Lf": "0397dd6691b2398a30907e29d4b9c7199c51b529a2af8388971b2516c14ba2f6"
     },
     {
       "path": "data/test_jinju_probe.py",
@@ -1247,15 +1778,15 @@
     },
     {
       "path": "docs/data/MIN-48-decision.json",
-      "sha256Utf8Lf": "16c24b41368cd744a5b7120c968965ee0172fa90e53b60aa605a18a27c4d7226"
+      "sha256Utf8Lf": "01e72ae4f8a16f821e877e19642ebdb8925a876864d105a0e73ee3a1a10f9b37"
     },
     {
       "path": "docs/data/MIN-48-results.json",
-      "sha256Utf8Lf": "a1aba330a2e5ea8b02516c95c700519e3dbbb9fa154816e36bcc89a311f34e64"
+      "sha256Utf8Lf": "d80b2db425e2c74901fe900b717a923c9375e21959e707695813d676e72a478b"
     },
     {
       "path": "docs/data/MIN-48.md",
-      "sha256Utf8Lf": "803f6718d53ebda75c692a377f2d25bab42158b2e5920d96d2543926405b52cf"
+      "sha256Utf8Lf": "db9c516d9bf7a309ad8a14b4fed62e81b24ef286467b0d456bcd4a18356f9a2f"
     },
     {
       "path": "docs/data/MIN-52-results.json",
@@ -1267,11 +1798,15 @@
     },
     {
       "path": "docs/data/MIN-56-results.json",
-      "sha256Utf8Lf": "2dd8c9103c168577be78144c146d717c24c2e90f8952e10212de16e2e0f25723"
+      "sha256Utf8Lf": "3370c759cc0b78b7f588b4e8a45d9605c894ea8374a01c2fe4360766b1d7da09"
+    },
+    {
+      "path": "docs/data/MIN-56-reverse-results.json",
+      "sha256Utf8Lf": "209c8b45941618c58bbf27adecfa59d3dfeb7d59c849e7734564b90685ba5de8"
     },
     {
       "path": "docs/data/MIN-56.md",
-      "sha256Utf8Lf": "0cccd09c5d376be574e92a21cc4a05d0ca768d137d1e7e08a553f6839b90199f"
+      "sha256Utf8Lf": "c33fff84217ead2d330ce959c2ad9d3f41bddb1afa488a236fc2299ba99a5a07"
     },
     {
       "path": "docs/data/MIN-60-results.json",
@@ -1283,7 +1818,7 @@
     },
     {
       "path": "docs/data/MIN-63.md",
-      "sha256Utf8Lf": "d99d38ecc50166b47d69447fc83f28115b4442d68e29a4ebd6c91d2324564bdf"
+      "sha256Utf8Lf": "27a827525e7a47ba578bb7e9c0a01a9296b7ec01726a3fce2ce17f392431093f"
     }
   ]
 }
