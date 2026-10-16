@@ -2,7 +2,7 @@
   "issue": "MIN-48",
   "worker": "현준/data; execution Codex AI",
   "date": "2026-10-16 Asia/Seoul",
-  "status": "IN_PROGRESS_PENDING_FIELD_VERIFICATION",
+  "status": "IN_PROGRESS_GPS_PHYSICAL_CASES_UNVERIFIED",
   "decision": "HOLD_LIVE_GPS_CONFIRMATION_NFC_DISABLED",
   "g1Decision": "FAIL_FOR_LIVE",
   "userConfirmedAvailability": {
@@ -27,10 +27,14 @@
         "directionHint": "가좌주공아파트 방향",
         "publicSourceStopId": 47009,
         "plannedStartAt": null,
-        "collectorStarted": false,
-        "state": "PLANNED_PENDING_USER_DEPARTURE",
+        "collectorStarted": true,
+        "state": "EXECUTED_PARTIAL_PLATE_SOURCE_AUDIT_COMPLETE",
         "fixedIssueCompletionRequirement": false,
-        "purpose": "Additional observed full plates and stop-arrival API correspondence; no independent multi-vehicle mapping claimed yet"
+        "purpose": "Additional observed full plates and stop-arrival API correspondence; no independent multi-vehicle mapping claimed yet",
+        "observationStartAtReported": "2026-10-16T21:55+09:00",
+        "observationEndAtReported": "2026-10-16T22:15+09:00",
+        "reportedBusEvents": 10,
+        "report": "docs/data/MIN-56-stationary-results.json"
       },
       "collectorStarted": true,
       "collectionSession": {
@@ -169,9 +173,9 @@
   "remainingRequiredAction": [
     {
       "owner": "현준/data + Codex AI",
-      "action": "Separate stationary full-plate/route/arrival observation and source correspondence audit; reassess unexecuted physical cases before completion",
-      "resumeCondition": "User departure notice; bounded collector verified running",
-      "status": "PENDING"
+      "action": "Stationary source audit complete; GPS comparison with multiple simultaneous candidates and large-error physical cases remain unverified",
+      "resumeCondition": "Consented temporary device GPS and concurrent candidates with reviewable measurement-time/accuracy evidence; preserve unknown source fields",
+      "status": "GPS_PHYSICAL_CASES_UNVERIFIED"
     },
     {
       "owner": "민석/backend MIN-49/57",
@@ -200,7 +204,13 @@
     "exactSideBySidePhysicalTrialExecuted": false,
     "nearbySameRouteBusSceneReported": true,
     "projectAppRideScenariosExecuted": 0,
-    "stationary20MinuteObservationExecuted": false
+    "stationary20MinuteObservationExecuted": true,
+    "stationaryReportedBusEvents": 10,
+    "stationarySourceCorrespondenceCounts": {
+      "REPORTED_ROUTE_SUFFIX_CORROBORATED": 8,
+      "NOT_SEEN_IN_CAPTURED_ARRIVALS": 1,
+      "REPORTED_ROUTE_UNCERTAIN": 1
+    }
   },
   "conditionalDataRevalidation": {
     "owner": "현준/data MIN-66",
@@ -208,7 +218,7 @@
     "action": "Revalidate affected evidence; preserve unknown values and conservative HOLD until evidence changes",
     "additionalPersonalRideQuotaAssigned": false
   },
-  "researchCompletionBasis": "Executed two-session source/phone comparison, permission/offline device-state reports and PoC success/failure cases; deliver HOLD/no numeric operating recommendation with explicit unmeasured physical limits. No LIVE or physical app/NFC success claimed.",
+  "researchCompletionBasis": "Two reported rides and a separate20-minute stationary observation audited; current GPS physical cases remain unverified. No LIVE or app/NFC success claimed.",
   "assessmentScope": {
     "type": "DATA_TECHNICAL_RECOMMENDATION",
     "assessor": "Codex AI working for 현준/data",

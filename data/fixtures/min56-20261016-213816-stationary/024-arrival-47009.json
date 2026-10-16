@@ -1,0 +1,39 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-16T13:01:16.365123+00:00",
+  "fetchedAt": "2026-10-16T13:01:17.155173+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBstaArrival",
+  "parameters": {
+    "bstaSrvcId": "47009"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261016220117",
+    "totalCount": 2,
+    "bstaArrival": [
+      {
+        "routeNo": "123",
+        "suptNo": "0",
+        "vhno": "5608",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 2,
+        "resdlTime": 237,
+        "drctNm": "진양호차고지/경해여자고등학교"
+      },
+      {
+        "routeNo": "160",
+        "suptNo": "0",
+        "vhno": "5809",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 12,
+        "resdlTime": 600,
+        "drctNm": "석교"
+      }
+    ]
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

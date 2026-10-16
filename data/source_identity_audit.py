@@ -58,7 +58,7 @@ def build():
                 "field_observation_audit HOLD is a fixed conservative gate, not a measured matching failure rate",
                 "No source timestamp semantics or operational GPS threshold is inferred from this profile",
                 "Full collection profiled; reverse ride analysis used a shorter receipt cutoff",
-                "Stationary observation and its arrival-time/full-plate correspondence remain pending"]}
+                "Stationary partial-plate observation is audited separately in MIN-56-stationary-results.json; full-plate identity remains unverified"]}
 
 
 if __name__ == "__main__":
