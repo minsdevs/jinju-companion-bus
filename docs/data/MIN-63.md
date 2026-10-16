@@ -6,7 +6,11 @@
 
 ## 10/16 역방향 추가 후 최신 인계
 
-[정방향 JSON](MIN-56-results.json)·[역방향 JSON](MIN-56-reverse-results.json)·[관찰/분석 기록](MIN-56.md)·[GPS/NFC 판정](MIN-48.md)을 확인한다. 최신 시작main은`f26430119e8db53cf35697a160eb9b0cb49cad8d`이며 기존 변경을 보존해origin/main 병합/ancestor 확인 후 작업했다. 다른 Part/API/DB/CI는 변경하지 않았다.
+**권고와 제품 결정 구분:** GPS 자동확정 보류는 Codex AI가 수행한 Data 기술 판정/권고이며, 팀의 새 GPS 기능 중단 결정은 확인하지 않았다. 서버/앱 설정·API/DB·제품 정책 변경은 하지 않았다. 기존 근접만으로CONFIRMED 금지 정책과 현재 실측의 미확인을 구분한 [MIN-48 설명](MIN-48.md)을 따른다. 민석의 운영 적용/제품 결정을 기다리는 조건 없이 Data 산출물·지원 제한을 인계한다. 별도20분 정류장 관찰은 미실행 보완안이며 완료 수에 포함하지 않는다. 오늘 추가 외출/탑승 의무는 없다.
+
+범위 정정은 최신main `d1f81d9f2124f448e898498ca2390f25801a11d7`을fetch/반영하고 `data/MIN-48-assessment-scope`에서 수행했다. Codex AI가Data111검사·권고 주체/권한/미실행 상태 검사·기존 실측집계/운영값 불변·해당Markdown3파일의로컬링크62개·diff 검사를 통과했다. 인계manifest438파일을 갱신/대조했다. 새 API 요청·현장 관찰·개인 GPS 저장은0이며 제품 정책/기능/다른 Part는 변경하지 않았다.
+
+[정방향 JSON](MIN-56-results.json)·[역방향 JSON](MIN-56-reverse-results.json)·[관찰/분석 기록](MIN-56.md)·[GPS/NFC 판정](MIN-48.md)을 확인한다. 역방향 분석 시작main은`f26430119e8db53cf35697a160eb9b0cb49cad8d`이며 기존 변경을 보존해origin/main 병합/ancestor 확인 후 작업했다. 다른 Part/API/DB/CI는 변경하지 않았다.
 
 실제 확보는 사용자 전사2세션/12GPS(차내8), 공개 수집290정상응답(위치145/도착145)이다. 역방향 수집은60슬롯/120요청·WINDOW_FINISHED·누락0·재시도0으로 종료했다. 개인 GPS 대조에 사용한 공개 응답은212개(위치106/도착106)·위치행1162이며 역방향은17:40 KST 수신 cutoff로 고정했다. 전체 수집 수와 분석 수를manifest에 따로 기록한다. 상관된 반복 응답/위치점을 독립 매칭으로 세지 않는다.12건HOLD·도구 확정0, 검증된 오연결0이며 오연결률은 미측정이다. 프로젝트30매칭/6앱Ride 목표는 미달/집계 공백을 보존하고 실제 앱Ride 실행0을 인계한다.
 

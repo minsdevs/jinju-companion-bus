@@ -27,7 +27,10 @@
         "directionHint": "가좌주공아파트 방향",
         "publicSourceStopId": 47009,
         "plannedStartAt": null,
-        "collectorStarted": false
+        "collectorStarted": false,
+        "state": "NOT_EXECUTED_SUPPLEMENTAL_PLAN",
+        "fixedIssueCompletionRequirement": false,
+        "purpose": "Additional observed full plates and stop-arrival API correspondence; no independent multi-vehicle mapping claimed yet"
       },
       "collectorStarted": true,
       "collectionSession": {
@@ -199,5 +202,17 @@
     "action": "Revalidate affected evidence; preserve unknown values and conservative HOLD until evidence changes",
     "additionalPersonalRideQuotaAssigned": false
   },
-  "researchCompletionBasis": "Executed two-session source/phone comparison, permission/offline device-state reports and PoC success/failure cases; deliver HOLD/no numeric operating recommendation with explicit unmeasured physical limits. No LIVE or physical app/NFC success claimed."
+  "researchCompletionBasis": "Executed two-session source/phone comparison, permission/offline device-state reports and PoC success/failure cases; deliver HOLD/no numeric operating recommendation with explicit unmeasured physical limits. No LIVE or physical app/NFC success claimed.",
+  "assessmentScope": {
+    "type": "DATA_TECHNICAL_RECOMMENDATION",
+    "assessor": "Codex AI working for 현준/data",
+    "conclusion": "Current reviewed evidence does not verify GPS-based vehicle confirmation",
+    "existingTeamPolicySource": "https://linear.app/minsdevs/document/01-작업-규칙ai-사용개발-상세-기준-8cf3f6a18d68",
+    "existingTeamPolicy": "GPS is supplementary; proximity alone must not create CONFIRMED; ambiguous candidates stay uncertain; retry identity is unchanged",
+    "newTeamGpsFeatureSuspensionDecisionVerified": false,
+    "runtimeOrProductPolicyChanged": false,
+    "productionUseOrScopeDecisionOwner": "민석",
+    "dataHandoffRequiresAnotherPersonsApprovalOrReply": false,
+    "g1DecisionScope": "Reviewed Data evidence assessment, not a new runtime feature flag"
+  }
 }
