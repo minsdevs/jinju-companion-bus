@@ -1,6 +1,6 @@
 {
   "issue": "MIN-56",
-  "evidenceOrigin": "USER_TRANSCRIBED_2026-10-16",
+  "evidenceOrigin": "USER_TRANSCRIBED_WITH_TWO_ORIGINAL_GPS_SCREENS_REVIEWED_2026-10-16",
   "routeNo": "130",
   "sourceSuptNo": "0",
   "sourceVehicleSuffixCandidate": "5444",
@@ -76,7 +76,7 @@
   "g1Decision": "FAIL_FOR_LIVE",
   "decision": "HOLD_FOR_LIVE_CONFIRMATION",
   "limitations": [
-    "Original phone screenshots were not inspected; times/OS/device/plate/states are user-transcribed reports",
+    "Two of six original GPSTest screens inspected; remaining four samples, device/OS/plate/boarding states remain user reports. Screen clock calibration not performed.",
     "Reported app Time treated as Asia/Seoul per user statement, no OS/GNSS clock calibration performed",
     "Bus source altrDtm semantics/timezone/accuracy remain unverified; fetchedAt is receipt time only",
     "Distances to public stop coordinates are proximity diagnostics, not independently measured GPS error",
@@ -127,11 +127,32 @@
   "userCoordinatesPersisted": false,
   "individualGpsTimelinePersisted": false,
   "publicEligible": false,
+  "reviewedScreenCandidateComparison": {
+    "reviewedSamples": 2,
+    "receiptComparisons": 4,
+    "comparisonsWithCloserOtherCandidate": 4,
+    "closestOtherSourceSuffixCounts": {
+      "5430": 4
+    },
+    "targetDistanceM": {
+      "minimum": 60.49,
+      "maximum": 297.149
+    },
+    "closestOtherDistanceM": {
+      "minimum": 52.44,
+      "maximum": 59.423
+    },
+    "sourceDirectionLabelCandidateCount": {
+      "minimum": 5,
+      "maximum": 6
+    },
+    "note": "Two receipt comparisons per screen are correlated, asynchronous diagnostics; no physical side-by-side, true GPS error or automatic identity proof"
+  },
   "sourceDirectory": "data/fixtures/min56-20261016-reverse-171905",
   "staticSource": "data/fixtures/min56-20261015-preflight/jinju-stops-130-0.json",
   "reportedPlateCompleteness": "PARTIAL_USER_REPORTED",
   "fullPlateIndependentlyVerified": false,
-  "deviceReportBasis": "User-reported device/OS; original screenshots not inspected",
+  "deviceReportBasis": "Device model/Android version remain user-reported; two GPSTest screens visually reviewed",
   "contextObservations": {
     "origin": "USER_REPORTED_NO_ORIGINAL_MEDIA_INSPECTED",
     "traffic": "Congestion increased from around Yeonam Institute of Technology; no causal delay quantified",
@@ -163,5 +184,21 @@
     ],
     "unknownFrontPlatesFilledFromApi": false,
     "sameRouteNearbyVehiclesSceneReported": true
+  },
+  "originalGpsScreenshotsInspected": 2,
+  "screenReview": {
+    "reviewer": "Codex AI",
+    "reviewedExistingSamples": 2,
+    "newGpsSamples": 0,
+    "screenTimeAndAccuracyMatchPriorReports": true,
+    "coordinateTranscriptionsMatchingScreens": 1,
+    "coordinateTranscriptionsCorrected": 1,
+    "maximumCorrectionDistanceM": 0.435,
+    "imageSha256": [
+      "9e8ef9230ff83673a232ab18e46f7bb5faa523e61efe79f8f78cf6a6fa525102",
+      "8a35db86aea699e881b743b3c8bd63d912ba6c3d2478c21507fd0da9bba03f1a"
+    ],
+    "originalImagesInRepository": false,
+    "individualGpsTimeOrCoordinatesInReport": false
   }
 }

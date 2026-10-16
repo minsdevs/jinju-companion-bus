@@ -57,6 +57,22 @@ class ObservationAuditTests(unittest.TestCase):
         result = audit.audit(self.packet,self.sources,self.stops)
         self.assertEqual((result['inputSamples'],result['distinctSamples'],result['duplicateSamplesExcluded']),(2,1,1))
 
+    def test_closer_other_candidate_does_not_replace_reported_target_or_leak_trace(self):
+        self.packet['samples'][0].update(lat=35.0001, screenReviewed=True)
+        for path in self.sources.glob('*-location-130-0.json'):
+            frame=json.loads(path.read_text(encoding='utf-8'))
+            other=dict(frame['response']['busLoc']['bus'][0], vhno='5430', lttd=35.0001)
+            frame['response']['busLoc']['bus'].append(other)
+            path.write_text(json.dumps(frame),encoding='utf-8')
+        result=audit.audit(self.packet,self.sources,self.stops)
+        summary=audit.share_summary(result)
+        comparison=summary['reviewedScreenCandidateComparison']
+        self.assertEqual(comparison['comparisonsWithCloserOtherCandidate'],2)
+        self.assertEqual(summary['sourceVehicleSuffixCandidate'],'5444')
+        self.assertFalse(summary['publicEligible'])
+        self.assertNotIn('"lat"',json.dumps(summary))
+        self.assertNotIn('captureTimeReported',json.dumps(summary))
+
     def test_duplicate_source_id_is_held_without_nearest_selection(self):
         p=self.sources/'001-location-130-0.json'
         frame=json.loads(p.read_text(encoding='utf-8'))

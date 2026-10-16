@@ -28,7 +28,7 @@
       },
       {
         "report": "docs/data/MIN-56-reverse-results.json",
-        "origin": "USER_TRANSCRIBED_2026-10-16",
+        "origin": "USER_TRANSCRIBED_WITH_TWO_ORIGINAL_GPS_SCREENS_REVIEWED_2026-10-16",
         "sourceDirectory": "data/fixtures/min56-20261016-reverse-171905",
         "staticDirection": "2",
         "originStopId": "17011",
@@ -56,7 +56,7 @@
     "collectionArrivalSnapshots": 145,
     "toolConfirmedVehicleMatches": 0,
     "publicEligible": false,
-    "originalPhoneScreenshotsInspected": 0,
+    "originalPhoneScreenshotsInspected": 2,
     "personalGpsTraceInBundle": false
   },
   "stationaryFieldEvidence": {
@@ -138,7 +138,7 @@
     },
     {
       "path": "data/field_observation_audit.py",
-      "sha256Utf8Lf": "7e329262615cd2fe0644711afd6c62ff6e5909812f5180a262e385874286115d"
+      "sha256Utf8Lf": "1632b4651646eaec6e497baca62a9e9a38a6aeda7406e2fb8fa77fd735fc81ac"
     },
     {
       "path": "data/fixtures/min37-arrival-110-in-terminal.json",
@@ -1982,7 +1982,7 @@
     },
     {
       "path": "data/gps_cases.py",
-      "sha256Utf8Lf": "4bb16761653b740c9a5fb9fbce6e798cdffef5c75d95fc57cc097d86dc06c847"
+      "sha256Utf8Lf": "3994313ceeea3d423777e301601a22f9c22cb78add13a72b996c025db92e32ae"
     },
     {
       "path": "data/gps_crosscheck.py",
@@ -1990,7 +1990,7 @@
     },
     {
       "path": "data/handoff_bundle.py",
-      "sha256Utf8Lf": "c773c4d4b26f42d6d6428d65b6263a402b80b50e5633a7cc9d0093c2424436b0"
+      "sha256Utf8Lf": "4dd8945ebb87b283cb7616fa9944b1745095fe335ab82cf4d843122a0ab2a163"
     },
     {
       "path": "data/jinju_probe.py",
@@ -2082,7 +2082,7 @@
     },
     {
       "path": "data/test_field_observation_audit.py",
-      "sha256Utf8Lf": "63f374cd36db5589c2c346d974f3043626f310897f6b0449f7745ea96e29f515"
+      "sha256Utf8Lf": "80af47d9f1be762e95be6af045537415d5b032b3b5bd223fde9c3a15619f6a94"
     },
     {
       "path": "data/test_gps_crosscheck.py",
@@ -2174,15 +2174,15 @@
     },
     {
       "path": "docs/data/MIN-48-decision.json",
-      "sha256Utf8Lf": "1d7dc87449061348870d76dde9c57a8cb5ae8d222f087c70b17d50962c0127bf"
+      "sha256Utf8Lf": "9c86d4dba979282abf69907326dd6dc741b7d8e796cd3c8a114a3e98b362cfca"
     },
     {
       "path": "docs/data/MIN-48-results.json",
-      "sha256Utf8Lf": "d80b2db425e2c74901fe900b717a923c9375e21959e707695813d676e72a478b"
+      "sha256Utf8Lf": "5028be1d3fd00fa0706c65fd8cba41e796efbe131126b8e292bbd1d32226aa6b"
     },
     {
       "path": "docs/data/MIN-48.md",
-      "sha256Utf8Lf": "130a8dd7d1f44a21d324a4f608ea73004bac8226de40f15f78aad7bdd1793b51"
+      "sha256Utf8Lf": "10421cc5ecb429acfcdbd8c22cf3c08fe79edd08658b1b50544ec6d94ccfa8bb"
     },
     {
       "path": "docs/data/MIN-52-results.json",
@@ -2198,7 +2198,7 @@
     },
     {
       "path": "docs/data/MIN-56-reverse-results.json",
-      "sha256Utf8Lf": "209c8b45941618c58bbf27adecfa59d3dfeb7d59c849e7734564b90685ba5de8"
+      "sha256Utf8Lf": "73df9b977da4dce6c20b03155ab67c947a77d7166f4b114640f897f022c7106c"
     },
     {
       "path": "docs/data/MIN-56-source-profile.json",
@@ -2210,7 +2210,7 @@
     },
     {
       "path": "docs/data/MIN-56.md",
-      "sha256Utf8Lf": "5271f24b9f3cb9a0a9901ccade804e486d56719990a768df0a85e1ea99354897"
+      "sha256Utf8Lf": "71595a54f2dd24051825841ceafe55d90c2bf07ca61a2f6889bc09d8b02c1ce3"
     },
     {
       "path": "docs/data/MIN-60-results.json",
@@ -2222,7 +2222,7 @@
     },
     {
       "path": "docs/data/MIN-63.md",
-      "sha256Utf8Lf": "8117762bb33fa1a2c3e23169e5e9b1eb60f9db5c4fb0fe91302b2647a7768756"
+      "sha256Utf8Lf": "42183b984d88ea557dd9dc4ddfa67d57712baa1fee6dd84690ac9795e0ee6aef"
     }
   ]
 }
