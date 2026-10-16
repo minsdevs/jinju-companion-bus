@@ -1,6 +1,6 @@
 """MIN-56 one bounded public-API field session; no phone GPS collection.
 
-Fixed reviewed scope: route 130/0 and origin stop 47009.
+Fixed reviewed scope: route 130/0 and reviewed origin stop 47009 or 17011.
 No credentials in arguments, automatic retries, or continuous service.
 """
 import argparse
@@ -15,9 +15,17 @@ import time
 HERE = Path(__file__).resolve().parent
 JOBS = (("location-130-0", "location", ("routeNo=130", "suptNo=0")),
         ("arrival-47009", "arrival", ("bstaSrvcId=47009",)))
+REVIEWED_ARRIVAL_STOPS = (47009, 17011)
 
 
-def plan(start, end, interval):
+def session_jobs(arrival_stop_id):
+    if type(arrival_stop_id) is not int or arrival_stop_id not in REVIEWED_ARRIVAL_STOPS:
+        raise ValueError("UNREVIEWED_ARRIVAL_STOP")
+    return (JOBS[0], (f"arrival-{arrival_stop_id}", "arrival", (f"bstaSrvcId={arrival_stop_id}",)))
+
+
+def plan(start, end, interval, arrival_stop_id=47009):
+    jobs = session_jobs(arrival_stop_id)
     start, end = datetime.fromisoformat(start), datetime.fromisoformat(end)
     if start.tzinfo is None or end.tzinfo is None:
         raise ValueError("TIMEZONE_REQUIRED")
@@ -27,15 +35,16 @@ def plan(start, end, interval):
     slots = math.ceil(seconds/interval)
     return {"issue": "MIN-56", "sourceMode": "LIVE", "status": "READY",
             "requestedStartAt": start.isoformat(), "requestedEndAt": end.isoformat(),
-            "intervalSeconds": interval, "maximumExternalRequests": slots*len(JOBS),
+            "intervalSeconds": interval, "maximumExternalRequests": slots*len(jobs),
+            "arrivalStopId": arrival_stop_id,
             "plannedSlots": slots, "completedSlots": 0, "skippedSlots": 0,
             "automaticRetries": 0, "userGpsCollected": False,
-            "scope": "Public Jinju 130/0; origin arrival 47009. Support variants excluded after preflight; source observation time/accuracy unverified.",
+            "scope": f"Public Jinju 130/0; origin arrival {arrival_stop_id}. Support variants excluded after preflight; source observation time/accuracy unverified.",
             "attempts": [], "finishedAt": None}
 
 
 def collect_slot(output, slot, manifest, end):
-    for name, kind, params in JOBS:
+    for name, kind, params in session_jobs(manifest.get("arrivalStopId", 47009)):
         if datetime.now(timezone.utc) >= end:
             return "WINDOW_ENDED"
         target = output / f"{slot+1:03d}-{name}.json"
@@ -108,11 +117,12 @@ if __name__ == "__main__":
     parser.add_argument("--start-at", required=True)
     parser.add_argument("--end-at", required=True)
     parser.add_argument("--interval", type=int, default=60)
+    parser.add_argument("--arrival-stop-id", type=int, choices=REVIEWED_ARRIVAL_STOPS, default=47009)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--plan-only", action="store_true")
     args = parser.parse_args()
     try:
-        manifest = plan(args.start_at, args.end_at, args.interval)
+        manifest = plan(args.start_at, args.end_at, args.interval, args.arrival_stop_id)
         if args.plan_only:
             print(json.dumps(manifest, ensure_ascii=False, indent=2))
         else:

@@ -51,7 +51,7 @@
     },
     {
       "path": "data/collect_min56_130.py",
-      "sha256Utf8Lf": "4264bd5263e6043b2024d2a8a5990446689ff191bb4985ec1933592a6717e119"
+      "sha256Utf8Lf": "d2f69e873fb1487ac0e8ea7010b5dce1b674abdedc21e32a8a873ba41ddbbda0"
     },
     {
       "path": "data/collect_temporal_samples.py",
@@ -1163,7 +1163,7 @@
     },
     {
       "path": "data/test_field_collection.py",
-      "sha256Utf8Lf": "d88367e5b832f4dba7cce2c90550e84e63f0ef3e5742c88a78243bd94928864d"
+      "sha256Utf8Lf": "f4132f1084dbe04b283333df0a70b8aaf99d0e08f5114a26c9de795e5d9c3059"
     },
     {
       "path": "data/test_field_observation_audit.py",
@@ -1247,7 +1247,7 @@
     },
     {
       "path": "docs/data/MIN-48-decision.json",
-      "sha256Utf8Lf": "4ce9349fd90f36a70e9a5edeecb4317400dda3840ee11e6ae3e4384bac38d042"
+      "sha256Utf8Lf": "16c24b41368cd744a5b7120c968965ee0172fa90e53b60aa605a18a27c4d7226"
     },
     {
       "path": "docs/data/MIN-48-results.json",
@@ -1255,7 +1255,7 @@
     },
     {
       "path": "docs/data/MIN-48.md",
-      "sha256Utf8Lf": "03c5f7850c29c4224bac7451987690de6fb1cc173ac4b4d278fa015ab1baa55d"
+      "sha256Utf8Lf": "803f6718d53ebda75c692a377f2d25bab42158b2e5920d96d2543926405b52cf"
     },
     {
       "path": "docs/data/MIN-52-results.json",
@@ -1271,7 +1271,7 @@
     },
     {
       "path": "docs/data/MIN-56.md",
-      "sha256Utf8Lf": "f4f4c295f02ccc7c7c8adf2ad4b3baeed056a56f7c7365fe8dca8303eab9801e"
+      "sha256Utf8Lf": "0cccd09c5d376be574e92a21cc4a05d0ca768d137d1e7e08a553f6839b90199f"
     },
     {
       "path": "docs/data/MIN-60-results.json",
@@ -1283,7 +1283,7 @@
     },
     {
       "path": "docs/data/MIN-63.md",
-      "sha256Utf8Lf": "f8a197fb91bc4f0f4853c1a1410bf71f5e3f80744a6f4ac6c85ca6e2d013ec68"
+      "sha256Utf8Lf": "d99d38ecc50166b47d69447fc83f28115b4442d68e29a4ebd6c91d2324564bdf"
     }
   ]
 }
