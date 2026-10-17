@@ -1,7 +1,7 @@
 {
   "issue": "MIN-48",
   "execution": "Codex AI offline PoC, no OS location access or API calls",
-  "fieldMeasurementState": "PARTIAL_USER_TRANSCRIBED_2026-10-15",
+  "fieldMeasurementState": "USER_TRANSCRIBED_TWO_SESSIONS_2026-10-15_16",
   "operatingPolicy": {
     "state": "UNVERIFIED",
     "maxDistanceM": null,
@@ -15,17 +15,23 @@
   },
   "currentFieldObservation": {
     "issue": "MIN-56",
-    "asOf": "2026-10-15 Asia/Seoul",
-    "evidenceOrigin": "USER_TRANSCRIBED_CORRECTED",
-    "reportedSessions": 1,
-    "reportedGpsSamples": 6,
-    "reportedOnboardSamples": 4,
-    "originalScreenshotsInspected": 0,
+    "asOf": "2026-10-16 Asia/Seoul",
+    "evidenceOrigins": [
+      "USER_TRANSCRIBED_CORRECTED_2026-10-15",
+      "USER_TRANSCRIBED_WITH_TWO_ORIGINAL_GPS_SCREENS_REVIEWED_2026-10-16"
+    ],
+    "reportedSessions": 2,
+    "reportedGpsSamples": 12,
+    "reportedOnboardSamples": 8,
+    "originalScreenshotsInspected": 2,
     "reportedDevice": "Galaxy S26 Ultra / Android16",
     "publicEligible": false,
     "sourceObservedAtVerified": false,
     "sourceAccuracyVerified": false,
-    "reference": "https://github.com/minsdevs/jinju-companion-bus/pull/29"
+    "references": [
+      "docs/data/MIN-56-results.json",
+      "docs/data/MIN-56-reverse-results.json"
+    ]
   },
   "historicalSourceAudit": {
     "source": "MIN-43 2026-10-08 evening Jinju 120/0 public location snapshots",
@@ -801,6 +807,42 @@
       "policyState": "SYNTHETIC_TEST_ONLY"
     }
   ],
+  "userReportedIndoorQualityObservation": {
+    "date": "2026-10-16 Asia/Seoul",
+    "origin": "USER_REPORTED_GPSTEST_UI",
+    "physicalOperator": "현준/data",
+    "environment": "INDOOR_USER_REPORTED",
+    "trials": 1,
+    "readings": [
+      {
+        "orderReported": 1,
+        "hAccuracyM": 8.3,
+        "vAccuracyM": 5.9
+      },
+      {
+        "orderReported": 2,
+        "hAccuracyM": 25.0,
+        "vAccuracyM": 7.3
+      }
+    ],
+    "reportedAppTimeDifferenceSeconds": 20,
+    "subsequentTimeUpdatingReported": false,
+    "horizontalAccuracyEstimateDegraded": true,
+    "horizontalEstimateIncreaseM": 16.7,
+    "verticalEstimateIncreaseM": 1.4,
+    "full20_40_60SecondProtocolVerified": false,
+    "elapsedWallTimeVerified": false,
+    "clockCalibrationVerified": false,
+    "permissionAndNetworkUnchangedRequested": true,
+    "permissionAndNetworkUnchangedIndependentlyVerified": false,
+    "originalScreenshotsInspected": 0,
+    "positionCoordinatesCollected": false,
+    "exactAppTimesPersisted": false,
+    "independentTrueGpsErrorMeasured": false,
+    "operatingAccuracyCutoffEstablished": false,
+    "projectAppIntegrationTested": false,
+    "note": "Two reported accuracy estimates followed by stopped app Time; do not interpret25m as measured position error or infer cause of update loss"
+  },
   "syntheticDecisionCounts": {
     "SUPPORTS_ONLY": 2,
     "HOLD": 19,

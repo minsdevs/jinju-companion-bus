@@ -105,15 +105,22 @@ def report():
     rating = {"rideId": "DEMO-RIDE-1", "vehicleId": "DEMO-V1", "body": {"score": 5, "reasonCodes": []}}
     changed_identity = dict(rating, vehicleId="DEMO-V2")
     changed_body = dict(rating, body={"score": 1, "reasonCodes": ["DEMO_REASON"]})
+    field_reports = [json.loads((HERE.parent / "docs/data" / name).read_text(encoding="utf-8"))
+                     for name in ("MIN-56-results.json", "MIN-56-reverse-results.json")]
+    decision = json.loads((HERE.parent / "docs/data/MIN-48-decision.json").read_text(encoding="utf-8"))
     return {"issue": "MIN-48", "execution": "Codex AI offline PoC, no OS location access or API calls",
-            "fieldMeasurementState": "PARTIAL_USER_TRANSCRIBED_2026-10-15", "operatingPolicy": UNVERIFIED_POLICY,
-            "currentFieldObservation": {"issue": "MIN-56", "asOf": "2026-10-15 Asia/Seoul",
-                "evidenceOrigin": "USER_TRANSCRIBED_CORRECTED", "reportedSessions": 1,
-                "reportedGpsSamples": 6, "reportedOnboardSamples": 4, "originalScreenshotsInspected": 0,
+            "fieldMeasurementState": "USER_TRANSCRIBED_TWO_SESSIONS_2026-10-15_16", "operatingPolicy": UNVERIFIED_POLICY,
+            "currentFieldObservation": {"issue": "MIN-56", "asOf": "2026-10-16 Asia/Seoul",
+                "evidenceOrigins": [f["evidenceOrigin"] for f in field_reports],
+                "reportedSessions": sum(f["observationSessions"] for f in field_reports),
+                "reportedGpsSamples": sum(f["distinctSamples"] for f in field_reports),
+                "reportedOnboardSamples": sum(f["onboardSamples"] for f in field_reports),
+                "originalScreenshotsInspected": sum(f.get("originalGpsScreenshotsInspected", 0) for f in field_reports),
                 "reportedDevice": "Galaxy S26 Ultra / Android16", "publicEligible": False,
                 "sourceObservedAtVerified": False, "sourceAccuracyVerified": False,
-                "reference": "https://github.com/minsdevs/jinju-companion-bus/pull/29"},
+                "references": ["docs/data/MIN-56-results.json", "docs/data/MIN-56-reverse-results.json"]},
             "historicalSourceAudit": historical_source_audit(), "syntheticResults": results,
+            "userReportedIndoorQualityObservation": decision["deviceStatusObservation"].get("indoorQualityDegradationObservation"),
             "syntheticDecisionCounts": dict(Counter(r["decision"] for r in results)),
             "nfcSyntheticResults": [nfc_evaluate(c) for c in nfc_cases()],
             "ratingRetryChecks": {"sameEnvelope": check_retry_envelope(rating, deepcopy(rating)),
@@ -128,6 +135,9 @@ def report():
 
 if __name__ == "__main__":
     target = HERE.parent / "docs/data/MIN-48-results.json"
-    target.write_text(json.dumps(report(), ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
+    result = report()
+    target.write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     (HERE / "fixtures/min48-synthetic.json").write_text(json.dumps(synthetic_cases(), ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-    print("Saved synthetic MIN-48 fixtures and report; separate MIN-56 user-transcribed GPS samples=6, original screens uninspected")
+    print(json.dumps({"saved": "MIN-48 synthetic report; field evidence remains separate",
+                      "reportedGpsSamples": result["currentFieldObservation"]["reportedGpsSamples"],
+                      "originalScreenshotsInspected": result["currentFieldObservation"]["originalScreenshotsInspected"]}))

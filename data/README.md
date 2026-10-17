@@ -33,9 +33,10 @@ Data 작업 결과는 코드와 같은 저장소에 Markdown으로 남깁니다.
 - [MIN-39 · 차량 식별·도착 매칭 검증](../docs/data/MIN-39.md)
 - [MIN-43 · 시간 특성·호출 예산 검증](../docs/data/MIN-43.md)
 - [MIN-44 · 정적 노선·정류장 정규화와 반복 seed](../docs/data/MIN-44.md)
-- [MIN-48 · GPS 보조 근거·NFC 조건 조사(추가 현장 검증 대기)](../docs/data/MIN-48.md)
+- [MIN-48 · GPS/NFC 조사 결론·실측/합성 구분·LIVE 확정 보류](../docs/data/MIN-48.md)
 - [MIN-52 · 차량 후보·정류장 진행 계산과 실패 재생](../docs/data/MIN-52.md)
-- [MIN-56 · 130번 개양오거리→진주남중학교 현장 체크리스트·공개 API 수집](../docs/data/MIN-56.md)
+- [MIN-56 · 130번 양방향2회·GPS12건·원천 대조와 지원 한계](../docs/data/MIN-56.md)
+- [MIN-56 · 별도20분 정류장 관찰10건·후보 대응/누락/불확실 재현](../docs/data/MIN-56-stationary-results.json) — `python -B data/stationary_observation_audit.py`; 부분 번호판·분 단위 보고이며 앱 탑승 확정이 아닙니다.
 - [MIN-60 · 최근 평가 가중치·최소 5건 정책 검증](../docs/data/MIN-60.md)
 - [MIN-63 · 10/16 Data 종합 인계·지원 제한·무결성 검사](../docs/data/MIN-63.md)
 

@@ -1,0 +1,979 @@
+{
+  "issue": "MIN-56",
+  "sourceMode": "LIVE",
+  "status": "WINDOW_FINISHED",
+  "requestedStartAt": "2026-10-16T17:19:05+09:00",
+  "requestedEndAt": "2026-10-16T18:19:05+09:00",
+  "intervalSeconds": 60,
+  "maximumExternalRequests": 120,
+  "arrivalStopId": 17011,
+  "plannedSlots": 60,
+  "completedSlots": 60,
+  "skippedSlots": 0,
+  "automaticRetries": 0,
+  "userGpsCollected": false,
+  "scope": "Public Jinju 130/0; origin arrival 17011. Support variants excluded after preflight; source observation time/accuracy unverified.",
+  "attempts": [
+    {
+      "slot": 1,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:19:05.938422+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:19:06.209776+00:00",
+      "fixture": "001-location-130-0.json"
+    },
+    {
+      "slot": 1,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:19:06.210776+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:19:07.027841+00:00",
+      "fixture": "001-arrival-17011.json"
+    },
+    {
+      "slot": 2,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:20:05.000776+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:20:05.230924+00:00",
+      "fixture": "002-location-130-0.json"
+    },
+    {
+      "slot": 2,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:20:05.231922+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:20:05.980811+00:00",
+      "fixture": "002-arrival-17011.json"
+    },
+    {
+      "slot": 3,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:21:05.000472+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:21:05.270409+00:00",
+      "fixture": "003-location-130-0.json"
+    },
+    {
+      "slot": 3,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:21:05.271410+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:21:06.574362+00:00",
+      "fixture": "003-arrival-17011.json"
+    },
+    {
+      "slot": 4,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:22:05.000384+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:22:05.747052+00:00",
+      "fixture": "004-location-130-0.json"
+    },
+    {
+      "slot": 4,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:22:05.748053+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:22:06.514764+00:00",
+      "fixture": "004-arrival-17011.json"
+    },
+    {
+      "slot": 5,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:23:05.000941+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:23:05.257371+00:00",
+      "fixture": "005-location-130-0.json"
+    },
+    {
+      "slot": 5,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:23:05.257371+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:23:06.491658+00:00",
+      "fixture": "005-arrival-17011.json"
+    },
+    {
+      "slot": 6,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:24:05.000431+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:24:05.753015+00:00",
+      "fixture": "006-location-130-0.json"
+    },
+    {
+      "slot": 6,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:24:05.753015+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:24:06.445820+00:00",
+      "fixture": "006-arrival-17011.json"
+    },
+    {
+      "slot": 7,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:25:05.000494+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:25:05.751581+00:00",
+      "fixture": "007-location-130-0.json"
+    },
+    {
+      "slot": 7,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:25:05.751581+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:25:06.931835+00:00",
+      "fixture": "007-arrival-17011.json"
+    },
+    {
+      "slot": 8,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:26:05.000552+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:26:05.274048+00:00",
+      "fixture": "008-location-130-0.json"
+    },
+    {
+      "slot": 8,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:26:05.274048+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:26:05.938885+00:00",
+      "fixture": "008-arrival-17011.json"
+    },
+    {
+      "slot": 9,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:27:05.000074+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:27:05.766518+00:00",
+      "fixture": "009-location-130-0.json"
+    },
+    {
+      "slot": 9,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:27:05.767519+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:27:06.376180+00:00",
+      "fixture": "009-arrival-17011.json"
+    },
+    {
+      "slot": 10,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:28:05.000350+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:28:05.234530+00:00",
+      "fixture": "010-location-130-0.json"
+    },
+    {
+      "slot": 10,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:28:05.234530+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:28:05.901191+00:00",
+      "fixture": "010-arrival-17011.json"
+    },
+    {
+      "slot": 11,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:29:05.000528+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:29:05.286799+00:00",
+      "fixture": "011-location-130-0.json"
+    },
+    {
+      "slot": 11,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:29:05.286799+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:29:06.408820+00:00",
+      "fixture": "011-arrival-17011.json"
+    },
+    {
+      "slot": 12,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:30:05.000389+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:30:05.247911+00:00",
+      "fixture": "012-location-130-0.json"
+    },
+    {
+      "slot": 12,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:30:05.248913+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:30:06.354476+00:00",
+      "fixture": "012-arrival-17011.json"
+    },
+    {
+      "slot": 13,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:31:05.000481+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:31:05.275257+00:00",
+      "fixture": "013-location-130-0.json"
+    },
+    {
+      "slot": 13,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:31:05.276386+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:31:05.945104+00:00",
+      "fixture": "013-arrival-17011.json"
+    },
+    {
+      "slot": 14,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:32:05.000732+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:32:05.270923+00:00",
+      "fixture": "014-location-130-0.json"
+    },
+    {
+      "slot": 14,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:32:05.270923+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:32:06.425834+00:00",
+      "fixture": "014-arrival-17011.json"
+    },
+    {
+      "slot": 15,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:33:05.000524+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:33:05.768379+00:00",
+      "fixture": "015-location-130-0.json"
+    },
+    {
+      "slot": 15,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:33:05.769380+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:33:06.902264+00:00",
+      "fixture": "015-arrival-17011.json"
+    },
+    {
+      "slot": 16,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:34:05.000480+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:34:05.231590+00:00",
+      "fixture": "016-location-130-0.json"
+    },
+    {
+      "slot": 16,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:34:05.232730+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:34:05.847491+00:00",
+      "fixture": "016-arrival-17011.json"
+    },
+    {
+      "slot": 17,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:35:05.000405+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:35:05.777241+00:00",
+      "fixture": "017-location-130-0.json"
+    },
+    {
+      "slot": 17,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:35:05.777241+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:35:06.560849+00:00",
+      "fixture": "017-arrival-17011.json"
+    },
+    {
+      "slot": 18,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:36:05.000475+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:36:05.226326+00:00",
+      "fixture": "018-location-130-0.json"
+    },
+    {
+      "slot": 18,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:36:05.226900+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:36:05.982346+00:00",
+      "fixture": "018-arrival-17011.json"
+    },
+    {
+      "slot": 19,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:37:05.000206+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:37:05.270832+00:00",
+      "fixture": "019-location-130-0.json"
+    },
+    {
+      "slot": 19,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:37:05.271431+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:37:06.016094+00:00",
+      "fixture": "019-arrival-17011.json"
+    },
+    {
+      "slot": 20,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:38:05.000087+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:38:05.267544+00:00",
+      "fixture": "020-location-130-0.json"
+    },
+    {
+      "slot": 20,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:38:05.268544+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:38:05.980138+00:00",
+      "fixture": "020-arrival-17011.json"
+    },
+    {
+      "slot": 21,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:39:05.000498+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:39:05.250699+00:00",
+      "fixture": "021-location-130-0.json"
+    },
+    {
+      "slot": 21,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:39:05.250699+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:39:05.970143+00:00",
+      "fixture": "021-arrival-17011.json"
+    },
+    {
+      "slot": 22,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:40:05.000246+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:40:05.286244+00:00",
+      "fixture": "022-location-130-0.json"
+    },
+    {
+      "slot": 22,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:40:05.286244+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:40:05.923232+00:00",
+      "fixture": "022-arrival-17011.json"
+    },
+    {
+      "slot": 23,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:41:05.000967+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:41:05.256442+00:00",
+      "fixture": "023-location-130-0.json"
+    },
+    {
+      "slot": 23,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:41:05.257603+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:41:06.078091+00:00",
+      "fixture": "023-arrival-17011.json"
+    },
+    {
+      "slot": 24,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:42:05.000548+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:42:05.278076+00:00",
+      "fixture": "024-location-130-0.json"
+    },
+    {
+      "slot": 24,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:42:05.278076+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:42:06.049804+00:00",
+      "fixture": "024-arrival-17011.json"
+    },
+    {
+      "slot": 25,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:43:05.000960+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:43:05.276184+00:00",
+      "fixture": "025-location-130-0.json"
+    },
+    {
+      "slot": 25,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:43:05.276184+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:43:06.034185+00:00",
+      "fixture": "025-arrival-17011.json"
+    },
+    {
+      "slot": 26,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:44:05.000168+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:44:05.204168+00:00",
+      "fixture": "026-location-130-0.json"
+    },
+    {
+      "slot": 26,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:44:05.205168+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:44:05.913183+00:00",
+      "fixture": "026-arrival-17011.json"
+    },
+    {
+      "slot": 27,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:45:05.000734+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:45:05.252784+00:00",
+      "fixture": "027-location-130-0.json"
+    },
+    {
+      "slot": 27,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:45:05.252784+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:45:05.974024+00:00",
+      "fixture": "027-arrival-17011.json"
+    },
+    {
+      "slot": 28,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:46:05.000890+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:46:05.226254+00:00",
+      "fixture": "028-location-130-0.json"
+    },
+    {
+      "slot": 28,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:46:05.227254+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:46:05.928546+00:00",
+      "fixture": "028-arrival-17011.json"
+    },
+    {
+      "slot": 29,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:47:05.000874+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:47:05.258962+00:00",
+      "fixture": "029-location-130-0.json"
+    },
+    {
+      "slot": 29,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:47:05.258962+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:47:05.922794+00:00",
+      "fixture": "029-arrival-17011.json"
+    },
+    {
+      "slot": 30,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:48:05.000499+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:48:05.271952+00:00",
+      "fixture": "030-location-130-0.json"
+    },
+    {
+      "slot": 30,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:48:05.271952+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:48:05.919200+00:00",
+      "fixture": "030-arrival-17011.json"
+    },
+    {
+      "slot": 31,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:49:05.000945+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:49:05.745659+00:00",
+      "fixture": "031-location-130-0.json"
+    },
+    {
+      "slot": 31,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:49:05.745659+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:49:06.451224+00:00",
+      "fixture": "031-arrival-17011.json"
+    },
+    {
+      "slot": 32,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:50:05.000830+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:50:05.278835+00:00",
+      "fixture": "032-location-130-0.json"
+    },
+    {
+      "slot": 32,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:50:05.279837+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:50:06.017703+00:00",
+      "fixture": "032-arrival-17011.json"
+    },
+    {
+      "slot": 33,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:51:05.000462+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:51:05.255385+00:00",
+      "fixture": "033-location-130-0.json"
+    },
+    {
+      "slot": 33,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:51:05.256386+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:51:05.984130+00:00",
+      "fixture": "033-arrival-17011.json"
+    },
+    {
+      "slot": 34,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:52:05.000642+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:52:05.284797+00:00",
+      "fixture": "034-location-130-0.json"
+    },
+    {
+      "slot": 34,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:52:05.284797+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:52:05.985661+00:00",
+      "fixture": "034-arrival-17011.json"
+    },
+    {
+      "slot": 35,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:53:05.000384+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:53:05.236394+00:00",
+      "fixture": "035-location-130-0.json"
+    },
+    {
+      "slot": 35,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:53:05.236394+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:53:05.963013+00:00",
+      "fixture": "035-arrival-17011.json"
+    },
+    {
+      "slot": 36,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:54:05.000242+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:54:05.244653+00:00",
+      "fixture": "036-location-130-0.json"
+    },
+    {
+      "slot": 36,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:54:05.245654+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:54:05.999597+00:00",
+      "fixture": "036-arrival-17011.json"
+    },
+    {
+      "slot": 37,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:55:05.000764+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:55:05.283610+00:00",
+      "fixture": "037-location-130-0.json"
+    },
+    {
+      "slot": 37,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:55:05.283610+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:55:06.014582+00:00",
+      "fixture": "037-arrival-17011.json"
+    },
+    {
+      "slot": 38,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:56:05.000112+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:56:05.775364+00:00",
+      "fixture": "038-location-130-0.json"
+    },
+    {
+      "slot": 38,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:56:05.775364+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:56:06.478940+00:00",
+      "fixture": "038-arrival-17011.json"
+    },
+    {
+      "slot": 39,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:57:05.000045+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:57:05.276657+00:00",
+      "fixture": "039-location-130-0.json"
+    },
+    {
+      "slot": 39,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:57:05.276657+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:57:05.970091+00:00",
+      "fixture": "039-arrival-17011.json"
+    },
+    {
+      "slot": 40,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:58:05.000163+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:58:05.240660+00:00",
+      "fixture": "040-location-130-0.json"
+    },
+    {
+      "slot": 40,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:58:05.241302+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:58:05.955737+00:00",
+      "fixture": "040-arrival-17011.json"
+    },
+    {
+      "slot": 41,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T08:59:05.000811+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:59:05.778304+00:00",
+      "fixture": "041-location-130-0.json"
+    },
+    {
+      "slot": 41,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T08:59:05.778304+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T08:59:07.016349+00:00",
+      "fixture": "041-arrival-17011.json"
+    },
+    {
+      "slot": 42,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:00:05.000058+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:00:05.284868+00:00",
+      "fixture": "042-location-130-0.json"
+    },
+    {
+      "slot": 42,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:00:05.284868+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:00:06.591514+00:00",
+      "fixture": "042-arrival-17011.json"
+    },
+    {
+      "slot": 43,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:01:05.000570+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:01:05.781388+00:00",
+      "fixture": "043-location-130-0.json"
+    },
+    {
+      "slot": 43,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:01:05.781388+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:01:06.512925+00:00",
+      "fixture": "043-arrival-17011.json"
+    },
+    {
+      "slot": 44,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:02:05.000643+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:02:05.765645+00:00",
+      "fixture": "044-location-130-0.json"
+    },
+    {
+      "slot": 44,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:02:05.765645+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:02:06.479494+00:00",
+      "fixture": "044-arrival-17011.json"
+    },
+    {
+      "slot": 45,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:03:05.000419+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:03:05.802452+00:00",
+      "fixture": "045-location-130-0.json"
+    },
+    {
+      "slot": 45,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:03:05.802452+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:03:07.029761+00:00",
+      "fixture": "045-arrival-17011.json"
+    },
+    {
+      "slot": 46,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:04:05.000739+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:04:05.239152+00:00",
+      "fixture": "046-location-130-0.json"
+    },
+    {
+      "slot": 46,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:04:05.240151+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:04:06.419735+00:00",
+      "fixture": "046-arrival-17011.json"
+    },
+    {
+      "slot": 47,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:05:05.000745+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:05:05.281720+00:00",
+      "fixture": "047-location-130-0.json"
+    },
+    {
+      "slot": 47,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:05:05.281720+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:05:06.011596+00:00",
+      "fixture": "047-arrival-17011.json"
+    },
+    {
+      "slot": 48,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:06:05.000828+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:06:05.277109+00:00",
+      "fixture": "048-location-130-0.json"
+    },
+    {
+      "slot": 48,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:06:05.278110+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:06:06.015581+00:00",
+      "fixture": "048-arrival-17011.json"
+    },
+    {
+      "slot": 49,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:07:05.000779+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:07:05.777196+00:00",
+      "fixture": "049-location-130-0.json"
+    },
+    {
+      "slot": 49,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:07:05.777196+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:07:06.445152+00:00",
+      "fixture": "049-arrival-17011.json"
+    },
+    {
+      "slot": 50,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:08:05.000728+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:08:05.275404+00:00",
+      "fixture": "050-location-130-0.json"
+    },
+    {
+      "slot": 50,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:08:05.276405+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:08:06.466558+00:00",
+      "fixture": "050-arrival-17011.json"
+    },
+    {
+      "slot": 51,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:09:05.000820+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:09:05.262453+00:00",
+      "fixture": "051-location-130-0.json"
+    },
+    {
+      "slot": 51,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:09:05.263452+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:09:05.896631+00:00",
+      "fixture": "051-arrival-17011.json"
+    },
+    {
+      "slot": 52,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:10:05.000514+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:10:05.281137+00:00",
+      "fixture": "052-location-130-0.json"
+    },
+    {
+      "slot": 52,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:10:05.281861+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:10:05.935372+00:00",
+      "fixture": "052-arrival-17011.json"
+    },
+    {
+      "slot": 53,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:11:05.001046+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:11:05.248019+00:00",
+      "fixture": "053-location-130-0.json"
+    },
+    {
+      "slot": 53,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:11:05.248019+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:11:05.890230+00:00",
+      "fixture": "053-arrival-17011.json"
+    },
+    {
+      "slot": 54,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:12:05.000115+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:12:05.264150+00:00",
+      "fixture": "054-location-130-0.json"
+    },
+    {
+      "slot": 54,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:12:05.265077+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:12:05.878100+00:00",
+      "fixture": "054-arrival-17011.json"
+    },
+    {
+      "slot": 55,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:13:05.000444+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:13:05.811332+00:00",
+      "fixture": "055-location-130-0.json"
+    },
+    {
+      "slot": 55,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:13:05.811332+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:13:06.963249+00:00",
+      "fixture": "055-arrival-17011.json"
+    },
+    {
+      "slot": 56,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:14:05.000503+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:14:05.282741+00:00",
+      "fixture": "056-location-130-0.json"
+    },
+    {
+      "slot": 56,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:14:05.282741+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:14:06.405551+00:00",
+      "fixture": "056-arrival-17011.json"
+    },
+    {
+      "slot": 57,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:15:05.000497+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:15:05.748161+00:00",
+      "fixture": "057-location-130-0.json"
+    },
+    {
+      "slot": 57,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:15:05.749161+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:15:06.385801+00:00",
+      "fixture": "057-arrival-17011.json"
+    },
+    {
+      "slot": 58,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:16:05.000468+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:16:05.267958+00:00",
+      "fixture": "058-location-130-0.json"
+    },
+    {
+      "slot": 58,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:16:05.267958+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:16:05.935034+00:00",
+      "fixture": "058-arrival-17011.json"
+    },
+    {
+      "slot": 59,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:17:05.000490+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:17:05.249610+00:00",
+      "fixture": "059-location-130-0.json"
+    },
+    {
+      "slot": 59,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:17:05.250609+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:17:05.872876+00:00",
+      "fixture": "059-arrival-17011.json"
+    },
+    {
+      "slot": 60,
+      "job": "location-130-0",
+      "requestStartedAt": "2026-10-16T09:18:05.000713+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:18:05.747489+00:00",
+      "fixture": "060-location-130-0.json"
+    },
+    {
+      "slot": 60,
+      "job": "arrival-17011",
+      "requestStartedAt": "2026-10-16T09:18:05.748489+00:00",
+      "result": "PROBE_SUCCEEDED",
+      "finishedAt": "2026-10-16T09:18:06.321413+00:00",
+      "fixture": "060-arrival-17011.json"
+    }
+  ],
+  "finishedAt": "2026-10-16T09:18:06.323413+00:00"
+}

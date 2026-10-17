@@ -1,0 +1,152 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-16T08:33:05.096525+00:00",
+  "fetchedAt": "2026-10-16T08:33:05.758377+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "130",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261016173306",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "130",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5419",
+          "lfbusYn": "Y",
+          "lgtd": 128.06744,
+          "lttd": 35.19323,
+          "pasgBstaSrvcId": 24001,
+          "altrDtm": "20261016173107",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5430",
+          "lfbusYn": "Y",
+          "lgtd": 128.10684,
+          "lttd": 35.16099,
+          "pasgBstaSrvcId": 47014,
+          "altrDtm": "20261016173150",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5431",
+          "lfbusYn": "Y",
+          "lgtd": 128.085,
+          "lttd": 35.15338,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261016171333",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5446",
+          "lfbusYn": "Y",
+          "lgtd": 128.10748,
+          "lttd": 35.15751,
+          "pasgBstaSrvcId": 47010,
+          "altrDtm": "20261016173257",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5448",
+          "lfbusYn": "Y",
+          "lgtd": 128.09446,
+          "lttd": 35.17204,
+          "pasgBstaSrvcId": 19013,
+          "altrDtm": "20261016173301",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5452",
+          "lfbusYn": "N",
+          "lgtd": 128.10092,
+          "lttd": 35.14999,
+          "pasgBstaSrvcId": 47002,
+          "altrDtm": "20261016173249",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5478",
+          "lfbusYn": "Y",
+          "lgtd": 128.06214,
+          "lttd": 35.19165,
+          "pasgBstaSrvcId": 44005,
+          "altrDtm": "20261016173127",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5479",
+          "lfbusYn": "Y",
+          "lgtd": 128.08129,
+          "lttd": 35.19698,
+          "pasgBstaSrvcId": 33002,
+          "altrDtm": "20261016173258",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5405",
+          "lfbusYn": "Y",
+          "lgtd": 128.08354,
+          "lttd": 35.19508,
+          "pasgBstaSrvcId": 27002,
+          "altrDtm": "20261016173249",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5422",
+          "lfbusYn": "Y",
+          "lgtd": 128.10771,
+          "lttd": 35.15722,
+          "pasgBstaSrvcId": 47009,
+          "altrDtm": "20261016173227",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5444",
+          "lfbusYn": "Y",
+          "lgtd": 128.10684,
+          "lttd": 35.16098,
+          "pasgBstaSrvcId": 47014,
+          "altrDtm": "20261016173245",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5485",
+          "lfbusYn": "N",
+          "lgtd": 128.08508,
+          "lttd": 35.1534,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261016172003",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5429",
+          "lfbusYn": "Y",
+          "lgtd": 128.08467,
+          "lttd": 35.19244,
+          "pasgBstaSrvcId": 28002,
+          "altrDtm": "20261016173223",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5472",
+          "lfbusYn": "N",
+          "lgtd": 128.0944,
+          "lttd": 35.17237,
+          "pasgBstaSrvcId": 19012,
+          "altrDtm": "20261016173233",
+          "drctNm": "덕산아파트/대아중고등학교"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}
