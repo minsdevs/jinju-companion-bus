@@ -1,0 +1,48 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:06:36.945293+00:00",
+  "fetchedAt": "2026-10-17T08:06:37.257611+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBstaArrival",
+  "parameters": {
+    "bstaSrvcId": "47009"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017170639",
+    "totalCount": 3,
+    "bstaArrival": [
+      {
+        "routeNo": "120",
+        "suptNo": "0",
+        "vhno": "5445",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 4,
+        "resdlTime": 302,
+        "drctNm": "진양호공원"
+      },
+      {
+        "routeNo": "130",
+        "suptNo": "0",
+        "vhno": "5429",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 5,
+        "resdlTime": 317,
+        "drctNm": "덕산아파트/대아중고등학교"
+      },
+      {
+        "routeNo": "160",
+        "suptNo": "0",
+        "vhno": "5888",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 13,
+        "resdlTime": 844,
+        "drctNm": "석교"
+      }
+    ]
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

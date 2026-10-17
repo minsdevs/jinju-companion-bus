@@ -1,0 +1,2687 @@
+{
+  "issue": "MIN-48",
+  "status": "STOPPED_AFTER_FIELD_OBSERVATION",
+  "startAt": "2026-10-17T08:21:43.991175+00:00",
+  "endAt": "2026-10-17T09:21:43.991175+00:00",
+  "arrivalStopIds": [
+    "20013"
+  ],
+  "intervalSeconds": 60,
+  "maximumRequests": 1920,
+  "maximumRouteKeys": 30,
+  "attempts": [
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:21:43.992174+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:21:44.596177+00:00",
+      "fixture": "001-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:21:44.598178+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:21:44.917443+00:00",
+      "fixture": "001-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:21:44.918440+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:21:45.154432+00:00",
+      "fixture": "001-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:21:45.155432+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:21:45.381434+00:00",
+      "fixture": "001-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:21:45.382433+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:21:45.711434+00:00",
+      "fixture": "001-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:21:45.712434+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:21:46.057435+00:00",
+      "fixture": "001-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:21:46.058433+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:21:46.385435+00:00",
+      "fixture": "001-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:21:46.387435+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:21:46.649721+00:00",
+      "fixture": "001-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:21:46.650722+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:21:46.980721+00:00",
+      "fixture": "001-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:21:46.981722+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:21:47.291722+00:00",
+      "fixture": "001-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:21:47.292722+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:21:47.668206+00:00",
+      "fixture": "001-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:21:47.669206+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:21:47.899209+00:00",
+      "fixture": "001-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:21:47.900208+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:21:48.215208+00:00",
+      "fixture": "001-location-380-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:22:43.983685+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:22:44.558232+00:00",
+      "fixture": "002-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:22:44.559233+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:22:44.867232+00:00",
+      "fixture": "002-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:22:44.867232+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:22:45.099834+00:00",
+      "fixture": "002-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:22:45.100835+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:22:45.314836+00:00",
+      "fixture": "002-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:22:45.315836+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:22:45.636835+00:00",
+      "fixture": "002-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:22:45.638835+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:22:45.966835+00:00",
+      "fixture": "002-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:22:45.967834+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:22:46.256835+00:00",
+      "fixture": "002-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:22:46.257834+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:22:46.472835+00:00",
+      "fixture": "002-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:22:46.473834+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:22:46.816834+00:00",
+      "fixture": "002-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:22:46.818835+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:22:47.105834+00:00",
+      "fixture": "002-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:22:47.106835+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:22:47.446394+00:00",
+      "fixture": "002-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:22:47.447393+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:22:47.707395+00:00",
+      "fixture": "002-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:22:47.709396+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:22:48.022396+00:00",
+      "fixture": "002-location-380-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:23:43.993457+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:23:44.621042+00:00",
+      "fixture": "003-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:23:44.622041+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:23:44.839652+00:00",
+      "fixture": "003-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:23:44.840651+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:23:45.042534+00:00",
+      "fixture": "003-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:23:45.043535+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:23:45.262560+00:00",
+      "fixture": "003-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:23:45.264084+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:23:45.484397+00:00",
+      "fixture": "003-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:23:45.485398+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:23:45.686398+00:00",
+      "fixture": "003-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:23:45.687399+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:23:45.886399+00:00",
+      "fixture": "003-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:23:45.887397+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:23:46.103399+00:00",
+      "fixture": "003-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:23:46.104400+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:23:46.412397+00:00",
+      "fixture": "003-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:23:46.413397+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:23:46.622714+00:00",
+      "fixture": "003-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:23:46.623714+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:23:46.848714+00:00",
+      "fixture": "003-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:23:46.849715+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:23:47.058715+00:00",
+      "fixture": "003-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:23:47.059715+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:23:47.314717+00:00",
+      "fixture": "003-location-380-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:24:43.991687+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:24:44.496829+00:00",
+      "fixture": "004-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:24:44.497829+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:24:44.722683+00:00",
+      "fixture": "004-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:24:44.723683+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:24:44.924514+00:00",
+      "fixture": "004-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:24:44.925514+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:24:45.148534+00:00",
+      "fixture": "004-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:24:45.149534+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:24:45.347663+00:00",
+      "fixture": "004-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:24:45.348663+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:24:45.568583+00:00",
+      "fixture": "004-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:24:45.570584+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:24:45.791582+00:00",
+      "fixture": "004-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:24:45.792582+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:24:46.019828+00:00",
+      "fixture": "004-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:24:46.021828+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:24:46.218827+00:00",
+      "fixture": "004-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:24:46.219827+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:24:46.451748+00:00",
+      "fixture": "004-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:24:46.452747+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:24:46.676749+00:00",
+      "fixture": "004-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:24:46.677749+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:24:46.910749+00:00",
+      "fixture": "004-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:24:46.911748+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:24:47.132958+00:00",
+      "fixture": "004-location-380-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:25:43.995694+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:44.603942+00:00",
+      "fixture": "005-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:25:44.604941+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:44.804895+00:00",
+      "fixture": "005-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:25:44.805896+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:45.005549+00:00",
+      "fixture": "005-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:25:45.006550+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:45.208631+00:00",
+      "fixture": "005-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:25:45.209631+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:45.409316+00:00",
+      "fixture": "005-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:25:45.410317+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:45.609518+00:00",
+      "fixture": "005-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:25:45.610518+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:45.834110+00:00",
+      "fixture": "005-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:25:45.835110+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:46.070396+00:00",
+      "fixture": "005-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:25:46.071397+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:46.277817+00:00",
+      "fixture": "005-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:25:46.278817+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:46.493603+00:00",
+      "fixture": "005-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:25:46.495076+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:46.693680+00:00",
+      "fixture": "005-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:25:46.694680+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:46.916168+00:00",
+      "fixture": "005-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:25:46.917168+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:47.127321+00:00",
+      "fixture": "005-location-380-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "390",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:25:47.128322+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:25:47.347452+00:00",
+      "fixture": "005-location-390-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:26:43.990679+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:44.547826+00:00",
+      "fixture": "006-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:26:44.548827+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:44.752560+00:00",
+      "fixture": "006-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:26:44.753560+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:44.951316+00:00",
+      "fixture": "006-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:26:44.952318+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:45.155681+00:00",
+      "fixture": "006-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:26:45.156684+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:45.375294+00:00",
+      "fixture": "006-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:26:45.376294+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:45.571795+00:00",
+      "fixture": "006-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:26:45.572797+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:45.797295+00:00",
+      "fixture": "006-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:26:45.798298+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:46.003296+00:00",
+      "fixture": "006-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:26:46.004294+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:46.204297+00:00",
+      "fixture": "006-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:26:46.205294+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:46.402239+00:00",
+      "fixture": "006-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:26:46.403239+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:46.601529+00:00",
+      "fixture": "006-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:26:46.603529+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:46.812907+00:00",
+      "fixture": "006-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:26:46.813912+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:47.037912+00:00",
+      "fixture": "006-location-380-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "390",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:26:47.038912+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:26:47.234937+00:00",
+      "fixture": "006-location-390-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:27:43.988289+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:44.550090+00:00",
+      "fixture": "007-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:27:44.551089+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:44.751089+00:00",
+      "fixture": "007-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:27:44.752090+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:44.977993+00:00",
+      "fixture": "007-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:27:44.978995+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:45.204411+00:00",
+      "fixture": "007-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:27:45.205410+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:45.424081+00:00",
+      "fixture": "007-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:27:45.425081+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:45.623079+00:00",
+      "fixture": "007-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:27:45.624080+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:45.842080+00:00",
+      "fixture": "007-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:27:45.843080+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:46.065771+00:00",
+      "fixture": "007-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:27:46.066771+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:46.266251+00:00",
+      "fixture": "007-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:27:46.267294+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:46.487509+00:00",
+      "fixture": "007-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:27:46.488509+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:46.687601+00:00",
+      "fixture": "007-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:27:46.688600+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:46.893600+00:00",
+      "fixture": "007-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:27:46.894600+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:47.654124+00:00",
+      "fixture": "007-location-380-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "390",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:27:47.655124+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:27:47.861746+00:00",
+      "fixture": "007-location-390-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:28:43.990753+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:44.580130+00:00",
+      "fixture": "008-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:44.582131+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:44.812627+00:00",
+      "fixture": "008-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:44.813628+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:45.088263+00:00",
+      "fixture": "008-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:45.089263+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:45.315147+00:00",
+      "fixture": "008-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:45.316146+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:45.518147+00:00",
+      "fixture": "008-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:45.519147+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:45.720359+00:00",
+      "fixture": "008-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:45.722359+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:45.926359+00:00",
+      "fixture": "008-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:45.927361+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:46.149007+00:00",
+      "fixture": "008-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:46.150007+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:46.354145+00:00",
+      "fixture": "008-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:46.355145+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:46.551715+00:00",
+      "fixture": "008-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:46.553716+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:46.771716+00:00",
+      "fixture": "008-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:46.772715+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:46.980717+00:00",
+      "fixture": "008-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "352",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:46.981716+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:47.205539+00:00",
+      "fixture": "008-location-352-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:47.207541+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:47.403549+00:00",
+      "fixture": "008-location-380-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "390",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:28:47.404549+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:28:47.624724+00:00",
+      "fixture": "008-location-390-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:29:43.987625+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:44.614925+00:00",
+      "fixture": "009-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:44.615925+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:44.837256+00:00",
+      "fixture": "009-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:44.838256+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:45.036256+00:00",
+      "fixture": "009-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:45.037256+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:45.261256+00:00",
+      "fixture": "009-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:45.263256+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:45.465194+00:00",
+      "fixture": "009-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:45.466194+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:45.686197+00:00",
+      "fixture": "009-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:45.687195+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:45.900195+00:00",
+      "fixture": "009-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:45.901194+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:46.114197+00:00",
+      "fixture": "009-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:46.116196+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:46.318198+00:00",
+      "fixture": "009-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "253",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:46.320196+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:46.525006+00:00",
+      "fixture": "009-location-253-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:46.526007+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:46.728579+00:00",
+      "fixture": "009-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:46.730580+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:46.961578+00:00",
+      "fixture": "009-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:46.962578+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:47.170820+00:00",
+      "fixture": "009-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "352",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:47.171819+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:47.368680+00:00",
+      "fixture": "009-location-352-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:47.369680+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:47.585194+00:00",
+      "fixture": "009-location-380-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "390",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:29:47.586193+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:29:47.804870+00:00",
+      "fixture": "009-location-390-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:30:43.996104+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:44.641656+00:00",
+      "fixture": "010-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:44.643662+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:44.844661+00:00",
+      "fixture": "010-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:44.846661+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:45.045663+00:00",
+      "fixture": "010-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:45.046663+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:45.252487+00:00",
+      "fixture": "010-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:45.253487+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:45.470959+00:00",
+      "fixture": "010-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:45.472959+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:45.670959+00:00",
+      "fixture": "010-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:45.671959+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:45.893266+00:00",
+      "fixture": "010-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:45.894266+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:46.101266+00:00",
+      "fixture": "010-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:46.103266+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:46.331168+00:00",
+      "fixture": "010-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "253",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:46.333168+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:46.555427+00:00",
+      "fixture": "010-location-253-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:46.557426+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:46.748679+00:00",
+      "fixture": "010-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:46.749679+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:46.944959+00:00",
+      "fixture": "010-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:46.946959+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:47.170311+00:00",
+      "fixture": "010-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "352",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:47.172312+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:47.394310+00:00",
+      "fixture": "010-location-352-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:47.396309+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:47.600878+00:00",
+      "fixture": "010-location-380-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "390",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:30:47.601878+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:30:47.799879+00:00",
+      "fixture": "010-location-390-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:31:43.990546+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:44.607238+00:00",
+      "fixture": "011-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:44.609239+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:44.841756+00:00",
+      "fixture": "011-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:44.843756+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:45.084698+00:00",
+      "fixture": "011-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:45.085699+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:45.298281+00:00",
+      "fixture": "011-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:45.300280+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:45.505281+00:00",
+      "fixture": "011-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:45.506281+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:45.714289+00:00",
+      "fixture": "011-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:45.716291+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:45.937289+00:00",
+      "fixture": "011-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:45.938290+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:46.142292+00:00",
+      "fixture": "011-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:46.143292+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:46.351291+00:00",
+      "fixture": "011-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "253",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:46.353291+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:46.564287+00:00",
+      "fixture": "011-location-253-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:46.566288+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:46.771286+00:00",
+      "fixture": "011-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:46.772288+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:47.002140+00:00",
+      "fixture": "011-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:47.004140+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:47.239141+00:00",
+      "fixture": "011-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "352",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:47.241139+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:47.479729+00:00",
+      "fixture": "011-location-352-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:47.481730+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:47.710990+00:00",
+      "fixture": "011-location-380-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "390",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:31:47.712992+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:31:47.939150+00:00",
+      "fixture": "011-location-390-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:32:43.993293+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:44.638072+00:00",
+      "fixture": "012-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:44.641071+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:44.962071+00:00",
+      "fixture": "012-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:44.965072+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:45.275072+00:00",
+      "fixture": "012-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:45.278072+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:45.715072+00:00",
+      "fixture": "012-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:45.717071+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:45.978071+00:00",
+      "fixture": "012-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:45.981072+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:46.308069+00:00",
+      "fixture": "012-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:46.310071+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:46.568069+00:00",
+      "fixture": "012-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:46.570070+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:46.775753+00:00",
+      "fixture": "012-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:46.777752+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:46.999751+00:00",
+      "fixture": "012-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "253",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:47.001752+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:47.205751+00:00",
+      "fixture": "012-location-253-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:47.206751+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:47.438776+00:00",
+      "fixture": "012-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:47.440778+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:47.639343+00:00",
+      "fixture": "012-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:47.641342+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:47.844655+00:00",
+      "fixture": "012-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "352",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:47.845655+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:48.077671+00:00",
+      "fixture": "012-location-352-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:48.079672+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:48.315907+00:00",
+      "fixture": "012-location-380-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "390",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:32:48.317908+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:32:48.535913+00:00",
+      "fixture": "012-location-390-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:33:43.993698+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:44.616599+00:00",
+      "fixture": "013-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:44.618600+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:44.844339+00:00",
+      "fixture": "013-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:44.846338+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:45.078688+00:00",
+      "fixture": "013-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:45.080689+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:45.301264+00:00",
+      "fixture": "013-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:45.303262+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:45.516763+00:00",
+      "fixture": "013-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:45.518764+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:45.725764+00:00",
+      "fixture": "013-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:45.726764+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:45.929764+00:00",
+      "fixture": "013-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:45.931764+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:46.133762+00:00",
+      "fixture": "013-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:46.135763+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:46.353786+00:00",
+      "fixture": "013-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "253",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:46.355787+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:46.572047+00:00",
+      "fixture": "013-location-253-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:46.574047+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:46.792048+00:00",
+      "fixture": "013-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:46.794047+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:47.016049+00:00",
+      "fixture": "013-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:47.018048+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:47.223082+00:00",
+      "fixture": "013-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "352",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:47.225084+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:47.447218+00:00",
+      "fixture": "013-location-352-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:47.449219+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:47.649214+00:00",
+      "fixture": "013-location-380-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "390",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:33:47.650212+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:33:47.875215+00:00",
+      "fixture": "013-location-390-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:34:43.990425+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:44.637464+00:00",
+      "fixture": "014-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:44.639464+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:44.870749+00:00",
+      "fixture": "014-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:44.872749+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:45.098110+00:00",
+      "fixture": "014-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:45.100107+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:45.320930+00:00",
+      "fixture": "014-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:45.322929+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:45.526253+00:00",
+      "fixture": "014-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:45.528259+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:45.749258+00:00",
+      "fixture": "014-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:45.751258+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:45.971258+00:00",
+      "fixture": "014-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:45.973258+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:46.169309+00:00",
+      "fixture": "014-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:46.171310+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:46.370310+00:00",
+      "fixture": "014-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "253",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:46.372309+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:46.568310+00:00",
+      "fixture": "014-location-253-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:46.570310+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:46.770311+00:00",
+      "fixture": "014-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:46.772310+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:47.003171+00:00",
+      "fixture": "014-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:47.005171+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:47.210040+00:00",
+      "fixture": "014-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "352",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:47.212042+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:47.413321+00:00",
+      "fixture": "014-location-352-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:47.415319+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:47.612940+00:00",
+      "fixture": "014-location-380-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "390",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:34:47.614940+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:34:47.837041+00:00",
+      "fixture": "014-location-390-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:35:43.982494+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:44.608732+00:00",
+      "fixture": "015-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:44.610731+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:44.819967+00:00",
+      "fixture": "015-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:44.821968+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:45.017968+00:00",
+      "fixture": "015-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:45.019967+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:45.219969+00:00",
+      "fixture": "015-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:45.221967+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:45.445541+00:00",
+      "fixture": "015-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:45.447541+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:45.652861+00:00",
+      "fixture": "015-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:45.654861+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:45.860862+00:00",
+      "fixture": "015-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:45.862859+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:46.091851+00:00",
+      "fixture": "015-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:46.093849+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:46.298850+00:00",
+      "fixture": "015-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "253",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:46.300850+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:46.519364+00:00",
+      "fixture": "015-location-253-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:46.522365+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:46.741376+00:00",
+      "fixture": "015-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:46.743377+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:46.946375+00:00",
+      "fixture": "015-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:46.948376+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:47.155376+00:00",
+      "fixture": "015-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "352",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:47.157375+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:47.380388+00:00",
+      "fixture": "015-location-352-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:47.382389+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:47.587767+00:00",
+      "fixture": "015-location-380-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "390",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:35:47.589826+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:35:47.811351+00:00",
+      "fixture": "015-location-390-0.json"
+    },
+    {
+      "kind": "arrival",
+      "parameters": {
+        "bstaSrvcId": "20013"
+      },
+      "startedAt": "2026-10-17T08:36:43.988891+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:44.690859+00:00",
+      "fixture": "016-arrival-20013.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "120",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:44.692859+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:44.925860+00:00",
+      "fixture": "016-location-120-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "130",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:44.928859+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:45.147858+00:00",
+      "fixture": "016-location-130-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "132",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:45.150859+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:45.375858+00:00",
+      "fixture": "016-location-132-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "140-1",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:45.377864+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:45.624860+00:00",
+      "fixture": "016-location-140-1-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "145",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:45.626860+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:45.857858+00:00",
+      "fixture": "016-location-145-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "250",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:45.859859+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:46.089288+00:00",
+      "fixture": "016-location-250-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "251",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:46.092289+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:46.318430+00:00",
+      "fixture": "016-location-251-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "252",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:46.320431+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:46.548683+00:00",
+      "fixture": "016-location-252-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "253",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:46.550682+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:46.777153+00:00",
+      "fixture": "016-location-253-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "280",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:46.779151+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:46.992150+00:00",
+      "fixture": "016-location-280-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "290",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:46.994152+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:47.221154+00:00",
+      "fixture": "016-location-290-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "340",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:47.223151+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:47.437141+00:00",
+      "fixture": "016-location-340-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "352",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:47.440140+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:47.676326+00:00",
+      "fixture": "016-location-352-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "380",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:47.678323+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:47.906934+00:00",
+      "fixture": "016-location-380-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "390",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:47.908932+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:48.138934+00:00",
+      "fixture": "016-location-390-0.json"
+    },
+    {
+      "kind": "location",
+      "parameters": {
+        "routeNo": "471",
+        "suptNo": "0"
+      },
+      "startedAt": "2026-10-17T08:36:48.141935+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:36:48.382936+00:00",
+      "fixture": "016-location-471-0.json"
+    }
+  ],
+  "automaticRetries": 0,
+  "userGpsCollected": false,
+  "finishedAt": "2026-10-17T08:36:59.287141+00:00",
+  "coverage": "Namjung 20013; all discovered arrival route/variant keys, not exhaustive service inventory",
+  "routeKeys": [
+    [
+      "120",
+      "0"
+    ],
+    [
+      "130",
+      "0"
+    ],
+    [
+      "132",
+      "0"
+    ],
+    [
+      "140-1",
+      "0"
+    ],
+    [
+      "145",
+      "0"
+    ],
+    [
+      "250",
+      "0"
+    ],
+    [
+      "251",
+      "0"
+    ],
+    [
+      "252",
+      "0"
+    ],
+    [
+      "253",
+      "0"
+    ],
+    [
+      "280",
+      "0"
+    ],
+    [
+      "290",
+      "0"
+    ],
+    [
+      "340",
+      "0"
+    ],
+    [
+      "352",
+      "0"
+    ],
+    [
+      "380",
+      "0"
+    ],
+    [
+      "390",
+      "0"
+    ],
+    [
+      "471",
+      "0"
+    ]
+  ],
+  "termination": "Codex AI stopped verified collector process after user finished observation; not natural window completion"
+}

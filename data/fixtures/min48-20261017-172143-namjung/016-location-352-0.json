@@ -1,0 +1,71 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:36:47.542700+00:00",
+  "fetchedAt": "2026-10-17T08:36:47.659323+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "352",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017173650",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "352",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5853",
+          "lfbusYn": "Y",
+          "lgtd": 128.07099,
+          "lttd": 35.19416,
+          "pasgBstaSrvcId": 1105,
+          "altrDtm": "20261017173617",
+          "drctNm": "농산물도매시장/산업인력공단"
+        },
+        {
+          "vhno": "5807",
+          "lfbusYn": "Y",
+          "lgtd": 128.08427,
+          "lttd": 35.15368,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261017171301",
+          "drctNm": "농산물도매시장/산업인력공단"
+        },
+        {
+          "vhno": "5825",
+          "lfbusYn": "Y",
+          "lgtd": 128.12159,
+          "lttd": 35.19319,
+          "pasgBstaSrvcId": 36036,
+          "altrDtm": "20261017173641",
+          "drctNm": "농산물도매시장/산업인력공단"
+        },
+        {
+          "vhno": "5806",
+          "lfbusYn": "Y",
+          "lgtd": 128.08459,
+          "lttd": 35.19243,
+          "pasgBstaSrvcId": 28002,
+          "altrDtm": "20261017173523",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5852",
+          "lfbusYn": "Y",
+          "lgtd": 128.11613,
+          "lttd": 35.1999,
+          "pasgBstaSrvcId": 39007,
+          "altrDtm": "20261017173532",
+          "drctNm": "공영차고지"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

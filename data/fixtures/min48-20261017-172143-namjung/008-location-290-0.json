@@ -1,0 +1,62 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:28:46.651715+00:00",
+  "fetchedAt": "2026-10-17T08:28:46.755716+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "290",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017172849",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "290",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5564",
+          "lfbusYn": "N",
+          "lgtd": 128.08798,
+          "lttd": 35.18505,
+          "pasgBstaSrvcId": 17009,
+          "altrDtm": "20261017172818",
+          "drctNm": "진주노인요양병원"
+        },
+        {
+          "vhno": "5582",
+          "lfbusYn": "Y",
+          "lgtd": 128.14569,
+          "lttd": 35.17028,
+          "pasgBstaSrvcId": 49045,
+          "altrDtm": "20261017172822",
+          "drctNm": "진주노인요양병원"
+        },
+        {
+          "vhno": "5626",
+          "lfbusYn": "N",
+          "lgtd": 128.04908,
+          "lttd": 35.16704,
+          "pasgBstaSrvcId": 41001,
+          "altrDtm": "20261017172828",
+          "drctNm": "진주노인요양병원"
+        },
+        {
+          "vhno": "5624",
+          "lfbusYn": "Y",
+          "lgtd": 128.09729,
+          "lttd": 35.17911,
+          "pasgBstaSrvcId": 20010,
+          "altrDtm": "20261017172822",
+          "drctNm": "진양호차고지/경해여자고등학교"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

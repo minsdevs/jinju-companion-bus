@@ -1,0 +1,53 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:29:42.231680+00:00",
+  "fetchedAt": "2026-10-17T08:29:42.339680+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "160",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017172944",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "160",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5817",
+          "lfbusYn": "N",
+          "lgtd": 128.11772,
+          "lttd": 35.21253,
+          "pasgBstaSrvcId": 39017,
+          "altrDtm": "20261017172936",
+          "drctNm": "예상"
+        },
+        {
+          "vhno": "5840",
+          "lfbusYn": "N",
+          "lgtd": 128.1083,
+          "lttd": 35.1633,
+          "pasgBstaSrvcId": 48008,
+          "altrDtm": "20261017172920",
+          "drctNm": "예상"
+        },
+        {
+          "vhno": "5888",
+          "lfbusYn": "N",
+          "lgtd": 128.11825,
+          "lttd": 35.17008,
+          "pasgBstaSrvcId": 37026,
+          "altrDtm": "20261017172929",
+          "drctNm": "석교"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

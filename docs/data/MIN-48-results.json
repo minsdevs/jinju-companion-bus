@@ -807,6 +807,21 @@
       "policyState": "SYNTHETIC_TEST_ONLY"
     }
   ],
+  "additionalConcurrentFieldObservation": {
+    "report": "docs/data/MIN-48-concurrent-results.json",
+    "additionalGpsSamples": 2,
+    "additionalRides": 0,
+    "originalScreensReviewed": 2,
+    "reportedCoPresenceScenes": 2,
+    "scenesWithBothVehicleReceiptBrackets": 1,
+    "scenesWithCollectorGap": 1,
+    "timeUpdatingUserConfirmed": true,
+    "frontToBackUserConfirmed": true,
+    "vehiclePhotoInspected": false,
+    "sourceObservedAtVerified": false,
+    "sourceAccuracyVerified": false,
+    "publicEligible": false
+  },
   "userReportedIndoorQualityObservation": {
     "date": "2026-10-16 Asia/Seoul",
     "origin": "USER_REPORTED_GPSTEST_UI",

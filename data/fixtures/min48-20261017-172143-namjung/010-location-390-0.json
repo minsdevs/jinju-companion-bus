@@ -1,0 +1,44 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:30:47.697878+00:00",
+  "fetchedAt": "2026-10-17T08:30:47.782878+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "390",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017173050",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "390",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5585",
+          "lfbusYn": "Y",
+          "lgtd": 128.17489,
+          "lttd": 35.12445,
+          "pasgBstaSrvcId": 4015,
+          "altrDtm": "20261017173037",
+          "drctNm": "진양호차고지/경해여자고등학교"
+        },
+        {
+          "vhno": "5643",
+          "lfbusYn": "N",
+          "lgtd": 128.1141,
+          "lttd": 35.1608,
+          "pasgBstaSrvcId": 48005,
+          "altrDtm": "20261017173037",
+          "drctNm": "금곡종점"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

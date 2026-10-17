@@ -120,6 +120,7 @@ def report():
                 "sourceObservedAtVerified": False, "sourceAccuracyVerified": False,
                 "references": ["docs/data/MIN-56-results.json", "docs/data/MIN-56-reverse-results.json"]},
             "historicalSourceAudit": historical_source_audit(), "syntheticResults": results,
+            "additionalConcurrentFieldObservation": decision.get('concurrentFieldObservation'),
             "userReportedIndoorQualityObservation": decision["deviceStatusObservation"].get("indoorQualityDegradationObservation"),
             "syntheticDecisionCounts": dict(Counter(r["decision"] for r in results)),
             "nfcSyntheticResults": [nfc_evaluate(c) for c in nfc_cases()],
