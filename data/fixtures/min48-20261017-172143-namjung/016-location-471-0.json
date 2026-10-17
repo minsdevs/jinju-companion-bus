@@ -1,0 +1,53 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:36:48.252933+00:00",
+  "fetchedAt": "2026-10-17T08:36:48.364933+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "471",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017173650",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "471",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5860",
+          "lfbusYn": "N",
+          "lgtd": 128.07771,
+          "lttd": 35.15475,
+          "pasgBstaSrvcId": 2113,
+          "altrDtm": "20261017173637",
+          "drctNm": "원동삼거리"
+        },
+        {
+          "vhno": "5801",
+          "lfbusYn": "N",
+          "lgtd": 128.07623,
+          "lttd": 35.24299,
+          "pasgBstaSrvcId": 12086,
+          "altrDtm": "20261017173639",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5889",
+          "lfbusYn": "Y",
+          "lgtd": 128.0845,
+          "lttd": 35.15369,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261017173147",
+          "drctNm": "원동삼거리"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

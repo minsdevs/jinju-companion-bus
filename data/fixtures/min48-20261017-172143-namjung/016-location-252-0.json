@@ -1,0 +1,35 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:36:46.427431+00:00",
+  "fetchedAt": "2026-10-17T08:36:46.531678+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "252",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017173648",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "252",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5432",
+          "lfbusYn": "N",
+          "lgtd": 128.09286,
+          "lttd": 35.17891,
+          "pasgBstaSrvcId": 20008,
+          "altrDtm": "20261017173614",
+          "drctNm": "상촌"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

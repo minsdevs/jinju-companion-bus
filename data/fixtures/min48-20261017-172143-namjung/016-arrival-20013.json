@@ -1,0 +1,138 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:36:44.093892+00:00",
+  "fetchedAt": "2026-10-17T08:36:44.673859+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBstaArrival",
+  "parameters": {
+    "bstaSrvcId": "20013"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017173647",
+    "totalCount": 13,
+    "bstaArrival": [
+      {
+        "routeNo": "130",
+        "suptNo": "0",
+        "vhno": "5431",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 2,
+        "resdlTime": 366,
+        "drctNm": "덕산아파트/대아중고등학교"
+      },
+      {
+        "routeNo": "140-1",
+        "suptNo": "0",
+        "vhno": "5831",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 3,
+        "resdlTime": 449,
+        "drctNm": "외율종점"
+      },
+      {
+        "routeNo": "145",
+        "suptNo": "0",
+        "vhno": "5861",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 0,
+        "resdlTime": 85,
+        "drctNm": "대평면사무소"
+      },
+      {
+        "routeNo": "250",
+        "suptNo": "0",
+        "vhno": "5795",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 1,
+        "resdlTime": 123,
+        "drctNm": "진양호공원"
+      },
+      {
+        "routeNo": "251",
+        "suptNo": "0",
+        "vhno": "5658",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 18,
+        "resdlTime": 1287,
+        "drctNm": "진양호차고지/경해여자고등학교"
+      },
+      {
+        "routeNo": "252",
+        "suptNo": "0",
+        "vhno": "5432",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 0,
+        "resdlTime": 37,
+        "drctNm": "상촌"
+      },
+      {
+        "routeNo": "253",
+        "suptNo": "0",
+        "vhno": "5879",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 14,
+        "resdlTime": 923,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "280",
+        "suptNo": "0",
+        "vhno": "5636",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 7,
+        "resdlTime": 535,
+        "drctNm": "진양호차고지/경해여자고등학교"
+      },
+      {
+        "routeNo": "340",
+        "suptNo": "0",
+        "vhno": "5423",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 3,
+        "resdlTime": 371,
+        "drctNm": "대우경로당"
+      },
+      {
+        "routeNo": "352",
+        "suptNo": "0",
+        "vhno": "5852",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 25,
+        "resdlTime": 1815,
+        "drctNm": "공영차고지"
+      },
+      {
+        "routeNo": "380",
+        "suptNo": "0",
+        "vhno": "5427",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 24,
+        "resdlTime": 1847,
+        "drctNm": "판문동차고지"
+      },
+      {
+        "routeNo": "390",
+        "suptNo": "0",
+        "vhno": "5585",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 17,
+        "resdlTime": 1206,
+        "drctNm": "진양호차고지/경해여자고등학교"
+      },
+      {
+        "routeNo": "471",
+        "suptNo": "0",
+        "vhno": "5801",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 31,
+        "resdlTime": 1908,
+        "drctNm": "공영차고지"
+      }
+    ]
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

@@ -1,0 +1,62 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:34:42.214632+00:00",
+  "fetchedAt": "2026-10-17T08:34:42.319632+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "134",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017173444",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "134",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5403",
+          "lfbusYn": "Y",
+          "lgtd": 128.07556,
+          "lttd": 35.19857,
+          "pasgBstaSrvcId": 34015,
+          "altrDtm": "20261017173412",
+          "drctNm": "진주봉원중학교"
+        },
+        {
+          "vhno": "5421",
+          "lfbusYn": "Y",
+          "lgtd": 128.11674,
+          "lttd": 35.15324,
+          "pasgBstaSrvcId": 47041,
+          "altrDtm": "20261017173418",
+          "drctNm": "진주봉원중학교"
+        },
+        {
+          "vhno": "5401",
+          "lfbusYn": "Y",
+          "lgtd": 128.08552,
+          "lttd": 35.15392,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261017171520",
+          "drctNm": "진주봉원중학교"
+        },
+        {
+          "vhno": "5417",
+          "lfbusYn": "Y",
+          "lgtd": 128.10818,
+          "lttd": 35.15571,
+          "pasgBstaSrvcId": 47039,
+          "altrDtm": "20261017173426",
+          "drctNm": "공영차고지"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

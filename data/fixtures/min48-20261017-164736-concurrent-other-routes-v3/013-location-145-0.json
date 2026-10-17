@@ -1,0 +1,44 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:29:41.999973+00:00",
+  "fetchedAt": "2026-10-17T08:29:42.111680+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "145",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017172944",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "145",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5861",
+          "lfbusYn": "N",
+          "lgtd": 128.10652,
+          "lttd": 35.16237,
+          "pasgBstaSrvcId": 47013,
+          "altrDtm": "20261017172902",
+          "drctNm": "대평면사무소"
+        },
+        {
+          "vhno": "5851",
+          "lfbusYn": "Y",
+          "lgtd": 128.07336,
+          "lttd": 35.19482,
+          "pasgBstaSrvcId": 24003,
+          "altrDtm": "20261017172811",
+          "drctNm": "공영차고지"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

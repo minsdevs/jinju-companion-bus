@@ -1,0 +1,44 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:36:43.824670+00:00",
+  "fetchedAt": "2026-10-17T08:36:43.911893+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "161",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017173646",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "161",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5859",
+          "lfbusYn": "Y",
+          "lgtd": 128.0845,
+          "lttd": 35.15377,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261017173122",
+          "drctNm": "공군교육사령부후문"
+        },
+        {
+          "vhno": "5890",
+          "lfbusYn": "Y",
+          "lgtd": 128.1161,
+          "lttd": 35.2033,
+          "pasgBstaSrvcId": 39010,
+          "altrDtm": "20261017173645",
+          "drctNm": "공군교육사령부후문"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

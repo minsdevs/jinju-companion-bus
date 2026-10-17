@@ -1,0 +1,74 @@
+{
+  "issue": "MIN-48",
+  "status": "EARLY_FAILURE_NO_RETRY",
+  "startAt": "2026-10-17T08:04:19.280801+00:00",
+  "endAt": "2026-10-17T17:47:36.574739+09:00",
+  "intervalSeconds": 60,
+  "maximumRequests": 1440,
+  "maximumRoutes": 24,
+  "attempts": [
+    {
+      "routeNo": "120",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:04:19.358798+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:04:20.134765+00:00",
+      "fixture": "001-location-120-0.json"
+    },
+    {
+      "routeNo": "122",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:04:20.135765+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:04:20.896658+00:00",
+      "fixture": "001-location-122-0.json"
+    },
+    {
+      "routeNo": "123",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:04:20.897657+00:00",
+      "result": "FAILED_NO_RETRY",
+      "finishedAt": "2026-10-17T08:04:21.215041+00:00",
+      "fixture": "001-location-123-0.json"
+    }
+  ],
+  "sourceArrivalDirectory": "D:\\Github\\jinju-companion-bus\\data\\fixtures\\min48-20261017-164736-concurrent",
+  "userGpsCollected": false,
+  "automaticRetries": 0,
+  "finishedAt": "2026-10-17T08:04:21.216042+00:00",
+  "scope": "Supplemental observed route/variant locations; excludes 130/0; not all city routes",
+  "routeKeys": [
+    [
+      "120",
+      "0"
+    ],
+    [
+      "122",
+      "0"
+    ],
+    [
+      "123",
+      "0"
+    ],
+    [
+      "125",
+      "0"
+    ],
+    [
+      "134",
+      "0"
+    ],
+    [
+      "140",
+      "0"
+    ],
+    [
+      "160",
+      "0"
+    ],
+    [
+      "210",
+      "0"
+    ]
+  ]
+}

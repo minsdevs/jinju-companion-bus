@@ -36,6 +36,10 @@ def inventory():
 
 
 def build():
+    concurrent_path = ROOT / 'docs/data/MIN-48-concurrent-results.json'
+    if concurrent_path.exists():
+        from concurrent_gps_audit import verify_saved
+        verify_saved(json.loads(concurrent_path.read_text(encoding='utf-8')), ROOT)
     sessions = []
     for name in ("MIN-56-results.json", "MIN-56-reverse-results.json"):
         field = json.loads((ROOT / "docs/data" / name).read_text(encoding="utf-8"))
