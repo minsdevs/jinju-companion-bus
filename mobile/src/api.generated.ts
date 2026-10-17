@@ -35,12 +35,19 @@ export interface paths {
         };
         get?: never;
         /**
-         * 서버 하차 알림용 Expo 푸시 토큰 등록·교체
-         * @description 설치당 하나만 유지합니다. 같은 값을 다시 보내도 결과는 같습니다. 토큰 값은 로그에 남기지 않습니다.
+         * 서버 하차 알림용 Expo 푸시 토큰 등록·변경
+         * @description 설치당 하나만 유지합니다. 처음 보내면 등록, 다른 값을 보내면 교체(변경)이며 같은 값을 다시 보내도 결과는 같습니다.
+         *     앱 시작·알림 권한 허용·토큰 갱신 때 보냅니다. 서버가 무효로 표시한 토큰도 다시 보내면 다시 사용합니다.
+         *     토큰 값은 응답·로그에 남기지 않습니다.
          */
         put: operations["registerPushToken"];
         post?: never;
-        delete?: never;
+        /**
+         * 서버 하차 알림용 푸시 토큰 삭제
+         * @description 알림 권한 해제·앱 안 알림 끄기 때 보냅니다. 등록된 토큰이 없어도 `204` (멱등).
+         *     삭제한 뒤에는 진행 중 Ride에도 서버 알림을 보내지 않습니다. 앱 안 남은 정류장 안내와 수동 하차는 그대로 씁니다.
+         */
+        delete: operations["deletePushToken"];
         options?: never;
         head?: never;
         patch?: never;
@@ -410,6 +417,7 @@ export interface components {
             createdAt: string;
         };
         PushTokenRequest: {
+            /** @description Expo가 발급한 푸시 토큰 문자열 그대로. 앞뒤 공백·제어문자는 거부합니다. */
             expoPushToken: string;
             /** @enum {string} */
             platform: "IOS" | "ANDROID";
@@ -417,6 +425,10 @@ export interface components {
         /**
          * @description (HTTP API 아님) 서버가 Expo로 보내는 하차 알림의 `data` 내용. MIN-47 구현, 희원 MIN-51 수신.
          *     남은 정류장이 2개·1개가 되는 경계를 지날 때 Ride당 기준별 1번. 건너뛰면 가장 급한 것 1번만. 종료·취소되면 중지.
+         *     - 보내는 조건: RIDING Ride, 등록되어 무효가 아닌 푸시 토큰, 남은 정류장 수가 확인됨(관측 시각 없는·오래된 진행 정보로는 보내지 않음).
+         *     - 3→1처럼 2를 건너뛰면 threshold 1만 보내고 2는 SKIPPED로 남깁니다. 같은 (rideId, threshold)는 다시 보내지 않습니다.
+         *     - 앱은 rideId가 현재 진행 중 Ride와 다르거나 그 Ride가 끝났으면 알림을 무시하고 `GET /api/v1/rides/active`로 상태를 다시 확인합니다.
+         *     - 알림 제목·본문 문구는 화면 표시용이며 앱은 `data`로만 분기합니다. 서버의 발송 접수(Expo ticket)는 기기 수신 확인이 아닙니다.
          * @example {
          *       "type": "RIDE_STOP_ALERT",
          *       "rideId": "0b9f7a52-41c3-4d7e-9a8b-2c1d3e4f5a6b",
@@ -746,6 +758,25 @@ export interface operations {
                 content?: never;
             };
             400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    deletePushToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 삭제됨(또는 원래 없음) */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             401: components["responses"]["Unauthorized"];
         };
     };
