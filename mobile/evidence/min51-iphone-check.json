@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-19",
+  "device": "iPhone 17",
+  "os": "iOS 27.0.1",
+  "mode": "local notification / real local DEMO server",
+  "execution": "Codex AI built and installed; Huiwon observed the physical device",
+  "permissionAllowed": true,
+  "initialMissingNotification": "COMPLETED or CANCELLED ride; scheduling button disabled",
+  "newRidingLocalNotificationReceived": true,
+  "notificationTapRestoredSameRidingAndDestination": true,
+  "previousDeliveredNotificationAfterCompletionKeptCompleted": true,
+  "remotePushDeliveryVerified": false,
+  "coldStartNotificationEntryVerified": false,
+  "permissionRevocationVerified": false
+}

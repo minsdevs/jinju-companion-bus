@@ -1,0 +1,31 @@
+{
+  "execution": "Codex AI / real local HTTP",
+  "sourceMode": "DEMO",
+  "pushToken": "synthetic API fixture only; not a real device token",
+  "statuses": [
+    {
+      "action": "PUT",
+      "status": 204
+    },
+    {
+      "action": "PUT",
+      "status": 204
+    },
+    {
+      "action": "DELETE",
+      "status": 204
+    },
+    {
+      "action": "DELETE",
+      "status": 204
+    },
+    {
+      "action": "PUT",
+      "status": 400
+    }
+  ],
+  "sameActiveRideOpens": true,
+  "otherRideIgnored": true,
+  "cancelledRideIgnored": true,
+  "remoteDeliveryVerified": false
+}

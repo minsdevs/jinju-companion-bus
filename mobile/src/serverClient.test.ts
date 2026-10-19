@@ -165,3 +165,18 @@ test('an old or ended notification cannot overwrite the saved current ride',asyn
   active={rideId:'old',status:'COMPLETED'};assert.equal(await api.restoreActiveFromAlert('old'),null);
   active=null;assert.equal(await api.restoreActiveFromAlert('current'),null);
 });
+test('push registration and revocation use authenticated contract methods without storing or logging the push token',async()=>{
+  const store=memory();const requests:RequestInit[]=[];
+  const transport:typeof fetch=async(url,init)=>{
+    if(String(url).endsWith('/installations'))return ok({token:'installation-test'});
+    if(String(url).endsWith('/rides/active'))return ok({ride:null});
+    assert.match(String(url),/\/installations\/me\/push-token$/);requests.push(init!);return new Response(null,{status:204});
+  };
+  const api=new ServerClient('https://test.example',store,()=>'',transport);
+  assert.equal(await api.hasSavedInstallation(),false);await api.connect();assert.equal(await api.hasSavedInstallation(),true);
+  await api.setPushToken({expoPushToken:'ExponentPushToken[synthetic-test]',platform:'IOS'});await api.removePushToken();
+  assert.deepEqual(requests.map(request=>request.method),['PUT','DELETE']);
+  assert.deepEqual(JSON.parse(String(requests[0].body)),{expoPushToken:'ExponentPushToken[synthetic-test]',platform:'IOS'});
+  assert.equal(requests[1].body,undefined);
+  for(const request of requests)assert.equal(new Headers(request.headers).get('Authorization'),'Bearer installation-test');
+});

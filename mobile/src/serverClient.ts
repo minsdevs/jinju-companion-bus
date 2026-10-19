@@ -51,6 +51,9 @@ export class ServerClient {
       throw new Error('서버 연결을 확인하지 못했어요. 같은 탑승과 입력을 유지했어요. 연결 후 직접 다시 시도해주세요');
     } finally { clearTimeout(timer); }
   }
+  async hasSavedInstallation() { return !!await this.store.get(this.key('token')); }
+  setPushToken(body: S['PushTokenRequest']) { return this.request<void>('/installations/me/push-token', 'PUT', body); }
+  removePushToken() { return this.request<void>('/installations/me/push-token', 'DELETE'); }
   async connect() {
     if (!await this.store.get(this.key('token'))) {
       const installation = await this.request<S['InstallationCreated']>('/installations', 'POST', undefined, undefined, false);
