@@ -120,3 +120,25 @@ test('failed submission restores immutable pending body ahead of draft, success 
   offline=false;await api.rate('r',body);
   assert.equal(await api.ratingDraft('r'),null);
 });
+test('a failed local draft write is reported and does not poison manual save retry', async () => {
+  const backing=memory();let fail=true;
+  const store:LocalStore={...backing,set:async(key,value)=>{if(fail)throw new Error('storage unavailable');await backing.set(key,value);}};
+  const api=new ServerClient('https://a.example',store,()=>'');
+  const draft={score:3,reasonCodes:['OTHER'],otherText:'keep this'};
+  await assert.rejects(api.saveRatingDraft('r',draft),/storage unavailable/);
+  fail=false;await api.saveRatingDraft('r',draft);
+  assert.deepEqual(await api.ratingDraft('r'),draft);
+});
+test('server-confirmed submitted rating clears a local draft on restore without another POST', async () => {
+  const store=memory();let active=false;let posts=0;
+  const transport:typeof fetch=async(url,init)=>{
+    if(String(url).endsWith('/installations'))return ok({token:'test-token'});
+    if(String(url).endsWith('/rides/active'))return ok({ride:active?{rideId:'r',boarding:{routeStopId:'11'},destination:{routeStopId:'12'},vehicle:null}:null});
+    assert.notEqual(init?.method,'POST');posts++;
+    return ok({rideId:'r',status:'COMPLETED',rating:{submitted:true}});
+  };
+  const api=new ServerClient('https://a.example',store,()=>'',transport);
+  await api.connect();active=true;await api.restore();active=false;
+  await api.saveRatingDraft('r',{score:3,reasonCodes:['OTHER'],otherText:'draft'});
+  await api.restore();assert.equal(await api.ratingDraft('r'),null);assert.equal(posts,1);
+});

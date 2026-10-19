@@ -63,9 +63,9 @@ TEST_API_ORIGIN=http://127.0.0.1:8080 pnpm exec tsx scripts/verify-server.ts
 
 ## MIN-54 입력 보존 검증 · 2026-10-19
 
-- 최신 origin/main `9e72426`에서 시작. Codex AI가 테스트21개·typecheck·웹 export·diff 검사를 통과했다. 신규 회귀 검사는 미완성 초안의 클라이언트 재생성, 서버/ride 분리, 느린 저장의 순서 보장과 삭제 후 재생성 방지, 실패한 제출 본문의 우선 복구·성공 후 삭제를 다룬다.
+- 최신 origin/main `9e72426`에서 시작. Codex AI가 테스트23개·typecheck·웹 export·diff 검사를 통과했다. 신규 회귀 검사는 미완성 초안의 클라이언트 재생성, 서버/ride 분리, 느린 저장의 순서 보장과 삭제 후 재생성 방지, 실패한 제출 본문의 우선 복구·성공 후 삭제를 다룬다.
 - 실제 로컬 서버를 사용하는 브라우저에서 정류장→후보→목적지→탑승→하차→3점/OTHER 글 작성→제출 없이 접기/다시 열기→서버 상태 복구→같은 글 유지→제출→저장 및 DEMO_DATA 제외를 Codex AI가 확인했다. 브라우저 메모리 검증을 Native SecureStore 재실행 증거로 간주하지 않는다.
-- iPhone 기존 앱 실행이 OS 서명/프로파일 검사에서 거부됐다. 기존 Personal Team으로 `xcodebuild -allowProvisioningUpdates -allowProvisioningDeviceRegistration` 빌드와 codesign 검증·재설치는 성공했지만 실행 거부는 계속돼 기기에서 개발자 신뢰 확인을 요청했다. 실기기 재시작·비행기모드 결과는 아직 미확인이다. Android·LIVE/G2 실차는 미실행이다.
+- iPhone 기존 앱 실행이 OS 서명/프로파일 검사에서 거부됐다. 기존 Personal Team으로 `xcodebuild -allowProvisioningUpdates -allowProvisioningDeviceRegistration` 빌드와 codesign 검증·재설치는 성공했지만 실행 거부는 계속돼 기기에서 개발자 신뢰 확인 후 재실행에 성공했고 희원이 DEMO 화면·서버 연결을 확인했다. 갱신된 프로파일 유효기간은 10/26까지다. 실기기 초안 재시작·비행기모드 결과는 아직 미확인이다. Android·LIVE/G2 실차는 미실행이다.
 - 10/19 Codex AI가 실제 임시 서버 CLI 전체 흐름과 평가 응답 유실 후 같은 본문 재시도를 재실행했다. 201→200→200 동일 결과, 변경409/입력400/없는정류장404/인증401. 해당 CLI Ride만 읽기 전용 DB 조회해 평가1건·public_eligible=false를 확인했다. [HTTP 근거](evidence/min54-http.json), [브라우저 저장 결과](evidence/min54-draft-submitted.jpg). 이 DB 결과는 아이폰 비행기모드 결과와 구분한다.
 
 실기기 확인 순서:
