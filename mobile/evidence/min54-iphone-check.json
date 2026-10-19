@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-19",
+  "actor": "희원 (physical screen), Codex AI (restart/build/DB query)",
+  "device": "iPhone 17 / iOS 27.0.1",
+  "sourceMode": "DEMO",
+  "draftSaved": true,
+  "processRestartRestoredDraft": true,
+  "airplaneModeAndWifiOffPreservedInput": true,
+  "manualRetrySavedScore": 3,
+  "excludedReason": "DEMO_DATA",
+  "restoreAfterSuccessShowsSubmittedWithoutInputs": true,
+  "readOnlyDbCheck": {
+    "matchingTestRides": 2,
+    "maximumRatingsPerRide": 1,
+    "allOnePerRide": true,
+    "allScore3AndDemoExcluded": true
+  },
+  "notVerified": [
+    "Android",
+    "LIVE/G2 field integration"
+  ]
+}
