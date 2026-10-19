@@ -27,6 +27,15 @@ test('passed destination is an advisory and never changes the Ride, vehicle or r
   assert.equal(result.passed,true);assert.equal(result.next,null);assert.equal(JSON.stringify(passed),before);
   assert.equal(passed.status,'RIDING');assert.equal(passed.rideId,'r');assert.equal(passed.vehicle,null);
 });
+test('fresh progress from another source mode cannot appear as current ride progress',()=>{
+  for (const sourceMode of ['DEMO','LIVE'] as const) {
+    const progressMode = sourceMode === 'DEMO' ? 'LIVE' : 'DEMO';
+    const mixed: components['schemas']['Ride'] = {...ride,sourceMode,progress:{...ride.progress!,meta:{...ride.progress!.meta,sourceMode:progressMode}}};
+    const result = rideProgress(mixed,{...route,sourceMode},true);
+    assert.equal(result.remaining,null);assert.equal(result.current,null);assert.equal(result.next,null);assert.equal(result.passed,false);
+    assert.equal(mixed.status,'RIDING');assert.equal(mixed.destination.routeStopId,ride.destination.routeStopId);
+  }
+});
 test('destination options use same route/direction and strictly later boarding occurrence',()=>{
   assert.deepEqual(destinationOptions(ride,route).map(stop=>stop.sequence),[15,43]);
   assert.deepEqual(destinationOptions(ride,{...route,direction:{code:'opposite',label:null}}),[]);

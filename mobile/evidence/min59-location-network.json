@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-19",
+  "actor": "Huiwon / physical device observation",
+  "device": "iPhone 17 / iOS 27.0.1",
+  "mode": "local development app / DEMO server",
+  "precondition": "SELECTED ride; airplane mode on; Wi-Fi off",
+  "deviceMeasurementTimeAndAccuracyNoticeVisible": true,
+  "serverBoardResponseFailureReportedSeparately": true,
+  "rawCoordinatesRecorded": false,
+  "recoveryAfterReconnectionVerified": true,
+  "restoredState": "SELECTED",
+  "manualBoardAfterRecovery": "RIDING",
+  "internetNormalGpsStoppedVerified": false,
+  "liveVehicleVerification": false
+}

@@ -21,6 +21,8 @@
 
 근거: [수정 전](evidence/min58-lookup-before.jpg), [수정 후](evidence/min58-lookup-after.jpg), [서버 재조회 평가 상태](evidence/min58-restored-rating.jpg). Codex AI: 기존 테스트36개·typecheck·웹 export·diff 검사 통과. 앱 전환 중 늦은 응답은 코드 방어를 추가했지만 실제 지연 응답과 전환을 결합한 실기기 시험은 미실행이다.
 
+추가 iPhone 확인: 희원이 서버 목적지를 저장하기 전 홈 화면으로 나갔다 복귀했을 때 이전 후보·목적지 저장 버튼이 사라지고, 정류장 검색으로 다시 정상 선택됨을 확인했다. 지연 응답이 도착하는 순간까지 결합한 시험과는 구분한다. 조회 오류 수정은 [PR50](https://github.com/minsdevs/jinju-companion-bus/pull/50), main `742b6802ea6f3b66cdd315bcc34cb235a299aea3`에 반영했다.
+
 ## 재현 명령
 
 `mobile/`에서 웹 export 후 별도 터미널:
