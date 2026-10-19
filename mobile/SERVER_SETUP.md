@@ -77,3 +77,22 @@ TEST_API_ORIGIN=http://127.0.0.1:8080 pnpm exec tsx scripts/verify-server.ts
 5. 기기 시험의 DB 1건 확인은 해당 시험 rideId를 서버에서 조회해 별도로 기록한다. 과거 CLI DB 결과를 새 기기 시험 결과로 대신하지 않는다.
 
 10/19 아이폰 시험 문구의 당일 DB 읽기 검사: 서로 다른 시험 Ride 2개가 있었고 각 Ride의 평가 최대/개별 건수는1, 모두3점·DEMO_DATA 공개 제외였다. 전체 문구 검색의2건을 같은 Ride 중복으로 해석하지 않는다. 식별자·설치 토큰·비공개 글은 검증 출력에 포함하지 않았다.
+
+
+## MIN-50 탑승·목적지·복구 · 2026-10-19
+
+최신 main c2888d2에서 시작했다. 기본 탑승은 위치 없는 수동 확인이다. 차량 미지정 경로는 `candidateVehicleId=null`이며 GPS가 평가 차량·rideId·재시도 본문을 바꾸지 않는다. 같은 노선/방향의 탑승 이후 occurrence로만 목적지를 PATCH하고, 성공 전에는 기존 목적지를 유지한다. 취소는 CANCELLED/평가 없음, 실제 중간 하차는 COMPLETED/평가로 분리한다.
+
+현재/다음/남은 정류장은 서버의 FRESH 진행 응답을 확인했을 때만 표시한다. UNKNOWN/STALE·요청 실패·앱 상태 전환에서는 수치를 숨기고 마지막 기기 수신시각/원천 관측시각을 구분한다. 네트워크 실패 시 메모리의 기존 Ride·목적지·노선은 유지한다. 재실행은 저장된 현재 rideId로 서버를 다시 읽으며 Ride 전체 스냅샷/개인 위치를 영구 저장하지 않는다. 오프라인 재실행에서는 연결 후 복구해야 하며 서버 변경을 성공으로 꾸미지 않는다. 목적지 통과는 안내만 하고 자동 종료하지 않는다.
+
+`restoreActiveFromAlert(rideId)`는 서버 active Ride가 같은 ID이고 SELECTED/RIDING인 경우만 반환한다. 오래된 알림이 현재 이용을 덮어쓰지 않도록 MIN-51에서 호출 후 같은 화면 진입에 사용한다. 알림 수신 자체를 구현/검증한 것은 아니다.
+
+위치는 사용자가 별도 버튼을 눌렀을 때만 사용 중 권한을 요청하고 한 번 측정한다. 거부/실패는 수동 버튼을 남긴다. 좌표·정확도는 사용자가 선택한 서버의 board 요청으로만 전송하고 앱 저장소/화면/로그에 원시 좌표를 남기지 않는다. 측정시각/정확도는 기기 보조 근거로 표시한다. 현재 BoardRideRequest 계약은 시각 필드가 없어 측정시각은 서버에 전송하지 않는다. 백그라운드 수집·상시 추적·NFC·GPS 기반 남은 정류장 계산은 구현하지 않는다. G1 FAIL_FOR_LIVE와 운영 임계값 미확정을 유지한다.
+
+- [Expo SDK57 위치 문서](https://docs.expo.dev/versions/v57.0.0/sdk/location/)를 확인하고 `expo install expo-location`으로 57.0.21을 설치했다. app.json의 foreground 설명과 background 비활성 설정을 prebuild했다. 새 모듈을 쓰려면 네이티브 앱 재빌드가 필요하다.
+- Codex AI: 테스트33개·typecheck·웹 export 통과. 위치 거부 시 좌표 읽기 없음, 잘못된 정확도/timeout 거부, origin/ride 분리, board 요청 외 위치 미저장, 목적지 통과 시 상태/대상 불변, 오래된 알림 차단 검사.
+- 기존 임시 Spring/PostgreSQL 실제 HTTP: 재생성 클라이언트의 동일 RIDING 복구, 같은 Ride 목적지 변경, 이전 occurrence400, 중간 하차 반복 안정, 평가 공개 제외, 취소 평가409, 합성 GPS의 UNCERTAIN/INCONCLUSIVE 유지. [HTTP 근거](evidence/min50-http.json). 합성 위치는 실제 기기 GPS 검증이 아니다.
+- 브라우저 실제 HTTP: 차량 미지정 탑승→UNCERTAIN, 목적지 시장→역 변경→중간 하차→평가 저장/DEMO_DATA 제외, 별도 선택→취소→CANCELLED/평가 입력 없음. [취소 캡처](evidence/min50-cancelled.jpg)·[320px 줄바꿈](evidence/min50-cancelled-320.jpg).
+- iPhone: 새 위치 모듈 개발 빌드·설치·codesign·실행 성공(빌드 오류0, 경고1: 기존 Expo 스크립트). 희원이 새 버튼 표시와 위치 권한 거부 후 수동 버튼/거부 안내 유지를 확인했다. 희원이 차량 미지정 수동 탑승 RIDING/시연 시장/UNCERTAIN을 확인했고, Codex AI가 실제 앱 프로세스를 종료·재실행한 뒤 같은 서버에 연결해 동일 탑승/목적지 복구·잘림/겹침 없음을 확인했다. 비행기모드+Wi-Fi 끄기 상태의 복구 실패 안내와 RIDING/시연 시장/서버에 하차 완료 버튼 유지도 희원이 확인했다. 연결 복구 후 목적지 시연 역 변경→중간 하차→COMPLETED/별점 입력까지 희원이 확인했다. Codex AI의 읽기 전용 DB 검사도 해당 시험 설치의 최신 이용 COMPLETED·같은 노선/방향의3번째 목적지를 확인했다.
+
+미검증: 실제 위치 허용/측정/서버 보조 결과, 실제 버스 FRESH 진행·목적지 통과, 지도/푸시, Android, 전체 LIVE/G2. MIN-46 지도 자격/SDK·Backend MIN-57/운영 임계값과 별개로 위 독립 흐름을 진행했다. MIN-50 전체 Done 근거로 확대하지 않는다.

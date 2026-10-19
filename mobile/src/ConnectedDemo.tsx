@@ -1,10 +1,11 @@
-import React, { useRef, useState } from 'react';
-import { Platform, Text, TextInput, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { AppState, Platform, Text, TextInput, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import type { components } from './api.generated';
 import { ServerClient, type RatingDraft } from './serverClient';
 import { serverStore } from './serverStore';
 import { Button, Card, Notice, RatingSummary, styles } from './ui';
+import { RideJourney } from './RideJourney';
 type S = components['schemas'];
 
 export function ConnectedDemo() {
@@ -20,6 +21,13 @@ export function ConnectedDemo() {
   const [candidate, setCandidate] = useState<S['Arrival'] | null>(null);
   const [route, setRoute] = useState<S['RouteStops'] | null>(null);
   const [destination, setDestination] = useState<string | null>(null);
+  const [rideRoute, setRideRoute] = useState<S['RouteStops'] | null>(null);
+  const [lastReceivedAt, setLastReceivedAt] = useState<string | null>(null);
+  const [confirmedAt, setConfirmedAt] = useState<string | null>(null);
+  useEffect(() => {
+    const listener = AppState.addEventListener('change', () => { setConfirmedAt(null); });
+    return () => listener.remove();
+  }, []);
   const [ride, setRide] = useState<S['Ride'] | null>(null);
   const [reasons, setReasons] = useState<S['RatingReason'][]>([]);
   const [score, setScore] = useState<number | null>(null);
@@ -33,18 +41,20 @@ export function ConnectedDemo() {
     if (lock.current) return;
     lock.current = true; setBusy(true); setError('');
     try { await action(); }
-    catch (problem) { setError(problem instanceof Error ? problem.message : '요청을 확인하지 못했어요'); }
+    catch (problem) { setConfirmedAt(null); setError(problem instanceof Error ? problem.message : '요청을 확인하지 못했어요'); }
     finally { lock.current = false; setBusy(false); }
   }
   async function updateRide(next: S['Ride'] | null, api: ServerClient) {
     draftVersion.current++;
-    setRide(next); setRating(null); setScore(null); setCodes([]); setText('');
+    setRide(next); setConfirmedAt(new Date().toISOString()); setLastReceivedAt(new Date().toISOString()); setRideRoute(null); setRating(null); setScore(null); setCodes([]); setText('');
     setPendingRating(false); setDraftSaved(false);
     if (next?.status === 'COMPLETED' && !next.rating.submitted) {
       const draft = await api.ratingDraft(next.rideId);
       setPendingRating(!!await api.pendingRating(next.rideId));
       if (draft) { setScore(draft.score); setCodes(draft.reasonCodes); setText(draft.otherText); setDraftSaved(true); }
+      setReasons((await api.reasons()).items);
     }
+    if (next && ['SELECTED', 'RIDING'].includes(next.status)) setRideRoute(await api.route(next.route.routeId, next.route.direction.code));
   }
   function editRating(draft: RatingDraft) {
     if (!client || !ride || lock.current || pendingRating) return;
@@ -63,15 +73,15 @@ export function ConnectedDemo() {
     <Text accessibilityRole="header" style={styles.body}>앱·서버 연결 시험</Text>
     <Button secondary label={open ? '서버 시험 접기' : '서버 연결 시험 열기'} onPress={() => setOpen(!open)} />
     {open && <>
-      <Notice>실제 HTTP 응답을 사용해요. 데이터가 DEMO이면 실제 운행이 아니며, GPS·지도·푸시는 이 시험에 연결하지 않아요.</Notice>
+      <Notice>실제 HTTP 응답을 사용해요. 데이터가 DEMO이면 실제 운행이 아니며, 지도·푸시는 연결 준비 중이며 기기 위치는 선택한 경우에만 일회성 탑승 보조로 사용해요.</Notice>
       {Platform.OS === 'web' && <Text style={styles.muted}>웹 시험 토큰은 메모리에만 보관해요. 페이지를 새로 열면 새 설치로 연결돼요. 휴대폰은 보안 저장소를 사용해요.</Text>}
       {!client ? <>
         <TextInput accessibilityLabel="시험 서버 주소" autoCapitalize="none" autoCorrect={false} style={styles.input} value={address} onChangeText={setAddress} placeholder="https://시험서버 또는 Mac의 로컬 주소:8080" />
         <Button label="서버 연결 시작" disabled={busy} onPress={() => void run(async () => {
           const api = new ServerClient(address, serverStore, Crypto.randomUUID);
           const restored = await api.connect();
-          const catalog = await api.reasons();
-          setClient(api); setReasons(catalog.items); await updateRide(restored, api);
+          setClient(api); await updateRide(restored, api);
+
         })} />
       </> : <>
         <Text style={styles.muted}>시험 서버 연결됨 · {client.origin}</Text>
@@ -92,12 +102,16 @@ export function ConnectedDemo() {
             {!arrivals.arrivals.length && <Notice>현재 도착 정보가 없어요. 정류장을 다시 조회해주세요.</Notice>}
             {arrivals.arrivals.map((bus, index) => <Card key={`${bus.routeId}:${bus.direction?.code}:${bus.vehicle?.vehicleId ?? index}`}>
               <Text style={styles.body}>{bus.routeNo}번 · {bus.direction?.label ?? '방향 이름 확인 불가'} · 방향 코드 {bus.direction?.code ?? '확인 불가'}</Text>
-              <Text style={styles.body}>{arrivals.meta.freshnessState === 'STALE' ? '도착 시간 확인 보류' : bus.etaSeconds === null ? '도착 시간 확인 불가' : `도착 예정 약 ${Math.ceil(bus.etaSeconds / 60)}분`} · {bus.vehicle?.vehicleNo ?? '차량 확인 불가'}</Text>
+              <Text style={styles.body}>{arrivals.meta.freshnessState !== 'FRESH' ? '도착 시간 확인 보류' : bus.etaSeconds === null ? '도착 시간 확인 불가' : `도착 예정 약 ${Math.ceil(bus.etaSeconds / 60)}분`} · {bus.vehicle?.vehicleNo ?? '차량 확인 불가'}</Text>
               {bus.vehicleMatch === 'CONFIRMED' ? <RatingSummary summary={bus.ratingSummary} /> : <Notice>차량이 불확실해 공개 점수를 표시하지 않아요.</Notice>}
               <Button label={`서버 후보 ${index + 1} 선택`} secondary disabled={busy || !bus.direction || !bus.boardingRouteStopId} onPress={() => void run(async () => {
                 const result = await client.route(bus.routeId, bus.direction!.code);
                 setRoute(result); setCandidate(bus); setDestination(null);
               })} />
+              {bus.vehicle && bus.direction && bus.boardingRouteStopId && <Button secondary label={`차량 지정 없이 후보 ${index + 1} 노선 선택`} disabled={busy} onPress={() => void run(async () => {
+                const result = await client.route(bus.routeId, bus.direction!.code);
+                setRoute(result); setCandidate({ ...bus, vehicle: null, vehicleMatch: 'UNCERTAIN' }); setDestination(null);
+              })} />}
             </Card>)}
           </>}
           {route && candidate && <Card>
@@ -113,13 +127,7 @@ export function ConnectedDemo() {
           </Card>}
         </>}
         {ride && <Card>
-          <Text style={styles.body}>이용 상태: {ride.status} · {ride.sourceMode}</Text>
-          <Text style={styles.body}>{ride.route.routeNo}번 · {ride.boarding.name} → {ride.destination.name}</Text>
-          <Text style={styles.body}>차량 확인: {ride.verification.result ?? '미확인'} · GPS: {ride.verification.gpsEvidence}</Text>
-          {ride.status === 'RIDING' && <Notice>{ride.progress?.meta.freshnessState === 'FRESH' && ride.progress.remainingStops !== null ? `남은 정류장 ${ride.progress.remainingStops}개` : '남은 정류장 확인 불가 · 수동으로 확인해주세요'}</Notice>}
-          {ride.status === 'SELECTED' && <Button label="서버에 탑승 확인" disabled={busy} onPress={() => void run(async () => updateRide(await client.board(ride.rideId), client))} />}
-          {ride.status === 'RIDING' && <Button label="서버에 하차 완료" disabled={busy} onPress={() => void run(async () => updateRide(await client.complete(ride.rideId), client))} />}
-          {active && <Button secondary label="잘못 선택한 이용 취소" disabled={busy} onPress={() => void run(async () => updateRide(await client.cancel(ride.rideId), client))} />}
+          <RideJourney key={ride.rideId} api={client} ride={ride} route={rideRoute} busy={busy} confirmedAt={confirmedAt} lastReceivedAt={lastReceivedAt} run={run} onRide={next => updateRide(next, client)} />
           {ride.status === 'COMPLETED' && ride.rating.canSubmit && !rating && <>
             <Text style={styles.body}>평가 입력 · 1~4점은 사유가 필요해요</Text>
             <View style={styles.row}>{[1,2,3,4,5].map(value => <Button key={value} secondary label={`서버 평가 ${value}점`} selected={score === value} disabled={busy || pendingRating} onPress={() => editRating({ score: value, reasonCodes: codes, otherText: text })} />)}</View>
