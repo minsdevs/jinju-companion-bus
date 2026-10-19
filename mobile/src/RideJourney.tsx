@@ -78,6 +78,7 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
         <Button secondary label="잘못 선택한 이용 취소 · 평가 없음" disabled={busy} onPress={() => void run(async () => onRide(await api.cancel(ride.rideId)))} />
       </>}
     </>}
+    {ride.status === 'EXPIRED' && <Notice>선택한 이용이 만료됐어요. 다른 이용 조회에서 다시 선택해주세요.</Notice>}
     {ride.status === 'CANCELLED' && <Notice>잘못 선택한 이용을 취소했어요. 이 이용은 평가할 수 없어요.</Notice>}
   </>;
 }

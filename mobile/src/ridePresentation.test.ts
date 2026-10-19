@@ -31,6 +31,8 @@ test('destination options use same route/direction and strictly later boarding o
   assert.deepEqual(destinationOptions(ride,route).map(stop=>stop.sequence),[15,43]);
   assert.deepEqual(destinationOptions(ride,{...route,direction:{code:'opposite',label:null}}),[]);
   assert.deepEqual(destinationOptions(ride,{...route,routeId:'other'}),[]);
+  assert.deepEqual(destinationOptions(ride,{...route,sourceMode:'LIVE'}),[]);
+  assert.equal(rideProgress(ride,{...route,sourceMode:'LIVE'},true).current,null);
   assert.equal(rideProgress(ride,{...route,routeId:'other'},true).current,null);
 });
 test('denied location permission never reads coordinates and granted evidence preserves reported accuracy/time',async()=>{
