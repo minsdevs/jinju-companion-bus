@@ -18,7 +18,9 @@ export class ServerError extends Error {
     super(`서버 요청 실패 (${status} · ${code})${retryAfter ? ' · 잠시 후 수동으로 다시 시도해주세요' : ''}`);
   }
 }
+export interface RatingDraft { score: number | null; reasonCodes: string[]; otherText: string; }
 export class ServerClient {
+  private draftWrites: Promise<void> = Promise.resolve();
   readonly origin: string;
   private readonly prefix: string;
   constructor(origin: string, private store: LocalStore, private uuid: () => string, private transport: typeof fetch = (input, init) => fetch(input, init)) {
@@ -71,7 +73,7 @@ export class ServerClient {
     if (!id) return null;
     try {
       const restored = await this.request<S['Ride']>(`/rides/${encodeURIComponent(id)}`);
-      if (restored.rating.submitted) await this.store.remove(this.key(`rating.${id}`));
+      if (restored.rating.submitted) { await this.store.remove(this.key(`rating.${id}`)); await this.clearRatingDraft(id); }
       return restored;
     }
     catch (error) {
@@ -108,6 +110,25 @@ export class ServerClient {
   board(id: string) { return this.request<S['Ride']>(`/rides/${encodeURIComponent(id)}/board`, 'POST', { method: 'USER_CONFIRM', deviceLocation: null }); }
   complete(id: string) { return this.request<S['Ride']>(`/rides/${encodeURIComponent(id)}/complete`, 'POST'); }
   cancel(id: string) { return this.request<S['Ride']>(`/rides/${encodeURIComponent(id)}/cancel`, 'POST'); }
+  saveRatingDraft(id: string, draft: RatingDraft): Promise<void> {
+    // Snapshot now; serialize rapid keystrokes and deletion after submission.
+    const encoded = JSON.stringify(draft);
+    const write = this.draftWrites.then(() => this.store.set(this.key(`draft.${id}`), encoded));
+    this.draftWrites = write.catch(() => {});
+    return write;
+  }
+  async ratingDraft(id: string): Promise<RatingDraft | null> {
+    await this.draftWrites;
+    const pending = await this.pendingRating(id);
+    if (pending) return { ...pending, otherText: pending.otherText ?? '' };
+    const saved = await this.store.get(this.key(`draft.${id}`));
+    return saved ? JSON.parse(saved) as RatingDraft : null;
+  }
+  async clearRatingDraft(id: string) {
+    const clear = this.draftWrites.then(() => this.store.remove(this.key(`draft.${id}`)));
+    this.draftWrites = clear.catch(() => {});
+    await clear;
+  }
   async rate(id: string, body: S['RatingRequest']) {
     const key = this.key(`rating.${id}`);
     const encoded = JSON.stringify(body);
@@ -117,6 +138,7 @@ export class ServerClient {
     try {
       const rating = await this.request<S['Rating']>(`/rides/${encodeURIComponent(id)}/rating`, 'POST', body);
       await this.store.remove(key);
+      await this.clearRatingDraft(id);
       return rating;
     } catch (error) {
       if (error instanceof ServerError && error.status === 400) await this.store.remove(key);

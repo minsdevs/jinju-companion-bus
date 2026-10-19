@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Platform, Text, TextInput, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import type { components } from './api.generated';
-import { ServerClient } from './serverClient';
+import { ServerClient, type RatingDraft } from './serverClient';
 import { serverStore } from './serverStore';
 import { Button, Card, Notice, RatingSummary, styles } from './ui';
 type S = components['schemas'];
@@ -25,6 +25,9 @@ export function ConnectedDemo() {
   const [score, setScore] = useState<number | null>(null);
   const [codes, setCodes] = useState<string[]>([]);
   const [text, setText] = useState('');
+  const [pendingRating, setPendingRating] = useState(false);
+  const [draftSaved, setDraftSaved] = useState(false);
+  const draftVersion = useRef(0);
   const [rating, setRating] = useState<S['Rating'] | null>(null);
   async function run(action: () => Promise<void>) {
     if (lock.current) return;
@@ -34,12 +37,25 @@ export function ConnectedDemo() {
     finally { lock.current = false; setBusy(false); }
   }
   async function updateRide(next: S['Ride'] | null, api: ServerClient) {
-    setRide(next); setRating(null);
-    if (next?.status === 'COMPLETED') {
-      const pending = await api.pendingRating(next.rideId);
-      if (pending) { setScore(pending.score); setCodes(pending.reasonCodes); setText(pending.otherText ?? ''); }
+    draftVersion.current++;
+    setRide(next); setRating(null); setScore(null); setCodes([]); setText('');
+    setPendingRating(false); setDraftSaved(false);
+    if (next?.status === 'COMPLETED' && !next.rating.submitted) {
+      const draft = await api.ratingDraft(next.rideId);
+      setPendingRating(!!await api.pendingRating(next.rideId));
+      if (draft) { setScore(draft.score); setCodes(draft.reasonCodes); setText(draft.otherText); setDraftSaved(true); }
     }
   }
+  function editRating(draft: RatingDraft) {
+    if (!client || !ride || lock.current || pendingRating) return;
+    const version = ++draftVersion.current;
+    setScore(draft.score); setCodes(draft.reasonCodes); setText(draft.otherText); setDraftSaved(false);
+    void client.saveRatingDraft(ride.rideId, draft).then(() => { if (version === draftVersion.current) setDraftSaved(true); }).catch(() => {
+      if (version !== draftVersion.current) return;
+      setDraftSaved(false); setError('기기 저장에 실패했어요. 입력을 유지하고 앱을 닫기 전에 다시 시도해주세요');
+    });
+  }
+
   const boarding = route?.stops.find(stop => stop.routeStopId === candidate?.boardingRouteStopId);
   const later = boarding ? route!.stops.filter(stop => stop.sequence > boarding.sequence) : [];
   const active = ride?.status === 'SELECTED' || ride?.status === 'RIDING';
@@ -106,15 +122,20 @@ export function ConnectedDemo() {
           {active && <Button secondary label="잘못 선택한 이용 취소" disabled={busy} onPress={() => void run(async () => updateRide(await client.cancel(ride.rideId), client))} />}
           {ride.status === 'COMPLETED' && ride.rating.canSubmit && !rating && <>
             <Text style={styles.body}>평가 입력 · 1~4점은 사유가 필요해요</Text>
-            <View style={styles.row}>{[1,2,3,4,5].map(value => <Button key={value} secondary label={`서버 평가 ${value}점`} selected={score === value} disabled={busy} onPress={() => setScore(value)} />)}</View>
-            {score !== 5 && reasons.map(reason => <Button key={reason.code} secondary label={reason.label} selected={codes.includes(reason.code)} disabled={busy} onPress={() => setCodes(codes.includes(reason.code) ? codes.filter(code => code !== reason.code) : [...codes, reason.code])} />)}
-            {score !== 5 && codes.includes('OTHER') && <><Text style={styles.muted}>개인정보 입력 금지 · 기타 글은 비공개 · 1~100자</Text><TextInput accessibilityLabel="서버 평가 기타 사유" multiline style={styles.input} value={text} editable={!busy} onChangeText={setText} /></>}
+            <View style={styles.row}>{[1,2,3,4,5].map(value => <Button key={value} secondary label={`서버 평가 ${value}점`} selected={score === value} disabled={busy || pendingRating} onPress={() => editRating({ score: value, reasonCodes: codes, otherText: text })} />)}</View>
+            {score !== 5 && reasons.map(reason => <Button key={reason.code} secondary label={reason.label} selected={codes.includes(reason.code)} disabled={busy || pendingRating} onPress={() => editRating({ score, reasonCodes: codes.includes(reason.code) ? codes.filter(code => code !== reason.code) : [...codes, reason.code], otherText: text })} />)}
+            {score !== 5 && codes.includes('OTHER') && <><Text style={styles.muted}>개인정보 입력 금지 · 기타 글은 비공개 · 1~100자</Text><TextInput accessibilityLabel="서버 평가 기타 사유" multiline style={styles.input} value={text} editable={!busy && !pendingRating} onChangeText={otherText => editRating({ score, reasonCodes: codes, otherText })} /></>}
+            {draftSaved && <Text style={styles.muted}>입력을 기기에 보관했어요. 같은 서버·이용을 복구하면 이어 쓸 수 있어요.</Text>}
+            {!draftSaved && !pendingRating && <Button secondary label="입력을 기기에 다시 보관" disabled={busy} onPress={() => editRating({ score, reasonCodes: codes, otherText: text })} />}
+            {pendingRating && <Notice>이전 제출 결과를 확인하지 못했어요. 입력을 유지했으며 같은 내용으로만 재시도해요.</Notice>}
             <Button label="서버에 평가 제출 또는 같은 내용 재시도" disabled={busy} onPress={() => void run(async () => {
               if (!score || (score < 5 && !codes.length)) throw new Error('별점과 필요한 사유를 선택해주세요');
               const other = score < 5 && codes.includes('OTHER') ? text.trim() : null;
               if (other !== null && (!other || [...other].length > 100 || /[\u0000-\u001f\u007f]/u.test(text))) throw new Error('기타는 줄바꿈 없이 1~100자로 입력해주세요');
-              setRating(await client.rate(ride.rideId, { score, reasonCodes: score === 5 ? [] : codes, otherText: other }));
-              setScore(null); setCodes([]); setText('');
+              try {
+                setRating(await client.rate(ride.rideId, { score, reasonCodes: score === 5 ? [] : codes, otherText: other }));
+                setScore(null); setCodes([]); setText(''); setDraftSaved(false);
+              } finally { setPendingRating(!!await client.pendingRating(ride.rideId)); }
             })} />
             <Button secondary label="평가 건너뛰고 접기" disabled={busy} onPress={() => setOpen(false)} />
           </>}

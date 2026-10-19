@@ -1,0 +1,74 @@
+{
+  "sourceMode": "DEMO",
+  "installation": "token kept in memory, not printed",
+  "selectedRestored": true,
+  "board": "RIDING",
+  "complete": "COMPLETED",
+  "ratingResponseLossRetry": "same ride/body, replay matches",
+  "publicEligible": false,
+  "invalidInput": 400,
+  "missingStop": 404,
+  "missingToken": 401,
+  "statuses": [
+    {
+      "path": "/api/v1/installations",
+      "status": 201
+    },
+    {
+      "path": "/api/v1/rides/active",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/stops",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/stops/1/arrivals",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/routes/1/stops",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/rides",
+      "status": 201
+    },
+    {
+      "path": "/api/v1/rides/active",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/rides/:ride/board",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/rides/:ride/complete",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/rides/:ride/rating",
+      "status": 201
+    },
+    {
+      "path": "/api/v1/rides/:ride/rating",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/rides/:ride/rating",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/rides/:ride/rating",
+      "status": 409
+    },
+    {
+      "path": "/api/v1/stops",
+      "status": 400
+    },
+    {
+      "path": "/api/v1/stops/999999999/arrivals",
+      "status": 404
+    }
+  ]
+}
