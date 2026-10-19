@@ -43,17 +43,21 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
       <Text style={styles.muted}>선택 사항: 위치를 포함하면 좌표·정확도를 {api.origin} 서버에 한 번 전송해요. 원시 좌표를 앱에 보관하거나 화면·로그에 표시하지 않아요. 위치 거부·실패 시 위 수동 버튼을 이용해주세요.</Text>
       {Platform.OS !== 'web' && <Button secondary label="위치를 한 번 확인해 서버에 보내고 탑승" disabled={busy} onPress={() => void run(async () => {
         setLocationNote('위치 권한과 일회성 위치를 확인하고 있어요.');
+        let sample: Awaited<ReturnType<typeof readBoardLocation>>;
         try {
-          const sample = await readBoardLocation();
-          if (!mounted.current) return;
-          if (!sample) { setLocationNote('위치 권한이 거부됐어요. 위치 없이 수동 탑승할 수 있어요.'); return; }
-          setLocationNote(`기기 위치 측정: ${sample.observedAt} · 보고 정확도 ${sample.location.accuracyM}m. 차량 위치가 아니에요. 측정시각은 현재 서버 계약에 전송하지 않아요.`);
-          await onRide(await api.board(ride.rideId, sample.location));
+          sample = await readBoardLocation();
         } catch {
           if (!mounted.current) return;
-          setLocationNote('위치 또는 탑승 응답을 확인하지 못했어요. 수동 이용 상태 복구·탑승을 사용할 수 있어요.');
-          throw new Error('위치 또는 탑승 확인에 실패했어요. 이용 상태를 복구한 뒤 수동으로 다시 시도해주세요');
+          setLocationNote('기기 위치를 측정하지 못했어요. 서버 탑승 요청은 보내지 않았어요. 위치 없이 수동 탑승할 수 있어요.');
+          throw new Error('기기 위치 측정에 실패했어요. 위치 없이 수동 탑승하거나 위치 설정을 확인해주세요');
         }
+        if (!mounted.current) return;
+        if (!sample) { setLocationNote('위치 권한이 거부됐어요. 위치 없이 수동 탑승할 수 있어요.'); return; }
+        setLocationNote(`기기 위치 측정: ${sample.observedAt} · 보고 정확도 ${sample.location.accuracyM}m. 기기 추정이며 차량 위치가 아니에요. 측정시각은 현재 서버 계약에 전송하지 않아요.`);
+        let boarded: S['Ride'];
+        try { boarded = await api.board(ride.rideId, sample.location); }
+        catch { throw new Error('기기 위치는 측정했지만 서버 탑승 응답을 확인하지 못했어요. 위치 측정만으로 탑승·차량 확인이 완료되지 않아요. 연결 후 이용 상태를 복구해주세요.'); }
+        await onRide(boarded);
       })} />}
     </>}
     {active && <Notice>{locationNote}</Notice>}
