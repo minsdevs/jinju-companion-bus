@@ -1,0 +1,44 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:18:42.725819+00:00",
+  "fetchedAt": "2026-10-17T08:18:42.809948+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "140-1",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017171845",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "140-1",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5798",
+          "lfbusYn": "Y",
+          "lgtd": 128.1016,
+          "lttd": 35.12491,
+          "pasgBstaSrvcId": 3119,
+          "altrDtm": "20261017171829",
+          "drctNm": "함촌경로당"
+        },
+        {
+          "vhno": "5831",
+          "lfbusYn": "Y",
+          "lgtd": 128.09371,
+          "lttd": 35.11466,
+          "pasgBstaSrvcId": 3083,
+          "altrDtm": "20261017171837",
+          "drctNm": "외율종점"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

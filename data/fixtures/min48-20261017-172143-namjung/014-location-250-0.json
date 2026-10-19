@@ -1,0 +1,89 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:34:45.849259+00:00",
+  "fetchedAt": "2026-10-17T08:34:45.954259+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "250",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017173448",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "250",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5553",
+          "lfbusYn": "Y",
+          "lgtd": 128.06256,
+          "lttd": 35.17638,
+          "pasgBstaSrvcId": 41011,
+          "altrDtm": "20261017173446",
+          "drctNm": "로컬푸드직매장"
+        },
+        {
+          "vhno": "5455",
+          "lfbusYn": "Y",
+          "lgtd": 128.06251,
+          "lttd": 35.17603,
+          "pasgBstaSrvcId": 41012,
+          "altrDtm": "20261017173437",
+          "drctNm": "진양호공원"
+        },
+        {
+          "vhno": "5877",
+          "lfbusYn": "N",
+          "lgtd": 128.11657,
+          "lttd": 35.19374,
+          "pasgBstaSrvcId": 36005,
+          "altrDtm": "20261017173300",
+          "drctNm": "진양호공원"
+        },
+        {
+          "vhno": "5453",
+          "lfbusYn": "Y",
+          "lgtd": 128.04016,
+          "lttd": 35.16806,
+          "pasgBstaSrvcId": 46052,
+          "altrDtm": "20261017171452",
+          "drctNm": "로컬푸드직매장"
+        },
+        {
+          "vhno": "5641",
+          "lfbusYn": "N",
+          "lgtd": 128.11994,
+          "lttd": 35.18003,
+          "pasgBstaSrvcId": 35014,
+          "altrDtm": "20261017173447",
+          "drctNm": "로컬푸드직매장"
+        },
+        {
+          "vhno": "5872",
+          "lfbusYn": "N",
+          "lgtd": 128.11601,
+          "lttd": 35.20424,
+          "pasgBstaSrvcId": 39010,
+          "altrDtm": "20261017173423",
+          "drctNm": "로컬푸드직매장"
+        },
+        {
+          "vhno": "5795",
+          "lfbusYn": "N",
+          "lgtd": 128.1081,
+          "lttd": 35.17962,
+          "pasgBstaSrvcId": 35006,
+          "altrDtm": "20261017173400",
+          "drctNm": "진양호공원"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

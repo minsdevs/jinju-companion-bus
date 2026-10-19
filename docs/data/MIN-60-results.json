@@ -1,0 +1,872 @@
+{
+  "issue": "MIN-60",
+  "evidenceOrigin": "SYNTHETIC_TEST_ONLY",
+  "policyVersion": "weighted-halflife7-min5-30d-v1",
+  "frozenClock": "2026-10-16T09:00:00+09:00",
+  "actualPublicRatingsObserved": 0,
+  "backendHandCalculations": [
+    {
+      "name": "같은 시각이면 단순 평균과 같다",
+      "sampleCount": 5,
+      "expectedSeven": "4.2",
+      "seven": {
+        "unrounded": 4.2,
+        "rounded": "4.2"
+      },
+      "fourteenComparison": {
+        "unrounded": 4.2,
+        "rounded": "4.2"
+      },
+      "simpleMean": 4.2,
+      "publicScoreAllowedByCount": true
+    },
+    {
+      "name": "7일(반감기 1번) 지난 1점은 가중치 0.5",
+      "sampleCount": 5,
+      "expectedSeven": "4.6",
+      "seven": {
+        "unrounded": 4.555555555555555,
+        "rounded": "4.6"
+      },
+      "fourteenComparison": {
+        "unrounded": 4.39911558071066,
+        "rounded": "4.4"
+      },
+      "simpleMean": 4.2,
+      "publicScoreAllowedByCount": true
+    },
+    {
+      "name": "14일 지난 5점은 가중치 0.25",
+      "sampleCount": 5,
+      "expectedSeven": "1.2",
+      "seven": {
+        "unrounded": 1.2352941176470589,
+        "rounded": "1.2"
+      },
+      "fourteenComparison": {
+        "unrounded": 1.4444444444444444,
+        "rounded": "1.4"
+      },
+      "simpleMean": 1.8,
+      "publicScoreAllowedByCount": true
+    },
+    {
+      "name": "반올림은 HALF_UP (4.25 → 4.3)",
+      "sampleCount": 4,
+      "expectedSeven": "4.3",
+      "seven": {
+        "unrounded": 4.25,
+        "rounded": "4.3"
+      },
+      "fourteenComparison": {
+        "unrounded": 4.25,
+        "rounded": "4.3"
+      },
+      "simpleMean": 4.25,
+      "publicScoreAllowedByCount": false
+    },
+    {
+      "name": "30일 경계 직전의 오래된 평가는 거의 반영되지 않는다",
+      "sampleCount": 5,
+      "expectedSeven": "5.0",
+      "seven": {
+        "unrounded": 4.974440291924239,
+        "rounded": "5.0"
+      },
+      "fourteenComparison": {
+        "unrounded": 4.892346862659789,
+        "rounded": "4.9"
+      },
+      "simpleMean": 4.6,
+      "publicScoreAllowedByCount": true
+    },
+    {
+      "name": "소수 경과일(0.5일)도 그대로 반영",
+      "sampleCount": 5,
+      "expectedSeven": "3.9",
+      "seven": {
+        "unrounded": 3.8534968911616208,
+        "rounded": "3.9"
+      },
+      "fourteenComparison": {
+        "unrounded": 3.923629524874265,
+        "rounded": "3.9"
+      },
+      "simpleMean": 4.0,
+      "publicScoreAllowedByCount": true
+    }
+  ],
+  "boundaryCases": [
+    {
+      "id": "empty",
+      "expected": {
+        "publicCount": 0,
+        "displayState": "NO_RATINGS",
+        "score": null,
+        "excludedCounts": {}
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "NO_RATINGS",
+          "publicCount": 0,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 0,
+        "excludedCounts": {},
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": null,
+          "roundedCalculation": null,
+          "simpleMean": null
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "four-hidden",
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {}
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "INSUFFICIENT",
+          "publicCount": 4,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 4,
+        "excludedCounts": {},
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "five-published",
+      "expected": {
+        "publicCount": 5,
+        "displayState": "PUBLISHED",
+        "score": 4.0,
+        "excludedCounts": {}
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "PUBLISHED",
+          "publicCount": 5,
+          "score": 4.0,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {},
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "half-up-not-bankers",
+      "expected": {
+        "publicCount": 8,
+        "displayState": "PUBLISHED",
+        "score": 4.3,
+        "excludedCounts": {}
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "PUBLISHED",
+          "publicCount": 8,
+          "score": 4.3,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 8,
+        "excludedCounts": {},
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.25,
+          "roundedCalculation": "4.3",
+          "simpleMean": 4.25
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "exact-30-days-included",
+      "expected": {
+        "publicCount": 5,
+        "displayState": "PUBLISHED",
+        "score": 4.0,
+        "excludedCounts": {}
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "PUBLISHED",
+          "publicCount": 5,
+          "score": 4.0,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {},
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "outside-30-days-excluded",
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "OUTSIDE_30_DAYS": 1
+        }
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "INSUFFICIENT",
+          "publicCount": 4,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {
+          "OUTSIDE_30_DAYS": 1
+        },
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "future-excluded",
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "FUTURE_RATING": 1
+        }
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "INSUFFICIENT",
+          "publicCount": 4,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {
+          "FUTURE_RATING": 1
+        },
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "uncertain-cannot-be-fifth",
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "VEHICLE_NOT_CONFIRMED": 1
+        }
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "INSUFFICIENT",
+          "publicCount": 4,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {
+          "VEHICLE_NOT_CONFIRMED": 1
+        },
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "unmatched-cannot-be-fifth",
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "VEHICLE_NOT_CONFIRMED": 1
+        }
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "INSUFFICIENT",
+          "publicCount": 4,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {
+          "VEHICLE_NOT_CONFIRMED": 1
+        },
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "cancelled-cannot-be-fifth",
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "RIDE_NOT_COMPLETED": 1
+        }
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "INSUFFICIENT",
+          "publicCount": 4,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {
+          "RIDE_NOT_COMPLETED": 1
+        },
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "riding-cannot-be-fifth",
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "RIDE_NOT_COMPLETED": 1
+        }
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "INSUFFICIENT",
+          "publicCount": 4,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {
+          "RIDE_NOT_COMPLETED": 1
+        },
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "demo-cannot-be-fifth",
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "DEMO_DATA": 1
+        }
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "INSUFFICIENT",
+          "publicCount": 4,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {
+          "DEMO_DATA": 1
+        },
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "private-cannot-be-fifth",
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "PUBLIC_INELIGIBLE": 1
+        }
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "INSUFFICIENT",
+          "publicCount": 4,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {
+          "PUBLIC_INELIGIBLE": 1
+        },
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "other-route-cannot-be-fifth",
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "OTHER_ROUTE": 1
+        }
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "INSUFFICIENT",
+          "publicCount": 4,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {
+          "OTHER_ROUTE": 1
+        },
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "other-vehicle-cannot-be-fifth",
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "OTHER_VEHICLE": 1
+        }
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "INSUFFICIENT",
+          "publicCount": 4,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {
+          "OTHER_VEHICLE": 1
+        },
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "identical-retry-counted-once",
+      "expected": {
+        "publicCount": 5,
+        "displayState": "PUBLISHED",
+        "score": 4.0,
+        "excludedCounts": {
+          "DUPLICATE_RETRY": 1
+        }
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "PUBLISHED",
+          "publicCount": 5,
+          "score": 4.0,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 6,
+        "excludedCounts": {
+          "DUPLICATE_RETRY": 1
+        },
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "conflicting-duplicate-not-first-wins",
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "CONFLICTING_DUPLICATE_RIDE": 2
+        }
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "INSUFFICIENT",
+          "publicCount": 4,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 6,
+        "excludedCounts": {
+          "CONFLICTING_DUPLICATE_RIDE": 2
+        },
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "malformed-not-fifth",
+      "expected": {
+        "publicCount": 4,
+        "displayState": "INSUFFICIENT",
+        "score": null,
+        "excludedCounts": {
+          "INVALID_RECORD": 1
+        }
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "INSUFFICIENT",
+          "publicCount": 4,
+          "score": null,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {
+          "INVALID_RECORD": 1
+        },
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.0,
+          "roundedCalculation": "4.0",
+          "simpleMean": 4.0
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "recent-high-seven",
+      "expected": {
+        "publicCount": 5,
+        "displayState": "PUBLISHED",
+        "score": 4.1,
+        "excludedCounts": {}
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "PUBLISHED",
+          "publicCount": 5,
+          "score": 4.1,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {},
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.121951219512195,
+          "roundedCalculation": "4.1",
+          "simpleMean": 2.6
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "recent-low-seven",
+      "expected": {
+        "publicCount": 5,
+        "displayState": "PUBLISHED",
+        "score": 1.9,
+        "excludedCounts": {}
+      },
+      "actual": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "PUBLISHED",
+          "publicCount": 5,
+          "score": 1.9,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {},
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 1.8780487804878048,
+          "roundedCalculation": "1.9",
+          "simpleMean": 3.4
+        },
+        "productionWritePerformed": false
+      }
+    }
+  ],
+  "manualFractions": {
+    "recentHigh": {
+      "simple": "13/5",
+      "seven": "169/41",
+      "fourteen": "45/13"
+    },
+    "recentLow": {
+      "simple": "17/5",
+      "seven": "77/41",
+      "fourteen": "33/13"
+    }
+  },
+  "policyComparisons": [
+    {
+      "id": "recent-high-seven",
+      "seven": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "PUBLISHED",
+          "publicCount": 5,
+          "score": 4.1,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {},
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 4.121951219512195,
+          "roundedCalculation": "4.1",
+          "simpleMean": 2.6
+        },
+        "productionWritePerformed": false
+      },
+      "fourteenComparison": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "PUBLISHED",
+          "publicCount": 5,
+          "score": 3.5,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "COMPARISON_ONLY_HALFLIFE_14",
+        "halfLifeDays": 14,
+        "inputRows": 5,
+        "excludedCounts": {},
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 3.4615384615384617,
+          "roundedCalculation": "3.5",
+          "simpleMean": 2.6
+        },
+        "productionWritePerformed": false
+      }
+    },
+    {
+      "id": "recent-low-seven",
+      "seven": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "PUBLISHED",
+          "publicCount": 5,
+          "score": 1.9,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "weighted-halflife7-min5-30d-v1",
+        "halfLifeDays": 7,
+        "inputRows": 5,
+        "excludedCounts": {},
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 1.8780487804878048,
+          "roundedCalculation": "1.9",
+          "simpleMean": 3.4
+        },
+        "productionWritePerformed": false
+      },
+      "fourteenComparison": {
+        "summary": {
+          "vehicleId": "SYNTHETIC-VEHICLE",
+          "routeId": "SYNTHETIC-ROUTE",
+          "displayState": "PUBLISHED",
+          "publicCount": 5,
+          "score": 2.5,
+          "minimumCount": 5,
+          "windowDays": 30
+        },
+        "policyVersion": "COMPARISON_ONLY_HALFLIFE_14",
+        "halfLifeDays": 14,
+        "inputRows": 5,
+        "excludedCounts": {},
+        "diagnosticsOnly": {
+          "unroundedWeightedMean": 2.5384615384615383,
+          "roundedCalculation": "2.5",
+          "simpleMean": 3.4
+        },
+        "productionWritePerformed": false
+      }
+    }
+  ],
+  "sourceFilesSha256Utf8Lf": {
+    "backend/src/test/resources/rating/weighted-score-cases.json": "e1b02abe8247feb8d976cb12c80c25e21930d8577c367a7fc8afcecfae6e37d4",
+    "backend/src/main/java/io/github/minsdevs/jinjubus/rating/RatingReadService.java": "bcb26dd6e3dfb6138fabdd3bb8c0e2cdadc384e234bd7e5988bd94e7c33913e7",
+    "backend/src/main/java/io/github/minsdevs/jinjubus/rating/RatingReadRepository.java": "b491deb8819901425005472f2e6c9f0344df5ab3add8060357e0806f0bd9e4b8",
+    "backend/src/main/java/io/github/minsdevs/jinjubus/rating/RatingProperties.java": "98418f83354162f87b14d32a7b5bb96707460ef628d56ea6fb59ff9c7545beb7",
+    "contracts/openapi.yaml": "28ea3159a43d552a6f4bf6e1bf1072e62f70e1705affa5ec4d1e9dc9a6696c37"
+  },
+  "decision": "RETAIN_EXISTING_POLICY_WITH_UNVERIFIED_STATISTICAL_VALIDITY",
+  "notes": [
+    "7-day half-life and minimum 5 are existing product policy, not proven statistical optima",
+    "14-day and simple means are comparisons; no server configuration or policy version changed",
+    "No field samples are converted to eligible ratings; current MIN-56 GPS samples remain ineligible",
+    "Rounding calculations for fewer than 5 ratings do not authorize public score display",
+    "Filtering/deduplication is an offline ledger experiment, not HTTP ownership or concurrent-write validation"
+  ]
+}

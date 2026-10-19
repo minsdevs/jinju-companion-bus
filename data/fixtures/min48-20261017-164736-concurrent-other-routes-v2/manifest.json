@@ -1,0 +1,462 @@
+{
+  "issue": "MIN-48",
+  "status": "LOCAL_ERROR_NO_RETRY",
+  "startAt": "2026-10-17T08:04:50.139476+00:00",
+  "endAt": "2026-10-17T17:47:36.574739+09:00",
+  "intervalSeconds": 60,
+  "maximumRequests": 1440,
+  "maximumRoutes": 24,
+  "attempts": [
+    {
+      "routeNo": "120",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:04:50.150476+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:04:50.391633+00:00",
+      "fixture": "001-location-120-0.json"
+    },
+    {
+      "routeNo": "122",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:04:50.392633+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:04:50.608648+00:00",
+      "fixture": "001-location-122-0.json"
+    },
+    {
+      "routeNo": "123",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:04:50.608648+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:04:50.832676+00:00",
+      "fixture": "001-location-123-0.json"
+    },
+    {
+      "routeNo": "125",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:04:50.833677+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:04:51.600210+00:00",
+      "fixture": "001-location-125-0.json"
+    },
+    {
+      "routeNo": "134",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:04:51.601211+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:04:51.911210+00:00",
+      "fixture": "001-location-134-0.json"
+    },
+    {
+      "routeNo": "140",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:04:51.912211+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:04:52.122208+00:00",
+      "fixture": "001-location-140-0.json"
+    },
+    {
+      "routeNo": "160",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:04:52.123209+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:04:52.344207+00:00",
+      "fixture": "001-location-160-0.json"
+    },
+    {
+      "routeNo": "210",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:04:52.345209+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:04:53.117208+00:00",
+      "fixture": "001-location-210-0.json"
+    },
+    {
+      "routeNo": "120",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:05:50.157123+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:05:50.441140+00:00",
+      "fixture": "002-location-120-0.json"
+    },
+    {
+      "routeNo": "122",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:05:50.441140+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:05:51.209038+00:00",
+      "fixture": "002-location-122-0.json"
+    },
+    {
+      "routeNo": "123",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:05:51.210039+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:05:51.430039+00:00",
+      "fixture": "002-location-123-0.json"
+    },
+    {
+      "routeNo": "125",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:05:51.431038+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:05:51.713039+00:00",
+      "fixture": "002-location-125-0.json"
+    },
+    {
+      "routeNo": "134",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:05:51.714037+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:05:51.932049+00:00",
+      "fixture": "002-location-134-0.json"
+    },
+    {
+      "routeNo": "140",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:05:51.933049+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:05:52.802057+00:00",
+      "fixture": "002-location-140-0.json"
+    },
+    {
+      "routeNo": "160",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:05:52.813057+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:05:53.157059+00:00",
+      "fixture": "002-location-160-0.json"
+    },
+    {
+      "routeNo": "210",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:05:53.158058+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:05:53.433054+00:00",
+      "fixture": "002-location-210-0.json"
+    },
+    {
+      "routeNo": "120",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:06:50.148348+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:06:50.398357+00:00",
+      "fixture": "003-location-120-0.json"
+    },
+    {
+      "routeNo": "122",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:06:50.398357+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:06:50.623007+00:00",
+      "fixture": "003-location-122-0.json"
+    },
+    {
+      "routeNo": "123",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:06:50.624008+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:06:51.377110+00:00",
+      "fixture": "003-location-123-0.json"
+    },
+    {
+      "routeNo": "125",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:06:51.377110+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:06:51.609110+00:00",
+      "fixture": "003-location-125-0.json"
+    },
+    {
+      "routeNo": "134",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:06:51.610110+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:06:51.894983+00:00",
+      "fixture": "003-location-134-0.json"
+    },
+    {
+      "routeNo": "140",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:06:51.894983+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:06:52.084999+00:00",
+      "fixture": "003-location-140-0.json"
+    },
+    {
+      "routeNo": "160",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:06:52.085998+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:06:52.302020+00:00",
+      "fixture": "003-location-160-0.json"
+    },
+    {
+      "routeNo": "210",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:06:52.303021+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:06:52.552243+00:00",
+      "fixture": "003-location-210-0.json"
+    },
+    {
+      "routeNo": "120",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:07:50.156284+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:07:50.413037+00:00",
+      "fixture": "004-location-120-0.json"
+    },
+    {
+      "routeNo": "122",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:07:50.414038+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:07:51.163584+00:00",
+      "fixture": "004-location-122-0.json"
+    },
+    {
+      "routeNo": "123",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:07:51.163584+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:07:51.401583+00:00",
+      "fixture": "004-location-123-0.json"
+    },
+    {
+      "routeNo": "125",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:07:51.402584+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:07:51.671585+00:00",
+      "fixture": "004-location-125-0.json"
+    },
+    {
+      "routeNo": "132",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:07:51.672586+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:07:51.967183+00:00",
+      "fixture": "004-location-132-0.json"
+    },
+    {
+      "routeNo": "134",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:07:51.968184+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:07:52.218177+00:00",
+      "fixture": "004-location-134-0.json"
+    },
+    {
+      "routeNo": "140",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:07:52.219177+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:07:52.428606+00:00",
+      "fixture": "004-location-140-0.json"
+    },
+    {
+      "routeNo": "160",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:07:52.429608+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:07:52.651606+00:00",
+      "fixture": "004-location-160-0.json"
+    },
+    {
+      "routeNo": "210",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:07:52.652609+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:07:52.934609+00:00",
+      "fixture": "004-location-210-0.json"
+    },
+    {
+      "routeNo": "120",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:08:50.148981+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:08:50.349553+00:00",
+      "fixture": "005-location-120-0.json"
+    },
+    {
+      "routeNo": "122",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:08:50.349553+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:08:50.550206+00:00",
+      "fixture": "005-location-122-0.json"
+    },
+    {
+      "routeNo": "123",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:08:50.551206+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:08:50.769788+00:00",
+      "fixture": "005-location-123-0.json"
+    },
+    {
+      "routeNo": "125",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:08:50.770788+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:08:50.967617+00:00",
+      "fixture": "005-location-125-0.json"
+    },
+    {
+      "routeNo": "132",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:08:50.968617+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:08:51.187159+00:00",
+      "fixture": "005-location-132-0.json"
+    },
+    {
+      "routeNo": "134",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:08:51.187159+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:08:51.385160+00:00",
+      "fixture": "005-location-134-0.json"
+    },
+    {
+      "routeNo": "140",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:08:51.386159+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:08:51.616161+00:00",
+      "fixture": "005-location-140-0.json"
+    },
+    {
+      "routeNo": "160",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:08:51.617161+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:08:51.969159+00:00",
+      "fixture": "005-location-160-0.json"
+    },
+    {
+      "routeNo": "210",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:08:51.969159+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:08:52.213284+00:00",
+      "fixture": "005-location-210-0.json"
+    },
+    {
+      "routeNo": "120",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:09:50.160557+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:09:50.360556+00:00",
+      "fixture": "006-location-120-0.json"
+    },
+    {
+      "routeNo": "122",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:09:50.361555+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:09:50.558557+00:00",
+      "fixture": "006-location-122-0.json"
+    },
+    {
+      "routeNo": "123",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:09:50.559556+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:09:51.325977+00:00",
+      "fixture": "006-location-123-0.json"
+    },
+    {
+      "routeNo": "125",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:09:51.326977+00:00",
+      "result": "NO_DATA_RESPONSE",
+      "finishedAt": "2026-10-17T08:09:51.618979+00:00",
+      "fixture": "006-location-125-0.json"
+    },
+    {
+      "routeNo": "132",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:09:51.620979+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:09:51.962979+00:00",
+      "fixture": "006-location-132-0.json"
+    },
+    {
+      "routeNo": "134",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:09:51.964980+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:09:52.195986+00:00",
+      "fixture": "006-location-134-0.json"
+    },
+    {
+      "routeNo": "140",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:09:52.196988+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:09:52.389986+00:00",
+      "fixture": "006-location-140-0.json"
+    },
+    {
+      "routeNo": "160",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:09:52.390987+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:09:52.593985+00:00",
+      "fixture": "006-location-160-0.json"
+    },
+    {
+      "routeNo": "210",
+      "suptNo": "0",
+      "startedAt": "2026-10-17T08:09:52.594987+00:00",
+      "result": "API_OK",
+      "finishedAt": "2026-10-17T08:09:52.805987+00:00",
+      "fixture": "006-location-210-0.json"
+    }
+  ],
+  "sourceArrivalDirectory": "D:\\Github\\jinju-companion-bus\\data\\fixtures\\min48-20261017-164736-concurrent",
+  "userGpsCollected": false,
+  "automaticRetries": 0,
+  "finishedAt": "2026-10-17T08:10:50.159548+00:00",
+  "scope": "Supplemental observed route/variant locations; excludes 130/0; not all city routes",
+  "routeKeys": [
+    [
+      "120",
+      "0"
+    ],
+    [
+      "122",
+      "0"
+    ],
+    [
+      "123",
+      "0"
+    ],
+    [
+      "125",
+      "0"
+    ],
+    [
+      "132",
+      "0"
+    ],
+    [
+      "134",
+      "0"
+    ],
+    [
+      "140",
+      "0"
+    ],
+    [
+      "160",
+      "0"
+    ],
+    [
+      "210",
+      "0"
+    ]
+  ]
+}

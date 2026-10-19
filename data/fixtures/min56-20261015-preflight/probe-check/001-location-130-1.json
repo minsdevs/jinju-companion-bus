@@ -1,0 +1,19 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-15T10:03:23.186994+00:00",
+  "fetchedAt": "2026-10-15T10:03:23.341992+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "130",
+    "suptNo": "1"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "100",
+    "resultMsg": "[101] 요청하신 데이터가 존재하지 않습니다.",
+    "timestamp": "20261015190324"
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

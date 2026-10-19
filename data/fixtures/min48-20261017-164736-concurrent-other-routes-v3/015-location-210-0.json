@@ -1,0 +1,62 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:31:43.483679+00:00",
+  "fetchedAt": "2026-10-17T08:31:43.569682+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "210",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017173145",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "210",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5862",
+          "lfbusYn": "N",
+          "lgtd": 128.07638,
+          "lttd": 35.19571,
+          "pasgBstaSrvcId": 24009,
+          "altrDtm": "20261017173121",
+          "drctNm": "진양호공원"
+        },
+        {
+          "vhno": "5856",
+          "lfbusYn": "N",
+          "lgtd": 128.08483,
+          "lttd": 35.15352,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261017171241",
+          "drctNm": "진양호공원"
+        },
+        {
+          "vhno": "5837",
+          "lfbusYn": "N",
+          "lgtd": 128.10768,
+          "lttd": 35.15726,
+          "pasgBstaSrvcId": 47009,
+          "altrDtm": "20261017173137",
+          "drctNm": "진양호공원"
+        },
+        {
+          "vhno": "5830",
+          "lfbusYn": "N",
+          "lgtd": 128.09545,
+          "lttd": 35.18349,
+          "pasgBstaSrvcId": 20005,
+          "altrDtm": "20261017173133",
+          "drctNm": "공영차고지"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

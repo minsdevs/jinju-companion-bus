@@ -1,0 +1,71 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:24:46.315827+00:00",
+  "fetchedAt": "2026-10-17T08:24:46.434748+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "280",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017172448",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "280",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5657",
+          "lfbusYn": "Y",
+          "lgtd": 128.07534,
+          "lttd": 35.19013,
+          "pasgBstaSrvcId": 25006,
+          "altrDtm": "20261017172436",
+          "drctNm": "한국국제대"
+        },
+        {
+          "vhno": "5636",
+          "lfbusYn": "Y",
+          "lgtd": 128.15339,
+          "lttd": 35.17939,
+          "pasgBstaSrvcId": 49021,
+          "altrDtm": "20261017172437",
+          "drctNm": "진양호차고지/경해여자고등학교"
+        },
+        {
+          "vhno": "5656",
+          "lfbusYn": "N",
+          "lgtd": 128.14807,
+          "lttd": 35.18051,
+          "pasgBstaSrvcId": 49018,
+          "altrDtm": "20261017172342",
+          "drctNm": "한국국제대"
+        },
+        {
+          "vhno": "5630",
+          "lfbusYn": "Y",
+          "lgtd": 128.08613,
+          "lttd": 35.18906,
+          "pasgBstaSrvcId": 17001,
+          "altrDtm": "20261017172130",
+          "drctNm": "진양호차고지/경해여자고등학교"
+        },
+        {
+          "vhno": "5638",
+          "lfbusYn": "Y",
+          "lgtd": 128.03923,
+          "lttd": 35.16591,
+          "pasgBstaSrvcId": 46003,
+          "altrDtm": "20261017170505",
+          "drctNm": "진양호차고지/경해여자고등학교"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

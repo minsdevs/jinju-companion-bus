@@ -1,0 +1,116 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:27:45.942080+00:00",
+  "fetchedAt": "2026-10-17T08:27:46.048771+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "251",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017172748",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "251",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5592",
+          "lfbusYn": "Y",
+          "lgtd": 128.08714,
+          "lttd": 35.18682,
+          "pasgBstaSrvcId": 17002,
+          "altrDtm": "20261017172744",
+          "drctNm": "로컬푸드직매장"
+        },
+        {
+          "vhno": "5658",
+          "lfbusYn": "Y",
+          "lgtd": 128.11558,
+          "lttd": 35.21062,
+          "pasgBstaSrvcId": 39014,
+          "altrDtm": "20261017172703",
+          "drctNm": "로컬푸드직매장"
+        },
+        {
+          "vhno": "5649",
+          "lfbusYn": "Y",
+          "lgtd": 128.03926,
+          "lttd": 35.16574,
+          "pasgBstaSrvcId": 46042,
+          "altrDtm": "20261017172508",
+          "drctNm": "로컬푸드직매장"
+        },
+        {
+          "vhno": "5589",
+          "lfbusYn": "Y",
+          "lgtd": 128.08335,
+          "lttd": 35.19549,
+          "pasgBstaSrvcId": 27003,
+          "altrDtm": "20261017172711",
+          "drctNm": "진양호차고지/경해여자고등학교"
+        },
+        {
+          "vhno": "5556",
+          "lfbusYn": "Y",
+          "lgtd": 128.08798,
+          "lttd": 35.18536,
+          "pasgBstaSrvcId": 20011,
+          "altrDtm": "20261017172748",
+          "drctNm": "진양호차고지/경해여자고등학교"
+        },
+        {
+          "vhno": "5557",
+          "lfbusYn": "Y",
+          "lgtd": 128.06929,
+          "lttd": 35.18594,
+          "pasgBstaSrvcId": 42007,
+          "altrDtm": "20261017172725",
+          "drctNm": "로컬푸드직매장"
+        },
+        {
+          "vhno": "5575",
+          "lfbusYn": "Y",
+          "lgtd": 128.03933,
+          "lttd": 35.16595,
+          "pasgBstaSrvcId": 46042,
+          "altrDtm": "20261017170835",
+          "drctNm": "로컬푸드직매장"
+        },
+        {
+          "vhno": "5591",
+          "lfbusYn": "Y",
+          "lgtd": 128.11662,
+          "lttd": 35.19546,
+          "pasgBstaSrvcId": 36006,
+          "altrDtm": "20261017172731",
+          "drctNm": "로컬푸드직매장"
+        },
+        {
+          "vhno": "5579",
+          "lfbusYn": "Y",
+          "lgtd": 128.03916,
+          "lttd": 35.16582,
+          "pasgBstaSrvcId": 46042,
+          "altrDtm": "20261017170558",
+          "drctNm": "로컬푸드직매장"
+        },
+        {
+          "vhno": "5581",
+          "lfbusYn": "Y",
+          "lgtd": 128.0973,
+          "lttd": 35.1791,
+          "pasgBstaSrvcId": 20010,
+          "altrDtm": "20261017172749",
+          "drctNm": "진양호차고지/경해여자고등학교"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

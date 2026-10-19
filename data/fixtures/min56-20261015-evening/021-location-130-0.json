@@ -1,0 +1,125 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-15T10:40:00.104112+00:00",
+  "fetchedAt": "2026-10-15T10:40:00.278116+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "130",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261015194001",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "130",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5419",
+          "lfbusYn": "Y",
+          "lgtd": 128.08804,
+          "lttd": 35.18507,
+          "pasgBstaSrvcId": 17009,
+          "altrDtm": "20261015193836",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5430",
+          "lfbusYn": "Y",
+          "lgtd": 128.08499,
+          "lttd": 35.15336,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261015191658",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5431",
+          "lfbusYn": "Y",
+          "lgtd": 128.08801,
+          "lttd": 35.18542,
+          "pasgBstaSrvcId": 20011,
+          "altrDtm": "20261015193849",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5446",
+          "lfbusYn": "Y",
+          "lgtd": 128.10589,
+          "lttd": 35.1649,
+          "pasgBstaSrvcId": 47015,
+          "altrDtm": "20261015193958",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5448",
+          "lfbusYn": "Y",
+          "lgtd": 128.08502,
+          "lttd": 35.15341,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261015192819",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5478",
+          "lfbusYn": "Y",
+          "lgtd": 128.10687,
+          "lttd": 35.15485,
+          "pasgBstaSrvcId": 47007,
+          "altrDtm": "20261015193905",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5479",
+          "lfbusYn": "Y",
+          "lgtd": 128.07229,
+          "lttd": 35.19865,
+          "pasgBstaSrvcId": 34005,
+          "altrDtm": "20261015193916",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5405",
+          "lfbusYn": "Y",
+          "lgtd": 128.08506,
+          "lttd": 35.15343,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261015193352",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5422",
+          "lfbusYn": "Y",
+          "lgtd": 128.07551,
+          "lttd": 35.19948,
+          "pasgBstaSrvcId": 34009,
+          "altrDtm": "20261015193934",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5444",
+          "lfbusYn": "Y",
+          "lgtd": 128.085,
+          "lttd": 35.1534,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261015192555",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5429",
+          "lfbusYn": "Y",
+          "lgtd": 128.05656,
+          "lttd": 35.18912,
+          "pasgBstaSrvcId": 44004,
+          "altrDtm": "20261015193038",
+          "drctNm": "덕산아파트/대아중고등학교"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

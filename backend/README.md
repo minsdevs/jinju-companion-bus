@@ -2,7 +2,7 @@
 
 진주동행버스 서버입니다. 담당: 민석(backend).
 
-**현재 상태 (MIN-53, 2026-10-12):** 서버 실행, 공개 health, PostgreSQL DB 구조(Flyway migration), 익명 설치 등록·토큰 확인, 정류장 검색·근처 정류장·노선 경유 정류장·도착 예정·차량 평가 요약/상세 읽기, 푸시 토큰 등록·삭제, 탑승 선택·확인·하차·취소·목적지 변경·복구, 평가 사유·평가 제출 API가 동작합니다. 도착 예정은 **DEMO fixture만** 동작하며 LIVE 실시간 원천(MIN-52)·실제 노선 seed(MIN-44)는 아직 연결되지 않았습니다. 계약 v1의 API는 모두 구현됐고, 하차 알림 발송 로직(MIN-47)은 진행 정보 연결(MIN-57) 전이라 시험으로만 확인했습니다.
+**현재 상태 (MIN-53, 2026-10-12):** 서버 실행, 공개 health, PostgreSQL DB 구조(Flyway migration), 익명 설치 등록·토큰 확인, 정류장 검색·근처 정류장·노선 경유 정류장·도착 예정·차량 평가 요약/상세 읽기, 푸시 토큰 등록·삭제, 탑승 선택·확인·하차·취소·목적지 변경·복구, 평가 사유·평가 제출 API가 동작합니다. 도착 예정은 **DEMO fixture만** 동작하며 LIVE 실시간 원천(MIN-52)은 아직 연결되지 않았습니다. 실제 진주 110/120번 정적 노선·정류장 seed(MIN-44)는 DB에 적용해 정류장·노선 조회와 목적지 선택까지 확인했습니다(아래 "실제 정적 노선 seed"). 계약 v1의 API는 모두 구현됐고, 하차 알림 발송 로직(MIN-47)은 진행 정보 연결(MIN-57) 전이라 시험으로만 확인했습니다.
 
 - API 계약(원본): [`contracts/openapi.yaml`](../contracts/openapi.yaml) · 읽는 법: [docs/API_CONTRACT.md](docs/API_CONTRACT.md)
 - DB 구조: [docs/ERD.md](docs/ERD.md)
@@ -63,6 +63,18 @@ curl -i -H "Authorization: Bearer $T" http://localhost:8080/api/v1/stops/999999/
 curl -i -H "Authorization: Bearer $T" "http://localhost:8080/api/v1/stops?query=%20"
 ```
 
+### 실제 정적 노선 seed (MIN-44 → MIN-45)
+
+Data가 넘긴 [`data/seeds/min44/upsert-static.sql`](../data/seeds/min44/upsert-static.sql)은 진주 110/0·120/0의 노선 2·정류장 111·경유 항목 121개입니다. 서버가 migration을 적용한 DB에 그대로 실행하며, 여러 번 실행해도 행과 ID가 같습니다. 정적 원본에서 왔다는 뜻으로 `LIVE`로 들어가므로 서버를 `JINJUBUS_DATA_SOURCE_MODE=LIVE`로 켜야 보입니다. 이 경우에도 실시간 도착은 MIN-52 전이라 504입니다.
+
+```bash
+psql "<DB 연결 문자열>" -v ON_ERROR_STOP=1 -f ../data/seeds/min44/upsert-static.sql
+# 같은 이름 반대편: 진주시청 2곳(서로 다른 stopId)
+curl -G -H "Authorization: Bearer $T" --data-urlencode "query=진주시청" http://localhost:8080/api/v1/stops
+```
+
+자동 테스트 `StaticSeedApiTests`가 같은 SQL을 빈 PostgreSQL에 두 번 적용하고, 반대편 정류장 구분·방향별 순서·이후 정류장만 목적지로 선택되는지 확인합니다.
+
 푸시 토큰(MIN-47)은 등록·변경·삭제만 동작합니다. 서버 하차 알림 발송은 아직 없습니다.
 
 ```bash
@@ -95,6 +107,8 @@ curl -H "Authorization: Bearer $T" http://localhost:8080/api/v1/rating-reasons
 curl -i -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json" \
   -d '{"score":2,"reasonCodes":["OTHER"],"otherText":"에어컨이 너무 셌어요"}' http://localhost:8080/api/v1/rides/<rideId>/rating
 ```
+
+공개 집계 정책은 `weighted-halflife7-min5-30d-v1`(7일 반감기·5건부터 공개·최근 30일 경계 포함)입니다. Data MIN-60 검토 결과 그대로 유지하며, `RatingSyntheticCasesTests`가 Data의 경계·제외 20사례(`../data/fixtures/min60-synthetic.json`)를 실제 DB에 넣어 공개 요약과 대조합니다. 같은 Ride의 다른 평가는 저장 단계에서 409로 거부되므로 처음 평가만 집계됩니다.
 
 동작 규칙과 설정 키는 [docs/API_CONTRACT.md](docs/API_CONTRACT.md#min-45-조회-api-동작-규칙-2026-10-12)에 있습니다.
 

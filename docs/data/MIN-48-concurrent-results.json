@@ -1,0 +1,234 @@
+{
+  "issue": "MIN-48",
+  "worker": "현준/data; analysis Codex AI",
+  "date": "2026-10-17 Asia/Seoul",
+  "gpsScreensReviewed": 2,
+  "additionalGpsSamples": 2,
+  "additionalRides": 0,
+  "completedContemporaneousScenesWithBothVehicleBrackets": 1,
+  "partialScenesWithCollectionGap": 1,
+  "scenes": [
+    {
+      "issue": "MIN-48",
+      "date": "2026-10-17 Asia/Seoul",
+      "scene": "Gaeyang",
+      "reportedCoPresence": true,
+      "timeUpdatingUserConfirmed": true,
+      "reportedFrontToBack": [
+        "120/5445",
+        "130/5429"
+      ],
+      "horizontalAccuracyEstimateM": 3.8,
+      "verticalAccuracyEstimateM": 2.5,
+      "vehicles": [
+        {
+          "routeNo": "120",
+          "suptNo": "0",
+          "reportedPlateSuffix": "5445",
+          "comparisons": [
+            {
+              "side": "before",
+              "receiptOffsetSeconds": -275.649,
+              "suffixMatches": 1,
+              "source": "data/fixtures/min48-20261017-164736-concurrent-other-routes-v2/006-location-120-0.json",
+              "distanceToReportedGpsM": 1069.88,
+              "sourceStopId": 47002,
+              "sourceDirectionLabel": "진양호공원"
+            }
+          ],
+          "hasBothReceiptSides": false
+        },
+        {
+          "routeNo": "130",
+          "suptNo": "0",
+          "reportedPlateSuffix": "5429",
+          "comparisons": [
+            {
+              "side": "before",
+              "receiptOffsetSeconds": -49.216,
+              "suffixMatches": 1,
+              "source": "data/fixtures/min48-20261017-164736-concurrent/027-location-130-0.json",
+              "distanceToReportedGpsM": 265.957,
+              "sourceStopId": 47008,
+              "sourceDirectionLabel": "덕산아파트/대아중고등학교"
+            },
+            {
+              "side": "after",
+              "receiptOffsetSeconds": 10.812,
+              "suffixMatches": 1,
+              "source": "data/fixtures/min48-20261017-164736-concurrent/028-location-130-0.json",
+              "distanceToReportedGpsM": 57.954,
+              "sourceStopId": 47009,
+              "sourceDirectionLabel": "덕산아파트/대아중고등학교"
+            }
+          ],
+          "hasBothReceiptSides": true
+        }
+      ],
+      "sourceVehicleSeparationM": {},
+      "sourceHashesUtf8Lf": {
+        "data/fixtures/min48-20261017-164736-concurrent-other-routes-v2/006-location-120-0.json": "4d5c61b1ad21f0276fbb8fcb7f596d330ed0c49c64c797eba3a4928c57be893c",
+        "data/fixtures/min48-20261017-164736-concurrent/027-location-130-0.json": "4f5693e67f324717bcc9a25644cbdac9ab58cb3e4f0b6b89859403a6c05c03a0",
+        "data/fixtures/min48-20261017-164736-concurrent/028-location-130-0.json": "a68a39d71acc03937b55d5408067d3673414480ed2630d1cf934307b100ba7b8"
+      },
+      "decision": "HOLD",
+      "publicEligible": false,
+      "sourceObservedAtVerified": false,
+      "sourceAccuracyVerified": false,
+      "personalCoordinatesPersisted": false,
+      "personalGpsTimePersisted": false,
+      "additionalRides": 0,
+      "limitations": [
+        "Receipt brackets are asynchronous, not simultaneous vehicle measurements",
+        "Plate suffix and physical order are user reports, not vehicle photo verification",
+        "Phone accuracy is an estimate, not surveyed true error",
+        "No production distance/time/accuracy thresholds or nearest-vehicle identity assignment"
+      ]
+    },
+    {
+      "issue": "MIN-48",
+      "date": "2026-10-17 Asia/Seoul",
+      "scene": "Namjung",
+      "reportedCoPresence": true,
+      "timeUpdatingUserConfirmed": true,
+      "reportedFrontToBack": [
+        "132/5661",
+        "130/5422"
+      ],
+      "horizontalAccuracyEstimateM": 3.8,
+      "verticalAccuracyEstimateM": 2.5,
+      "vehicles": [
+        {
+          "routeNo": "132",
+          "suptNo": "0",
+          "reportedPlateSuffix": "5661",
+          "comparisons": [
+            {
+              "side": "before",
+              "receiptOffsetSeconds": -43.756,
+              "suffixMatches": 1,
+              "source": "data/fixtures/min48-20261017-172143-namjung/009-location-132-0.json",
+              "distanceToReportedGpsM": 239.018,
+              "sourceStopId": 19010,
+              "sourceDirectionLabel": "진양호차고지/경해여자고등학교"
+            },
+            {
+              "side": "after",
+              "receiptOffsetSeconds": 16.235,
+              "suffixMatches": 1,
+              "source": "data/fixtures/min48-20261017-172143-namjung/010-location-132-0.json",
+              "distanceToReportedGpsM": 57.521,
+              "sourceStopId": 20013,
+              "sourceDirectionLabel": "진양호차고지/경해여자고등학교"
+            }
+          ],
+          "hasBothReceiptSides": true
+        },
+        {
+          "routeNo": "130",
+          "suptNo": "0",
+          "reportedPlateSuffix": "5422",
+          "comparisons": [
+            {
+              "side": "before",
+              "receiptOffsetSeconds": -43.981,
+              "suffixMatches": 1,
+              "source": "data/fixtures/min48-20261017-172143-namjung/009-location-130-0.json",
+              "distanceToReportedGpsM": 237.857,
+              "sourceStopId": 19010,
+              "sourceDirectionLabel": "덕산아파트/대아중고등학교"
+            },
+            {
+              "side": "after",
+              "receiptOffsetSeconds": 16.029,
+              "suffixMatches": 1,
+              "source": "data/fixtures/min48-20261017-172143-namjung/010-location-130-0.json",
+              "distanceToReportedGpsM": 63.271,
+              "sourceStopId": 20013,
+              "sourceDirectionLabel": "덕산아파트/대아중고등학교"
+            }
+          ],
+          "hasBothReceiptSides": true
+        }
+      ],
+      "sourceVehicleSeparationM": {
+        "before": 14.723,
+        "after": 13.479
+      },
+      "sourceHashesUtf8Lf": {
+        "data/fixtures/min48-20261017-172143-namjung/009-location-132-0.json": "43afd148c9c298e2e4d9f8777edd7750e5a6ae907a895ab46e53e30d3e2bf9e6",
+        "data/fixtures/min48-20261017-172143-namjung/010-location-132-0.json": "dbcd474f06cdbd289c3f21b1d09945c7e7ce81ee8c5e14c2f8513e1a68900bfe",
+        "data/fixtures/min48-20261017-172143-namjung/009-location-130-0.json": "0cd16111e47e9df06d4ecd6dfb4af553f2b907dced3b74c2f84b0148dd839f53",
+        "data/fixtures/min48-20261017-172143-namjung/010-location-130-0.json": "9a0cbce27c847e440863577dbe10537d7a85d4814d6c361b110d9c14e368a70f"
+      },
+      "decision": "HOLD",
+      "publicEligible": false,
+      "sourceObservedAtVerified": false,
+      "sourceAccuracyVerified": false,
+      "personalCoordinatesPersisted": false,
+      "personalGpsTimePersisted": false,
+      "additionalRides": 0,
+      "limitations": [
+        "Receipt brackets are asynchronous, not simultaneous vehicle measurements",
+        "Plate suffix and physical order are user reports, not vehicle photo verification",
+        "Phone accuracy is an estimate, not surveyed true error",
+        "No production distance/time/accuracy thresholds or nearest-vehicle identity assignment"
+      ]
+    }
+  ],
+  "croppedImageSaveTimeIsNotMeasurementTime": true,
+  "userConfirmedTimeUpdating": true,
+  "publicEligible": false,
+  "sourceObservedAtVerified": false,
+  "sourceAccuracyVerified": false,
+  "operatingThresholdsEstablished": false,
+  "collections": [
+    {
+      "sourceDirectory": "data/fixtures/min48-20261017-164736-concurrent",
+      "status": "STOPPED_AFTER_FIELD_OBSERVATION",
+      "attempts": 100,
+      "resultCounts": {
+        "PROBE_SUCCEEDED": 100
+      }
+    },
+    {
+      "sourceDirectory": "data/fixtures/min48-20261017-164736-concurrent-other-routes",
+      "status": "EARLY_FAILURE_NO_RETRY",
+      "attempts": 3,
+      "resultCounts": {
+        "API_OK": 2,
+        "FAILED_NO_RETRY": 1
+      }
+    },
+    {
+      "sourceDirectory": "data/fixtures/min48-20261017-164736-concurrent-other-routes-v2",
+      "status": "LOCAL_ERROR_NO_RETRY",
+      "attempts": 51,
+      "resultCounts": {
+        "API_OK": 36,
+        "NO_DATA_RESPONSE": 15
+      }
+    },
+    {
+      "sourceDirectory": "data/fixtures/min48-20261017-164736-concurrent-other-routes-v3",
+      "status": "STOPPED_AFTER_FIELD_OBSERVATION",
+      "attempts": 250,
+      "resultCounts": {
+        "API_OK": 190,
+        "NO_DATA_RESPONSE": 60
+      }
+    },
+    {
+      "sourceDirectory": "data/fixtures/min48-20261017-172143-namjung",
+      "status": "STOPPED_AFTER_FIELD_OBSERVATION",
+      "attempts": 238,
+      "resultCounts": {
+        "API_OK": 238
+      }
+    }
+  ],
+  "imageSha256": [
+    "50ce767a20f961f009a1ec16ff2288d4f400969953a766deec1633df517e5d7f",
+    "8f996a329bd93e21f1272b53cf243c8a30eac4307387c3af2b0232eb675bcfd6"
+  ]
+}

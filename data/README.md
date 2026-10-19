@@ -27,11 +27,19 @@ Data 작업 결과는 코드와 같은 저장소에 Markdown으로 남깁니다.
 
 ## 기존 기록
 
+- [MIN-48 · 10/17 동시 복수 버스·GPS 최종 검증과 인계](../docs/data/MIN-48.md) — [실측 파생 결과·수집 공백](../docs/data/MIN-48-concurrent-results.json). Data 조사 완료 범위이며 LIVE 자동확정/운영수치 승인이 아니다.
+
 기존 검증 문서는 `docs/data/`에 보존하고 아래에서 연결합니다. 이후 작업도 위 허용 위치 중 하나에 작성하며, 기존 문서의 내용을 통째로 복제하지 않고 필요한 근거를 링크합니다.
 
 - [MIN-37 · 원천 API 조사·검증](../docs/data/MIN-37.md)
 - [MIN-39 · 차량 식별·도착 매칭 검증](../docs/data/MIN-39.md)
 - [MIN-43 · 시간 특성·호출 예산 검증](../docs/data/MIN-43.md)
 - [MIN-44 · 정적 노선·정류장 정규화와 반복 seed](../docs/data/MIN-44.md)
+- [MIN-48 · GPS/NFC 조사 결론·실측/합성 구분·LIVE 확정 보류](../docs/data/MIN-48.md)
+- [MIN-52 · 차량 후보·정류장 진행 계산과 실패 재생](../docs/data/MIN-52.md)
+- [MIN-56 · 130번 양방향2회·GPS12건·원천 대조와 지원 한계](../docs/data/MIN-56.md)
+- [MIN-56 · 별도20분 정류장 관찰10건·후보 대응/누락/불확실 재현](../docs/data/MIN-56-stationary-results.json) — `python -B data/stationary_observation_audit.py`; 부분 번호판·분 단위 보고이며 앱 탑승 확정이 아닙니다.
+- [MIN-60 · 최근 평가 가중치·최소 5건 정책 검증](../docs/data/MIN-60.md)
+- [MIN-63 · 10/16 Data 종합 인계·지원 제한·무결성 검사](../docs/data/MIN-63.md)
 
 MIN-44 저장 원본을 오프라인에서 재현하려면 저장소 루트에서 `python -B data/seed_static.py`를 실행합니다. Backend용 최소 정적 seed는 `data/seeds/min44/`, Mobile용 DEMO 목적지 목록은 `data/fixtures/min44-destinations.json`입니다. 서버 DB 적용·LIVE 차량 연결은 별도 담당 검증이며 위 기록에서 범위와 실행법을 확인합니다.

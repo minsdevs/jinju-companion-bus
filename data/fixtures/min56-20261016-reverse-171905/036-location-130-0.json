@@ -1,0 +1,152 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-16T08:54:05.104242+00:00",
+  "fetchedAt": "2026-10-16T08:54:05.232652+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "130",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261016175406",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "130",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5419",
+          "lfbusYn": "Y",
+          "lgtd": 128.07978,
+          "lttd": 35.19665,
+          "pasgBstaSrvcId": 34013,
+          "altrDtm": "20261016175108",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5430",
+          "lfbusYn": "Y",
+          "lgtd": 128.08511,
+          "lttd": 35.15342,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261016174055",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5431",
+          "lfbusYn": "Y",
+          "lgtd": 128.0917,
+          "lttd": 35.17778,
+          "pasgBstaSrvcId": 19010,
+          "altrDtm": "20261016175223",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5446",
+          "lfbusYn": "Y",
+          "lgtd": 128.10595,
+          "lttd": 35.15307,
+          "pasgBstaSrvcId": 47005,
+          "altrDtm": "20261016175353",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5448",
+          "lfbusYn": "Y",
+          "lgtd": 128.08499,
+          "lttd": 35.15335,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261016174443",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5452",
+          "lfbusYn": "N",
+          "lgtd": 128.08705,
+          "lttd": 35.18723,
+          "pasgBstaSrvcId": 17001,
+          "altrDtm": "20261016175323",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5478",
+          "lfbusYn": "Y",
+          "lgtd": 128.09078,
+          "lttd": 35.17946,
+          "pasgBstaSrvcId": 17011,
+          "altrDtm": "20261016175245",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5479",
+          "lfbusYn": "Y",
+          "lgtd": 128.07125,
+          "lttd": 35.19835,
+          "pasgBstaSrvcId": 34005,
+          "altrDtm": "20261016175357",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5405",
+          "lfbusYn": "Y",
+          "lgtd": 128.10412,
+          "lttd": 35.15155,
+          "pasgBstaSrvcId": 47004,
+          "altrDtm": "20261016175354",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5422",
+          "lfbusYn": "Y",
+          "lgtd": 128.07943,
+          "lttd": 35.1978,
+          "pasgBstaSrvcId": 34012,
+          "altrDtm": "20261016175345",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5444",
+          "lfbusYn": "Y",
+          "lgtd": 128.08503,
+          "lttd": 35.1534,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261016174103",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5485",
+          "lfbusYn": "N",
+          "lgtd": 128.10609,
+          "lttd": 35.16407,
+          "pasgBstaSrvcId": 47015,
+          "altrDtm": "20261016175403",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5429",
+          "lfbusYn": "Y",
+          "lgtd": 128.05679,
+          "lttd": 35.1888,
+          "pasgBstaSrvcId": 44001,
+          "altrDtm": "20261016175222",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5472",
+          "lfbusYn": "N",
+          "lgtd": 128.06832,
+          "lttd": 35.19349,
+          "pasgBstaSrvcId": 24001,
+          "altrDtm": "20261016175403",
+          "drctNm": "덕산아파트/대아중고등학교"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

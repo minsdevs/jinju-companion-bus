@@ -5,6 +5,7 @@ import { initial, reduce, type Screen } from './src/flow';
 import { mockPermissions, type Permission, type PermissionResult } from './src/permissions';
 import { Button, Card, Notice, RatingSummary, styles, tokens } from './src/ui';
 import { StaticDestinationPicker } from './src/StaticDestinationPicker';
+import { ConnectedDemo } from './src/ConnectedDemo';
 
 const titles: Record<Screen, string> = { home: '어디서 타시나요?', stops: '정류장과 방향', buses: '버스를 비교해요', destination: '어디서 내리시나요?', confirm: '탑승 전 확인', riding: '목적지까지 함께', exit: '지금 내리셨나요?', rating: '이용은 어떠셨나요?', done: '평가를 저장했어요' };
 export default function App() {
@@ -83,6 +84,7 @@ export default function App() {
         {flow.rideStatus === 'COMPLETED' && !flow.submittedBody && <Button secondary label="평가 이어쓰기" onPress={() => go('rating')} />}
       </Card>
       <StaticDestinationPicker />
+      <ConnectedDemo />
     </>}
     {flow.screen === 'stops' && <Card>
       <TextInput ref={stopSearch} accessibilityLabel="정류장 이름" placeholder="정류장 이름 검색" value={query} onChangeText={value => { setQuery(value); setSearchError(''); }} style={styles.input} />

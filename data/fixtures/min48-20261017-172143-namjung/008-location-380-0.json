@@ -1,0 +1,71 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:28:47.305539+00:00",
+  "fetchedAt": "2026-10-17T08:28:47.386549+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "380",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017172849",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "380",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5425",
+          "lfbusYn": "Y",
+          "lgtd": 128.22444,
+          "lttd": 35.18679,
+          "pasgBstaSrvcId": 5006,
+          "altrDtm": "20261017172842",
+          "drctNm": "경상남도수목원주차장"
+        },
+        {
+          "vhno": "5420",
+          "lfbusYn": "Y",
+          "lgtd": 128.10658,
+          "lttd": 35.16181,
+          "pasgBstaSrvcId": 47014,
+          "altrDtm": "20261017172838",
+          "drctNm": "경상남도수목원주차장"
+        },
+        {
+          "vhno": "5427",
+          "lfbusYn": "Y",
+          "lgtd": 128.22489,
+          "lttd": 35.18783,
+          "pasgBstaSrvcId": 5007,
+          "altrDtm": "20261017172816",
+          "drctNm": "판문동차고지"
+        },
+        {
+          "vhno": "5436",
+          "lfbusYn": "N",
+          "lgtd": 128.094,
+          "lttd": 35.17311,
+          "pasgBstaSrvcId": 19012,
+          "altrDtm": "20261017172703",
+          "drctNm": "판문동차고지"
+        },
+        {
+          "vhno": "5410",
+          "lfbusYn": "Y",
+          "lgtd": 128.07913,
+          "lttd": 35.19869,
+          "pasgBstaSrvcId": 34012,
+          "altrDtm": "20261017172836",
+          "drctNm": "판문동차고지"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

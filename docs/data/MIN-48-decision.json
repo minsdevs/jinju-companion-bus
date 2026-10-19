@@ -1,0 +1,304 @@
+{
+  "issue": "MIN-48",
+  "worker": "현준/data; execution Codex AI",
+  "date": "2026-10-17 Asia/Seoul",
+  "status": "DATA_VALIDATION_COMPLETE_LIVE_THRESHOLDS_UNVERIFIED",
+  "decision": "HOLD_LIVE_GPS_CONFIRMATION_NFC_DISABLED",
+  "g1Decision": "FAIL_FOR_LIVE",
+  "userConfirmedAvailability": {
+    "fieldGpsMeasurementPossibleNow": null,
+    "availabilityReportedAt": "2026-10-17 Asia/Seoul",
+    "availabilityScope": "User completed two concurrent stop scenes; further Data field collection not required for this investigation",
+    "nextObservationPlan": {
+      "kind": "REVERSE_RIDE_OBSERVATION_COMPLETED",
+      "fromStopName": "진주남중학교/제일병원",
+      "toStopName": "개양오거리",
+      "routeNoConfirmedByUser": "130",
+      "collectorPreparedForRouteNo": "130/0",
+      "conditionalPublicSourceOriginStopId": 17011,
+      "conditionalPublicSourceDestinationStopId": 47010,
+      "plannedStartAt": null,
+      "rideOfferedByUser": true,
+      "individualSixRideQuotaAssigned": false,
+      "combineWithStationaryObservation": false,
+      "separateStationaryObservation": {
+        "durationMinutes": 20,
+        "stopName": "개양오거리",
+        "directionHint": "가좌주공아파트 방향",
+        "publicSourceStopId": 47009,
+        "plannedStartAt": null,
+        "collectorStarted": true,
+        "state": "EXECUTED_PARTIAL_PLATE_SOURCE_AUDIT_COMPLETE",
+        "fixedIssueCompletionRequirement": false,
+        "purpose": "Additional observed full plates and stop-arrival API correspondence; no independent multi-vehicle mapping claimed yet",
+        "observationStartAtReported": "2026-10-16T21:55+09:00",
+        "observationEndAtReported": "2026-10-16T22:15+09:00",
+        "reportedBusEvents": 10,
+        "report": "docs/data/MIN-56-stationary-results.json"
+      },
+      "collectorStarted": true,
+      "collectionSession": {
+        "sourceMode": "LIVE",
+        "publicDataOnly": true,
+        "startAtKst": "2026-10-16T17:19:05+09:00",
+        "endAtKst": "2026-10-16T18:19:05+09:00",
+        "intervalSeconds": 60,
+        "maximumRequests": 120,
+        "arrivalStopId": 17011,
+        "processId": 20720,
+        "sourceDirectory": "data/fixtures/min56-20261016-reverse-171905",
+        "stateAtInitialCheck": "COLLECTING",
+        "initialSuccessfulRequests": 2,
+        "finalCountsVerified": true,
+        "newPersonalGpsCollected": false,
+        "state": "WINDOW_FINISHED",
+        "successfulRequests": 120,
+        "completedSlots": 60,
+        "skippedSlots": 0,
+        "automaticRetries": 0,
+        "finishedAtKst": "2026-10-16T18:18:06.323413+09:00",
+        "note": "Collector collects public source only; six user-transcribed GPS points separately analyzed ephemerally, not persisted"
+      }
+    },
+    "lastAdditionalRideUnavailableReportedAt": "2026-10-15 Asia/Seoul",
+    "deviceOs": "Android16 (user reported)",
+    "nfcTestTag": "NOT_SECURED",
+    "installationPermission": "NOT_SECURED"
+  },
+  "actualConsentedUserGpsSamples": 14,
+  "gpsEvidenceOrigin": "TWO_REPORTED_RIDES_PLUS_TWO_CONCURRENT_STOP_SCENES",
+  "originalGpsScreenshotsInspected": 4,
+  "actualPhysicalNfcReads": 0,
+  "deviceStatusObservation": {
+    "date": "2026-10-16 Asia/Seoul",
+    "origin": "USER_REPORTED_GPSTEST_UI",
+    "physicalOperator": "현준/data",
+    "procedureAndRecord": "Codex AI",
+    "app": "GPSTest",
+    "appVersion": null,
+    "reportedDevice": "Galaxy S26 Ultra / Android16",
+    "permissionDenialRecoveryCycles": 1,
+    "initialIndoorLocationValuesShown": false,
+    "beforeDenial": {
+      "locationValuesShown": true,
+      "timeUpdatingReported": true
+    },
+    "permissionDenied": {
+      "reportedOutcome": "위치 권한 없이는 GNSS 데이터에 접근해 정보를 보낼 수 없다는 팝업",
+      "exactPopupWordingInspected": false,
+      "appCrashVerified": false,
+      "backendTransmissionFailureVerified": false
+    },
+    "afterPermissionRestored": {
+      "locationValuesShown": true,
+      "timeUpdatingReported": true
+    },
+    "originalPermissionRestored": true,
+    "originalPreciseOrApproximateSettingVerified": false,
+    "indoorAfterRecovery": {
+      "requestedCheckDelaySeconds": 60,
+      "actualElapsedTimeMeasured": false,
+      "locationValuesUpdatingReported": false,
+      "timeUpdatingReported": false,
+      "gnssFixLossCauseVerified": false
+    },
+    "projectAppIntegrationTested": false,
+    "projectRideOrVehicleContextPresent": false,
+    "internetDisabledObservation": {
+      "date": "2026-10-16 Asia/Seoul",
+      "origin": "USER_REPORTED_GPSTEST_UI",
+      "trials": 1,
+      "wifiAndMobileDataDisabledReported": true,
+      "requestedDurationSeconds": 30,
+      "actualElapsedTimeMeasured": false,
+      "locationValuesUpdatingReported": true,
+      "timeUpdatingReported": true,
+      "originalNetworkSettingsRestoredReported": true,
+      "networkStateIndependentlyVerified": false,
+      "projectAppOrBackendNetworkFailureTested": false
+    },
+    "originalScreenshotsInspected": 0,
+    "rawGnssLogsInspected": 0,
+    "newGpsCoordinateSamplesCollected": 0,
+    "rawPersonalCoordinatesStored": false,
+    "publicEligible": false,
+    "note": "GPSTest state reports are separate from two rides/12 typed GPS points; no project Ride/queue/device integration verification",
+    "indoorQualityDegradationObservation": {
+      "date": "2026-10-16 Asia/Seoul",
+      "origin": "USER_REPORTED_GPSTEST_UI",
+      "physicalOperator": "현준/data",
+      "environment": "INDOOR_USER_REPORTED",
+      "trials": 1,
+      "readings": [
+        {
+          "orderReported": 1,
+          "hAccuracyM": 8.3,
+          "vAccuracyM": 5.9
+        },
+        {
+          "orderReported": 2,
+          "hAccuracyM": 25.0,
+          "vAccuracyM": 7.3
+        }
+      ],
+      "reportedAppTimeDifferenceSeconds": 20,
+      "subsequentTimeUpdatingReported": false,
+      "horizontalAccuracyEstimateDegraded": true,
+      "horizontalEstimateIncreaseM": 16.7,
+      "verticalEstimateIncreaseM": 1.4,
+      "full20_40_60SecondProtocolVerified": false,
+      "elapsedWallTimeVerified": false,
+      "clockCalibrationVerified": false,
+      "permissionAndNetworkUnchangedRequested": true,
+      "permissionAndNetworkUnchangedIndependentlyVerified": false,
+      "originalScreenshotsInspected": 0,
+      "positionCoordinatesCollected": false,
+      "exactAppTimesPersisted": false,
+      "independentTrueGpsErrorMeasured": false,
+      "operatingAccuracyCutoffEstablished": false,
+      "projectAppIntegrationTested": false,
+      "note": "Two reported accuracy estimates followed by stopped app Time; do not interpret25m as measured position error or infer cause of update loss"
+    },
+    "earlierMultiBusSceneTimingCheck": {
+      "origin": "USER_REPORTED_RECALL",
+      "otherBusesStillPresentAtExistingAfterAlightGpsCapture": false,
+      "otherBusesHadAlreadyLeft": true,
+      "sceneMediaInspected": false,
+      "earlierArrivalOrderStillValid": true,
+      "newPhysicalGpsTrialExecuted": false
+    }
+  },
+  "operatingSettings": [
+    {
+      "key": "jinjubus.gps.evidence-max-distance-m",
+      "value": null,
+      "state": "UNVERIFIED",
+      "reason": "Two sessions on one route and suffix candidate; source observation time/accuracy and independent vehicle truth unavailable. No distance threshold can be recommended."
+    },
+    {
+      "key": "jinjubus.gps.max-accuracy-m",
+      "value": null,
+      "state": "UNVERIFIED",
+      "reason": "기기/OS 사용자 보고 확보; API 버스 accuracy/독립 실제 오차 미확인"
+    }
+  ],
+  "measurementPrerequisitesNotApiConfig": {
+    "minimumConsecutiveSamples": null,
+    "maximumDeviceAndBusAgeSeconds": null,
+    "maximumSampleSkewSeconds": null,
+    "maximumSampleGapSeconds": null,
+    "minimumMovementM": null,
+    "maximumHeadingDifferenceDegrees": null,
+    "note": "PoC의 숫자는 SYNTHETIC_TEST_ONLY이며 운영 권고가 아님. 현장 정답 비교 전까지 전부 미확정."
+  },
+  "identityAndPrivacy": {
+    "gpsIsVehicleAuthentication": false,
+    "nfcStaticTagIsBoardingProof": false,
+    "rawUserTrackPersisted": false,
+    "ratingRetryChangesRideOrVehicle": false,
+    "currentApiChangesApplied": false,
+    "unknownOrAmbiguousPublicEligible": false
+  },
+  "nfc": {
+    "priority": "P1_OPTIONAL",
+    "enabledForLive": false,
+    "proposedTagPayload": "Opaque random tagId only; vehicle mapping controlled by server, never client tag payload",
+    "hardwareUidAsAuth": false,
+    "staticTokenReplayProtected": false,
+    "testingPrerequisites": [
+      "확보한 실기기에서 runtime readingAvailable/adapter 확인",
+      "허가받은 테스트 위치·태그만 사용",
+      "native module·entitlement/permission·개발 빌드 실제 확인",
+      "server mapping 활성/폐기/오프라인/복수 시도 시험",
+      "일반 USER_CONFIRM 흐름을 강제 NFC로 바꾸지 않음"
+    ],
+    "purchaseOrPaidBuildPerformed": false
+  },
+  "remainingRequiredAction": [
+    {
+      "owner": "민석/backend MIN-49/57",
+      "action": "정류장 근접 evidence와 버스 교차확인 evidence를 구분하고 시각/원천 정보 전달 방법을 검토",
+      "resumeWhen": "현재 BoardRideRequest의 measurement time 부재를 검토할 때; 숫자 확정 없이 INCONCLUSIVE 유지"
+    },
+    {
+      "owner": "희원/mobile MIN-50/64",
+      "action": "동의·정밀/대략·거부·오프라인 UI 및 실기기 측정 준비; NFC는 조건 충족한 선택 PoC만",
+      "resumeWhen": "기기·권한·native dependency가 실제 준비될 때"
+    }
+  ],
+  "fieldReports": [
+    "docs/data/MIN-56-results.json",
+    "docs/data/MIN-56-reverse-results.json",
+    "docs/data/MIN-48-concurrent-results.json"
+  ],
+  "fieldSummary": {
+    "reportedRides": 2,
+    "onboardSamples": 8,
+    "reportedGpsSamples": 14,
+    "holdSamples": 14,
+    "toolConfirmedVehicleMatches": 0,
+    "verifiedMisassociations": 0,
+    "misassociationRateMeasurable": false,
+    "independentLargeGpsErrorMeasured": false,
+    "exactSideBySidePhysicalTrialExecuted": false,
+    "nearbySameRouteBusSceneReported": true,
+    "projectAppRideScenariosExecuted": 0,
+    "stationary20MinuteObservationExecuted": true,
+    "stationaryReportedBusEvents": 10,
+    "stationarySourceCorrespondenceCounts": {
+      "REPORTED_ROUTE_SUFFIX_CORROBORATED": 8,
+      "NOT_SEEN_IN_CAPTURED_ARRIVALS": 1,
+      "REPORTED_ROUTE_UNCERTAIN": 1
+    },
+    "originalGpsScreenshotsInspected": 4,
+    "multipleSourceCandidateDistanceComparisonExecuted": true,
+    "reviewedScreenSamplesWithCloserOtherSourceCandidate": 2,
+    "multipleSourceCandidateComparisonReport": "docs/data/MIN-56-reverse-results.json",
+    "indoorAccuracyDegradationUserReported": true,
+    "indoorReportedAccuracyThenTimeStopped": true,
+    "physicalMultiBusSceneDuringExistingGpsCaptureReported": false,
+    "otherBusesDepartedBeforeExistingGpsCaptureReported": true,
+    "contemporaneousMultiBusTrialExecuted": true,
+    "reportedFrontBackMultiBusTrialExecuted": true,
+    "existingCaptureTimingFlagsScope": "Prior reverse ride only; new concurrent scenes documented separately"
+  },
+  "conditionalDataRevalidation": {
+    "owner": "현준/data MIN-66",
+    "resumeWhen": "New source observation-time/accuracy/vehicle-identity evidence or a reproducible integration data question is available",
+    "action": "Revalidate affected evidence; preserve unknown values and conservative HOLD until evidence changes",
+    "additionalPersonalRideQuotaAssigned": false
+  },
+  "researchCompletionBasis": "All scoped Data investigation cases now executed or supported by reported device tests: physical front/back co-present buses plus current GPS and saved source brackets, stationary/onboard observations, indoor quality degradation, permission denial/recovery, offline GPS, and conditional NFC availability. No calibrated true error, LIVE identity certification, or app integration claimed.",
+  "assessmentScope": {
+    "type": "DATA_TECHNICAL_RECOMMENDATION",
+    "assessor": "Codex AI working for 현준/data",
+    "conclusion": "Current reviewed evidence does not verify GPS-based vehicle confirmation",
+    "existingTeamPolicySource": "https://linear.app/minsdevs/document/01-작업-규칙ai-사용개발-상세-기준-8cf3f6a18d68",
+    "existingTeamPolicy": "GPS is supplementary; proximity alone must not create CONFIRMED; ambiguous candidates stay uncertain; retry identity is unchanged",
+    "newTeamGpsFeatureSuspensionDecisionVerified": false,
+    "runtimeOrProductPolicyChanged": false,
+    "productionUseOrScopeDecisionOwner": "민석",
+    "dataHandoffRequiresAnotherPersonsApprovalOrReply": false,
+    "g1DecisionScope": "Reviewed Data evidence assessment, not a new runtime feature flag"
+  },
+  "completedDataAction": {
+    "owner": "현준/data + Codex AI",
+    "action": "Namjung user-confirmed simultaneous two-bus scene, continuously updating GPS screen and both vehicle receipt brackets audited; Gaeyang partial scene retained with collection gap",
+    "status": "EXECUTED_AND_AUDITED"
+  },
+  "concurrentFieldObservation": {
+    "report": "docs/data/MIN-48-concurrent-results.json",
+    "additionalGpsSamples": 2,
+    "additionalRides": 0,
+    "originalScreensReviewed": 2,
+    "reportedCoPresenceScenes": 2,
+    "scenesWithBothVehicleReceiptBrackets": 1,
+    "scenesWithCollectorGap": 1,
+    "timeUpdatingUserConfirmed": true,
+    "frontToBackUserConfirmed": true,
+    "vehiclePhotoInspected": false,
+    "sourceObservedAtVerified": false,
+    "sourceAccuracyVerified": false,
+    "publicEligible": false
+  }
+}

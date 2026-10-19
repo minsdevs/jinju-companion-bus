@@ -28,7 +28,7 @@ export function StaticDestinationPicker() {
     <Text style={styles.muted}>실제 정적 자료에서 파생한 시험 목록이에요. 현재 운행·차량·도착 정보가 아니며 기존 100번 시연 탑승과 연결하지 않아요.</Text>
     <Button secondary label={open ? '정적 목록 닫기' : '정적 노선으로 목적지 고르기'} onPress={() => setOpen(!open)} />
     {open && <>
-      <Notice>지도 SDK 미정으로 지도 선택은 아직 제공하지 않아요. 위치 권한·지도 키 없이도 아래 수동 목록을 시험할 수 있어요.</Notice>
+      <Notice>지도 연결 준비 중으로 지도 선택은 아직 제공하지 않아요. 위치 권한·지도 키 없이도 아래 수동 목록을 시험할 수 있어요.</Notice>
       <View style={styles.row}>{staticRoutes.map(item => <Button key={routeKey(item)} secondary selected={routeKey(route) === routeKey(item)} label={routeLabel(item)} onPress={() => changeRoute(item)} />)}</View>
       <Text style={styles.muted}>같은 이름이어도 정류장 ID·방향 코드·방문 순서를 구분해주세요. 방향 이름은 확인되지 않았어요.</Text>
       {(!boarding || direct) && <TextInput accessibilityLabel={boarding ? '직접 찾을 목적지' : '탑승 정류장 검색'} style={styles.input} value={query} onChangeText={setQuery} placeholder="정류장 이름 검색" />}

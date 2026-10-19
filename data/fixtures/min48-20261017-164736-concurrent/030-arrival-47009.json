@@ -1,0 +1,75 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-17T08:16:37.439682+00:00",
+  "fetchedAt": "2026-10-17T08:16:37.772678+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBstaArrival",
+  "parameters": {
+    "bstaSrvcId": "47009"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261017171640",
+    "totalCount": 6,
+    "bstaArrival": [
+      {
+        "routeNo": "130",
+        "suptNo": "0",
+        "vhno": "5422",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 2,
+        "resdlTime": 222,
+        "drctNm": "덕산아파트/대아중고등학교"
+      },
+      {
+        "routeNo": "132",
+        "suptNo": "0",
+        "vhno": "5661",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 2,
+        "resdlTime": 150,
+        "drctNm": "진양호차고지/경해여자고등학교"
+      },
+      {
+        "routeNo": "140-1",
+        "suptNo": "0",
+        "vhno": "5831",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 15,
+        "resdlTime": 1133,
+        "drctNm": "외율종점"
+      },
+      {
+        "routeNo": "160",
+        "suptNo": "0",
+        "vhno": "5888",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 4,
+        "resdlTime": 318,
+        "drctNm": "석교"
+      },
+      {
+        "routeNo": "161",
+        "suptNo": "0",
+        "vhno": "5890",
+        "lfbusYn": "Y",
+        "resdlBstaCnt": 2,
+        "resdlTime": 222,
+        "drctNm": "공군교육사령부후문"
+      },
+      {
+        "routeNo": "210",
+        "suptNo": "0",
+        "vhno": "5837",
+        "lfbusYn": "N",
+        "resdlBstaCnt": 9,
+        "resdlTime": 1018,
+        "drctNm": "진양호공원"
+      }
+    ]
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

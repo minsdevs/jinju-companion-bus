@@ -1,0 +1,152 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-15T10:04:37.069415+00:00",
+  "fetchedAt": "2026-10-15T10:04:37.212413+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "130",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261015190438",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "130",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5419",
+          "lfbusYn": "Y",
+          "lgtd": 128.0895,
+          "lttd": 35.18243,
+          "pasgBstaSrvcId": 20012,
+          "altrDtm": "20261015190420",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5430",
+          "lfbusYn": "Y",
+          "lgtd": 128.09117,
+          "lttd": 35.17897,
+          "pasgBstaSrvcId": 17011,
+          "altrDtm": "20261015190250",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5431",
+          "lfbusYn": "Y",
+          "lgtd": 128.08505,
+          "lttd": 35.1534,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261015185547",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5446",
+          "lfbusYn": "Y",
+          "lgtd": 128.10604,
+          "lttd": 35.16357,
+          "pasgBstaSrvcId": 47016,
+          "altrDtm": "20261015190256",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5448",
+          "lfbusYn": "Y",
+          "lgtd": 128.07121,
+          "lttd": 35.19836,
+          "pasgBstaSrvcId": 34005,
+          "altrDtm": "20261015190438",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5452",
+          "lfbusYn": "N",
+          "lgtd": 128.08366,
+          "lttd": 35.15301,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261015185246",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5478",
+          "lfbusYn": "Y",
+          "lgtd": 128.07881,
+          "lttd": 35.19996,
+          "pasgBstaSrvcId": 34011,
+          "altrDtm": "20261015190437",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5479",
+          "lfbusYn": "Y",
+          "lgtd": 128.09442,
+          "lttd": 35.17242,
+          "pasgBstaSrvcId": 19012,
+          "altrDtm": "20261015190411",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5405",
+          "lfbusYn": "Y",
+          "lgtd": 128.05654,
+          "lttd": 35.18913,
+          "pasgBstaSrvcId": 44004,
+          "altrDtm": "20261015190240",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5422",
+          "lfbusYn": "Y",
+          "lgtd": 128.08497,
+          "lttd": 35.15345,
+          "pasgBstaSrvcId": 2090,
+          "altrDtm": "20261015184538",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5444",
+          "lfbusYn": "Y",
+          "lgtd": 128.08366,
+          "lttd": 35.19495,
+          "pasgBstaSrvcId": 27002,
+          "altrDtm": "20261015190335",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5485",
+          "lfbusYn": "N",
+          "lgtd": 128.0838,
+          "lttd": 35.15291,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261015185948",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5429",
+          "lfbusYn": "Y",
+          "lgtd": 128.09152,
+          "lttd": 35.15076,
+          "pasgBstaSrvcId": 2091,
+          "altrDtm": "20261015190432",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5472",
+          "lfbusYn": "N",
+          "lgtd": 128.08421,
+          "lttd": 35.1532,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261015184338",
+          "drctNm": "덕산아파트/대아중고등학교"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

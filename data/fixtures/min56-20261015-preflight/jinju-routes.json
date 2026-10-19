@@ -1,0 +1,1882 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-15T09:53:48.889052+00:00",
+  "fetchedAt": "2026-10-15T09:53:49.061599+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getRouteList",
+  "parameters": {},
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261015185350",
+    "totalCount": 207,
+    "routeAll": [
+      {
+        "routeNo": "301-1",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": null,
+        "edpntNm": "판문동차고지",
+        "routeType": "순환",
+        "rmrk": "301-1"
+      },
+      {
+        "routeNo": "340",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "대우경로당",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "340"
+      },
+      {
+        "routeNo": "341",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "자매",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "341"
+      },
+      {
+        "routeNo": "342",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "백곡",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "342"
+      },
+      {
+        "routeNo": "343",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "대평면사무소",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "343"
+      },
+      {
+        "routeNo": "344",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "가호입구",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "344"
+      },
+      {
+        "routeNo": "350",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "농산물도매시장/산업인력공단",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "350"
+      },
+      {
+        "routeNo": "351",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "농산물도매시장/산업인력공단",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "351"
+      },
+      {
+        "routeNo": "352",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "농산물도매시장/산업인력공단",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "352"
+      },
+      {
+        "routeNo": "353",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "송백",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "353"
+      },
+      {
+        "routeNo": "360",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "관방마을회관",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "360"
+      },
+      {
+        "routeNo": "361",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "공군교육사령부후문",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "361"
+      },
+      {
+        "routeNo": "362",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "덕의",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "362"
+      },
+      {
+        "routeNo": "363",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "관방마을회관",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "363"
+      },
+      {
+        "routeNo": "370",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "절골",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "370"
+      },
+      {
+        "routeNo": "371",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "유동회관",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "371"
+      },
+      {
+        "routeNo": "372",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "덕곡",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "372"
+      },
+      {
+        "routeNo": "373",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "한실",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "373"
+      },
+      {
+        "routeNo": "374",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "미천면사무소",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "374"
+      },
+      {
+        "routeNo": "375",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "상미",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "375"
+      },
+      {
+        "routeNo": "376",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "추계",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "376"
+      },
+      {
+        "routeNo": "377",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "응석사",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "377"
+      },
+      {
+        "routeNo": "380",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "경상남도수목원주차장",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "380"
+      },
+      {
+        "routeNo": "381",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "경상남도수목원주차장",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "381"
+      },
+      {
+        "routeNo": "390",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "금곡종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "390"
+      },
+      {
+        "routeNo": "391",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": null,
+        "edpntNm": "금곡종점",
+        "routeType": "순환",
+        "rmrk": "391"
+      },
+      {
+        "routeNo": "420",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "삼계경로당",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "420"
+      },
+      {
+        "routeNo": "470",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "원동삼거리",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "470"
+      },
+      {
+        "routeNo": "471",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "원동삼거리",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "471"
+      },
+      {
+        "routeNo": "550",
+        "suptNo": "0",
+        "stptNm": "농산물도매시장/산업인력공단",
+        "turplNm": null,
+        "edpntNm": "농산물도매시장/산업인력공단",
+        "routeType": "순환",
+        "rmrk": "550"
+      },
+      {
+        "routeNo": "551",
+        "suptNo": "0",
+        "stptNm": "농산물도매시장/산업인력공단",
+        "turplNm": null,
+        "edpntNm": "농산물도매시장/산업인력공단",
+        "routeType": "순환",
+        "rmrk": "551"
+      },
+      {
+        "routeNo": "730",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "원동삼거리",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "730"
+      },
+      {
+        "routeNo": "731",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "상촌",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "731"
+      },
+      {
+        "routeNo": "1001",
+        "suptNo": "0",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "진주성.진주대첩역사공원맞은편",
+        "routeType": "순환",
+        "rmrk": "1001"
+      },
+      {
+        "routeNo": "1002",
+        "suptNo": "0",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "진주성.진주대첩역사공원맞은편",
+        "routeType": "순환",
+        "rmrk": "1002"
+      },
+      {
+        "routeNo": "1003",
+        "suptNo": "0",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "진주성.진주대첩역사공원맞은편",
+        "routeType": "순환",
+        "rmrk": "1003"
+      },
+      {
+        "routeNo": "5000",
+        "suptNo": "0",
+        "stptNm": "진주성.진주대첩역사공원",
+        "turplNm": "K-기업가정신센터/지수부자마을",
+        "edpntNm": "진주성.진주대첩역사공원맞은편",
+        "routeType": "일반",
+        "rmrk": "5000"
+      },
+      {
+        "routeNo": "5001",
+        "suptNo": "0",
+        "stptNm": "진주성.진주대첩역사공원",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "5001"
+      },
+      {
+        "routeNo": "5002",
+        "suptNo": "0",
+        "stptNm": "진주성.진주대첩역사공원",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "5002"
+      },
+      {
+        "routeNo": "6000",
+        "suptNo": "0",
+        "stptNm": "경남문화예술회관",
+        "turplNm": null,
+        "edpntNm": "경남문화예술회관",
+        "routeType": "순환",
+        "rmrk": "6000"
+      },
+      {
+        "routeNo": "1005",
+        "suptNo": "0",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "진주성.진주대첩역사공원맞은편",
+        "routeType": "순환",
+        "rmrk": "1005"
+      },
+      {
+        "routeNo": "1004",
+        "suptNo": "0",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "진주성.진주대첩역사공원맞은편",
+        "routeType": "순환",
+        "rmrk": "1004"
+      },
+      {
+        "routeNo": "6001",
+        "suptNo": "0",
+        "stptNm": "경남문화예술회관",
+        "turplNm": null,
+        "edpntNm": "경남문화예술회관",
+        "routeType": "순환",
+        "rmrk": "6001"
+      },
+      {
+        "routeNo": "5003",
+        "suptNo": "0",
+        "stptNm": "진주성.진주대첩역사공원",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "5003"
+      },
+      {
+        "routeNo": "5004",
+        "suptNo": "0",
+        "stptNm": "진주성.진주대첩역사공원",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "5004"
+      },
+      {
+        "routeNo": "7000",
+        "suptNo": "0",
+        "stptNm": "진주성.진주대첩역사공원",
+        "turplNm": "실내체육관/수영장",
+        "edpntNm": "진주성.진주대첩역사공원",
+        "routeType": "일반",
+        "rmrk": "7000"
+      },
+      {
+        "routeNo": "901",
+        "suptNo": "0",
+        "stptNm": "진주시외터미널(기점)",
+        "turplNm": "삼천포시외버스터미널",
+        "edpntNm": "진주시외버스터미널",
+        "routeType": "일반",
+        "rmrk": "901"
+      },
+      {
+        "routeNo": "902",
+        "suptNo": "0",
+        "stptNm": "진주시외터미널(기점)",
+        "turplNm": "삼천포시외버스터미널",
+        "edpntNm": "진주시외버스터미널",
+        "routeType": "일반",
+        "rmrk": "902"
+      },
+      {
+        "routeNo": "903",
+        "suptNo": "0",
+        "stptNm": "진주시외터미널(기점)",
+        "turplNm": "삼천포시외버스터미널",
+        "edpntNm": "진주시외버스터미널",
+        "routeType": "일반",
+        "rmrk": "903"
+      },
+      {
+        "routeNo": "904",
+        "suptNo": "0",
+        "stptNm": "진주시외터미널(기점)",
+        "turplNm": "우주항공청",
+        "edpntNm": "진주시외버스터미널",
+        "routeType": "일반",
+        "rmrk": "904"
+      },
+      {
+        "routeNo": "1",
+        "suptNo": "1",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "1 지원 (발산, 이반성면사무소(평촌, 동촌))"
+      },
+      {
+        "routeNo": "4",
+        "suptNo": "1",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "4 지원 (안계, 못골)"
+      },
+      {
+        "routeNo": "5",
+        "suptNo": "1",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "5 지원 (부계, 가곡)"
+      },
+      {
+        "routeNo": "6",
+        "suptNo": "1",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "6 지원 (월아산)"
+      },
+      {
+        "routeNo": "10",
+        "suptNo": "1",
+        "stptNm": "공영차고지",
+        "turplNm": "석교(회차지)",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "10 지원 (사대부설중고등학교)"
+      },
+      {
+        "routeNo": "110",
+        "suptNo": "1",
+        "stptNm": "공영차고지",
+        "turplNm": "대초",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "110 지원 (대초)"
+      },
+      {
+        "routeNo": "111",
+        "suptNo": "1",
+        "stptNm": "공영차고지",
+        "turplNm": "예상",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "111 지원 (대초)"
+      },
+      {
+        "routeNo": "122",
+        "suptNo": "1",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "소곡주차장",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "122 지원 (봉전)"
+      },
+      {
+        "routeNo": "123",
+        "suptNo": "1",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "죽봉",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "123 지원 (매동, 죽봉)"
+      },
+      {
+        "routeNo": "130",
+        "suptNo": "1",
+        "stptNm": "공영차고지",
+        "turplNm": "덕산아파트/대아중고등학교",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "130 지원 (덕산아파트,사대부설)"
+      },
+      {
+        "routeNo": "140",
+        "suptNo": "1",
+        "stptNm": "공영차고지",
+        "turplNm": "외율종점",
+        "edpntNm": "예상",
+        "routeType": "일반",
+        "rmrk": "140 지원 (공영차고지, 외율)"
+      },
+      {
+        "routeNo": "140-1",
+        "suptNo": "1",
+        "stptNm": "v_busstop",
+        "turplNm": "내율",
+        "edpntNm": "함촌경로당",
+        "routeType": "일반",
+        "rmrk": "140-1 지원 (공차,내율,외율)"
+      },
+      {
+        "routeNo": "142",
+        "suptNo": "1",
+        "stptNm": "공영차고지",
+        "turplNm": "신기",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "142 지원 (두곡 미운행)"
+      },
+      {
+        "routeNo": "151-1",
+        "suptNo": "1",
+        "stptNm": "명신고등학교",
+        "turplNm": null,
+        "edpntNm": "공영차고지",
+        "routeType": "순환",
+        "rmrk": "151-1 지원 (공영차고지종료)"
+      },
+      {
+        "routeNo": "160",
+        "suptNo": "1",
+        "stptNm": "대초",
+        "turplNm": "석교(회차지)",
+        "edpntNm": "예상",
+        "routeType": "일반",
+        "rmrk": "160 지원 (대초, 예하)"
+      },
+      {
+        "routeNo": "240",
+        "suptNo": "1",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "대평면사무소",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "240 지원 (대평, 서현)"
+      },
+      {
+        "routeNo": "250",
+        "suptNo": "1",
+        "stptNm": "진양호공원",
+        "turplNm": "로컬푸드직매장",
+        "edpntNm": "진양호공원",
+        "routeType": "일반",
+        "rmrk": "250 지원 (경해여중고등학교)"
+      },
+      {
+        "routeNo": "261",
+        "suptNo": "1",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "속사종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "261 지원 (월아, 속사리)"
+      },
+      {
+        "routeNo": "272",
+        "suptNo": "1",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "냉정종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "272 지원 (찬새미골)"
+      },
+      {
+        "routeNo": "290",
+        "suptNo": "1",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "진주노인요양병원",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "290 지원 (차고지, 제곡)"
+      },
+      {
+        "routeNo": "292",
+        "suptNo": "1",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "금곡종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "292 지원 (가봉, 가수동)"
+      },
+      {
+        "routeNo": "293",
+        "suptNo": "1",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "덕계",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "293 지원 (덕계)"
+      },
+      {
+        "routeNo": "294",
+        "suptNo": "1",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "덕계",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "294 지원 (장재)"
+      },
+      {
+        "routeNo": "295",
+        "suptNo": "1",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "송정회관",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "295 지원 (송정, 송곡, 계리)"
+      },
+      {
+        "routeNo": "301-1",
+        "suptNo": "1",
+        "stptNm": "판문동차고지",
+        "turplNm": null,
+        "edpntNm": "덕산아파트/대아중고등학교",
+        "routeType": "순환",
+        "rmrk": "301-1 지원 (덕산아파트)"
+      },
+      {
+        "routeNo": "342",
+        "suptNo": "1",
+        "stptNm": "v_busstop",
+        "turplNm": "v_busstop",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "342 지원 (수곡면사무소)"
+      },
+      {
+        "routeNo": "343",
+        "suptNo": "1",
+        "stptNm": "판문동차고지",
+        "turplNm": "대평면사무소",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "343 지원 (대평면, 상중전)"
+      },
+      {
+        "routeNo": "344",
+        "suptNo": "1",
+        "stptNm": "가호입구",
+        "turplNm": "서진주IC주차장",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "344 지원 (가호, 애양골, 정주)"
+      },
+      {
+        "routeNo": "350",
+        "suptNo": "1",
+        "stptNm": "공영차고지",
+        "turplNm": "농산물도매시장/산업인력공단",
+        "edpntNm": "사대부설중고등학교",
+        "routeType": "일반",
+        "rmrk": "350 지원 (사대부설중고등학교)"
+      },
+      {
+        "routeNo": "351",
+        "suptNo": "1",
+        "stptNm": "공영차고지",
+        "turplNm": "농산물도매시장/산업인력공단",
+        "edpntNm": "사대부설중고등학교",
+        "routeType": "일반",
+        "rmrk": "351 지원 (사대부설중고등학교)"
+      },
+      {
+        "routeNo": "352",
+        "suptNo": "1",
+        "stptNm": "사대부설중고등학교",
+        "turplNm": "농산물도매시장/산업인력공단",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "352 지원 (사대부설 출발, 차고지)"
+      },
+      {
+        "routeNo": "373",
+        "suptNo": "1",
+        "stptNm": "판문동차고지",
+        "turplNm": "한실",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "373 지원 (덕곡)"
+      },
+      {
+        "routeNo": "375",
+        "suptNo": "1",
+        "stptNm": "판문동차고지",
+        "turplNm": "상미",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "375 지원 (어옥)"
+      },
+      {
+        "routeNo": "376",
+        "suptNo": "1",
+        "stptNm": "판문동차고지",
+        "turplNm": "사대",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "376 지원 (산청군 사대)"
+      },
+      {
+        "routeNo": "1",
+        "suptNo": "2",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "1 지원 (이반성면사무소(평촌, 동촌), 용암)"
+      },
+      {
+        "routeNo": "2",
+        "suptNo": "2",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "2 지원 (사곡, 반성역, 상촌)"
+      },
+      {
+        "routeNo": "2-1",
+        "suptNo": "2",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "2-1 지원 (상촌, 반성역, 사곡, 원동)"
+      },
+      {
+        "routeNo": "3",
+        "suptNo": "2",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "3 지원 (지수면사무소, 거곡)"
+      },
+      {
+        "routeNo": "5",
+        "suptNo": "2",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "5 지원 (부계, 부동, 가곡)"
+      },
+      {
+        "routeNo": "123",
+        "suptNo": "2",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "죽봉",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "123 지원 (죽봉, 매동)"
+      },
+      {
+        "routeNo": "130",
+        "suptNo": "2",
+        "stptNm": "사대부설중고등학교",
+        "turplNm": "덕산아파트/대아중고등학교",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "130 지원 (사대부설,덕산아파트)"
+      },
+      {
+        "routeNo": "140",
+        "suptNo": "2",
+        "stptNm": "대초",
+        "turplNm": "외율종점",
+        "edpntNm": "예상",
+        "routeType": "일반",
+        "rmrk": "140 지원 (대초, 예하, 외율)"
+      },
+      {
+        "routeNo": "301-1",
+        "suptNo": "2",
+        "stptNm": "판문동차고지",
+        "turplNm": null,
+        "edpntNm": "트레젠웰가/롯데몰",
+        "routeType": "순환",
+        "rmrk": "301-1 지원 (트레젠웰가)"
+      },
+      {
+        "routeNo": "344",
+        "suptNo": "2",
+        "stptNm": "판문동차고지",
+        "turplNm": "가호입구",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "344 지원 (가호, 애양골)"
+      },
+      {
+        "routeNo": "352",
+        "suptNo": "2",
+        "stptNm": "공영차고지",
+        "turplNm": "농산물도매시장/산업인력공단",
+        "edpntNm": "사대부설중고등학교",
+        "routeType": "일반",
+        "rmrk": "352 지원 (도매시장, 사대부설)"
+      },
+      {
+        "routeNo": "376",
+        "suptNo": "2",
+        "stptNm": "판문동차고지",
+        "turplNm": "송계",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "376 지원 (산청군 송계)"
+      },
+      {
+        "routeNo": "380",
+        "suptNo": "2",
+        "stptNm": "판문동차고지",
+        "turplNm": "검정사거리",
+        "edpntNm": "검정",
+        "routeType": "일반",
+        "rmrk": "380 지원 (평촌(검정))"
+      },
+      {
+        "routeNo": "390",
+        "suptNo": "2",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "금곡종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "390 지원 (두문)"
+      },
+      {
+        "routeNo": "1",
+        "suptNo": "3",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "1 지원 (이반성면사무소, 발산)"
+      },
+      {
+        "routeNo": "2",
+        "suptNo": "3",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "2 지원 (대사, 백암, 반성역)"
+      },
+      {
+        "routeNo": "2-1",
+        "suptNo": "3",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "2-1 지원 (반성역, 양전)"
+      },
+      {
+        "routeNo": "3",
+        "suptNo": "3",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "3 지원 (지수면사무소(무등), 청원, 거곡)"
+      },
+      {
+        "routeNo": "5",
+        "suptNo": "3",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "5 지원 (가곡, 부동, 부계)"
+      },
+      {
+        "routeNo": "140",
+        "suptNo": "3",
+        "stptNm": "예상",
+        "turplNm": "외율종점",
+        "edpntNm": "대초",
+        "routeType": "일반",
+        "rmrk": "140 지원 (외율, 예하, 대초)"
+      },
+      {
+        "routeNo": "142",
+        "suptNo": "3",
+        "stptNm": "공영차고지",
+        "turplNm": "신기",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "142 지원 (신촌, 토담)"
+      },
+      {
+        "routeNo": "160",
+        "suptNo": "3",
+        "stptNm": "예상",
+        "turplNm": "석교(회차지)",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "160 지원 (공영차고지)"
+      },
+      {
+        "routeNo": "295",
+        "suptNo": "3",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "송정회관",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "295 지원 (계리, 송곡, 송정)"
+      },
+      {
+        "routeNo": "301",
+        "suptNo": "3",
+        "stptNm": "판문동차고지",
+        "turplNm": null,
+        "edpntNm": "트레젠웰가/롯데몰",
+        "routeType": "순환",
+        "rmrk": "301 지원 (트레젠웰가)"
+      },
+      {
+        "routeNo": "344",
+        "suptNo": "3",
+        "stptNm": "판문동차고지",
+        "turplNm": "가호입구",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "344 지원 (정주, 애양골, 가호)"
+      },
+      {
+        "routeNo": "390",
+        "suptNo": "3",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "금곡종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "390 지원 (엄정)"
+      },
+      {
+        "routeNo": "140-1",
+        "suptNo": "2",
+        "stptNm": "심대",
+        "turplNm": "내율",
+        "edpntNm": "함촌경로당",
+        "routeType": "일반",
+        "rmrk": "140-1 지원 (내율,외율,심대 )"
+      },
+      {
+        "routeNo": "142",
+        "suptNo": "2",
+        "stptNm": "공영차고지",
+        "turplNm": "신기",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "142 지원 (두곡 미운행, 토담, 신촌)"
+      },
+      {
+        "routeNo": "160",
+        "suptNo": "2",
+        "stptNm": "예상",
+        "turplNm": "석교(회차지)",
+        "edpntNm": "대초",
+        "routeType": "일반",
+        "rmrk": "160 지원 (예하, 대초)"
+      },
+      {
+        "routeNo": "261",
+        "suptNo": "2",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "속사종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "261 지원 (속사리, 월아)"
+      },
+      {
+        "routeNo": "290",
+        "suptNo": "2",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "진주노인요양병원",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "290 지원 (병원, 제곡)"
+      },
+      {
+        "routeNo": "292",
+        "suptNo": "2",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "금곡종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "292 지원 (금곡, 가봉)"
+      },
+      {
+        "routeNo": "295",
+        "suptNo": "2",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "송정회관",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "295 지원 (송정, 송곡, 계리, 이곡)"
+      },
+      {
+        "routeNo": "300",
+        "suptNo": "2",
+        "stptNm": "판문동차고지",
+        "turplNm": null,
+        "edpntNm": "덕산아파트/대아중고등학교",
+        "routeType": "순환",
+        "rmrk": "300 지원 (덕산아파트)"
+      },
+      {
+        "routeNo": "301",
+        "suptNo": "2",
+        "stptNm": "판문동차고지",
+        "turplNm": null,
+        "edpntNm": "덕산아파트/대아중고등학교",
+        "routeType": "순환",
+        "rmrk": "301 지원 (덕산아파트)"
+      },
+      {
+        "routeNo": "1",
+        "suptNo": "4",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "1 지원 (상심신, 이반성면사무소(평촌, 동촌))"
+      },
+      {
+        "routeNo": "2-1",
+        "suptNo": "4",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "2-1 지원 (반성역, 원동, 양전)"
+      },
+      {
+        "routeNo": "3",
+        "suptNo": "4",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "3 지원 (지수면사무소, 청원, 거곡)"
+      },
+      {
+        "routeNo": "5",
+        "suptNo": "4",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "5 지원 (가곡, 부계)"
+      },
+      {
+        "routeNo": "140",
+        "suptNo": "4",
+        "stptNm": "예상",
+        "turplNm": "내율",
+        "edpntNm": "예상",
+        "routeType": "일반",
+        "rmrk": "140 지원 (내율, 외율, 예하)"
+      },
+      {
+        "routeNo": "142",
+        "suptNo": "4",
+        "stptNm": "공영차고지",
+        "turplNm": "신기",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "142 지원 (토담, 신촌)"
+      },
+      {
+        "routeNo": "295",
+        "suptNo": "4",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "송정회관",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "295 지원 (이곡, 계리, 송곡, 송정)"
+      },
+      {
+        "routeNo": "344",
+        "suptNo": "4",
+        "stptNm": "판문동차고지",
+        "turplNm": "가호입구",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "344 지원 (애양골, 가호)"
+      },
+      {
+        "routeNo": "390",
+        "suptNo": "4",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "석계",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "390 지원 (석계)"
+      },
+      {
+        "routeNo": "1",
+        "suptNo": "5",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "1 지원 (가선, 이반성면사무소, 용암)"
+      },
+      {
+        "routeNo": "2-1",
+        "suptNo": "5",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "2-1 지원 (반성역, 대사, 백암, 양전)"
+      },
+      {
+        "routeNo": "3",
+        "suptNo": "5",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "거곡",
+        "routeType": "순환",
+        "rmrk": "3 지원 (지수면사무소, 거곡(공차))"
+      },
+      {
+        "routeNo": "3-1",
+        "suptNo": "5",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "3-1 지원 (거곡, 청원, 지수면사무소)"
+      },
+      {
+        "routeNo": "344",
+        "suptNo": "5",
+        "stptNm": "판문동차고지",
+        "turplNm": "가호입구",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "344 지원 (정주, 가호)"
+      },
+      {
+        "routeNo": "1",
+        "suptNo": "6",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "1 지원 (이반성면사무소(평촌, 동촌), 가선)"
+      },
+      {
+        "routeNo": "3-1",
+        "suptNo": "6",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "3-1 지원 (못골, 신당, 용봉, 마성)"
+      },
+      {
+        "routeNo": "1",
+        "suptNo": "7",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "1 지원 (가선, 이반성면사무소(평촌, 동촌))"
+      },
+      {
+        "routeNo": "1",
+        "suptNo": "8",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "1 지원 (이반성면사무소, 용암, 발산)"
+      },
+      {
+        "routeNo": "1",
+        "suptNo": "9",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "1 지원 (상심신, 발산, 이반성면사무소)"
+      },
+      {
+        "routeNo": "1",
+        "suptNo": "0",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "1"
+      },
+      {
+        "routeNo": "1",
+        "suptNo": "10",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "1 지원 (이반성면사무소(평촌, 동촌), 상심신)"
+      },
+      {
+        "routeNo": "2",
+        "suptNo": "0",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "2"
+      },
+      {
+        "routeNo": "2-1",
+        "suptNo": "0",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "2-1"
+      },
+      {
+        "routeNo": "3",
+        "suptNo": "0",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "3"
+      },
+      {
+        "routeNo": "3-1",
+        "suptNo": "0",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "3-1"
+      },
+      {
+        "routeNo": "4",
+        "suptNo": "0",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "4"
+      },
+      {
+        "routeNo": "5",
+        "suptNo": "0",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "5"
+      },
+      {
+        "routeNo": "6",
+        "suptNo": "0",
+        "stptNm": "반성터미널",
+        "turplNm": null,
+        "edpntNm": "반성터미널",
+        "routeType": "순환",
+        "rmrk": "6"
+      },
+      {
+        "routeNo": "10",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "석교(회차지)",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "10"
+      },
+      {
+        "routeNo": "20",
+        "suptNo": "0",
+        "stptNm": "진주봉원중학교",
+        "turplNm": "명신고등학교",
+        "edpntNm": "진주봉원중학교",
+        "routeType": "일반",
+        "rmrk": "20"
+      },
+      {
+        "routeNo": "30",
+        "suptNo": "0",
+        "stptNm": "로컬푸드직매장",
+        "turplNm": null,
+        "edpntNm": "로컬푸드직매장",
+        "routeType": "순환",
+        "rmrk": "30"
+      },
+      {
+        "routeNo": "30-1",
+        "suptNo": "0",
+        "stptNm": "로컬푸드직매장",
+        "turplNm": null,
+        "edpntNm": "로컬푸드직매장",
+        "routeType": "순환",
+        "rmrk": "30-1"
+      },
+      {
+        "routeNo": "110",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "예상",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "110"
+      },
+      {
+        "routeNo": "111",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "예상",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "111"
+      },
+      {
+        "routeNo": "113",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "진주역(회차)",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "113"
+      },
+      {
+        "routeNo": "120",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "진양호공원",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "120"
+      },
+      {
+        "routeNo": "121",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "봉전종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "121"
+      },
+      {
+        "routeNo": "122",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "소곡주차장",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "122"
+      },
+      {
+        "routeNo": "123",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "죽봉",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "123"
+      },
+      {
+        "routeNo": "124",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "신촌",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "124"
+      },
+      {
+        "routeNo": "125",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "진주역(회차)",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "125"
+      },
+      {
+        "routeNo": "126",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "신풍종점",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "126"
+      },
+      {
+        "routeNo": "130",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "덕산아파트/대아중고등학교",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "130"
+      },
+      {
+        "routeNo": "131",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "봉전종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "131"
+      },
+      {
+        "routeNo": "132",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "소곡",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "132"
+      },
+      {
+        "routeNo": "134",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "진주봉원중학교",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "134"
+      },
+      {
+        "routeNo": "140",
+        "suptNo": "0",
+        "stptNm": "예상",
+        "turplNm": "외율종점",
+        "edpntNm": "예상",
+        "routeType": "일반",
+        "rmrk": "140"
+      },
+      {
+        "routeNo": "140-1",
+        "suptNo": "0",
+        "stptNm": "심대",
+        "turplNm": "외율종점",
+        "edpntNm": "함촌경로당",
+        "routeType": "일반",
+        "rmrk": "140-1"
+      },
+      {
+        "routeNo": "141",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "장흥",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "141"
+      },
+      {
+        "routeNo": "142",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "신기",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "142"
+      },
+      {
+        "routeNo": "143",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "신풍종점",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "143"
+      },
+      {
+        "routeNo": "144",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "비실종점",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "144"
+      },
+      {
+        "routeNo": "145",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "대평면사무소",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "145"
+      },
+      {
+        "routeNo": "146",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "내팔미",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "146"
+      },
+      {
+        "routeNo": "150",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "로컬푸드직매장",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "150"
+      },
+      {
+        "routeNo": "150-1",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "로컬푸드직매장",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "150-1"
+      },
+      {
+        "routeNo": "150-2",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "로컬푸드직매장",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "150-2"
+      },
+      {
+        "routeNo": "151",
+        "suptNo": "0",
+        "stptNm": "공영차고지(기점)",
+        "turplNm": null,
+        "edpntNm": "명신고등학교",
+        "routeType": "순환",
+        "rmrk": "151"
+      },
+      {
+        "routeNo": "151-1",
+        "suptNo": "0",
+        "stptNm": "명신고등학교",
+        "turplNm": null,
+        "edpntNm": "공영차고지",
+        "routeType": "순환",
+        "rmrk": "151-1"
+      },
+      {
+        "routeNo": "152",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "로컬푸드직매장",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "152"
+      },
+      {
+        "routeNo": "160",
+        "suptNo": "0",
+        "stptNm": "예상",
+        "turplNm": "석교(회차지)",
+        "edpntNm": "예상",
+        "routeType": "일반",
+        "rmrk": "160"
+      },
+      {
+        "routeNo": "161",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "공군교육사령부후문",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "161"
+      },
+      {
+        "routeNo": "170",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "진주교도소",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "170"
+      },
+      {
+        "routeNo": "171",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "추계",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "171"
+      },
+      {
+        "routeNo": "200",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "속사종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "200"
+      },
+      {
+        "routeNo": "200-1",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "공군교육사령부제1정문",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "200-1"
+      },
+      {
+        "routeNo": "210",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "진양호공원",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "210"
+      },
+      {
+        "routeNo": "240",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "대평면사무소",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "240"
+      },
+      {
+        "routeNo": "241",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "신촌",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "241"
+      },
+      {
+        "routeNo": "250",
+        "suptNo": "0",
+        "stptNm": "진양호공원",
+        "turplNm": "로컬푸드직매장",
+        "edpntNm": "진양호공원",
+        "routeType": "일반",
+        "rmrk": "250"
+      },
+      {
+        "routeNo": "251",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "로컬푸드직매장",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "251"
+      },
+      {
+        "routeNo": "252",
+        "suptNo": "0",
+        "stptNm": "상촌",
+        "turplNm": "중촌",
+        "edpntNm": "상촌",
+        "routeType": "일반",
+        "rmrk": "252"
+      },
+      {
+        "routeNo": "253",
+        "suptNo": "0",
+        "stptNm": "공영차고지",
+        "turplNm": "농산물도매시장/산업인력공단",
+        "edpntNm": "공영차고지",
+        "routeType": "일반",
+        "rmrk": "253"
+      },
+      {
+        "routeNo": "260",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "한국국제대",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "260"
+      },
+      {
+        "routeNo": "261",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "속사종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "261"
+      },
+      {
+        "routeNo": "270",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": "진주교도소",
+        "edpntNm": "판문동차고지",
+        "routeType": "일반",
+        "rmrk": "270"
+      },
+      {
+        "routeNo": "271",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "진주교도소",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "271"
+      },
+      {
+        "routeNo": "272",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "냉정종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "272"
+      },
+      {
+        "routeNo": "280",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "한국국제대",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "280"
+      },
+      {
+        "routeNo": "281",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "이반성교차로",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "281"
+      },
+      {
+        "routeNo": "290",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "진주노인요양병원",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "290"
+      },
+      {
+        "routeNo": "292",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "금곡종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "292"
+      },
+      {
+        "routeNo": "293",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "금곡종점",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "293"
+      },
+      {
+        "routeNo": "294",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "덕계",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "294"
+      },
+      {
+        "routeNo": "295",
+        "suptNo": "0",
+        "stptNm": "진양호차고지/경해여자고등학교",
+        "turplNm": "송정회관",
+        "edpntNm": "진양호차고지/경해여자고등학교",
+        "routeType": "일반",
+        "rmrk": "295"
+      },
+      {
+        "routeNo": "300",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": null,
+        "edpntNm": "판문동차고지",
+        "routeType": "순환",
+        "rmrk": "300"
+      },
+      {
+        "routeNo": "300-1",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": null,
+        "edpntNm": "판문동차고지",
+        "routeType": "순환",
+        "rmrk": "300-1"
+      },
+      {
+        "routeNo": "301",
+        "suptNo": "0",
+        "stptNm": "판문동차고지",
+        "turplNm": null,
+        "edpntNm": "판문동차고지",
+        "routeType": "순환",
+        "rmrk": "301"
+      }
+    ]
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}

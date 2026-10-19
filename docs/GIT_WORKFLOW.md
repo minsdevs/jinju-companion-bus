@@ -6,7 +6,10 @@ Linear는 작업 범위와 완료 조건을, GitHub는 코드 변경과 이력�
 
 1. Linear 이슈의 담당 Part, 목표, Acceptance Criteria, Dependency와 허용 파일을 확인합니다.
 2. git status --short --branch, 현재 Branch, Git 작성자와 remote를 확인합니다. 사용자의 변경이 있으면 목적과 Diff를 살피고 보존합니다. reset, clean, 강제 checkout으로 변경을 지우지 않습니다.
-3. 최신 main을 기준으로 이슈 ID가 포함된 작업 Branch를 만듭니다. 문서 공통 작업은 setup/MIN-번호-목적, Part 작업은 <part>/MIN-번호-목적 형식을 사용합니다. main에 직접 작업하거나 Push하지 않습니다.
+3. 모든 Part(backend·data·mobile·platform)는 매 작업 시작·재개 때 `git fetch origin`으로 원격의 최신 main을 가져옵니다. 미커밋 변경은 범위와 내용을 확인해 안전하게 보존한 뒤 Branch 전환·병합을 진행합니다. 접근 실패나 충돌이 있으면 이유를 보고하고 해결한 뒤 변경을 시작합니다.
+4. 새 작업은 최신 `origin/main`에서 이슈 ID가 포함된 작업 Branch를 만듭니다. 문서 공통 작업은 setup/MIN-번호-목적, Part 작업은 <part>/MIN-번호-목적 형식을 사용합니다. 로컬 main을 통해 시작한다면 `git switch main` 후 `git pull --ff-only origin main`으로 갱신합니다. main에 직접 작업하거나 Push하지 않습니다.
+5. 진행 중인 작업은 기존 Branch에서 `git merge origin/main`으로 최신 main을 반영한 뒤 재개합니다. 충돌은 양쪽 변경의 목적을 확인해 해결하며 기존 Branch·변경을 버리거나 강제 reset/rebase하지 않습니다.
+6. 작업 Branch에서 `git merge-base --is-ancestor origin/main HEAD`의 종료 코드 0으로 최신 main 반영을 확인하고, `git log -1 --oneline origin/main`의 Commit을 시작 기록에 남깁니다. 갱신된 AGENTS.md·README·관련 협업 문서를 읽은 뒤 이슈 작업을 진행합니다.
 
 Git 작성자가 실제 작업자와 다르면 확인 없이 전역 설정을 바꾸지 않습니다. 인증 토큰·비밀번호를 파일이나 명령 인자에 넣지 않습니다.
 

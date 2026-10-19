@@ -1,0 +1,152 @@
+{
+  "sourceMode": "LIVE",
+  "provider": "JINJU",
+  "requestStartedAt": "2026-10-16T09:11:05.110048+00:00",
+  "fetchedAt": "2026-10-16T09:11:05.237020+00:00",
+  "endpoint": "https://apis.data.go.kr/5310000/jinjubus/getBusLoc",
+  "parameters": {
+    "routeNo": "130",
+    "suptNo": "0"
+  },
+  "responseFormat": "json",
+  "httpStatus": 200,
+  "response": {
+    "resultCode": "200",
+    "resultMsg": "정상",
+    "timestamp": "20261016181106",
+    "totalCount": 1,
+    "busLoc": {
+      "routeNo": "130",
+      "suptNo": "0",
+      "bus": [
+        {
+          "vhno": "5419",
+          "lfbusYn": "Y",
+          "lgtd": 128.10601,
+          "lttd": 35.16366,
+          "pasgBstaSrvcId": 47016,
+          "altrDtm": "20261016181047",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5430",
+          "lfbusYn": "Y",
+          "lgtd": 128.10653,
+          "lttd": 35.16236,
+          "pasgBstaSrvcId": 47013,
+          "altrDtm": "20261016181027",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5431",
+          "lfbusYn": "Y",
+          "lgtd": 128.06861,
+          "lttd": 35.19739,
+          "pasgBstaSrvcId": 34004,
+          "altrDtm": "20261016181050",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5446",
+          "lfbusYn": "Y",
+          "lgtd": 128.08978,
+          "lttd": 35.18162,
+          "pasgBstaSrvcId": 20012,
+          "altrDtm": "20261016181025",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5448",
+          "lfbusYn": "Y",
+          "lgtd": 128.08499,
+          "lttd": 35.15335,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261016174443",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5452",
+          "lfbusYn": "N",
+          "lgtd": 128.05738,
+          "lttd": 35.18802,
+          "pasgBstaSrvcId": 44001,
+          "altrDtm": "20261016180812",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5478",
+          "lfbusYn": "Y",
+          "lgtd": 128.08457,
+          "lttd": 35.15325,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261016180825",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5479",
+          "lfbusYn": "Y",
+          "lgtd": 128.09094,
+          "lttd": 35.17914,
+          "pasgBstaSrvcId": 17011,
+          "altrDtm": "20261016180909",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5405",
+          "lfbusYn": "Y",
+          "lgtd": 128.08489,
+          "lttd": 35.15332,
+          "pasgBstaSrvcId": 2118,
+          "altrDtm": "20261016175633",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5422",
+          "lfbusYn": "Y",
+          "lgtd": 128.06242,
+          "lttd": 35.19168,
+          "pasgBstaSrvcId": 44010,
+          "altrDtm": "20261016181043",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5444",
+          "lfbusYn": "Y",
+          "lgtd": 128.1009,
+          "lttd": 35.14999,
+          "pasgBstaSrvcId": 47002,
+          "altrDtm": "20261016181005",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5485",
+          "lfbusYn": "N",
+          "lgtd": 128.0787,
+          "lttd": 35.1999,
+          "pasgBstaSrvcId": 34011,
+          "altrDtm": "20261016181054",
+          "drctNm": "덕산아파트/대아중고등학교"
+        },
+        {
+          "vhno": "5429",
+          "lfbusYn": "Y",
+          "lgtd": 128.0894,
+          "lttd": 35.18225,
+          "pasgBstaSrvcId": 17010,
+          "altrDtm": "20261016181101",
+          "drctNm": "공영차고지"
+        },
+        {
+          "vhno": "5472",
+          "lfbusYn": "N",
+          "lgtd": 128.0794,
+          "lttd": 35.19775,
+          "pasgBstaSrvcId": 34013,
+          "altrDtm": "20261016181015",
+          "drctNm": "공영차고지"
+        }
+      ]
+    }
+  },
+  "scope": "Single official request; source time semantics and field validity require review"
+}
