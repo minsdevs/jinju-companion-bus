@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-19",
+  "actors": {
+    "physicalScreen": "희원",
+    "buildRestartHttpDb": "Codex AI"
+  },
+  "device": "iPhone 17 / iOS27.0.1",
+  "sourceMode": "DEMO",
+  "deniedLocationKeepsManualBoarding": true,
+  "manualBoardingStatus": "RIDING",
+  "vehicleVerification": "UNCERTAIN",
+  "processRestartRestoresSameRideAndDestination": true,
+  "noTextClippingReported": true,
+  "airplaneModeAndWifiOffRetainRideDestinationAndCompleteButton": true,
+  "destinationChangedToThirdOccurrence": true,
+  "earlyCompletionShowsRatingForm": true,
+  "readOnlyDbLatestTestRideStatus": "COMPLETED",
+  "notVerified": [
+    "real location permission grant/measurement",
+    "real FRESH progress and destination passing",
+    "Android",
+    "LIVE/G2",
+    "remote push"
+  ]
+}
