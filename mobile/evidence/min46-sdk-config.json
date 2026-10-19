@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-19",
+  "actor": "Codex AI",
+  "sdk": "@mj-studio/react-native-naver-map@2.9.1",
+  "expo": "57.0.27",
+  "integrityVerified": true,
+  "configIntrospectionPassed": true,
+  "newAndLegacyAuthKeysPresent": true,
+  "upstreamForegroundOptionWritesAlwaysKey": true,
+  "existingExpoLocationForegroundDescriptionPreserved": true,
+  "androidBackgroundLocationNotAdded": true,
+  "nativeBuildVerified": false,
+  "mapRenderingVerified": false,
+  "realKeyUsed": false,
+  "mapRequestsSent": false
+}

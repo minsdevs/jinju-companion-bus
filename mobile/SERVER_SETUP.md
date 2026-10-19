@@ -115,3 +115,24 @@ TEST_API_ORIGIN=http://127.0.0.1:8080 pnpm exec tsx scripts/verify-notifications
 iPhone 17 / iOS 27.0.1에서 개발 빌드·설치·실행은 성공했고 희원이 알림 권한 허용 표시를 확인했다. 첫 시험은 완료/취소된 이용이라 예약 버튼이 비활성화돼 있었다. 새 RIDING 이용에서 예약한 뒤 희원이 실제 알림 수신·클릭 후 동일 RIDING/시연 시장 복구를 확인했다. 이어 별도 시험 알림을 받은 후 이용을 하차 완료하고 이전 알림을 눌렀을 때 COMPLETED 유지도 확인했다. 비활성 버튼 아래에는 필요한 RIDING 상태와 진행 방법을 추가했다. 알림 설정을 끄고 앱에 복귀한 뒤 거부 안내·RIDING·목적지·서버에 하차 완료 버튼 유지도 희원이 확인했다. 실제 원격 푸시는 아직 통과로 기록하지 않는다. MIN-51 전체는 미완료다.
 
 코드는 [PR47](https://github.com/minsdevs/jinju-companion-bus/pull/47)로 main `5e51950139ba674f7a1260357c619de54a6d7f68`에 반영했다. 후속 MIN-59에서 희원이 잠금 화면의 로컬 알림 수신/같은 탑승 복구, 수신한 알림을 남긴 채 앱을 완전히 종료한 뒤 알림 클릭으로 앱 재실행/같은 탑승 복구까지 확인했다. Mac 개발 서버가 연결된 조건이며 원격 푸시나 독립 배포 앱 시험과 구분한다. [MIN-59 실기기 시험표](DEVICE_CHECKS.md)에 실제/미실행·재현 방법·인계를 정리했다.
+
+## MIN-46 지도 설정 사전 점검 · 2026-10-19
+
+Codex AI가 공식 npm의 `@mj-studio/react-native-naver-map@2.9.1`을 임시 폴더에만 내려받고 SHA512를 registry 무결성 값과 대조했다. 프로젝트 의존성/lockfile/app.json/네이티브 파일은 변경하지 않았다. 실제 키 대신 `PRECHECK_NOT_A_KEY`를 사용해 현재 Expo57.0.27의 config-plugins introspection을 실행했다. 지도 SDK/화면을 실행하거나 NAVER 지도 API를 요청하지 않았다. [실행 결과](evidence/min46-sdk-config.json).
+
+- 플러그인의 iOS `NMFNcpKeyId`/기존 `NMFClientId`, Android `NCP_KEY_ID`/기존 `CLIENT_ID` 메타데이터 생성 확인. 이는 인증 성공을 뜻하지 않는다.
+- 해당 버전의 `ios.NSLocationWhenInUseUsageDescription` 옵션은 실제로 `NSLocationAlwaysUsageDescription`에 기록됨을 소스와 실행으로 확인했다. 새 권한이 요청됐다는 뜻은 아니다. 이 옵션을 중복 전달하지 않고 기존 `expo-location`의 사용 중 설명을 유지하는 조합을 검사했고, Android 백그라운드 위치 권한이 추가되지 않음을 확인했다. 실제 적용 전 네이티브 생성 결과를 다시 검사한다.
+- 공식 문서는 New Architecture RN0.74 이상과 Expo 개발 빌드/CNG를 전제로 한다. 2.9.1의 peerDependencies는 React/RN 모두 `*`, 예제 catalog는 RN0.85.1이다. 우리 앱 RN0.86.3/Expo57의 네이티브 컴파일·실기기 지도 지원을 이 메타데이터만으로 보장하지 않는다. NMapsMap pod 의존성은3.23.2이며 설치/컴파일은 미실행이다.
+
+재현(실제 키 불필요, `mobile/`에서):
+
+```sh
+mkdir -p /private/tmp/min46-sdk-preflight
+curl -fsSL 'https://registry.npmjs.org/@mj-studio/react-native-naver-map/-/react-native-naver-map-2.9.1.tgz' -o /private/tmp/min46-sdk-preflight/sdk.tgz
+tar -xzf /private/tmp/min46-sdk-preflight/sdk.tgz -C /private/tmp/min46-sdk-preflight
+node scripts/verify-map-config.cjs
+```
+
+스크립트는 config introspection만 실행하고 임시 폴더에서 현재 Expo config-plugins를 재사용한다. SDK 설치 스크립트·기기 빌드·지도 요청은 하지 않는다. 최초 검사는 기존 생성 Info.plist의 사용 중 설명이 이미 있는 것을 확인해 해당 값의 부재를 전제한 검사를 바로잡았고, 기존 설명을 덮어쓰지 않는 조건으로 재검사해 통과했다. 기존 위치 거부/수동 탑승은 재확인됐지만 새 독립 시험으로 중복 집계하지 않는다.
+
+근거: [설치 전제](https://rnnavermap.mjstudio.net/docs), [Expo 설정](https://rnnavermap.mjstudio.net/docs/installation/expo), [2.9.1 소스](https://github.com/mym0404/react-native-naver-map/tree/2.9.1), [플러그인](https://github.com/mym0404/react-native-naver-map/blob/2.9.1/expo-config-plugin/src/index.ts). 실제 Client ID·계정 무료 잔량·상한/초과 차단 조건이 준비되면 희원/mobile이 네이티브 컴파일→키 정상/오류→위치 거부 수동 경로→실기기 지도 표시 순으로 재개한다. 그 전까지 MIN-46은 In Progress다.
