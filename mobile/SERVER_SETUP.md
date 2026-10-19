@@ -65,7 +65,7 @@ TEST_API_ORIGIN=http://127.0.0.1:8080 pnpm exec tsx scripts/verify-server.ts
 
 - 최신 origin/main `9e72426`에서 시작. Codex AI가 테스트23개·typecheck·웹 export·diff 검사를 통과했다. 신규 회귀 검사는 미완성 초안의 클라이언트 재생성, 서버/ride 분리, 느린 저장의 순서 보장과 삭제 후 재생성 방지, 실패한 제출 본문의 우선 복구·성공 후 삭제를 다룬다.
 - 실제 로컬 서버를 사용하는 브라우저에서 정류장→후보→목적지→탑승→하차→3점/OTHER 글 작성→제출 없이 접기/다시 열기→서버 상태 복구→같은 글 유지→제출→저장 및 DEMO_DATA 제외를 Codex AI가 확인했다. 브라우저 메모리 검증을 Native SecureStore 재실행 증거로 간주하지 않는다.
-- iPhone 기존 앱 실행이 OS 서명/프로파일 검사에서 거부됐다. 기존 Personal Team으로 `xcodebuild -allowProvisioningUpdates -allowProvisioningDeviceRegistration` 빌드와 codesign 검증·재설치는 성공했지만 실행 거부는 계속돼 기기에서 개발자 신뢰 확인 후 재실행에 성공했고 희원이 DEMO 화면·서버 연결을 확인했다. 갱신된 프로파일 유효기간은 10/26까지다. 실기기 초안 재시작·비행기모드 결과는 아직 미확인이다. Android·LIVE/G2 실차는 미실행이다.
+- iPhone 기존 앱 실행이 OS 서명/프로파일 검사에서 거부됐다. 기존 Personal Team으로 `xcodebuild -allowProvisioningUpdates -allowProvisioningDeviceRegistration` 빌드와 codesign 검증·재설치는 성공했지만 실행 거부는 계속돼 기기에서 개발자 신뢰 확인 후 재실행에 성공했고 희원이 DEMO 화면·서버 연결을 확인했다. 갱신된 프로파일 유효기간은 10/26까지다. 희원이 미제출 3점·OTHER·시험 글 보관 안내를 확인한 뒤 Codex AI가 앱을 완전히 종료/재실행했다. 같은 서버에 다시 연결해 동일 입력 복구를 희원이 확인했다. 이어 비행기모드와 Wi-Fi 끄기 후 제출 실패 안내·입력 유지도 확인했다. 비행기모드를 끄고 같은 Wi-Fi에서 같은 버튼으로 수동 재시도한 뒤 3점 저장 확인·DEMO_DATA 제외 표시를 희원이 확인했다. 성공 후 서버 상태 복구 화면은 추가 확인한다. Android·LIVE/G2 실차는 미실행이다.
 - 10/19 Codex AI가 실제 임시 서버 CLI 전체 흐름과 평가 응답 유실 후 같은 본문 재시도를 재실행했다. 201→200→200 동일 결과, 변경409/입력400/없는정류장404/인증401. 해당 CLI Ride만 읽기 전용 DB 조회해 평가1건·public_eligible=false를 확인했다. [HTTP 근거](evidence/min54-http.json), [브라우저 저장 결과](evidence/min54-draft-submitted.jpg). 이 DB 결과는 아이폰 비행기모드 결과와 구분한다.
 
 실기기 확인 순서:
@@ -75,3 +75,5 @@ TEST_API_ORIGIN=http://127.0.0.1:8080 pnpm exec tsx scripts/verify-server.ts
 3. 비행기모드를 켜고 Wi-Fi도 꺼진 상태에서 제출한다. 실패 안내와 같은 입력이 남고 내용 변경이 잠기는지 확인한다.
 4. 비행기모드를 끄고 같은 Wi-Fi에 연결해 수동 재시도한다. 서버 평가 저장/DEMO_DATA 제외를 확인한다. 다시 서버 상태를 복구하면 이미 제출됨으로 표시되고 초안 입력이 없어야 한다.
 5. 기기 시험의 DB 1건 확인은 해당 시험 rideId를 서버에서 조회해 별도로 기록한다. 과거 CLI DB 결과를 새 기기 시험 결과로 대신하지 않는다.
+
+10/19 아이폰 시험 문구의 당일 DB 읽기 검사: 서로 다른 시험 Ride 2개가 있었고 각 Ride의 평가 최대/개별 건수는1, 모두3점·DEMO_DATA 공개 제외였다. 전체 문구 검색의2건을 같은 Ride 중복으로 해석하지 않는다. 식별자·설치 토큰·비공개 글은 검증 출력에 포함하지 않았다.
