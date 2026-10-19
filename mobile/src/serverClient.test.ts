@@ -77,3 +77,68 @@ test('recovering an accepted selection clears its pending key so a later differe
   assert.equal((await api.select({...selection,destinationRouteStopId:'13'})).rideId,'new-ride');
   assert.equal(requestNumber,2);
 });
+test('unsubmitted partial draft survives restart and stays isolated by ride and server', async () => {
+  const store = memory();
+  const a = new ServerClient('https://a.example',store,()=>'');
+  const draft = { score:null,reasonCodes:['OTHER'],otherText:'아직 쓰는 중 ' };
+  await a.saveRatingDraft('ride-a',draft);
+  const restarted = new ServerClient('https://a.example',store,()=>'');
+  assert.deepEqual(await restarted.ratingDraft('ride-a'),draft);
+  assert.equal(await restarted.ratingDraft('ride-b'),null);
+  assert.equal(await new ServerClient('https://b.example',store,()=>'').ratingDraft('ride-a'),null);
+});
+test('rapid asynchronous draft writes cannot overwrite the latest input or resurrect a cleared draft', async () => {
+  const data = new Map<string,string>();
+  const store:LocalStore = {
+    get:async key=>data.get(key)??null,
+    set:async(key,value)=>{ await new Promise(resolve=>setTimeout(resolve,value.includes('first')?20:1));data.set(key,value); },
+    remove:async key=>{data.delete(key);},
+  };
+  const api=new ServerClient('https://a.example',store,()=>'');
+  const first=api.saveRatingDraft('r',{score:3,reasonCodes:['OTHER'],otherText:'first'});
+  const last=api.saveRatingDraft('r',{score:4,reasonCodes:['OTHER'],otherText:'last'});
+  await Promise.all([first,last]);
+  assert.equal((await api.ratingDraft('r'))!.otherText,'last');
+  const saving=api.saveRatingDraft('r',{score:5,reasonCodes:[],otherText:''});
+  await api.clearRatingDraft('r');await saving;
+  assert.equal(await api.ratingDraft('r'),null);
+});
+test('failed submission restores immutable pending body ahead of draft, success removes both', async () => {
+  const store=memory();let offline=true;
+  const transport:typeof fetch=async url=>{
+    if(String(url).endsWith('/installations'))return ok({token:'test-token'});
+    if(String(url).endsWith('/rides/active'))return ok({ride:null});
+    if(offline)throw new TypeError('offline');
+    return ok({rideId:'r',score:3});
+  };
+  const api=new ServerClient('https://a.example',store,()=>'',transport);
+  await api.connect();
+  await api.saveRatingDraft('r',{score:4,reasonCodes:['OTHER'],otherText:'draft'});
+  const body={score:3,reasonCodes:['OTHER'],otherText:'submitted'};
+  await assert.rejects(api.rate('r',body));
+  assert.deepEqual(await api.ratingDraft('r'),body);
+  offline=false;await api.rate('r',body);
+  assert.equal(await api.ratingDraft('r'),null);
+});
+test('a failed local draft write is reported and does not poison manual save retry', async () => {
+  const backing=memory();let fail=true;
+  const store:LocalStore={...backing,set:async(key,value)=>{if(fail)throw new Error('storage unavailable');await backing.set(key,value);}};
+  const api=new ServerClient('https://a.example',store,()=>'');
+  const draft={score:3,reasonCodes:['OTHER'],otherText:'keep this'};
+  await assert.rejects(api.saveRatingDraft('r',draft),/storage unavailable/);
+  fail=false;await api.saveRatingDraft('r',draft);
+  assert.deepEqual(await api.ratingDraft('r'),draft);
+});
+test('server-confirmed submitted rating clears a local draft on restore without another POST', async () => {
+  const store=memory();let active=false;let posts=0;
+  const transport:typeof fetch=async(url,init)=>{
+    if(String(url).endsWith('/installations'))return ok({token:'test-token'});
+    if(String(url).endsWith('/rides/active'))return ok({ride:active?{rideId:'r',boarding:{routeStopId:'11'},destination:{routeStopId:'12'},vehicle:null}:null});
+    assert.notEqual(init?.method,'POST');posts++;
+    return ok({rideId:'r',status:'COMPLETED',rating:{submitted:true}});
+  };
+  const api=new ServerClient('https://a.example',store,()=>'',transport);
+  await api.connect();active=true;await api.restore();active=false;
+  await api.saveRatingDraft('r',{score:3,reasonCodes:['OTHER'],otherText:'draft'});
+  await api.restore();assert.equal(await api.ratingDraft('r'),null);assert.equal(posts,1);
+});
