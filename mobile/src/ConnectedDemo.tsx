@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform, Text, TextInput, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import type { components } from './api.generated';
@@ -9,6 +9,10 @@ import { RideJourney } from './RideJourney';
 import { NotificationControls } from './NotificationControls';
 import { resolveRideOpen, type RideOpen } from './notificationData';
 type S = components['schemas'];
+async function lookupResponse<T>(request: Promise<T>): Promise<T> {
+  try { return await request; }
+  catch (error) { throw new Error(`${error instanceof Error ? error.message : '조회를 확인하지 못했어요'} · 정류장 검색 또는 정류장·후보 버튼으로 다시 조회해주세요. 이전 목적지 선택은 사용하지 않아요.`); }
+}
 
 export function ConnectedDemo({ notificationOpen = null, onNotificationHandled }: { notificationOpen?: RideOpen | null; onNotificationHandled?: (requestId: string) => void }) {
   const [open, setOpen] = useState(false);
@@ -33,10 +37,18 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled }
   const [rideRoute, setRideRoute] = useState<S['RouteStops'] | null>(null);
   const [lastReceivedAt, setLastReceivedAt] = useState<string | null>(null);
   const [confirmedAt, setConfirmedAt] = useState<string | null>(null);
-  useEffect(() => {
-    const listener = AppState.addEventListener('change', () => { setConfirmedAt(null); });
-    return () => listener.remove();
+  const lookupGeneration = useRef(0);
+  const clearLookup = useCallback((scope: 'stops' | 'arrivals' | 'route' = 'arrivals') => {
+    const generation = ++lookupGeneration.current;
+    if (scope === 'stops') setStops(null);
+    if (scope !== 'route') setArrivals(null);
+    setCandidate(null); setRoute(null); setDestination(null);
+    return generation;
   }, []);
+  useEffect(() => {
+    const listener = AppState.addEventListener('change', () => { setConfirmedAt(null); clearLookup('stops'); });
+    return () => listener.remove();
+  }, [clearLookup]);
   const [ride, setRide] = useState<S['Ride'] | null>(null);
   const [reasons, setReasons] = useState<S['RatingReason'][]>([]);
   const [score, setScore] = useState<number | null>(null);
@@ -122,12 +134,16 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled }
           <Button secondary label="결과 미확인 선택 요청 재시도" disabled={busy} onPress={() => void run(async () => updateRide(await client.retrySelection(), client))} />
           <TextInput accessibilityLabel="서버 정류장 검색" style={styles.input} value={query} onChangeText={setQuery} />
           <Button label="서버에서 정류장 검색" disabled={busy || !query.trim()} onPress={() => void run(async () => {
-            const result = await client.stops(query); setStops(result); setArrivals(null); setCandidate(null); setRoute(null); setDestination(null);
+            const generation = clearLookup('stops');
+            const result = await lookupResponse(client.stops(query));
+            if (generation === lookupGeneration.current) setStops(result);
           })} />
           {stops && <Text style={styles.muted}>정류장 데이터: {stops.sourceMode}</Text>}
           {stops?.items.length === 0 && <Notice>검색 결과가 없어요. 검색어를 바꿔주세요.</Notice>}
           {stops?.items.map(stop => <Button key={stop.stopId} secondary label={`${stop.name} · 정류장 ${stop.stopId}`} disabled={busy} onPress={() => void run(async () => {
-            const result = await client.arrivals(stop.stopId); setArrivals(result); setCandidate(null); setRoute(null); setDestination(null);
+            const generation = clearLookup();
+            const result = await lookupResponse(client.arrivals(stop.stopId));
+            if (generation === lookupGeneration.current) setArrivals(result);
           })} />)}
           {arrivals && <>
             <Notice>도착 데이터: {arrivals.meta.sourceMode} · 최신 여부: {arrivals.meta.freshnessState} · 원천시각 {arrivals.meta.observedAt ?? '확인 불가'} · 수신시각 {arrivals.meta.fetchedAt}</Notice>
@@ -137,11 +153,15 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled }
               <Text style={styles.body}>{arrivals.meta.freshnessState !== 'FRESH' ? '도착 시간 확인 보류' : bus.etaSeconds === null ? '도착 시간 확인 불가' : `도착 예정 약 ${Math.ceil(bus.etaSeconds / 60)}분`} · {bus.vehicle?.vehicleNo ?? '차량 확인 불가'}</Text>
               {bus.vehicleMatch === 'CONFIRMED' ? <RatingSummary summary={bus.ratingSummary} /> : <Notice>차량이 불확실해 공개 점수를 표시하지 않아요.</Notice>}
               <Button label={`서버 후보 ${index + 1} 선택`} secondary disabled={busy || !bus.direction || !bus.boardingRouteStopId} onPress={() => void run(async () => {
-                const result = await client.route(bus.routeId, bus.direction!.code);
+                const generation = clearLookup('route');
+                const result = await lookupResponse(client.route(bus.routeId, bus.direction!.code));
+                if (generation !== lookupGeneration.current) return;
                 setRoute(result); setCandidate(bus); setDestination(null);
               })} />
               {bus.vehicle && bus.direction && bus.boardingRouteStopId && <Button secondary label={`차량 지정 없이 후보 ${index + 1} 노선 선택`} disabled={busy} onPress={() => void run(async () => {
-                const result = await client.route(bus.routeId, bus.direction!.code);
+                const generation = clearLookup('route');
+                const result = await lookupResponse(client.route(bus.routeId, bus.direction!.code));
+                if (generation !== lookupGeneration.current) return;
                 setRoute(result); setCandidate({ ...bus, vehicle: null, vehicleMatch: 'UNCERTAIN' }); setDestination(null);
               })} />}
             </Card>)}
