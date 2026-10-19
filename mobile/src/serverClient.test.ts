@@ -142,3 +142,26 @@ test('server-confirmed submitted rating clears a local draft on restore without 
   await api.saveRatingDraft('r',{score:3,reasonCodes:['OTHER'],otherText:'draft'});
   await api.restore();assert.equal(await api.ratingDraft('r'),null);assert.equal(posts,1);
 });
+test('boarding sends optional one-shot coordinates only in the request, never to local storage; destination PATCH keeps the same ride', async()=>{
+  const values=new Map<string,string>();const requests:{url:string;method:string;body:unknown}[]=[];
+  const store:LocalStore={get:async key=>values.get(key)??null,set:async(key,value)=>{values.set(key,value);},remove:async key=>{values.delete(key);}};
+  const transport:typeof fetch=async(url,init)=>{
+    if(String(url).endsWith('/installations'))return ok({token:'test-token'});
+    if(String(url).endsWith('/rides/active'))return ok({ride:null});
+    requests.push({url:String(url),method:init?.method??'GET',body:JSON.parse(String(init?.body))});return ok({rideId:'r'});
+  };
+  const api=new ServerClient('https://a.example',store,()=>'',transport);await api.connect();
+  await api.board('r');await api.board('r',{lat:1.234,lng:5.678,accuracyM:42});await api.changeDestination('r','later');
+  assert.deepEqual(requests.map(r=>r.body),[{method:'USER_CONFIRM',deviceLocation:null},{method:'USER_CONFIRM',deviceLocation:{lat:1.234,lng:5.678,accuracyM:42}},{destinationRouteStopId:'later'}]);
+  assert.equal(requests[2].method,'PATCH');assert.match(requests[2].url,/\/rides\/r\/destination$/);
+  assert.equal([...values.values()].some(value=>value.includes('1.234')||value.includes('5.678')),false);
+});
+test('an old or ended notification cannot overwrite the saved current ride',async()=>{
+  const store=memory();let active:{rideId:string;status:string}|null={rideId:'current',status:'RIDING'};
+  const transport:typeof fetch=async url=>String(url).endsWith('/installations')?ok({token:'test-token'}):ok({ride:active});
+  const api=new ServerClient('https://a.example',store,()=>'',transport);await api.connect();
+  assert.equal(await api.restoreActiveFromAlert('old'),null);
+  assert.equal((await api.restoreActiveFromAlert('current'))!.rideId,'current');
+  active={rideId:'old',status:'COMPLETED'};assert.equal(await api.restoreActiveFromAlert('old'),null);
+  active=null;assert.equal(await api.restoreActiveFromAlert('current'),null);
+});

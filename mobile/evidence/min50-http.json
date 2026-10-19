@@ -1,0 +1,13 @@
+{
+  "sourceMode": "DEMO",
+  "execution": "Codex AI / real local HTTP",
+  "recreatedClientRestoresSameRidingRide": true,
+  "destinationPatchPreservesRide": true,
+  "invalidEarlierDestinationStatus": 400,
+  "oldNotificationIgnored": true,
+  "repeatedCompleteStable": true,
+  "earlyCompletionRatingPublicEligible": false,
+  "cancelledRatingStatus": 409,
+  "syntheticLocationDoesNotConfirmVehicle": true,
+  "gpsEvidence": "INCONCLUSIVE"
+}

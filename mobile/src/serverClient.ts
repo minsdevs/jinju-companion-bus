@@ -1,4 +1,5 @@
 import type { components } from './api.generated';
+import type { BoardLocation } from './locationEvidence';
 type S = components['schemas'];
 export interface LocalStore {
   get(key: string): Promise<string | null>;
@@ -107,7 +108,14 @@ export class ServerClient {
     const pending = JSON.parse(saved) as { body: string };
     return this.select(JSON.parse(pending.body) as S['CreateRideRequest']);
   }
-  board(id: string) { return this.request<S['Ride']>(`/rides/${encodeURIComponent(id)}/board`, 'POST', { method: 'USER_CONFIRM', deviceLocation: null }); }
+  board(id: string, location: BoardLocation | null = null) { return this.request<S['Ride']>(`/rides/${encodeURIComponent(id)}/board`, 'POST', { method: 'USER_CONFIRM', deviceLocation: location }); }
+  changeDestination(id: string, routeStopId: string) { return this.request<S['Ride']>(`/rides/${encodeURIComponent(id)}/destination`, 'PATCH', { destinationRouteStopId: routeStopId }); }
+  async restoreActiveFromAlert(rideId: string) {
+    const { ride } = await this.request<{ ride: S['Ride'] | null }>('/rides/active');
+    if (!ride || ride.rideId !== rideId || !['SELECTED', 'RIDING'].includes(ride.status)) return null;
+    await this.store.set(this.key('ride'), ride.rideId);
+    return ride;
+  }
   complete(id: string) { return this.request<S['Ride']>(`/rides/${encodeURIComponent(id)}/complete`, 'POST'); }
   cancel(id: string) { return this.request<S['Ride']>(`/rides/${encodeURIComponent(id)}/cancel`, 'POST'); }
   saveRatingDraft(id: string, draft: RatingDraft): Promise<void> {
