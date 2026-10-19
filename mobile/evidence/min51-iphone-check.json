@@ -10,6 +10,7 @@
   "notificationTapRestoredSameRidingAndDestination": true,
   "previousDeliveredNotificationAfterCompletionKeptCompleted": true,
   "remotePushDeliveryVerified": false,
-  "coldStartNotificationEntryVerified": false,
-  "permissionRevocationVerified": false
+  "coldStartNotificationEntryVerified": true,
+  "lockedScreenLocalNotificationRestoredSameRide": true,
+  "permissionRevocationVerified": true
 }
