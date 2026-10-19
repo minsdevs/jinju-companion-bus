@@ -15,8 +15,10 @@
   "destinationChangedToThirdOccurrence": true,
   "earlyCompletionShowsRatingForm": true,
   "readOnlyDbLatestTestRideStatus": "COMPLETED",
+  "foregroundLocationAllowedAndMeasurementNoticeObserved": true,
+  "locationBoardingReturnedRiding": true,
+  "locationCheckActor": "Huiwon / physical device observation; no raw coordinates recorded",
   "notVerified": [
-    "real location permission grant/measurement",
     "real FRESH progress and destination passing",
     "Android",
     "LIVE/G2",
