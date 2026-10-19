@@ -6,14 +6,23 @@ import { ServerClient, type RatingDraft } from './serverClient';
 import { serverStore } from './serverStore';
 import { Button, Card, Notice, RatingSummary, styles } from './ui';
 import { RideJourney } from './RideJourney';
+import { NotificationControls } from './NotificationControls';
+import { resolveRideOpen, type RideOpen } from './notificationData';
 type S = components['schemas'];
 
-export function ConnectedDemo() {
+export function ConnectedDemo({ notificationOpen = null, onNotificationHandled }: { notificationOpen?: RideOpen | null; onNotificationHandled?: (requestId: string) => void }) {
   const [open, setOpen] = useState(false);
-  const [address, setAddress] = useState(process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === 'web' ? 'http://127.0.0.1:8080' : ''));
+  const [address, setAddress] = useState<string>(process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === 'web' ? 'http://127.0.0.1:8080' : ''));
   const [client, setClient] = useState<ServerClient | null>(null);
   const [busy, setBusy] = useState(false);
   const lock = useRef(false);
+  const handledOpen = useRef('');
+  const [notificationNotice, setNotificationNotice] = useState('');
+  useEffect(() => {
+    let current = true;
+    void serverStore.get('server.lastOrigin').then(origin => { if(current && origin)setAddress(value=>value || origin); }).catch(()=>{});
+    return () => { current=false; };
+  }, []);
   const [error, setError] = useState('');
   const [query, setQuery] = useState('시연 대학');
   const [stops, setStops] = useState<S['StopList'] | null>(null);
@@ -56,6 +65,26 @@ export function ConnectedDemo() {
     }
     if (next && ['SELECTED', 'RIDING'].includes(next.status)) setRideRoute(await api.route(next.route.routeId, next.route.direction.code));
   }
+  useEffect(() => {
+    if (!notificationOpen || busy || lock.current || handledOpen.current===notificationOpen.requestId) return;
+    handledOpen.current=notificationOpen.requestId;setOpen(true);
+    const event=notificationOpen;
+    void run(async()=>{
+      try {
+      let api=client;
+      if(!api){
+        const savedOrigin=await serverStore.get('server.lastOrigin');
+        if(!savedOrigin)throw new Error('알림의 이용 상태를 확인하려면 시험 서버에 먼저 연결해주세요');
+        api=new ServerClient(savedOrigin,serverStore,Crypto.randomUUID);setAddress(api.origin);
+        if(!await api.hasSavedInstallation())throw new Error('저장된 서버 설치 정보가 없어요. 먼저 서버에 직접 연결해주세요');
+      }
+      const current=await resolveRideOpen(api,event);
+      setClient(api);
+      if(current){await updateRide(current,api);setNotificationNotice('알림을 눌러 현재 탑승 중인 서버 이용을 복구했어요.');}
+      else {await updateRide(await api.restore(),api);setNotificationNotice('이전 또는 종료된 이용 알림을 무시했어요. 현재 서버 이용 상태를 확인했어요.');}
+      } finally { onNotificationHandled?.(event.requestId); }
+    });
+  },[notificationOpen,client,busy,onNotificationHandled]);
   function editRating(draft: RatingDraft) {
     if (!client || !ride || lock.current || pendingRating) return;
     const version = ++draftVersion.current;
@@ -80,12 +109,15 @@ export function ConnectedDemo() {
         <Button label="서버 연결 시작" disabled={busy} onPress={() => void run(async () => {
           const api = new ServerClient(address, serverStore, Crypto.randomUUID);
           const restored = await api.connect();
+          await serverStore.set('server.lastOrigin',api.origin); handledOpen.current='';
           setClient(api); await updateRide(restored, api);
 
         })} />
       </> : <>
         <Text style={styles.muted}>시험 서버 연결됨 · {client.origin}</Text>
         <Button secondary label="서버에서 이용 상태 복구" disabled={busy} onPress={() => void run(async () => updateRide(await client.restore(), client))} />
+        {!!notificationNotice && <Notice>{notificationNotice}</Notice>}
+        <NotificationControls api={client} ridingId={ride?.status==='RIDING'?ride.rideId:null} busy={busy} run={run} />
         {!ride && <>
           <Button secondary label="결과 미확인 선택 요청 재시도" disabled={busy} onPress={() => void run(async () => updateRide(await client.retrySelection(), client))} />
           <TextInput accessibilityLabel="서버 정류장 검색" style={styles.input} value={query} onChangeText={setQuery} />

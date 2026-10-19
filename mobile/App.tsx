@@ -1,4 +1,4 @@
-import React, { useEffect, useReducer, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { BackHandler, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { arrivals, arrivalDirections, boardingOccurrence, route, scenarios, type Scenario } from './src/fixtures';
 import { initial, reduce, type Screen } from './src/flow';
@@ -6,10 +6,17 @@ import { mockPermissions, type Permission, type PermissionResult } from './src/p
 import { Button, Card, Notice, RatingSummary, styles, tokens } from './src/ui';
 import { StaticDestinationPicker } from './src/StaticDestinationPicker';
 import { ConnectedDemo } from './src/ConnectedDemo';
+import { subscribeRideOpens } from './src/rideNotifications';
+import type { RideOpen } from './src/notificationData';
 
 const titles: Record<Screen, string> = { home: '어디서 타시나요?', stops: '정류장과 방향', buses: '버스를 비교해요', destination: '어디서 내리시나요?', confirm: '탑승 전 확인', riding: '목적지까지 함께', exit: '지금 내리셨나요?', rating: '이용은 어떠셨나요?', done: '평가를 저장했어요' };
 export default function App() {
   const [flow, dispatch] = useReducer(reduce, initial);
+  const [notificationOpen, setNotificationOpen] = useState<RideOpen | null>(null);
+  const acknowledgeNotification = useCallback((id: string) => setNotificationOpen(current => current?.requestId===id ? null : current), []);
+  useEffect(() => subscribeRideOpens(event => {
+    setNotificationOpen(event); dispatch({ type: 'screen', screen: 'home' });
+  }), []);
   const [scenario, setScenario] = useState<Scenario>('normal');
   const [query, setQuery] = useState('');
   const stopSearch = useRef<TextInput>(null);
@@ -57,7 +64,7 @@ export default function App() {
   const filtered = route.stops.filter(s => !direct || s.name.includes(query.trim()));
   return <ScrollView style={app.page} contentContainerStyle={app.content} keyboardShouldPersistTaps="handled">
     <View style={app.header}><Text style={app.brand}>진주동행버스</Text><Text style={app.badge}>DEMO · 시연 전용</Text></View>
-    <Text style={styles.muted}>실제 운행·지도·GPS·알림 정보가 아닙니다</Text>
+    <Text style={styles.muted}>기본 화면은 시연용이며 실제 운행 안내가 아닙니다</Text>
     <View style={styles.row}>{(Object.keys(scenarios) as Scenario[]).map(key => <Button key={key} label={scenarios[key]} secondary selected={scenario === key} onPress={() => setScenario(key)} />)}</View>
     <Text style={styles.muted}>시험 상태 전환 · 입력과 탑승 상태는 유지돼요</Text>
     {flow.screen !== 'home' && <Button secondary label="뒤로" onPress={back} />}
@@ -84,7 +91,7 @@ export default function App() {
         {flow.rideStatus === 'COMPLETED' && !flow.submittedBody && <Button secondary label="평가 이어쓰기" onPress={() => go('rating')} />}
       </Card>
       <StaticDestinationPicker />
-      <ConnectedDemo />
+      <ConnectedDemo notificationOpen={notificationOpen} onNotificationHandled={acknowledgeNotification} />
     </>}
     {flow.screen === 'stops' && <Card>
       <TextInput ref={stopSearch} accessibilityLabel="정류장 이름" placeholder="정류장 이름 검색" value={query} onChangeText={value => { setQuery(value); setSearchError(''); }} style={styles.input} />
