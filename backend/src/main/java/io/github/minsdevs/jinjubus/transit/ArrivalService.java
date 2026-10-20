@@ -40,7 +40,9 @@ import io.github.minsdevs.jinjubus.transit.TransitViews.VehicleRef;
  * 정류장 도착 예정(버스 비교 화면). 원천 값을 DB 기준으로 다시 확인한다.
  * <ul>
  * <li>DB에 없는 노선(미지원 노선)의 도착은 응답에서 뺀다. routeId를 만들어 채우지 않는다.</li>
- * <li>방향은 DB route_stop에 같은 (노선, 방향)이 있을 때만 검증된 방향으로 보고, 아니면 null.</li>
+ * <li>방향은 DB route_stop에 같은 (노선, 방향)이 있을 때만 검증된 방향으로 보고, 아니면 null.
+ * 원천이 방향을 주지 않으면(진주 drctNm은 대응 미확인, MIN-63) 정적 seed에서 이 노선이 이 정류장을 한 번만 지날 때만
+ * 그 occurrence의 방향·탑승 위치를 쓴다. 두 방향·재방문이면 null(원천 방향 이름으로 추측하지 않음, MIN-57).</li>
  * <li>탑승 위치(boardingRouteStopId)는 검증된 노선·방향에서 이 정류장의 occurrence가 하나로 정해질 때만.
  * 두 번 지나는데 원천이 순서를 알려주지 않으면 null(임의로 첫 occurrence를 고르지 않음).</li>
  * <li>DB에 없는 차량은 vehicle null이며 CONFIRMED도 UNCERTAIN으로 낮춘다. 평가 요약은 CONFIRMED에만 붙인다.</li>
@@ -97,10 +99,18 @@ public class ArrivalService {
 			if (route == null) {
 				continue;
 			}
-			RouteDirection key = new RouteDirection(route.id(), a.direction());
-			Direction direction = a.direction() != null && knownDirections.contains(key)
-					? new Direction(a.direction(), null) : null;
-			String boarding = direction == null ? null : boardingOccurrence(occurrences.get(key), a.stopSequence());
+			Direction direction;
+			String boarding;
+			if (a.direction() == null) {
+				RouteStopRow only = onlyOccurrence(route.id(), occurrences);
+				direction = only == null ? null : new Direction(only.direction(), null);
+				boarding = only == null ? null : Ids.format(only.id());
+			}
+			else {
+				RouteDirection key = new RouteDirection(route.id(), a.direction());
+				direction = knownDirections.contains(key) ? new Direction(a.direction(), null) : null;
+				boarding = direction == null ? null : boardingOccurrence(occurrences.get(key), a.stopSequence());
+			}
 
 			VehicleRow vehicle = a.vehicleNo() == null ? null : vehicles.get(a.vehicleNo());
 			VehicleMatch match = a.vehicleMatch() == null ? VehicleMatch.UNCERTAIN : a.vehicleMatch();
@@ -113,7 +123,7 @@ public class ArrivalService {
 					nonNegative(a.etaSeconds()), nonNegative(a.remainingStops()), vehicleRef, match, summary));
 		}
 
-		FreshnessState freshness = freshness(snapshot.observedAt());
+		FreshnessState freshness = freshnessOf(snapshot.observedAt());
 		Set<NoticeCode> notices = new LinkedHashSet<>();
 		if (freshness == FreshnessState.STALE) {
 			notices.add(NoticeCode.STALE_DATA);
@@ -138,6 +148,16 @@ public class ArrivalService {
 		}
 	}
 
+	/** 이 정류장에서 해당 노선의 occurrence가 (모든 방향을 합쳐) 하나뿐이면 그것, 아니면 null. */
+	private static RouteStopRow onlyOccurrence(long routeId, Map<RouteDirection, List<RouteStopRow>> occurrences) {
+		List<RouteStopRow> ofRoute = occurrences.values()
+			.stream()
+			.flatMap(List::stream)
+			.filter(o -> o.routeId() == routeId)
+			.toList();
+		return ofRoute.size() == 1 ? ofRoute.get(0) : null;
+	}
+
 	private static String boardingOccurrence(List<RouteStopRow> candidates, Integer sequence) {
 		if (candidates == null || candidates.isEmpty()) {
 			return null;
@@ -152,7 +172,8 @@ public class ArrivalService {
 		return candidates.size() == 1 ? Ids.format(candidates.get(0).id()) : null;
 	}
 
-	private FreshnessState freshness(OffsetDateTime observedAt) {
+	/** 원천 관측 시각의 최신성. 관측 시각이나 jinjubus.data.stale-after가 없으면 UNKNOWN. */
+	public FreshnessState freshnessOf(OffsetDateTime observedAt) {
 		Duration staleAfter = properties.staleAfter();
 		if (observedAt == null || staleAfter == null) {
 			return FreshnessState.UNKNOWN;

@@ -12,13 +12,44 @@
 | 그 밖의 `/api` 및 `/api/**` | `Authorization: Bearer <설치 토큰>` | 토큰이 없거나·형식이 틀리거나·등록되지 않았거나·회수되면 `401 UNAUTHORIZED` |
 | `GET /api/v1/stops?query=` · `GET /api/v1/stops/nearby` | 필요 | 정류장 검색·근처 정류장 (MIN-45) |
 | `GET /api/v1/routes/{routeId}/stops?direction=` | 필요 | 노선·방향의 경유 정류장 occurrence (MIN-45) |
-| `GET /api/v1/stops/{stopId}/arrivals` | 필요 | 도착 예정. **DEMO fixture만 동작**, LIVE 원천은 MIN-52 전이라 `504` (MIN-45) |
+| `GET /api/v1/stops/{stopId}/arrivals` | 필요 | 도착 예정. DEMO fixture, LIVE는 진주 도착 원천(MIN-57, 차량은 항상 UNCERTAIN) (MIN-45) |
 | `GET /api/v1/vehicles/{vehicleId}/rating-summary` · `.../ratings` | 필요 | 평가 요약·상세 읽기 (MIN-45) |
 | `GET /api/v1/rating-reasons` · `POST /api/v1/rides/{rideId}/rating` | 필요 | 평가 사유 목록·평가 제출 (MIN-53) |
-| `PUT` · `DELETE /api/v1/installations/me/push-token` | 필요 | 푸시 토큰 등록·변경(204) / 삭제(204, 없어도 204) (MIN-47). 실제 발송은 아직 없음 |
+| `PUT` · `DELETE /api/v1/installations/me/push-token` | 필요 | 푸시 토큰 등록·변경(204) / 삭제(204, 없어도 204) (MIN-47). 발송은 진행 확인(MIN-57)과 `expo-enabled` 설정을 따름 |
 | `POST /api/v1/rides` · `GET .../active` · `GET .../{rideId}` · `POST .../board`·`complete`·`cancel` · `PATCH .../destination` | 필요 | 탑승 선택·복구·확인·하차·취소·목적지 변경 (MIN-49) |
 
 계약 v1의 API는 모두 구현됐습니다. 실시간 원천(LIVE)·진행 정보·실제 Expo 발송은 아래 각 절의 제한을 따릅니다.
+
+### MIN-57 실제 데이터 연결 (2026-10-20)
+
+계약(API 형식·DB)은 바꾸지 않았습니다. 근거는 Data [MIN-63 인계](../../docs/data/MIN-63.md)·[MIN-52 계산 규칙](../../docs/data/MIN-52.md)·[MIN-48 동시 후보](../../docs/data/MIN-48.md)입니다.
+
+| 단계 | LIVE (`source-mode=LIVE`) | DEMO |
+| --- | --- | --- |
+| 원천 | 진주 `getBstaArrival`(인증키 `JINJU_SERVICE_KEY`). 같은 정류장 동시 요청은 원천 1회로 묶음 | `demo/arrivals.json` |
+| 정규화 | `JINJU:route:<routeNo>:<suptNo>`, `JINJU:stop:<bstaSrvcId>`(MIN-44 seed). seed에 없는 노선은 응답에서 뺌 | fixture 원천 ID |
+| 방향·탑승 위치 | drctNm은 쓰지 않음. 이 노선이 정적 seed에서 이 정류장을 **한 번만** 지날 때만 그 방향·occurrence. 두 방향·재방문이면 null | 원천 방향 + seed |
+| ETA·남은 정류장 | `etaSeconds` null(resdlTime 단위 미확인), `remainingStops` = resdlBstaCnt 원형 | fixture |
+| 차량 | 항상 `UNCERTAIN`. 차량번호가 DB와 같아도 CONFIRMED 아님 → Ride 차량 없음 → 평가는 저장되지만 `publicEligible=false` | fixture의 CONFIRMED만 |
+| 관측 시각 | null(`timestamp`=응답일시, 대체 안 함) → `UNKNOWN` | fixture |
+| 진행 정보(`progress`) | null. 위치 원천의 방향·관측 시각·차량 신원 미확인(G1 FAIL_FOR_LIVE) | `demo/vehicles.json` |
+| 하차 알림 | 진행 정보가 없어 보내지 않음 | 진행 확인 스케줄러가 FRESH·남은 2/1일 때 |
+
+원천 응답 처리:
+
+| 원천 응답 | 서버 응답 |
+| --- | --- |
+| HTTP 200 + resultCode 200 | 200, 후보 목록 |
+| HTTP 200 + resultCode 100 `[101] 요청하신 데이터가 존재하지 않습니다.` | 200, 빈 목록(도착 0분·다른 차량으로 채우지 않음) |
+| 연결·응답 시간 초과(`request-timeout`, 기본 20초 안전 상한) | 504 `UPSTREAM_TIMEOUT` |
+| 그 밖의 resultCode·HTTP 오류·해석 불가·인증키 없음 | 504 `UPSTREAM_TIMEOUT` |
+| HTTP 429 | 429 `RATE_LIMITED` + `Retry-After` |
+
+실패는 저장하지 않아 다음 요청이 원천을 다시 부릅니다(복구 후 재조회). 원천 장애 중에도 Ride는 그대로이며 중복 Ride·평가·과거 알림 재발송은 생기지 않습니다. 인증키는 요청 주소에만 넣고 로그·오류 메시지에 남기지 않습니다.
+
+진행 정보(DEMO, `RideProgressService`): RIDING이고 차량이 정해진 Ride만. 선택 차량만 차량번호로 찾고, 원천 위치의 노선·방향이 Ride와 같고 원천 정류장이 occurrence 하나로 정해질 때만 `currentSequence`(재방문은 원천 순서 필요). `remainingStops` = 목적지 순서 − 현재 순서, 목적지를 지나면 null(0으로 보정하지 않음). 차량 소실·방향 불일치·순서 모호 → `VEHICLE_UNCERTAIN`, 오래된 관측 → `STALE_DATA`. 다른 차량으로 바꾸거나 자동 완료·취소하지 않습니다. 위치 점프·역행의 숫자 기준은 미정이라 쓰지 않고, 같은 기준 알림은 UNIQUE로 한 번만 나갑니다.
+
+시험: `./gradlew test --tests '*JinjuArrivalClientTest' --tests '*LiveArrivalCacheTest' --tests '*LiveSourceApiTests' --tests '*RideProgressTests'`. 저장된 실제 공개 응답(`data/fixtures`)을 로컬 HTTP 서버로 재생하는 **고정자료 재생**이며 실제 LIVE 실차 성공이 아닙니다.
 
 ### MIN-53 평가 저장 (2026-10-12)
 
@@ -32,7 +63,7 @@
 
 ### MIN-47 서버 하차 알림 (2026-10-12)
 
-진행 정보(남은 정류장 수)를 받을 때마다 `RideAlertService.onProgress(rideId, remainingStops, freshness)`가 판단합니다. 실제 진행 정보 수집은 MIN-52·57에서 연결하며, 지금은 고정 샘플 테스트로만 동작을 확인했습니다.
+진행 정보(남은 정류장 수)를 받을 때마다 `RideAlertService.onProgress(rideId, remainingStops, freshness)`가 판단합니다. MIN-57부터 진행 확인 스케줄러(`jinjubus.progress.poll-enabled`)가 진행 중 Ride의 진행 정보를 넘깁니다. LIVE는 진행 정보가 없어 알림이 나가지 않고, DEMO만 고정 위치로 동작합니다.
 
 | 조건 | 결과 |
 | --- | --- |
@@ -161,9 +192,13 @@
 
 | 설정 키 | 내용 | 현재 | 결정 이슈 |
 | --- | --- | --- | --- |
-| `jinjubus.data.source-mode` | 서버가 보여줄 데이터 종류(LIVE/DEMO) | `DEMO` (LIVE adapter 전) | MIN-52·MIN-57 |
-| `jinjubus.data.stale-after` | 이 시간보다 오래된 관측은 STALE | 미정 → 비어 있으면 UNKNOWN | MIN-43 |
+| `jinjubus.data.source-mode` | 서버가 보여줄 데이터 종류(LIVE/DEMO) | `DEMO`. LIVE는 진주 도착 원천(MIN-57) | MIN-52·MIN-57 |
+| `jinjubus.data.stale-after` | 이 시간보다 오래된 관측은 STALE | 미정 → 비어 있으면 UNKNOWN. bootTestRun만 `PT2M`(시연 전용) | MIN-43 |
+| `jinjubus.data.arrival-cache-ttl` | LIVE 도착 결과를 정류장별로 재사용하는 시간 | 미정 → 비어 있으면 동시 요청만 원천 1회로 묶음 | MIN-43 |
+| `jinjubus.source.jinju.service-key` / `base-url` / `request-timeout` | 진주 원천 인증키(`JINJU_SERVICE_KEY`)·주소·연결 안전 상한 | 키 없음(LIVE 도착 504)·공식 주소·20초(Data 수집 도구와 같은 값, 운영 검증 아님) | MIN-57·MIN-43 |
+| `jinjubus.progress.poll-enabled` / `poll-delay` | 진행 확인 → 하차 알림 판단 주기 | 꺼짐, 간격 미정. bootTestRun만 켬·`PT10S`(시연 전용) | MIN-43·MIN-57 |
 | `jinjubus.demo.arrivals-resource` | DEMO 도착 fixture 위치 | 비어 있음(0건). bootTestRun은 `classpath:demo/arrivals.json` | MIN-44 seed 후 교체 |
+| `jinjubus.demo.vehicles-resource` | DEMO 차량 위치 fixture 위치 | 비어 있음(progress null). bootTestRun은 `classpath:demo/vehicles.json` | MIN-57 |
 | `jinjubus.ride.selection-expires-after` | SELECTED가 EXPIRED 되는 시간 | 미정 → 비어 있으면 만료 없음 | MIN-43 |
 | `jinjubus.gps.evidence-max-distance-m` / `jinjubus.gps.max-accuracy-m` | GPS 근거 판정 거리·정확도 | 미정 → 비어 있으면 INCONCLUSIVE | MIN-48·MIN-52 |
 | `jinjubus.rating.half-life-days` | 최근 평가 가중치 반감기 | 7 (정책 초기값) | MIN-60 |

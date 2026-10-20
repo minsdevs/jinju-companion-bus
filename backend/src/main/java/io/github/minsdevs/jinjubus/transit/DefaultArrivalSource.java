@@ -7,8 +7,6 @@ import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Component;
 
@@ -17,7 +15,8 @@ import tools.jackson.databind.json.JsonMapper;
 /**
  * 현재 도착 원천.
  * <ul>
- * <li>LIVE: 실시간 adapter는 MIN-52 이후 연결한다. 그 전에는 원천을 쓸 수 없음(504 UPSTREAM_TIMEOUT)으로 응답한다.</li>
+ * <li>LIVE: 진주시 정류소 도착 원천(JinjuArrivalClient, MIN-57). 같은 정류장 요청은 LiveArrivalCache로 묶는다.
+ * 인증키가 없거나 원천이 실패하면 ArrivalSourceException(504·429)이다.</li>
  * <li>DEMO: jinjubus.demo.arrivals-resource의 고정 fixture. 설정이 없거나 fixture에 없는 정류장은 0건이며
  * 관측 시각도 null(UNKNOWN)이다.</li>
  * </ul>
@@ -25,22 +24,26 @@ import tools.jackson.databind.json.JsonMapper;
 @Component
 class DefaultArrivalSource implements ArrivalSource {
 
-	private static final Logger log = LoggerFactory.getLogger(DefaultArrivalSource.class);
-
 	private final Clock clock;
 
 	private final Map<String, DemoStop> demoStops;
 
-	DefaultArrivalSource(Clock clock, DemoProperties demo, ResourceLoader resources, JsonMapper json) {
+	private final JinjuArrivalClient jinju;
+
+	private final LiveArrivalCache live;
+
+	DefaultArrivalSource(Clock clock, DemoProperties demo, DataProperties data, JinjuArrivalClient jinju,
+			ResourceLoader resources, JsonMapper json) {
 		this.clock = clock;
 		this.demoStops = loadDemo(demo.arrivalsResource(), resources, json);
+		this.jinju = jinju;
+		this.live = new LiveArrivalCache(clock, data.arrivalCacheTtl());
 	}
 
 	@Override
 	public ArrivalSnapshot fetch(SourceMode mode, String sourceStopId) {
 		if (mode == SourceMode.LIVE) {
-			log.warn("LIVE arrival source is not connected yet (MIN-52)");
-			throw new ArrivalSourceException(ArrivalSourceException.Kind.UNAVAILABLE, "LIVE adapter not connected");
+			return live.get(sourceStopId, jinju::fetch);
 		}
 		OffsetDateTime now = OffsetDateTime.now(clock);
 		DemoStop stop = demoStops.get(sourceStopId);

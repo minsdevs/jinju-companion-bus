@@ -1,0 +1,5 @@
+{
+  "vehicles": {
+    "DEMO-V1": { "sourceRouteId": "DEMO-R1", "direction": "0", "sourceStopId": "DEMO-S1", "stopSequence": null, "observedSecondsAgo": 5 }
+  }
+}
