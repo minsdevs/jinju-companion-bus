@@ -20,6 +20,17 @@ export class ServerError extends Error {
   }
 }
 export interface RatingDraft { score: number | null; reasonCodes: string[]; otherText: string; }
+function readSelection(saved: string): { body: string; key: string } {
+  try {
+    const pending = JSON.parse(saved);
+    if (!pending || typeof pending.key !== 'string' || !pending.key || typeof pending.body !== 'string') throw new Error();
+    const body = JSON.parse(pending.body);
+    if (!body || typeof body.boardingRouteStopId !== 'string' || !body.boardingRouteStopId || typeof body.destinationRouteStopId !== 'string' || !body.destinationRouteStopId || (body.candidateVehicleId != null && (typeof body.candidateVehicleId !== 'string' || !body.candidateVehicleId))) throw new Error();
+    return { body: pending.body, key: pending.key };
+  } catch {
+    throw new Error('저장된 선택 정보를 읽지 못했어요. 서버에서 이용 상태를 복구해주세요. 새 선택 요청은 보내지 않았어요');
+  }
+}
 export class ServerClient {
   private draftWrites: Promise<void> = Promise.resolve();
   readonly origin: string;
@@ -68,8 +79,10 @@ export class ServerClient {
       await this.store.set(this.key('ride'), ride.rideId);
       const saved = await this.store.get(this.key('selection'));
       if (saved) {
-        const body = JSON.parse((JSON.parse(saved) as { body: string }).body) as S['CreateRideRequest'];
-        if (body.boardingRouteStopId === ride.boarding.routeStopId && body.destinationRouteStopId === ride.destination.routeStopId && (!body.candidateVehicleId || body.candidateVehicleId === ride.vehicle?.vehicleId)) await this.store.remove(this.key('selection'));
+        let body: S['CreateRideRequest'] | null = null;
+        try { body = JSON.parse(readSelection(saved).body) as S['CreateRideRequest']; }
+        catch { /* Preserve damaged pending data; it cannot invalidate the server's active ride. */ }
+        if (body && body.boardingRouteStopId === ride.boarding.routeStopId && body.destinationRouteStopId === ride.destination.routeStopId && (!body.candidateVehicleId || body.candidateVehicleId === ride.vehicle?.vehicleId)) await this.store.remove(this.key('selection'));
       }
       return ride;
     }
@@ -92,7 +105,7 @@ export class ServerClient {
   async select(body: S['CreateRideRequest']) {
     const encoded = JSON.stringify(body);
     const saved = await this.store.get(this.key('selection'));
-    const pending = saved ? JSON.parse(saved) as { body: string; key: string } : { body: encoded, key: this.uuid() };
+    const pending = saved ? readSelection(saved) : { body: encoded, key: this.uuid() };
     if (pending.body !== encoded) throw new Error('이전 선택의 결과를 먼저 복구하거나 같은 선택을 다시 시도해주세요');
     await this.store.set(this.key('selection'), JSON.stringify(pending));
     try {
@@ -108,7 +121,7 @@ export class ServerClient {
   async retrySelection() {
     const saved = await this.store.get(this.key('selection'));
     if (!saved) throw new Error('재시도할 선택 요청이 없어요');
-    const pending = JSON.parse(saved) as { body: string };
+    const pending = readSelection(saved);
     return this.select(JSON.parse(pending.body) as S['CreateRideRequest']);
   }
   board(id: string, location: BoardLocation | null = null) { return this.request<S['Ride']>(`/rides/${encodeURIComponent(id)}/board`, 'POST', { method: 'USER_CONFIRM', deviceLocation: location }); }

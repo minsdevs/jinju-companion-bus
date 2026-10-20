@@ -180,3 +180,26 @@ test('push registration and revocation use authenticated contract methods withou
   assert.equal(requests[1].body,undefined);
   for(const request of requests)assert.equal(new Headers(request.headers).get('Authorization'),'Bearer installation-test');
 });
+
+test('damaged pending selection cannot block authoritative active ride recovery or silently create a replacement', async()=>{
+  for (const damaged of ['{broken', 'null', JSON.stringify({body:'{broken',key:'original'}), JSON.stringify({body:'null',key:'original'})]) {
+    const values=new Map<string,string>();let posts=0;
+    const store:LocalStore={get:async key=>values.get(key)??null,set:async(key,value)=>{values.set(key,value);},remove:async key=>{values.delete(key);}};
+    const current={rideId:'current',status:'RIDING',boarding:{routeStopId:'11'},destination:{routeStopId:'12'},vehicle:null};
+    const transport:typeof fetch=async(url)=>{
+      if(String(url).endsWith('/installations'))return ok({token:'test-token'});
+      if(String(url).endsWith('/rides/active'))return ok({ride:current});
+      posts++;throw new Error('must not send a replacement selection');
+    };
+    const api=new ServerClient('https://a.example',store,()=> 'new-key',transport);
+    await api.connect();
+    const prefix=[...values.keys()].find(key=>key.endsWith('.token'))!.slice(0,-5);
+    values.set(prefix+'selection',damaged);
+    assert.deepEqual(await api.restore(),current);
+    assert.equal(values.get(prefix+'selection'),damaged);
+    await assert.rejects(api.retrySelection(),/저장된 선택 정보를 읽지 못했어요/);
+    await assert.rejects(api.select(selection),/저장된 선택 정보를 읽지 못했어요/);
+    assert.equal(posts,0);
+    assert.equal(values.get(prefix+'selection'),damaged);
+  }
+});
