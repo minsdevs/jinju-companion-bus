@@ -121,6 +121,8 @@ GET /health          → 200 {"groups":["liveness","readiness"],"status":"UP"}
 GET /api/... (토큰 X) → 401 {"code":"UNAUTHORIZED","message":"인증 토큰이 필요합니다."}
 ```
 
+설치 등록은 접속 주소별 1분 10회, 도착 조회는 설치별 1분 60회를 넘으면 `429 RATE_LIMITED`(+`Retry-After`)이고, 16KB보다 큰 요청 본문은 `400 VALIDATION_ERROR`입니다(MIN-61, 초기 보호값·환경변수로 조정). 점검 결과·Freeze 기준·되돌리는 법: [docs/API_CONTRACT.md](docs/API_CONTRACT.md#min-61-보안부하-점검과-freeze-기준-2026-10-20).
+
 거부된 요청은 서버 로그에 `Rejected API request: reason=missing|malformed|unknown`으로 남습니다. 토큰 값은 기록하지 않습니다.
 
 포트를 바꾸려면 `SERVER_PORT=9090 ./gradlew bootRun`처럼 실행합니다. 환경변수 목록은 [.env.example](.env.example)을 참고합니다.

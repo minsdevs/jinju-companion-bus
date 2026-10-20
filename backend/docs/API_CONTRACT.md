@@ -51,6 +51,37 @@
 
 시험: `./gradlew test --tests '*JinjuArrivalClientTest' --tests '*LiveArrivalCacheTest' --tests '*LiveSourceApiTests' --tests '*RideProgressTests'`. 저장된 실제 공개 응답(`data/fixtures`)을 로컬 HTTP 서버로 재생하는 **고정자료 재생**이며 실제 LIVE 실차 성공이 아닙니다.
 
+### MIN-61 보안·부하 점검과 Freeze 기준 (2026-10-20)
+
+계약(API 형식)·DB migration 변경은 없습니다. 429는 계약에 이미 선언된 두 곳에만 씁니다.
+
+| 점검 | 결과 | 시험 |
+| --- | --- | --- |
+| 다른 설치의 Ride 조회·하차·취소·평가 | 404, 원래 Ride 유지 | `SecurityChecksTests`, `RideApiTests`, `RatingApiTests` |
+| 토큰 없음·형식 위조·없는 토큰·쿼리 토큰 | 401 | `SecurityChecksTests`, `InstallationTokenFilterTest` |
+| 임의 차량·검증 결과 지정(추가 필드, UNCERTAIN 후보, NFC 주장) | 무시·저장 안 함·NFC 400 | `SecurityChecksTests`, `LiveSourceApiTests` |
+| 완료 전 평가 | 409 | `SecurityChecksTests` |
+| 기타 글 길이·공백·제어문자, 응답·로그 비노출 | 기존 MIN-53 규칙 유지 | `RatingApiTests` |
+| health·actuator·오류 본문의 내부 정보, 로그의 설치 토큰·푸시 토큰·원천 키 | 노출 0건 | `SecurityChecksTests`, `JinjuArrivalClientTest` |
+| **설치 등록 반복** (수정 전 무제한) | 접속 주소별 1분 `registrations-per-minute`(기본 10) 초과 시 429 + Retry-After | `SecurityChecksTests`, `RequestLimitsTest` |
+| **도착 조회 반복** (수정 전 무제한) | 설치별 1분 `arrivals-per-minute`(기본 60) 초과 시 429 + Retry-After | 같음 |
+| **큰 요청 본문** (수정 전 8KB 본문으로 Ride 생성됨) | `max-request-bytes`(기본 16KB) 초과 시 읽기 전 400 VALIDATION_ERROR, 길이 미표시 본문은 읽는 중 400 | 같음 |
+| 4인 동시 전체 흐름(등록→도착→선택→탑승→하차→평가) | 4건 모두 성공, 설치·Ride·평가 섞임 없음 | `LoadChecksTests` |
+| 같은 키 Ride 생성·같은 평가 4건 동시 | 각각 1건만 저장(201 1회, 나머지 200) | `LoadChecksTests` |
+| 원천 timeout·오류·429·복구, 동시 조회 묶음 | MIN-57 표와 같음 | `LiveSourceApiTests`, `LiveArrivalCacheTest` |
+
+호출 제한 값은 남용을 막는 초기 보호값이며 사용량 측정으로 정한 값이 아닙니다. 서버 메모리의 1분 고정 창이라 재시작하면 초기화되고, 서버를 여러 대로 늘리면 대수만큼 느슨해집니다. 테스트·bootTestRun은 `src/test/resources/config/application.properties`에서 제한을 크게 풉니다.
+
+**응답 시간 실측 (2026-10-20, 내부 목표 p95 500ms):** Apple M1 Max·로컬 Docker PostgreSQL·실제 HTTP(임의 포트), LIVE 도착 조회 4 클라이언트 × 50회, 원천 stub 지연 200ms(저장된 35005 응답), 측정 전용 `arrival-cache-ttl=PT5S`, 첫 조회 캐시 미스 포함. 3회 측정에서 p50 4~5ms·**p95 7~9ms**·최대 215~221ms(첫 미스)·원천 호출 1회/200조회. 이 PC·조건의 값이며 실제 공공 API 지연·운영 서버·TTL 미설정(동시 요청만 묶음) 상태의 성능은 측정하지 않았습니다. staging·실제 공공 API 부하 시험은 하지 않았습니다(공공 API 과호출 금지).
+
+**평가 정책 (MIN-60):** Data 검증 결과 기존 `weighted-halflife7-min5-30d-v1`(7일 반감기·5건·최근 30일 경계 포함·HALF_UP)을 유지합니다. 서버 값 변경 없음, `RatingSyntheticCasesTests`(Data 20사례)·`RatingPolicyCasesTest`(손계산 6사례) 통과.
+
+**Freeze 기준 (10/23 새 기능 중단):** main의 `./gradlew test` 전체 통과, 위 점검 0건, 계약·migration 변경 없음. 이후 backend 변경은 MIN-65(전체 테스트에서 나온 서버 오류 수정)로만 하고 새 기능·새 라이브러리는 추가하지 않습니다.
+
+**알려진 한계:** LIVE 차량 미확정·LIVE 진행 정보/하차 알림 없음(MIN-57), 운영 polling/TTL/stale/timeout 미정(MIN-43), 위치 점프 숫자 기준 없음, iOS 원격 푸시·실기기 수신 미검증(MIN-59), 실제 공공 API·실차 미실행.
+
+**되돌리는 법:** 호출 제한이 문제면 재배포 없이 환경변수 `JINJUBUS_LIMITS_REGISTRATIONS_PER_MINUTE`·`JINJUBUS_LIMITS_ARRIVALS_PER_MINUTE`·`JINJUBUS_LIMITS_MAX_REQUEST_BYTES`를 키웁니다. 코드 전체를 되돌리려면 MIN-61 병합 commit을 `git revert -m 1 <merge>`로 되돌린 PR을 만듭니다(DB 변경이 없어 migration 되돌림은 필요 없음).
+
 ### MIN-53 평가 저장 (2026-10-12)
 
 - 자기 설치의 **COMPLETED** Ride만, Ride당 1회. 다른 설치·없는 Ride `404`, 완료 전·취소·만료 `409`.
@@ -201,6 +232,7 @@
 | `jinjubus.demo.vehicles-resource` | DEMO 차량 위치 fixture 위치 | 비어 있음(progress null). bootTestRun은 `classpath:demo/vehicles.json` | MIN-57 |
 | `jinjubus.ride.selection-expires-after` | SELECTED가 EXPIRED 되는 시간 | 미정 → 비어 있으면 만료 없음 | MIN-43 |
 | `jinjubus.gps.evidence-max-distance-m` / `jinjubus.gps.max-accuracy-m` | GPS 근거 판정 거리·정확도 | 미정 → 비어 있으면 INCONCLUSIVE | MIN-48·MIN-52 |
+| `jinjubus.limits.registrations-per-minute` / `arrivals-per-minute` / `max-request-bytes` | 설치 등록(주소별)·도착 조회(설치별) 1분 호출 수, 요청 본문 최대 크기 | 10 / 60 / 16384 (초기 보호값) | MIN-61 |
 | `jinjubus.rating.half-life-days` | 최근 평가 가중치 반감기 | 7 (정책 초기값) | MIN-60 |
 | `jinjubus.rating.policy-version` | 집계 정책 이름(반감기·기준 변경 시 올림) | `weighted-halflife7-min5-30d-v1` | MIN-60 |
 
@@ -229,4 +261,4 @@
 
 - MIN-42 실기기 설치·서명, OS 큰 글자·안전 영역, 실제 GPS·푸시·지도·HTTP 연결·응답 유실은 미검증입니다. 웹 DEMO 통과로 이 이슈들을 Done 처리하지 않습니다.
 - 플랫폼 담당자의 계정 접근·Docker 준비 확인과 Linear 최신 상세 댓글은 이 세션에서 직접 확인하지 못했습니다.
-- MIN-45·47·49·53의 실제 API 구현, MIN-48·52 실차 판정, MIN-61 등록 호출 제한, 실제 Supabase 적용은 해당 이슈에서 검증합니다.
+- MIN-45·47·49·53의 실제 API 구현, MIN-48·52 실차 판정, MIN-61 등록 호출 제한(2026-10-20 적용), 실제 Supabase 적용은 해당 이슈에서 검증합니다.
