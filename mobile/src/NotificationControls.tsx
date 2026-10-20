@@ -7,6 +7,12 @@ export function NotificationControls({api,ridingId,busy,run}: {api:ServerClient;
   const [permission,setPermission]=useState('미확인');
   const [notice,setNotice]=useState('');
   useEffect(()=>{
+    if(ridingId)return;
+    let current=true;
+    void cancelRideTrials().catch(()=>{if(current)setNotice('대기 중인 시험 알림을 취소하지 못했어요. 시험 알림 취소 버튼으로 다시 시도해주세요. 수동 이용은 유지해요.');});
+    return ()=>{current=false;};
+  },[ridingId]);
+  useEffect(()=>{
     let current=true;
     async function refresh() {
       try {
