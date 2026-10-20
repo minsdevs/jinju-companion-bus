@@ -2,7 +2,7 @@
 
 진주동행버스 서버입니다. 담당: 민석(backend).
 
-**현재 상태 (MIN-53, 2026-10-12):** 서버 실행, 공개 health, PostgreSQL DB 구조(Flyway migration), 익명 설치 등록·토큰 확인, 정류장 검색·근처 정류장·노선 경유 정류장·도착 예정·차량 평가 요약/상세 읽기, 푸시 토큰 등록·삭제, 탑승 선택·확인·하차·취소·목적지 변경·복구, 평가 사유·평가 제출 API가 동작합니다. 도착 예정은 **DEMO fixture만** 동작하며 LIVE 실시간 원천(MIN-52)은 아직 연결되지 않았습니다. 실제 진주 110/120번 정적 노선·정류장 seed(MIN-44)는 DB에 적용해 정류장·노선 조회와 목적지 선택까지 확인했습니다(아래 "실제 정적 노선 seed"). 계약 v1의 API는 모두 구현됐고, 하차 알림 발송 로직(MIN-47)은 진행 정보 연결(MIN-57) 전이라 시험으로만 확인했습니다.
+**현재 상태 (MIN-57, 2026-10-20):** 서버 실행, 공개 health, PostgreSQL DB 구조(Flyway migration), 익명 설치 등록·토큰 확인, 정류장 검색·근처 정류장·노선 경유 정류장·도착 예정·차량 평가 요약/상세 읽기, 푸시 토큰 등록·삭제, 탑승 선택·확인·하차·취소·목적지 변경·복구, 평가 사유·평가 제출 API가 동작합니다. 도착 예정은 DEMO fixture와 **LIVE 진주 도착 원천**(MIN-57, 인증키 필요)으로 동작합니다. LIVE 차량은 항상 UNCERTAIN이라 평가는 공개 집계에서 빠지고, LIVE 진행 정보·하차 알림은 원천 한계(G1 FAIL_FOR_LIVE)로 만들지 않습니다. DEMO는 고정 차량 위치로 진행 정보 → 하차 알림까지 연결됩니다. 실제 진주 110/120번 정적 노선·정류장 seed(MIN-44)는 DB에 적용해 확인했습니다(아래 "실제 정적 노선 seed"). LIVE 연결 시험은 저장된 공개 응답 재생이며 실차 확인이 아닙니다. 규칙: [docs/API_CONTRACT.md](docs/API_CONTRACT.md#min-57-실제-데이터-연결-2026-10-20).
 
 - API 계약(원본): [`contracts/openapi.yaml`](../contracts/openapi.yaml) · 읽는 법: [docs/API_CONTRACT.md](docs/API_CONTRACT.md)
 - DB 구조: [docs/ERD.md](docs/ERD.md)
@@ -65,7 +65,7 @@ curl -i -H "Authorization: Bearer $T" "http://localhost:8080/api/v1/stops?query=
 
 ### 실제 정적 노선 seed (MIN-44 → MIN-45)
 
-Data가 넘긴 [`data/seeds/min44/upsert-static.sql`](../data/seeds/min44/upsert-static.sql)은 진주 110/0·120/0의 노선 2·정류장 111·경유 항목 121개입니다. 서버가 migration을 적용한 DB에 그대로 실행하며, 여러 번 실행해도 행과 ID가 같습니다. 정적 원본에서 왔다는 뜻으로 `LIVE`로 들어가므로 서버를 `JINJUBUS_DATA_SOURCE_MODE=LIVE`로 켜야 보입니다. 이 경우에도 실시간 도착은 MIN-52 전이라 504입니다.
+Data가 넘긴 [`data/seeds/min44/upsert-static.sql`](../data/seeds/min44/upsert-static.sql)은 진주 110/0·120/0의 노선 2·정류장 111·경유 항목 121개입니다. 서버가 migration을 적용한 DB에 그대로 실행하며, 여러 번 실행해도 행과 ID가 같습니다. 정적 원본에서 왔다는 뜻으로 `LIVE`로 들어가므로 서버를 `JINJUBUS_DATA_SOURCE_MODE=LIVE`로 켜야 보입니다. 실시간 도착은 `JINJU_SERVICE_KEY`(공공데이터포털 인증키, 저장소·채팅에 남기지 않음)를 넣어야 동작하며, 없으면 504입니다.
 
 ```bash
 psql "<DB 연결 문자열>" -v ON_ERROR_STOP=1 -f ../data/seeds/min44/upsert-static.sql
@@ -75,7 +75,7 @@ curl -G -H "Authorization: Bearer $T" --data-urlencode "query=진주시청" http
 
 자동 테스트 `StaticSeedApiTests`가 같은 SQL을 빈 PostgreSQL에 두 번 적용하고, 반대편 정류장 구분·방향별 순서·이후 정류장만 목적지로 선택되는지 확인합니다.
 
-푸시 토큰(MIN-47)은 등록·변경·삭제만 동작합니다. 서버 하차 알림 발송은 아직 없습니다.
+푸시 토큰(MIN-47)은 등록·변경·삭제가 동작합니다. 하차 알림은 진행 확인 스케줄러(MIN-57)가 판단하고, 실제 Expo 발송은 `JINJUBUS_PUSH_EXPO_ENABLED=true`일 때만 합니다(기본은 꺼져 `PUSH_DISABLED`로 기록).
 
 ```bash
 # 12) 푸시 토큰 등록·변경: 204 (같은 값 재전송도 204)
@@ -108,6 +108,8 @@ curl -i -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json
   -d '{"score":2,"reasonCodes":["OTHER"],"otherText":"에어컨이 너무 셌어요"}' http://localhost:8080/api/v1/rides/<rideId>/rating
 ```
 
+DEMO 진행 정보·하차 알림(MIN-57, bootTestRun): `DEMO-V1`은 시연100 방향 0의 "시연 대학 앞"(순서 1)에 고정입니다. 6~8번의 CONFIRMED 후보(DEMO-V1)를 `candidateVehicleId`로 골라 목적지를 "시연 역"(순서 3)으로 선택·탑승 확인하면, Ride의 `progress`가 `currentSequence: 1`·`remainingStops: 2`이고 약 10초 안에 기준 2 하차 알림이 한 번 처리됩니다(서버 로그 `Ride alert ... threshold=2`). 실제 이동은 없는 시연 값입니다.
+
 공개 집계 정책은 `weighted-halflife7-min5-30d-v1`(7일 반감기·5건부터 공개·최근 30일 경계 포함)입니다. Data MIN-60 검토 결과 그대로 유지하며, `RatingSyntheticCasesTests`가 Data의 경계·제외 20사례(`../data/fixtures/min60-synthetic.json`)를 실제 DB에 넣어 공개 요약과 대조합니다. 같은 Ride의 다른 평가는 저장 단계에서 409로 거부되므로 처음 평가만 집계됩니다.
 
 동작 규칙과 설정 키는 [docs/API_CONTRACT.md](docs/API_CONTRACT.md#min-45-조회-api-동작-규칙-2026-10-12)에 있습니다.
@@ -130,9 +132,9 @@ GET /api/... (토큰 X) → 401 {"code":"UNAUTHORIZED","message":"인증 토큰�
 | `src/main/java/.../JinjuBusApplication.java` | 서버 시작점 |
 | `src/main/java/.../auth/` | 설치 토큰 인증 필터(`/api/*`, 설치 등록만 예외)와 토큰 확인 인터페이스 |
 | `src/main/java/.../installation/` | 설치 등록 API, 토큰 발급·해시, DB 토큰 확인 |
-| `src/main/java/.../transit/` | 정류장 검색·근처·노선 경유 정류장·도착 예정 조회, 도착 원천(`ArrivalSource`, LIVE는 MIN-52) |
+| `src/main/java/.../transit/` | 정류장 검색·근처·노선 경유 정류장·도착 예정 조회, 도착 원천(`ArrivalSource`, LIVE 진주 원천 `JinjuArrivalClient`)·차량 위치 원천(`VehiclePositionSource`, DEMO만) |
 | `src/main/java/.../rating/` | 차량(노선 기준) 평가 요약·상세 읽기 |
-| `src/main/java/.../ride/` | 탑승(Ride) 상태 전이·소유권·멱등·GPS 보조 근거 |
+| `src/main/java/.../ride/` | 탑승(Ride) 상태 전이·소유권·멱등·GPS 보조 근거, 진행 정보·하차 알림 연결(`RideProgressService`) |
 | `src/test/resources/db/demo/`, `src/test/resources/demo/` | bootTestRun 전용 시연 노선·정류장·도착 fixture (운영 migration 아님) |
 | `src/main/resources/db/migration/` | DB migration(`V1__...sql`)과 권한 회수 콜백(`afterMigrate.sql`) |
 | `src/test/.../contract/` | `contracts/openapi.yaml` 계약 테스트 |

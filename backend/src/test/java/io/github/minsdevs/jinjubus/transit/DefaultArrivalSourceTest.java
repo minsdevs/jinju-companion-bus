@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 
@@ -14,19 +15,27 @@ import io.github.minsdevs.jinjubus.transit.ArrivalSource.ArrivalSnapshot;
 import io.github.minsdevs.jinjubus.transit.ArrivalSource.ArrivalSourceException;
 import tools.jackson.databind.json.JsonMapper;
 
-/** 현재 기본 원천: LIVE는 adapter 연결 전(MIN-52)이라 실패, DEMO는 bootTestRun용 fixture를 그대로 돌려준다. */
+/** 기본 원천: LIVE는 진주 원천(인증키 필요, 원본 재생은 JinjuArrivalClientTest), DEMO는 bootTestRun용 fixture. */
 class DefaultArrivalSourceTest {
 
 	private final Clock clock = Clock.fixed(Instant.parse("2026-10-12T00:00:00Z"), ZoneId.of("Asia/Seoul"));
 
 	private DefaultArrivalSource source(String location) {
-		return new DefaultArrivalSource(clock, new DemoProperties(location), new DefaultResourceLoader(),
-				JsonMapper.builder().build());
+		JsonMapper json = JsonMapper.builder().build();
+		JinjuArrivalClient jinju = new JinjuArrivalClient(
+				new JinjuSourceProperties("http://127.0.0.1:9", null, Duration.ofSeconds(1)), json, clock);
+		return new DefaultArrivalSource(clock, new DemoProperties(location, null),
+				new DataProperties(SourceMode.DEMO, null, null), jinju, new DefaultResourceLoader(), json);
 	}
 
 	@Test
-	void liveIsNotConnectedYet() {
-		assertThatThrownBy(() -> source("classpath:demo/arrivals.json").fetch(SourceMode.LIVE, "DEMO-S1"))
+	void liveWithoutServiceKeyOrJinjuStopIsUnavailable() {
+		ArrivalSource source = source("classpath:demo/arrivals.json");
+
+		assertThatThrownBy(() -> source.fetch(SourceMode.LIVE, "JINJU:stop:35005"))
+			.isInstanceOfSatisfying(ArrivalSourceException.class,
+					ex -> assertThat(ex.kind()).isEqualTo(ArrivalSourceException.Kind.UNAVAILABLE));
+		assertThatThrownBy(() -> source.fetch(SourceMode.LIVE, "DEMO-S1"))
 			.isInstanceOfSatisfying(ArrivalSourceException.class,
 					ex -> assertThat(ex.kind()).isEqualTo(ArrivalSourceException.Kind.UNAVAILABLE));
 	}

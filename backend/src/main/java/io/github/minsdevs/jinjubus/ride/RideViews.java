@@ -51,17 +51,17 @@ public final class RideViews {
 	}
 
 	/**
-	 * 진행 정보(progress)는 실시간 차량 위치 adapter(MIN-52) 전이라 아직 만들지 않는다. RIDING이어도 null이며
+	 * @param progress RideProgressService가 계산한 진행 정보(MIN-57). RIDING이 아니거나 계산할 근거가 없으면 null이며
 	 * 남은 정류장 수를 추측해 채우지 않는다.
 	 */
-	static Ride view(RideRow row, ZoneId zone) {
+	static Ride view(RideRow row, ZoneId zone, RideProgress progress) {
 		boolean completed = "COMPLETED".equals(row.status());
 		Boolean eligible = completed ? publicEligible(row.sourceMode(), row.verificationResult(), row.vehicleId()) : null;
 		return new Ride(row.id(), row.status(), row.sourceMode(),
 				new RouteRef(Ids.format(row.routeId()), row.routeNo(), new Direction(row.direction(), null)),
 				stop(row.boarding()), stop(row.destination()),
 				row.vehicleId() == null ? null : new VehicleRef(Ids.format(row.vehicleId()), row.vehicleNo()),
-				new Verification(row.verificationMethod(), row.verificationResult(), row.gpsEvidence()), null,
+				new Verification(row.verificationMethod(), row.verificationResult(), row.gpsEvidence()), progress,
 				new RideRating(completed && !row.rated(), row.rated(), eligible), at(row.createdAt(), zone),
 				at(row.expiresAt(), zone), at(row.boardedAt(), zone), at(row.endedAt(), zone));
 	}

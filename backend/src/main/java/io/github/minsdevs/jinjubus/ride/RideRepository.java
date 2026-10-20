@@ -3,6 +3,7 @@ package io.github.minsdevs.jinjubus.ride;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -17,7 +18,7 @@ import org.springframework.stereotype.Repository;
 class RideRepository {
 
 	private static final String SELECT_RIDE = """
-			SELECT d.id, d.source_mode, d.status, d.route_id, r.route_no, d.direction,
+			SELECT d.id, d.source_mode, d.status, d.route_id, r.route_no, r.source_route_id, d.direction,
 				b.id AS b_id, b.stop_sequence AS b_seq, bs.id AS b_stop, bs.name AS b_name,
 				bs.latitude AS b_lat, bs.longitude AS b_lng,
 				t.id AS t_id, t.stop_sequence AS t_seq, ts.id AS t_stop, ts.name AS t_name,
@@ -97,6 +98,26 @@ class RideRepository {
 			.optional();
 	}
 
+	/**
+	 * 진행 정보 확인 대상(MIN-57): 차량이 정해진 RIDING Ride 전체. 서버 내부 스케줄러만 쓰며 API 응답에 쓰지 않는다.
+	 */
+	List<RideRow> findRidingWithVehicle() {
+		return jdbc.sql(SELECT_RIDE + " WHERE d.status = 'RIDING' AND d.vehicle_id IS NOT NULL ORDER BY d.boarded_at, d.id")
+			.query(RideRepository::rideRow)
+			.list();
+	}
+
+	/** Ride 노선·방향에서 원천 정류장 ID가 같은 occurrence들(재방문이면 여러 행). */
+	List<Occurrence> occurrences(long routeId, String direction, String sourceStopId) {
+		return jdbc.sql("""
+				SELECT rs.id, rs.stop_sequence FROM jinjubus.route_stop rs JOIN jinjubus.stop s ON s.id = rs.stop_id
+				WHERE rs.route_id = :route AND rs.direction = :direction AND s.source_stop_id = :stop
+				ORDER BY rs.stop_sequence
+				""").param("route", routeId).param("direction", direction).param("stop", sourceStopId)
+			.query((rs, n) -> new Occurrence(rs.getLong("id"), rs.getInt("stop_sequence")))
+			.list();
+	}
+
 	/** 만료 시각이 지난 SELECTED를 EXPIRED로 바꾼다. 탑승하지 않은 선택만 대상이다. */
 	int expireDue(UUID installationId, OffsetDateTime now) {
 		return jdbc.sql("""
@@ -143,7 +164,8 @@ class RideRepository {
 
 	private static RideRow rideRow(ResultSet rs, int rowNum) throws SQLException {
 		return new RideRow(rs.getObject("id", UUID.class), rs.getString("source_mode"), rs.getString("status"),
-				rs.getLong("route_id"), rs.getString("route_no"), rs.getString("direction"),
+				rs.getLong("route_id"), rs.getString("route_no"), rs.getString("source_route_id"),
+				rs.getString("direction"),
 				new StopAt(rs.getLong("b_id"), rs.getInt("b_seq"), rs.getLong("b_stop"), rs.getString("b_name"),
 						rs.getObject("b_lat", Double.class), rs.getObject("b_lng", Double.class)),
 				new StopAt(rs.getLong("t_id"), rs.getInt("t_seq"), rs.getLong("t_stop"), rs.getString("t_name"),
@@ -166,10 +188,14 @@ class RideRepository {
 	record KeyedRide(UUID id, byte[] requestHash) {
 	}
 
+	record Occurrence(long routeStopId, int sequence) {
+	}
+
 	record StopAt(long routeStopId, int sequence, long stopId, String name, Double lat, Double lng) {
 	}
 
-	record RideRow(UUID id, String sourceMode, String status, long routeId, String routeNo, String direction,
+	record RideRow(UUID id, String sourceMode, String status, long routeId, String routeNo, String sourceRouteId,
+			String direction,
 			StopAt boarding, StopAt destination, Long vehicleId, String vehicleNo, String verificationMethod,
 			String verificationResult, String gpsEvidence, OffsetDateTime createdAt, OffsetDateTime expiresAt,
 			OffsetDateTime boardedAt, OffsetDateTime endedAt, boolean rated) {

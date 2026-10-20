@@ -59,15 +59,18 @@ class RideService {
 
 	private final GpsProperties gps;
 
+	private final RideProgressService progress;
+
 	private final Clock clock;
 
 	RideService(RideRepository rides, ArrivalService arrivals, DataProperties data, RideProperties properties,
-			GpsProperties gps, Clock clock) {
+			GpsProperties gps, RideProgressService progress, Clock clock) {
 		this.rides = rides;
 		this.arrivals = arrivals;
 		this.data = data;
 		this.properties = properties;
 		this.gps = gps;
+		this.progress = progress;
 		this.clock = clock;
 	}
 
@@ -242,7 +245,7 @@ class RideService {
 	}
 
 	private Ride view(RideRow row) {
-		return RideViews.view(row, clock.getZone());
+		return RideViews.view(row, clock.getZone(), progress.progress(row));
 	}
 
 	private OffsetDateTime now() {
