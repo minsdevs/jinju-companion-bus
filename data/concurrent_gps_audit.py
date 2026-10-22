@@ -12,8 +12,17 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def coordinates(point):
+    if (not isinstance(point, (list, tuple)) or len(point) != 2
+            or any(type(v) not in (int, float) for v in point)
+            or not -90 <= point[0] <= 90 or not -180 <= point[1] <= 180):
+        # Range comparisons reject NaN/infinity as well as impossible positions.
+        raise ValueError('INVALID_COORDINATES')
+    return point
+
+
 def distance(a, b):
-    lat1, lon1, lat2, lon2 = map(math.radians, (*a, *b))
+    lat1, lon1, lat2, lon2 = map(math.radians, (*coordinates(a), *coordinates(b)))
     h = math.sin((lat2-lat1)/2)**2 + math.cos(lat1)*math.cos(lat2)*math.sin((lon2-lon1)/2)**2
     return 6371000*2*math.asin(min(1, math.sqrt(h)))
 
@@ -38,9 +47,7 @@ def analyze(packet):
     t = datetime.fromisoformat(packet['gpsTime'])
     if t.tzinfo is None:
         raise ValueError('TIMEZONE_REQUIRED')
-    point = packet['coordinates']
-    if len(point) != 2 or any(not math.isfinite(v) for v in point) or not -90 <= point[0] <= 90 or not -180 <= point[1] <= 180:
-        raise ValueError('INVALID_COORDINATES')
+    point = coordinates(packet['coordinates'])
     vehicles, hashes, positions = [], {}, {}
     for vehicle in packet['vehicles']:
         route, variant, suffix = vehicle['routeNo'], vehicle['suptNo'], vehicle['suffix']
@@ -64,7 +71,12 @@ def analyze(packet):
             item = dict(side=side, receiptOffsetSeconds=round(delta,3), suffixMatches=len(candidates), source=relative)
             if len(candidates) == 1:
                 row = candidates[0]
-                buspoint = (float(row['lttd']), float(row['lgtd']))
+                try:
+                    if any(isinstance(row[k], bool) for k in ('lttd', 'lgtd')):
+                        raise ValueError('INVALID_COORDINATES')
+                    buspoint = coordinates((float(row['lttd']), float(row['lgtd'])))
+                except (KeyError, TypeError, ValueError, OverflowError):
+                    raise ValueError('INVALID_COORDINATES') from None
                 item.update(distanceToReportedGpsM=round(distance(point,buspoint),3),
                             sourceStopId=row.get('pasgBstaSrvcId'), sourceDirectionLabel=row.get('drctNm'))
                 positions.setdefault(side, []).append(buspoint)

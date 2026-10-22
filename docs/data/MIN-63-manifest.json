@@ -146,7 +146,7 @@
     },
     {
       "path": "data/concurrent_gps_audit.py",
-      "sha256Utf8Lf": "0aeb64ecf665c0ea9496c2e85050d38e51ac3346bbddd2d95f12e7d5a56327a4"
+      "sha256Utf8Lf": "4ac62fa0aeaaf019a4b7ed10ea11f8e192b2864b91a97179393a3b5d10a03ecb"
     },
     {
       "path": "data/field_observation_audit.py",
@@ -4634,7 +4634,7 @@
     },
     {
       "path": "data/README.md",
-      "sha256Utf8Lf": "3882897248f6959df690edca456c9521cdb8723d269c18fbc71762ba10f8fbd7"
+      "sha256Utf8Lf": "dc38fc2b83ce70df8f4ff15cd1c3e4204270c13fdb1b615daba4ed1972f1a624"
     },
     {
       "path": "data/recheck_request_audit.py",
@@ -4678,7 +4678,7 @@
     },
     {
       "path": "data/test_concurrent_gps_audit.py",
-      "sha256Utf8Lf": "90b739804c1c05684dab5f5c25c6f789a51d4dbc8ebac440385a8f9783ecc9e8"
+      "sha256Utf8Lf": "196a737efa2ea654da40fa16fbbfb8742abba448e751ab6642e97db48ea340e3"
     },
     {
       "path": "data/test_field_collection.py",
@@ -4831,6 +4831,10 @@
     {
       "path": "docs/data/MIN-63.md",
       "sha256Utf8Lf": "3a47bb319e018cdb9b1f536f41d47c19281fdfcc931237e0c09290060ffd0c32"
+    },
+    {
+      "path": "docs/data/MIN-66.md",
+      "sha256Utf8Lf": "a313ddabdf04555298f34d159a165c4919d234a8361ef2332207bbf5e5ff37ae"
     },
     {
       "path": "docs/data/MIN-74.md",

@@ -27,6 +27,8 @@ Data 작업 결과는 코드와 같은 저장소에 Markdown으로 남깁니다.
 
 ## 기존 기록
 
+- [MIN-66 · 10/22 기존 Data 재검증·좌표 입력 오류 수정](../docs/data/MIN-66.md) — 기존 결과 재현, 서버 관련 단위 검사와 미실행 범위 구분.
+
 - [MIN-74 · 중간발표용 2주차 Data 요약](../docs/data/MIN-74.md) — 10/16까지 결과와 10/17 이후 보완을 구분.
 
 - [MIN-48 · 10/17 동시 복수 버스·GPS 최종 검증과 인계](../docs/data/MIN-48.md) — [실측 파생 결과·수집 공백](../docs/data/MIN-48-concurrent-results.json). Data 조사 완료 범위이며 LIVE 자동확정/운영수치 승인이 아니다.
