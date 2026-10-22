@@ -24,4 +24,3 @@
 - **10/17:** backend·mobile·platform 후속 이슈에 다중 후보·누락·복구 처리와 정상 흐름의 검증 조건을 보완했다. **G1 미통과·운영수치 미확정은 유지**하며, 후속 구현 완료를 뜻하지 않는다.
 
 근거: [10/16 고정 인계 기록](https://github.com/minsdevs/jinju-companion-bus/blob/7e25c6f7707cc7ed30f35876df9f746fca544545/docs/data/MIN-63.md) · [10/17 실측 보완 PR43](https://github.com/minsdevs/jinju-companion-bus/pull/43) · [후속 검증 조건 PR44](https://github.com/minsdevs/jinju-companion-bus/pull/44).
-
