@@ -7,6 +7,7 @@ import { serverStore } from './serverStore';
 import { Button, Card, Notice, RatingSummary, styles } from './ui';
 import { RideJourney } from './RideJourney';
 import { NotificationControls } from './NotificationControls';
+import { StopMap } from './StopMap';
 import { resolveRideOpen, type RideOpen } from './notificationData';
 type S = components['schemas'];
 async function lookupResponse<T>(request: Promise<T>): Promise<T> {
@@ -77,6 +78,11 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled }
     }
     if (next && ['SELECTED', 'RIDING'].includes(next.status)) setRideRoute(await api.route(next.route.routeId, next.route.direction.code));
   }
+  async function chooseServerStop(api: ServerClient, stopId: string) {
+    const generation = clearLookup();
+    const result = await lookupResponse(api.arrivals(stopId));
+    if (generation === lookupGeneration.current) setArrivals(result);
+  }
   useEffect(() => {
     if (!notificationOpen || busy || lock.current || handledOpen.current===notificationOpen.requestId) return;
     handledOpen.current=notificationOpen.requestId;setOpen(true);
@@ -114,7 +120,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled }
     <Text accessibilityRole="header" style={styles.body}>앱·서버 연결 시험</Text>
     <Button secondary label={open ? '서버 시험 접기' : '서버 연결 시험 열기'} onPress={() => setOpen(!open)} />
     {open && <>
-      <Notice>실제 HTTP 응답을 사용해요. 데이터가 DEMO이면 실제 운행이 아니며, 지도·푸시는 연결 준비 중이며 기기 위치는 선택한 경우에만 일회성 탑승 보조로 사용해요.</Notice>
+      <Notice>실제 HTTP 응답을 사용해요. DEMO는 실제 운행이 아니에요. 지도 배경과 운행 데이터는 구분하며, 알림은 로컬 시험용이에요. 기기 위치는 선택한 경우에만 일회성 탑승 보조로 사용해요.</Notice>
       {Platform.OS === 'web' && <Text style={styles.muted}>웹 시험 토큰은 메모리에만 보관해요. 페이지를 새로 열면 새 설치로 연결돼요. 휴대폰은 보안 저장소를 사용해요.</Text>}
       {!client ? <>
         <TextInput accessibilityLabel="시험 서버 주소" autoCapitalize="none" autoCorrect={false} style={styles.input} value={address} onChangeText={setAddress} placeholder="https://시험서버 또는 Mac의 로컬 주소:8080" />
@@ -140,10 +146,9 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled }
           })} />
           {stops && <Text style={styles.muted}>정류장 데이터: {stops.sourceMode}</Text>}
           {stops?.items.length === 0 && <Notice>검색 결과가 없어요. 검색어를 바꿔주세요.</Notice>}
+          {!!stops?.items.length && !route && <StopMap showSequence={false} stops={stops.items.map((stop, index) => ({ ...stop, routeStopId: stop.stopId, sequence: index + 1 }))} onSelect={stop => { if (!busy) void run(() => chooseServerStop(client, stop.stopId)); }} />}
           {stops?.items.map(stop => <Button key={stop.stopId} secondary label={`${stop.name} · 정류장 ${stop.stopId}`} disabled={busy} onPress={() => void run(async () => {
-            const generation = clearLookup();
-            const result = await lookupResponse(client.arrivals(stop.stopId));
-            if (generation === lookupGeneration.current) setArrivals(result);
+            await chooseServerStop(client, stop.stopId);
           })} />)}
           {arrivals && <>
             <Notice>도착 데이터: {arrivals.meta.sourceMode} · 최신 여부: {arrivals.meta.freshnessState} · 원천시각 {arrivals.meta.observedAt ?? '확인 불가'} · 수신시각 {arrivals.meta.fetchedAt}</Notice>
@@ -168,6 +173,11 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled }
           </>}
           {route && candidate && <Card>
             <Text style={styles.body}>목적지 선택 · {route.sourceMode}</Text>
+            <StopMap key={`${route.routeId}:${route.direction.code}`} stops={route.stops} selectedId={destination} onSelect={stop => {
+              if (busy) return;
+              if (later.some(item => item.routeStopId === stop.routeStopId)) setDestination(stop.routeStopId);
+              else setError('탑승 위치 이후의 정류장만 목적지로 선택할 수 있어요. 아래 목록에서도 고를 수 있어요.');
+            }} />
             {!boarding && <Notice>탑승 위치를 확인할 수 없어 선택할 수 없어요.</Notice>}
             {boarding && !later.length && <Notice>이후 정류장이 없어요. 다른 정류장을 선택해주세요.</Notice>}
             {later.map(stop => <Button key={stop.routeStopId} secondary selected={destination === stop.routeStopId} label={`${stop.name} · ${stop.sequence}번째`} disabled={busy} onPress={() => setDestination(stop.routeStopId)} />)}

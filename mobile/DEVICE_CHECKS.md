@@ -1,5 +1,7 @@
 # MIN-59 실기기 시험 기록
 
+**2026-10-24 갱신:** 아래는 날짜별 당시 기록이다. 민석 10/20 결정으로 기존 2주차 이슈는 iPhone 근거로 종료하고 Android는 MIN-73으로 모았다. 원격 푸시는 발표 범위에서 제외했다. 오늘 iPhone17/iOS27.0.1의 실제 NAVER 지도·마커 선택·이전 정류장 차단·위치 거부 수동 선택·최대 글자 잘림 없음, 임시 잘못된 지도 ID에서도 목록·검색 가능을 희원이 확인했다. 정상 지도 빌드로 재설치·실행 후 실제 배경·마커가 다시 보인다는 확인도 받았다. Codex AI가 두 네이티브 빌드와 설치를 실행했고 정상 복구 빌드의 codesign 검증을 통과했다. [지도 설정/증거](MAPS_SETUP.md), [Android 가상 기기 결과](ANDROID_CHECKS.md)를 따른다. 예전 Android 미실행·지도 미정·원격 자격 대기 기록을 현재 상태로 해석하지 않는다. 실제 버스/참가자 관찰 MIN-58은 아직 미실행이다.
+
 2026-10-19 / 희원·mobile. 앱 코드 기준: MIN-51 [PR47](https://github.com/minsdevs/jinju-companion-bus/pull/47), main `5e51950139ba674f7a1260357c619de54a6d7f68`. iPhone 17 / iOS 27.0.1 / Expo57·React Native0.86.3 개발 앱. Codex AI가 빌드·설치·서명·실행했고 실제 화면 관찰은 희원이 수행했다. 서버는 Mac에서 실행한 임시 Spring/PostgreSQL DEMO이며 원격 LIVE 서버 버전·실차 사건과 연결되지 않았다.
 
 | 시나리오 | 실제 결과 | 근거·한계 |
