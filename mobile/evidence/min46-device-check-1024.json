@@ -25,7 +25,8 @@
     "invalidKeyManualDestinationConfirmed": true,
     "locationDeniedManualBoarding": true,
     "normalMapRestored": true,
-    "markerDestinationConfirmed": true
+    "markerDestinationConfirmed": true,
+    "previousStopRejectedAndDestinationKept": true
   },
   "quota": {
     "application": "jinju-bus-demo",
