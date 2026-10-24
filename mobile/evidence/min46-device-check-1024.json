@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-24",
+  "issue": "MIN-46",
+  "sdk": "@mj-studio/react-native-naver-map 2.9.1 / NMapsMap 3.23.2",
+  "iphone": {
+    "model": "iPhone17",
+    "os": "27.0.1",
+    "observer": "희원",
+    "mapBackgroundAndMarkers": true,
+    "markerSelection": true,
+    "previousStopRejected": true,
+    "locationDeniedManualAndMap": true,
+    "maximumTextNoClipping": true,
+    "invalidKeyManualSearchSelection": true,
+    "normalMapRestored": true,
+    "httpCompletedRatingDemoExcluded": true
+  },
+  "android": {
+    "type": "API35 AOSP ARM64 emulator, not physical",
+    "observer": "Codex AI",
+    "nativeBuildInstall": true,
+    "mapBackgroundAndMarkers": true,
+    "markerBoardingSelection": true,
+    "invalidKey401Logged": true,
+    "invalidKeyManualDestinationConfirmed": true,
+    "locationDeniedManualBoarding": true,
+    "normalMapRestored": true,
+    "markerDestinationConfirmed": true,
+    "previousStopRejectedAndDestinationKept": true
+  },
+  "quota": {
+    "application": "jinju-bus-demo",
+    "registeredBy": "Codex AI with user action-time approval",
+    "termsAcceptedBy": "희원",
+    "paymentRegistrationBy": "희원",
+    "representativeAccountVerified": true,
+    "applicationsObserved": 1,
+    "dynamicMapUsageBeforeTest": 0,
+    "dailyLimit": 1000,
+    "monthlyLimit": 10000,
+    "exceedAllowed": false,
+    "propagationOvershootWarning": true,
+    "actualLimitRejectionNotStressTested": true
+  },
+  "keyErrorNativeTest": "Both OS passed actual invalid-ID native build and manual selection, then normal map restored",
+  "liveRideOrRealVehicleValidation": false
+}

@@ -84,13 +84,12 @@ export default function App() {
       <Button label="취소할게요" onPress={() => { dispatch({ type: 'cancel' }); setCancel(false); }} />
       <Button secondary label="선택 유지" onPress={() => setCancel(false)} /></Card>}
     {flow.screen === 'home' && <>
-      <View style={app.map}><Text style={styles.muted}>시연 지도 영역 · 지도 SDK 미연결</Text><Text style={app.mapStop}>● 정류장</Text><Text style={styles.muted}>좌표는 확인되지 않았어요</Text><Button secondary label="내 위치" onPress={() => setPermission('location')} /></View>
+      <StaticDestinationPicker />
       {locationNotice ? <Notice>{locationNotice}</Notice> : null}
       <Card><Text style={styles.body}>경상국립대학교 · 시연 정류장</Text>
         {active ? <Button label="선택한 이용으로 돌아가기" onPress={() => go(flow.rideStatus === 'RIDING' ? 'riding' : 'confirm')} /> : <Button label="정류장 변경" onPress={() => go('stops')} />}
         {flow.rideStatus === 'COMPLETED' && !flow.submittedBody && <Button secondary label="평가 이어쓰기" onPress={() => go('rating')} />}
       </Card>
-      <StaticDestinationPicker />
       <ConnectedDemo notificationOpen={notificationOpen} onNotificationHandled={acknowledgeNotification} />
     </>}
     {flow.screen === 'stops' && <Card>
@@ -158,6 +157,4 @@ const app = StyleSheet.create({
   header: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, alignItems: 'center', justifyContent: 'space-between' },
   brand: { fontSize: 18, fontWeight: '700', color: tokens.color.ink },
   badge: { fontSize: 13, color: tokens.color.primary, backgroundColor: '#DDF2EC', padding: 8, borderRadius: 10 },
-  map: { minHeight: 240, backgroundColor: '#E1E9E6', borderRadius: 24, padding: 20, justifyContent: 'space-between', gap: 12 },
-  mapStop: { fontSize: 25, color: tokens.color.primary, textAlign: 'center' },
 });

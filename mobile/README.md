@@ -1,5 +1,7 @@
 # 모바일 DEMO 화면 실행
 
+**2026-10-24 현재 안내:** 아래 날짜별 기록은 당시 결과다. NAVER 실제 지도는 로컬 iOS·Android 개발 빌드에 연결했다. 설정·무료량·실패 경로는 [지도 안내](MAPS_SETUP.md), Android 가상 기기 실행은 [검증 기록](ANDROID_CHECKS.md), 선택 기능 제외는 [고정 기록](OPTIONAL_FEATURES.md)을 따른다. 기존 100번 Mock, 정적 110/120번 자료, 실제 HTTP DEMO 서버 패널을 구분한다. LIVE 운행·원격 푸시·실차 관찰은 완료로 주장하지 않는다.
+
 실제 Spring DEMO 서버에 연결하는 시험은 [MIN-55 실행·검증·제약](SERVER_SETUP.md)을 따른다. 기존 화면 Mock과 실제 HTTP 응답/실시간 운행을 구분한다.
 
 희원 / mobile / MIN-41 · 2026-10-08

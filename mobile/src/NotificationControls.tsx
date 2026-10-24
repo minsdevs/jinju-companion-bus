@@ -39,7 +39,7 @@ export function NotificationControls({api,ridingId,busy,run}: {api:ServerClient;
     })}/>
     {!ridingId&&<Notice>알림을 예약하려면 서버 이용 상태가 RIDING이어야 해요. 목적지를 저장한 뒤 ‘위치 없이 서버에 탑승 확인’을 눌러주세요. 완료·취소한 이용은 새 이용을 선택해야 해요.</Notice>}
     <Button secondary label="시험 알림 취소·서버 알림 주소 해제" disabled={busy} onPress={()=>void run(async()=>{
-      await cancelRideTrials();await api.removePushToken();setNotice('예약된 로컬 시험 알림 취소와 서버 알림 주소 해제를 확인했어요. OS 알림 권한 변경은 아이폰 설정에서 직접 할 수 있어요.');
+      await cancelRideTrials();await api.removePushToken();setNotice('예약된 로컬 시험 알림 취소와 서버 알림 주소 해제를 확인했어요. OS 알림 권한 변경은 휴대폰 설정에서 직접 할 수 있어요.');
     })}/>
     {!!notice&&<Notice>{notice}</Notice>}
   </>;
