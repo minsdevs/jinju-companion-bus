@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Platform, Text, TextInput, View } from 'react-native';
+import { AppState, Keyboard, Platform, Text, TextInput, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import type { components } from './api.generated';
 import { ServerClient, type RatingDraft } from './serverClient';
@@ -123,7 +123,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled }
       <Notice>실제 HTTP 응답을 사용해요. DEMO는 실제 운행이 아니에요. 지도 배경과 운행 데이터는 구분하며, 알림은 로컬 시험용이에요. 기기 위치는 선택한 경우에만 일회성 탑승 보조로 사용해요.</Notice>
       {Platform.OS === 'web' && <Text style={styles.muted}>웹 시험 토큰은 메모리에만 보관해요. 페이지를 새로 열면 새 설치로 연결돼요. 휴대폰은 보안 저장소를 사용해요.</Text>}
       {!client ? <>
-        <TextInput accessibilityLabel="시험 서버 주소" autoCapitalize="none" autoCorrect={false} style={styles.input} value={address} onChangeText={setAddress} placeholder="https://시험서버 또는 Mac의 로컬 주소:8080" />
+        <TextInput accessibilityLabel="시험 서버 주소" autoCapitalize="none" autoCorrect={false} style={styles.input} value={address} onChangeText={setAddress} returnKeyType="done" blurOnSubmit submitBehavior="blurAndSubmit" onSubmitEditing={Keyboard.dismiss} placeholder="https://시험서버 또는 Mac의 로컬 주소:8080" />
         <Button label="서버 연결 시작" disabled={busy} onPress={() => void run(async () => {
           const api = new ServerClient(address, serverStore, Crypto.randomUUID);
           const restored = await api.connect();
@@ -194,7 +194,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled }
             <Text style={styles.body}>평가 입력 · 1~4점은 사유가 필요해요</Text>
             <View style={styles.row}>{[1,2,3,4,5].map(value => <Button key={value} secondary label={`서버 평가 ${value}점`} selected={score === value} disabled={busy || pendingRating} onPress={() => editRating({ score: value, reasonCodes: codes, otherText: text })} />)}</View>
             {score !== 5 && reasons.map(reason => <Button key={reason.code} secondary label={reason.label} selected={codes.includes(reason.code)} disabled={busy || pendingRating} onPress={() => editRating({ score, reasonCodes: codes.includes(reason.code) ? codes.filter(code => code !== reason.code) : [...codes, reason.code], otherText: text })} />)}
-            {score !== 5 && codes.includes('OTHER') && <><Text style={styles.muted}>개인정보 입력 금지 · 기타 글은 비공개 · 1~100자</Text><TextInput accessibilityLabel="서버 평가 기타 사유" multiline style={styles.input} value={text} editable={!busy && !pendingRating} onChangeText={otherText => editRating({ score, reasonCodes: codes, otherText })} /></>}
+            {score !== 5 && codes.includes('OTHER') && <><Text style={styles.muted}>개인정보 입력 금지 · 기타 글은 비공개 · 1~100자</Text><TextInput accessibilityLabel="서버 평가 기타 사유" multiline style={styles.input} value={text} editable={!busy && !pendingRating} returnKeyType="done" blurOnSubmit submitBehavior="blurAndSubmit" onSubmitEditing={Keyboard.dismiss} onChangeText={otherText => editRating({ score, reasonCodes: codes, otherText })} /></>}
             {draftSaved && <Text style={styles.muted}>입력을 기기에 보관했어요. 같은 서버·이용을 복구하면 이어 쓸 수 있어요.</Text>}
             {!draftSaved && !pendingRating && <Button secondary label="입력을 기기에 다시 보관" disabled={busy} onPress={() => editRating({ score, reasonCodes: codes, otherText: text })} />}
             {pendingRating && <Notice>이전 제출 결과를 확인하지 못했어요. 입력을 유지했으며 같은 내용으로만 재시도해요.</Notice>}

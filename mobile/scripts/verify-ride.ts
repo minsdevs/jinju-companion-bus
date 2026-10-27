@@ -17,6 +17,19 @@ async function main() {
   assert.ok(later.length>=2);
   const body={boardingRouteStopId:boarding.routeStopId,destinationRouteStopId:later[0].routeStopId,candidateVehicleId:null};
   const selected=await api.select(body);
+  // Model a fresh installation using an independent store; never print either token.
+  const otherData=new Map<string,string>();
+  const otherStore:LocalStore={get:async key=>otherData.get(key)??null,set:async(key,value)=>{otherData.set(key,value);},remove:async key=>{otherData.delete(key);}};
+  const other=new ServerClient(process.env.TEST_API_ORIGIN!,otherStore,randomUUID);
+  assert.equal(await other.connect(),null);
+  const token=(values:Map<string,string>)=>[...values].find(([key])=>key.endsWith('.token'))?.[1];
+  assert.ok(!!token(data)&&!!token(otherData)&&token(data)!==token(otherData),'Independent installations must receive distinct nonempty tokens');
+  const hidden=await fetch(`${process.env.TEST_API_ORIGIN}/api/v1/rides/${encodeURIComponent(selected.rideId)}`,{headers:{Authorization:`Bearer ${token(otherData)}`}});
+  assert.equal(hidden.status,404);
+  for(const request of [()=>other.board(selected.rideId),()=>other.complete(selected.rideId),()=>other.changeDestination(selected.rideId,later[0].routeStopId)]) {
+    await assert.rejects(request,error=>error instanceof ServerError&&error.status===404);
+  }
+  assert.equal(await other.restore(),null);
   assert.equal((await api.board(selected.rideId)).status,'RIDING');
   const restored=await make().connect();assert.equal(restored!.rideId,selected.rideId);assert.equal(restored!.status,'RIDING');
   const changed=await api.changeDestination(selected.rideId,later[1].routeStopId);
@@ -34,7 +47,7 @@ async function main() {
   const gps=await api.board(gpsRide.rideId,{lat:0,lng:0,accuracyM:100}); // synthetic API sample, not a user's location
   assert.equal(gps.verification.result,'UNCERTAIN');assert.equal(gps.vehicle,null);
   assert.equal(gps.verification.gpsEvidence,'INCONCLUSIVE');await api.cancel(gpsRide.rideId);
-  const evidence={sourceMode:'DEMO',execution:'Codex AI / real local HTTP',recreatedClientRestoresSameRidingRide:true,destinationPatchPreservesRide:true,invalidEarlierDestinationStatus:400,oldNotificationIgnored:true,repeatedCompleteStable:true,earlyCompletionRatingPublicEligible:false,cancelledRatingStatus:409,syntheticLocationDoesNotConfirmVehicle:true,gpsEvidence:gps.verification.gpsEvidence};
+  const evidence={sourceMode:'DEMO',execution:'Codex AI / real local HTTP',independentInstallationToken:true,otherInstallationReadStatus:404,otherInstallationMutationsStatus:404,otherInstallationActiveRide:null,recreatedClientRestoresSameRidingRide:true,destinationPatchPreservesRide:true,invalidEarlierDestinationStatus:400,oldNotificationIgnored:true,repeatedCompleteStable:true,earlyCompletionRatingPublicEligible:false,cancelledRatingStatus:409,syntheticLocationDoesNotConfirmVehicle:true,gpsEvidence:gps.verification.gpsEvidence};
   if(process.env.TEST_EVIDENCE_PATH)await writeFile(process.env.TEST_EVIDENCE_PATH,JSON.stringify(evidence,null,2)+'\n');
   console.log(JSON.stringify(evidence,null,2));
 }

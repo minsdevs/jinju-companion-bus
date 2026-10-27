@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-27",
+  "preparedBy": "Codex AI on behalf of 희원/mobile",
+  "sourceBase": "d0ac305005bb41d2a336b8ae22efd6600a127681",
+  "version": "0.0.1",
+  "build": "1",
+  "bundleIdentifier": "com.minsdevs.jinjucompanionbus.demo",
+  "iphone": {
+    "device": "iPhone17 / iOS27.0.1",
+    "configuration": "Release, development signing",
+    "embeddedJavaScript": true,
+    "profileExpirationKST": "2026-11-03T23:05:07+09:00",
+    "codesignVerified": true,
+    "installed": true,
+    "launchRequestSucceeded": true,
+    "homeObservedBy": "희원",
+    "homeVisible": true,
+    "mapAndHttpFlow": {
+      "observer": "희원",
+      "date": "2026-10-27",
+      "mapVisible": true,
+      "ratingStored": true,
+      "demoExcluded": true,
+      "build": "Release before keyboard convenience change"
+    },
+    "backupVideo": {
+      "recordedBy": "희원",
+      "storedIn": "iPhone Photos",
+      "macCopyVerified": false,
+      "capturedBeforeKeyboardChange": true
+    },
+    "embeddedBundleSha256": "fe693c6531b2ba8b8987a0f9f334842a09a95196af6c55030f3b8856bde9052c",
+    "keyboardDismissal": {
+      "installed": true,
+      "mode": "keyboard Done only; separate buttons removed at user request",
+      "iphoneDoneKeyObservedBy": "희원",
+      "webDoneKeyRetainsAddressAndOther": true,
+      "webDoneKeyBlursWithoutAutomaticSubmit": true
+    }
+  },
+  "android": {
+    "type": "debug APK; previous API35 emulator verification, no physical device",
+    "apkSha256": "fcdc5bf4568cdac78d6c78b450b5968fa63c64f3ecf5fcf9fb89858ad26d492a",
+    "apksignerVerified": true,
+    "nativeApkPreparedOn": "2026-10-24",
+    "metroRequired": true
+  },
+  "backend": {
+    "sourceBase": "50f0fe1",
+    "mode": "DEMO bootTestRun",
+    "iphoneOrigin": "http://192.168.0.178:8080",
+    "operationalOrLive": false
+  },
+  "actualAndroidDevice": false,
+  "realBusOrParticipantTrial": false,
+  "sourceChanges": "PR65: installation isolation and Done key dismissal; no separate close buttons",
+  "sourceFileSha256": {
+    "App.tsx": "be758fde7878fac6bb3ebc739b79b5bd91a2a1fc6423a931fe0286f783a8f169",
+    "src/ConnectedDemo.tsx": "b52d6c9996dabf74fc0e7d27ea6432d365061d319e104dacf40825f2a2a55450"
+  }
+}

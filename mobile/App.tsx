@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useReducer, useRef, useState } from 'react';
-import { BackHandler, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { BackHandler, Keyboard, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { arrivals, arrivalDirections, boardingOccurrence, route, scenarios, type Scenario } from './src/fixtures';
 import { initial, reduce, type Screen } from './src/flow';
 import { mockPermissions, type Permission, type PermissionResult } from './src/permissions';
@@ -62,7 +62,7 @@ export default function App() {
   function retry() { setScenario('normal'); dispatch({ type: 'clearError' }); }
   function go(screen: Screen) { setQuery(''); setSearchError(''); dispatch({ type: 'screen', screen }); }
   const filtered = route.stops.filter(s => !direct || s.name.includes(query.trim()));
-  return <ScrollView style={app.page} contentContainerStyle={app.content} keyboardShouldPersistTaps="handled">
+  return <ScrollView style={app.page} contentContainerStyle={app.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
     <View style={app.header}><Text style={app.brand}>진주동행버스</Text><Text style={app.badge}>DEMO · 시연 전용</Text></View>
     <Text style={styles.muted}>기본 화면은 시연용이며 실제 운행 안내가 아닙니다</Text>
     <View style={styles.row}>{(Object.keys(scenarios) as Scenario[]).map(key => <Button key={key} label={scenarios[key]} secondary selected={scenario === key} onPress={() => setScenario(key)} />)}</View>
@@ -142,7 +142,7 @@ export default function App() {
     {flow.screen === 'rating' && <Card>
       <Text style={styles.body}>별점을 선택해주세요</Text><View style={styles.row}>{[1, 2, 3, 4, 5].map(score => <Button key={score} secondary selected={flow.draft.score === score} label={`${score}점`} onPress={() => dispatch({ type: 'draft', draft: { ...flow.draft, score, other: score === 5 ? false : flow.draft.other } })} />)}</View>
       {flow.draft.score !== 5 && <><Text style={styles.body}>1~4점은 사유가 필요해요. 현재 계약 사유는 기타뿐이에요.</Text><Button secondary selected={flow.draft.other} label="기타" onPress={() => dispatch({ type: 'draft', draft: { ...flow.draft, other: !flow.draft.other } })} /></>}
-      {flow.draft.other && flow.draft.score !== 5 && <><Text style={styles.muted}>개인정보 입력 금지 · 비공개 저장 · 1~100자</Text><TextInput multiline accessibilityLabel="기타 사유" placeholder="짧은 글을 입력해주세요" value={flow.draft.text} onChangeText={text => dispatch({ type: 'draft', draft: { ...flow.draft, text } })} style={styles.input} /><Text style={styles.muted}>{[...flow.draft.text.trim()].length}/100자</Text></>}
+      {flow.draft.other && flow.draft.score !== 5 && <><Text style={styles.muted}>개인정보 입력 금지 · 비공개 저장 · 1~100자</Text><TextInput multiline accessibilityLabel="기타 사유" placeholder="짧은 글을 입력해주세요" value={flow.draft.text} onChangeText={text => dispatch({ type: 'draft', draft: { ...flow.draft, text } })} returnKeyType="done" blurOnSubmit submitBehavior="blurAndSubmit" onSubmitEditing={Keyboard.dismiss} style={styles.input} /><Text style={styles.muted}>{[...flow.draft.text.trim()].length}/100자</Text></>}
       <Button label="평가 제출" disabled={scenario === 'loading'} onPress={() => dispatch({ type: 'submit', unavailable: scenario === 'offline' || scenario === 'error' })} />
       {flow.error && blocked && <Button label="연결 복구 후 재시도 준비" secondary onPress={retry} />}
       <Button secondary label="건너뛰기" onPress={() => go('home')} />

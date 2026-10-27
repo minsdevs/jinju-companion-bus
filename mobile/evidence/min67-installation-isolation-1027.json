@@ -1,0 +1,17 @@
+{
+  "sourceMode": "DEMO",
+  "execution": "Codex AI / real local HTTP",
+  "independentInstallationToken": true,
+  "otherInstallationReadStatus": 404,
+  "otherInstallationMutationsStatus": 404,
+  "otherInstallationActiveRide": null,
+  "recreatedClientRestoresSameRidingRide": true,
+  "destinationPatchPreservesRide": true,
+  "invalidEarlierDestinationStatus": 400,
+  "oldNotificationIgnored": true,
+  "repeatedCompleteStable": true,
+  "earlyCompletionRatingPublicEligible": false,
+  "cancelledRatingStatus": 409,
+  "syntheticLocationDoesNotConfirmVehicle": true,
+  "gpsEvidence": "INCONCLUSIVE"
+}
