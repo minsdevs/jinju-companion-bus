@@ -8,7 +8,7 @@
     "start": "expo start",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/*.test.ts",
+    "test": "tsx --test src/*.test.ts && node --test scripts/test-web-path.test.mjs",
     "contract:generate": "openapi-typescript ../contracts/openapi.yaml -o src/api.generated.ts",
     "export:web": "expo export --platform web"
   },
