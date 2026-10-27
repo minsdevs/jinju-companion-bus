@@ -23,7 +23,7 @@ async function main() {
   const other=new ServerClient(process.env.TEST_API_ORIGIN!,otherStore,randomUUID);
   assert.equal(await other.connect(),null);
   const token=(values:Map<string,string>)=>[...values].find(([key])=>key.endsWith('.token'))?.[1];
-  assert.ok(token(data));assert.ok(token(otherData));assert.notEqual(token(data),token(otherData));
+  assert.ok(!!token(data)&&!!token(otherData)&&token(data)!==token(otherData),'Independent installations must receive distinct nonempty tokens');
   const hidden=await fetch(`${process.env.TEST_API_ORIGIN}/api/v1/rides/${encodeURIComponent(selected.rideId)}`,{headers:{Authorization:`Bearer ${token(otherData)}`}});
   assert.equal(hidden.status,404);
   for(const request of [()=>other.board(selected.rideId),()=>other.complete(selected.rideId),()=>other.changeDestination(selected.rideId,later[0].routeStopId)]) {

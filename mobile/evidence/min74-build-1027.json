@@ -15,8 +15,28 @@
     "launchRequestSucceeded": true,
     "homeObservedBy": "희원",
     "homeVisible": true,
-    "mapAndHttpFlow": "pending observation",
-    "backupVideo": "pending user recording"
+    "mapAndHttpFlow": {
+      "observer": "희원",
+      "date": "2026-10-27",
+      "mapVisible": true,
+      "ratingStored": true,
+      "demoExcluded": true,
+      "build": "Release before keyboard convenience change"
+    },
+    "backupVideo": {
+      "recordedBy": "희원",
+      "storedIn": "iPhone Photos",
+      "macCopyVerified": false,
+      "capturedBeforeKeyboardChange": true
+    },
+    "embeddedBundleSha256": "fe693c6531b2ba8b8987a0f9f334842a09a95196af6c55030f3b8856bde9052c",
+    "keyboardDismissal": {
+      "installed": true,
+      "mode": "keyboard Done only; separate buttons removed at user request",
+      "iphoneDoneKeyObservedBy": "희원",
+      "webDoneKeyRetainsAddressAndOther": true,
+      "webDoneKeyBlursWithoutAutomaticSubmit": true
+    }
   },
   "android": {
     "type": "debug APK; previous API35 emulator verification, no physical device",
@@ -32,5 +52,10 @@
     "operationalOrLive": false
   },
   "actualAndroidDevice": false,
-  "realBusOrParticipantTrial": false
+  "realBusOrParticipantTrial": false,
+  "sourceChanges": "PR65: installation isolation and Done key dismissal; no separate close buttons",
+  "sourceFileSha256": {
+    "App.tsx": "be758fde7878fac6bb3ebc739b79b5bd91a2a1fc6423a931fe0286f783a8f169",
+    "src/ConnectedDemo.tsx": "b52d6c9996dabf74fc0e7d27ea6432d365061d319e104dacf40825f2a2a55450"
+  }
 }
