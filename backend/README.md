@@ -6,6 +6,7 @@
 
 - API 계약(원본): [`contracts/openapi.yaml`](../contracts/openapi.yaml) · 읽는 법: [docs/API_CONTRACT.md](docs/API_CONTRACT.md)
 - DB 구조: [docs/ERD.md](docs/ERD.md)
+- 출시 후보 고정 목록·시험 DB 백업/복구·되돌리는 법(MIN-65): [docs/RC_MANIFEST.md](docs/RC_MANIFEST.md)
 
 ## 준비물
 
