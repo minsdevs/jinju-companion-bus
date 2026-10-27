@@ -3,6 +3,7 @@
 import { createServer, request as upstreamRequest } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
+import { staticFile } from './test-web-path.mjs';
 const root = resolve(import.meta.dirname, '../dist');
 const port = process.env.TEST_WEB_PORT === '8084' ? 8084 : 8082;
 const origin = `http://127.0.0.1:${port}`;
@@ -24,8 +25,8 @@ const server = createServer(async (req, res) => {
     req.pipe(forwarded); return;
   }
   if (req.method !== 'GET') { res.writeHead(405); res.end(); return; }
-  const file = resolve(root, '.' + (path === '/' ? '/index.html' : decodeURIComponent(path)));
-  if (!file.startsWith(root + '/')) { res.writeHead(403); res.end(); return; }
+  const file = staticFile(root, path);
+  if (!file) { res.writeHead(403); res.end(); return; }
   try {
     const bytes = await readFile(file);
     const types = {'.html':'text/html; charset=utf-8','.js':'application/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'};
