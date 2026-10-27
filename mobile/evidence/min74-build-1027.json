@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-27",
+  "preparedBy": "Codex AI on behalf of 희원/mobile",
+  "sourceBase": "d0ac305005bb41d2a336b8ae22efd6600a127681",
+  "version": "0.0.1",
+  "build": "1",
+  "bundleIdentifier": "com.minsdevs.jinjucompanionbus.demo",
+  "iphone": {
+    "device": "iPhone17 / iOS27.0.1",
+    "configuration": "Release, development signing",
+    "embeddedJavaScript": true,
+    "profileExpirationKST": "2026-11-03T23:05:07+09:00",
+    "codesignVerified": true,
+    "installed": true,
+    "launchRequestSucceeded": true,
+    "homeObservedBy": "희원",
+    "homeVisible": true,
+    "mapAndHttpFlow": "pending observation",
+    "backupVideo": "pending user recording"
+  },
+  "android": {
+    "type": "debug APK; previous API35 emulator verification, no physical device",
+    "apkSha256": "fcdc5bf4568cdac78d6c78b450b5968fa63c64f3ecf5fcf9fb89858ad26d492a",
+    "apksignerVerified": true,
+    "nativeApkPreparedOn": "2026-10-24",
+    "metroRequired": true
+  },
+  "backend": {
+    "sourceBase": "50f0fe1",
+    "mode": "DEMO bootTestRun",
+    "iphoneOrigin": "http://192.168.0.178:8080",
+    "operationalOrLive": false
+  },
+  "actualAndroidDevice": false,
+  "realBusOrParticipantTrial": false
+}
