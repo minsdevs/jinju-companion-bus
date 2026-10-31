@@ -11,6 +11,7 @@
 
 - **완료 기준은 데모 수준입니다.** 실제 버스에 탑승해 실행할 필요는 없습니다. 재생/DEMO 데이터로 지도 → 정류장·버스 비교 → 목적지 → 탑승 → 하차 → 평가 흐름을 시연 영상으로 찍을 수 있으면 개발 완료로 봅니다. 시연에는 지도가 나와야 합니다.
 - **실차 검증은 하지 않습니다.** 발표·보고 자료에는 "실차 미검증, 재생/DEMO 데이터 기반 시연"으로 표기하고, DEMO 결과를 LIVE 성공처럼 쓰지 않습니다.
+- **희원 UI/UX 정리 추가 ([MIN-76](https://linear.app/minsdevs/issue/MIN-76)):** 현재 앱은 기능 검증용 화면(시험 버튼·내부 값·서버 주소 입력 노출)이라 11/02~04에 시연용 사용자 화면으로 정리합니다. 10/23 새 기능 중단의 예외로, 기존 기능의 화면 구성·문구만 바꿉니다.
 - 두 OS 실기기 동시 검사·HTTPS staging·배포 rollback·RC 태그는 선택 항목입니다. 하지 않으면 미실행으로 기록합니다.
 - **최근 실제 검사 기록 (10/28, [MIN-68](https://linear.app/minsdevs/issue/MIN-68)):** Backend 245/245, Data 124/124, Mobile 47/47·typecheck·웹 build 통과. Android/iOS 동일 후보 실기기·HTTPS staging·RC 태그는 미완료입니다.
 
@@ -43,15 +44,15 @@ Linear 일정 스냅샷: **2026-10-31**. 날짜별 이슈 ID를 누르면 현재
 
 | 월 | 화 | 수 | 목 | 금 | 토 | 일 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2<br>[B·MIN-65](https://linear.app/minsdevs/issue/MIN-65)<br>[M·MIN-58](https://linear.app/minsdevs/issue/MIN-58)<br>[P·MIN-68](https://linear.app/minsdevs/issue/MIN-68)<br>[D·MIN-66](https://linear.app/minsdevs/issue/MIN-66) 요청 시, \~11/06 | 3<br>[B·MIN-65](https://linear.app/minsdevs/issue/MIN-65)<br>[M·MIN-58](https://linear.app/minsdevs/issue/MIN-58)<br>[P·MIN-68](https://linear.app/minsdevs/issue/MIN-68) | 4<br>[B·MIN-65](https://linear.app/minsdevs/issue/MIN-65)<br>[P·MIN-68](https://linear.app/minsdevs/issue/MIN-68)<br>남은 오류 수정·데모 흐름 확인 | 5<br>[P·MIN-68](https://linear.app/minsdevs/issue/MIN-68)<br>데모 설치·리허설 녹화 | **6**<br>[P·MIN-68](https://linear.app/minsdevs/issue/MIN-68)<br>**개발 완료·데모 최종본 고정**<br>주간 마감 | 7 | 8 |
+| 2<br>[B·MIN-65](https://linear.app/minsdevs/issue/MIN-65)<br>[M·MIN-76](https://linear.app/minsdevs/issue/MIN-76) UI/UX<br>[P·MIN-68](https://linear.app/minsdevs/issue/MIN-68)<br>[D·MIN-66](https://linear.app/minsdevs/issue/MIN-66) 요청 시, \~11/06 | 3<br>[B·MIN-65](https://linear.app/minsdevs/issue/MIN-65)<br>[M·MIN-76](https://linear.app/minsdevs/issue/MIN-76) UI/UX<br>[P·MIN-68](https://linear.app/minsdevs/issue/MIN-68) | 4<br>[B·MIN-65](https://linear.app/minsdevs/issue/MIN-65)<br>[M·MIN-76](https://linear.app/minsdevs/issue/MIN-76) UI/UX<br>[P·MIN-68](https://linear.app/minsdevs/issue/MIN-68)<br>서버 오류 수정·UI/UX 정리 병합 | 5<br>[M·MIN-58](https://linear.app/minsdevs/issue/MIN-58)<br>[P·MIN-68](https://linear.app/minsdevs/issue/MIN-68)<br>정리된 화면으로 데모 흐름 확인·설치·리허설 녹화 | **6**<br>[P·MIN-68](https://linear.app/minsdevs/issue/MIN-68)<br>**개발 완료·데모 최종본 고정**<br>주간 마감 | 7 | 8 |
 | 9<br>[B·MIN-69](https://linear.app/minsdevs/issue/MIN-69)<br>[M·MIN-71](https://linear.app/minsdevs/issue/MIN-71)<br>[P·MIN-72](https://linear.app/minsdevs/issue/MIN-72)<br>시연 영상 녹화 | 10<br>[B·MIN-69](https://linear.app/minsdevs/issue/MIN-69)<br>[M·MIN-71](https://linear.app/minsdevs/issue/MIN-71)<br>[P·MIN-72](https://linear.app/minsdevs/issue/MIN-72) | 11<br>[B·MIN-69](https://linear.app/minsdevs/issue/MIN-69)<br>[M·MIN-71](https://linear.app/minsdevs/issue/MIN-71)<br>[P·MIN-72](https://linear.app/minsdevs/issue/MIN-72) | 12<br>[B·MIN-69](https://linear.app/minsdevs/issue/MIN-69)<br>[M·MIN-71](https://linear.app/minsdevs/issue/MIN-71)<br>[D·MIN-70](https://linear.app/minsdevs/issue/MIN-70)<br>[P·MIN-72](https://linear.app/minsdevs/issue/MIN-72)<br>각자 자료 전달 | **13**<br>[P·MIN-72](https://linear.app/minsdevs/issue/MIN-72)<br>**자료·시연 영상·전달·백업 완료**<br>주간 마감 | 14 | 15 |
 
 **표기:** B = Backend · 민석, D = Data · 현준, M = Mobile · 희원, P = Platform · 석환. MIN-66은 데이터 문제가 생길 때만 요청하는 조건부 지원(총 4시간 한도)입니다.
 
-- **1주차 11/02~06 · 개발 마감:** 민석은 남은 서버 오류 수정과 데모용 서버·데이터 고정, 희원은 실제 버스 없이 데모 시나리오로 앱 흐름 확인, 석환은 전체 검사 → 데모 설치·리허설 녹화 → 11/06 버전 고정을 맡습니다. 10/23 새 기능 중단은 유지합니다.
+- **1주차 11/02~06 · 개발 마감:** 민석은 남은 서버 오류 수정과 데모용 서버·데이터 고정(11/04까지)을 맡습니다. 희원은 시연용 사용자 화면 정리(UI/UX, 11/04까지 병합) 후 11/05 정리된 화면으로 데모 흐름을 실제 버스 없이 확인합니다. 석환은 전체 검사 → 11/05 데모 설치·리허설 녹화 → 11/06 버전 고정을 맡습니다. 10/23 새 기능 중단은 유지하고, UI/UX 정리는 기존 기능의 화면 구성·문구에 한한 예외입니다.
 - **2주차 11/09~13 · 자료 정리:** 새 개발은 없습니다. 희원은 고정 빌드로 시연 영상을 녹화하고, 민석·희원·현준은 11/12까지 각자 설명·기여·검증 자료를 석환에게 넘깁니다. 석환은 11/13에 산출물·링크·백업을 점검합니다.
 
-**마일스톤:** 11/04 남은 오류 수정·데모 흐름 확인 → 11/06 개발 완료·데모 최종본 고정 → 11/13 자료 정리·시연 영상·전달·백업 완료. 교수자 공식 제출 시각은 별도 확인합니다.
+**마일스톤:** 11/04 남은 오류 수정·UI/UX 정리 → 11/06 개발 완료·데모 최종본 고정 → 11/13 자료 정리·시연 영상·전달·백업 완료. 교수자 공식 제출 시각은 별도 확인합니다.
 
 <details>
 <summary>2026년 10월 일정 (완료 이력 · 10/10 스냅샷)</summary>
