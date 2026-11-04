@@ -111,3 +111,55 @@ SPRING_DATASOURCE_URL=jdbc:postgresql://<시험DB주소>:5432/jinjubus_restore .
 - Windows에서 `BackupRestoreTests` 실행: 미실행(Platform 재검증 때 확인).
 - LIVE 실차·원격 푸시·실기기 수신: 미실행(MIN-57·59 한계 그대로).
 - RC 판정은 Platform MIN-68이 합니다. Platform 재검증 전에는 전체 통합 완료로 기록하지 않습니다.
+
+## 8. 데모 시연 서버 고정 (2026-11-04)
+
+2026-10-31 결정([MIN-75](https://linear.app/minsdevs/issue/MIN-75))에 따라 실차 없이 DEMO 데이터로 시연 영상을 찍습니다. 시연에 쓸 서버 실행 방법·DEMO 데이터·설정·버전을 아래 값으로 고정해 Platform([MIN-68](https://linear.app/minsdevs/issue/MIN-68))에 넘깁니다. 민석(backend) 요청으로 Claude Code AI가 실행·작성했습니다.
+
+### 고정 값
+
+| 항목 | 값 |
+| --- | --- |
+| 코드 기준 | main `0d651ad`. 10/27 RC(§1) 이후 `backend/src/main`·`backend/src/test/resources`·`contracts/`·`build.gradle.kts` 변경 없음 |
+| 실행 방법 | `cd backend && ./gradlew bootTestRun` (Windows `gradlew.bat bootTestRun`). `demo` 프로필, Docker로 빈 PostgreSQL(`postgres:17-alpine`)을 띄우고 migration V1·V2 + DEMO seed 적용, 포트 8080 |
+| API·migration·jar | §1과 같음. OpenAPI sha256 `28ea3159…`, V1·V2·afterMigrate sha256 동일, `bootJar` sha256 `c6e7bd4e…` 다시 빌드해도 동일 |
+| DEMO 설정 | `src/test/resources/application-demo.properties` · sha256 `74e56564e3b5a25ebce3d3ca9b8f58d99d63bf9946798101cbd365b1d0c307d5`. `source-mode=DEMO`, `stale-after=PT2M`, 진행 확인 10초마다, 원격 푸시 발송 꺼짐(기본) |
+| DEMO 노선·정류장 | `src/test/resources/db/demo/R__demo_seed.sql` · sha256 `59549142886bdce3ac805fa573c559901bf46709222ac108c18ad99218934e10` |
+| DEMO 도착 | `src/test/resources/demo/arrivals.json` · sha256 `032c208cd641a0b638be27db22a775fbeb0ac320e687e28c4fd2c800590ad3a3` |
+| DEMO 차량 위치 | `src/test/resources/demo/vehicles.json` · sha256 `1501a17bbd9a893dca8aa028c80c63a3f90ce19411a8b3c94f563ea878e1747b` |
+
+DEMO 데이터는 실제 노선·정류장·차량이 아닙니다. 응답에 `sourceMode: "DEMO"`가 붙고 평가는 `DEMO_DATA`로 공개 집계에서 빠집니다. 발표·영상에는 "실차 미검증, 재생/DEMO 데이터 기반 시연"으로 적습니다.
+
+### 시연 시나리오 (서버 쪽 기대 결과)
+
+| 단계 | 서버 응답 |
+| --- | --- |
+| 정류장 검색 "시연 대학" | 같은 이름 2곳(북쪽 35.1535,128.0985 / 남쪽 반대편). 지도 표시용 좌표 포함 |
+| 북쪽 "시연 대학 앞" 도착 조회 | 시연100 `DEMO-V1` 3분·2정류장 전 **CONFIRMED**, 시연200 불확실, 시연100 `DEMO-V2` 불확실. 관측 시각은 매 요청 5초 전으로 계산돼 늘 FRESH |
+| 시연100 방향 0 경유 정류장 | 시연 대학 앞(1) → 시연 시장(2) → 시연 역(3) |
+| `DEMO-V1`·목적지 시연 역 선택 → 탑승 확인 | 201 → 200, `RIDING`, `progress.currentSequence 1`·`remainingStops 2` |
+| 탑승 후 약 10초 | 서버가 기준 2 하차 알림을 한 번 판단(로그 `Ride alert ... threshold=2`). 원격 푸시는 꺼져 있어 앱 로컬 알림으로 시연 |
+| 하차 → 평가 | `COMPLETED` 200 → 평가 201, `publicEligible: false`·`excludedReason: DEMO_DATA` |
+
+차량은 시연 대학 앞에 고정이라 남은 정류장은 2에서 줄지 않습니다. 하차는 사용자가 직접 누릅니다. 새 DB에서는 ID가 매번 같게 나왔지만(정류장 1·2, 노선 1) 화면에서 고르는 방식으로 진행합니다.
+
+### 녹화 전 확인과 주의
+
+1. Docker를 켜고 `./gradlew bootTestRun` → `curl http://localhost:8080/health`가 200 `UP`.
+2. 휴대폰은 Mac과 같은 Wi-Fi에서 **현재 Mac LAN IP:8080**으로 연결합니다. IP는 바뀝니다(10/24 `192.168.0.25`, 11/04 이 PC `192.168.0.17`). `ipconfig getifaddr en0`로 확인하고, 휴대폰 브라우저에서 `http://<IP>:8080/health`가 열리는지 먼저 봅니다.
+3. **녹화가 끝날 때까지 서버를 끄지 않습니다.** 끄면 임시 DB가 사라져 앱에 저장된 설치 토큰이 401이 됩니다(11/04 재시작 후 401 확인). 앱은 401 때문에 새 설치를 자동으로 만들지 않습니다([mobile/SERVER_SETUP.md](../../mobile/SERVER_SETUP.md#토큰재시도)). 휴대폰 토큰은 서버 주소별로 저장되므로, 재시작했다면 `SERVER_PORT=8090 ./gradlew bootTestRun`처럼 포트를 바꿔 `http://<IP>:8090`으로 새로 연결합니다(11/04 LAN health 200·설치 등록 201 확인). 앱 데이터를 지우는 방법은 Mobile 쪽에서 확인합니다.
+4. 이 Mac(OrbStack)에서 Testcontainers가 `Could not find a valid Docker environment`로 실패하면 서버 문제가 아니라 Docker 연결 위치 문제입니다. 같은 터미널에서 `export DOCKER_HOST=unix://$HOME/.orbstack/run/docker.sock TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock` 후 다시 실행합니다. Docker Desktop은 해당 없음.
+
+### 11/04 실제 검사 (Claude Code AI, macOS·OrbStack Docker, main `0d651ad`)
+
+| 명령·동작 | 결과 |
+| --- | --- |
+| `./gradlew test --rerun` | 245개 통과, 실패 0 (처음 실행은 위 4번 Docker 연결 문제로 실패, 환경변수 지정 후 통과) |
+| `bootTestRun` 시작 | V1·V2·demo seed 적용, 8080 시작, health 200. LAN IP로 health 200 |
+| `mobile/scripts/verify-server.ts`·`verify-ride.ts`·`verify-notifications.ts` (`TEST_API_ORIGIN=http://127.0.0.1:8080`) | 세 개 모두 종료 코드 0. 오류 400/401/404/409, 다른 설치 404, 같은 Ride 복구, 알림 토큰 204/400 |
+| 위 시나리오를 curl로 직접 | 선택 201 → 탑승 200(`RIDING`, 남은 2) → 약 10초 뒤 하차 알림 판단 1회(푸시 토큰 없음으로 미발송 기록) → 하차 200 → 평가 201(`DEMO_DATA`) |
+| 서버 재시작 후 이전 토큰 | 401 `UNAUTHORIZED`, 새 설치 토큰은 200 |
+| `SERVER_PORT=8090 bootTestRun` | LAN health 200, 설치 등록 201 |
+| sha256 비교 | 계약·migration·jar 모두 §1과 같음 |
+
+**미실행:** 실제 휴대폰 앱 화면으로 이 서버를 녹화하는 것(Mobile MIN-58·MIN-71), Windows에서 같은 순서, LIVE·실차·원격 푸시. 서버 코드는 바꾸지 않았고 Platform이 넘긴 새 서버 결함은 11/04 기준 없습니다.
