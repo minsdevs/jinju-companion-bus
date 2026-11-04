@@ -7,6 +7,7 @@
 - API 계약(원본): [`contracts/openapi.yaml`](../contracts/openapi.yaml) · 읽는 법: [docs/API_CONTRACT.md](docs/API_CONTRACT.md)
 - DB 구조: [docs/ERD.md](docs/ERD.md)
 - 출시 후보 고정 목록·시험 DB 백업/복구·되돌리는 법(MIN-65): [docs/RC_MANIFEST.md](docs/RC_MANIFEST.md)
+- 데모 시연 서버 실행·DEMO 데이터·설정 고정과 녹화 전 주의(MIN-65, 11/04): [docs/RC_MANIFEST.md §8](docs/RC_MANIFEST.md#8-데모-시연-서버-고정-2026-11-04)
 - 서버 설계 설명·인수(핵심 설계 3가지, 상태도, 가중평가, 기여 PR)(MIN-69): [docs/HANDOVER.md](docs/HANDOVER.md)
 
 ## 준비물
