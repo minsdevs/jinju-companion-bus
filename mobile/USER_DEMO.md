@@ -1,6 +1,6 @@
 # 사용자용 시연 화면 · MIN-76 / MIN-58
 
-희원/mobile 요청, Codex AI 실행. 기준 main `2f7f762`, 작업 브랜치 `mobile/MIN-76-user-demo`. 11/06 마감을 넘겨 11/08~12 실행했으며 과거 마감일에 완료한 것으로 기록하지 않는다.
+희원/mobile 요청, Codex AI 실행. 기준 main `2f7f762`, 작업 브랜치 `mobile/MIN-76-user-demo`. 11/06 마감을 넘겨 11/08~13 실행했으며 과거 마감일에 완료한 것으로 기록하지 않는다.
 
 ## 범위와 설정
 
@@ -49,3 +49,13 @@ EXPO_PUBLIC_API_URL=http://10.0.2.2:8080 pnpm start --dev-client --port 8081
 - 화면 변경·스크립트 검수에서 알림 UI를 숨길 때도 기존 취소 effect가 실행되도록 컴포넌트를 유지했다. 정상 이용 종료 시 예약 취소 동작을 제거하지 않았다. 별도의 새 원격 푸시 시험은 하지 않았다.
 - UI 자동화 중 개발 메뉴의 Close를 중복 탐색하거나 이미 하차한 이용에서 하차 버튼을 찾은 시도는 실패했다. 최신 화면을 다시 읽고 평가 입력부터 재개했다. 이를 앱 기능 결함 또는 새 성공 건수로 세지 않는다.
 - 원격 푸시·실차·신규 사용자 관찰·iPhone 새 화면 설치는 미실행. 기존 iPhone 개발 서명은 11/03 만료 기록이 있어 이번 Android 결과로 갱신됐다고 표시하지 않는다.
+
+## 11/13 최종 후보 추가 확인
+
+동일 소스 `08180e5`를 iCloud 영향을 받지 않는 GitHub 새 임시 복사본에서 `pnpm install --frozen-lockfile`로 준비했다. pnpm11.25.0의 기존 typecheck·47개 테스트·웹 export, Android prebuild·`node scripts/verify-demo-network.cjs`가 통과했다. 원본/임시 복사본의 버전·lockfile은 변경하지 않았다. 원본의 dataless 파일 때문에 자동 연결·복사가 대기한 시도는 빌드 성공으로 세지 않는다.
+
+Release 내부 시연 APK: 2분35초·546작업 성공, v2 서명 검증, ARM64/x86_64 네이티브 코드·JS 내장. 새 API35 ARM64 가상 기기에 신규 설치하고 Metro 없이 자동 DEMO 연결·실제 지도·비교·목적지·수동 탑승·하차·5점 저장/공개 제외를 확인했다. 이후 font_scale2.0에서 같은 완료 이용과 이미 평가 안내·입력칸 없음이 복구됐다. Windows x86_64 실행은 미검증이다.
+
+초기 Release는 로컬 HTTP 예외가 없어 연결하지 못했다. `app.config.js`는 빌드 주소가 명시한 에뮬레이터 HTTP일 때만 `10.0.2.2` 예외를 만들고 다른 주소의 보호를 유지한다. 설정 검사와 수정 Release 실제 연결이 모두 통과했다. 전역 cleartext 허용·API/DB 변경은 하지 않았다.
+
+[최종 빌드/입력 해시](evidence/min76-build.json), [새 Release 지도 홈](evidence/min71-release-home.png), [새 Release 2배 글자·중복 평가 방지](evidence/min71-release-large.png). APK·영상 공유와 설치/기여 설명은 MIN-71 인계에서 이어 기록한다. 앞의 10/24 APK+Metro 안내는 과거 검증 환경이며 이 Release에는 Metro가 필요 없다.

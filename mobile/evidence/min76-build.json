@@ -1,0 +1,71 @@
+{
+  "issues": [
+    "MIN-76",
+    "MIN-58"
+  ],
+  "execution": "Codex AI at Huiwon/mobile request",
+  "actualDateKST": "2026-11-13",
+  "sourceCommit": "08180e5aa30ce69f14d0fd5e573d38420ac8f327",
+  "baseMain": "2f7f76269b6a1df5aa74bbb445c5590e8abcd8e5",
+  "apk": {
+    "filename": "jinju-demo-08180e5.apk",
+    "bytes": 96362976,
+    "sha256": "9df09f249712b6f67dd1d8281bd1db5344f63ffa1b7ef3880396ccd82b434c45",
+    "package": "com.minsdevs.jinjucompanionbus.demo",
+    "version": "0.0.1(1)",
+    "configuration": "Release, existing debug signing, embedded JS",
+    "abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "signatureV2Verified": true,
+    "embeddedJS": true,
+    "metroRequired": false,
+    "apiOrigin": "http://10.0.2.2:8080",
+    "developmentTools": false,
+    "cleartextExceptionHosts": [
+      "10.0.2.2"
+    ]
+  },
+  "checks": {
+    "pnpmFrozenInstall": true,
+    "existingTestsPassed": 47,
+    "typecheck": true,
+    "webExport": true,
+    "nativeNetworkConfig": true,
+    "freshInstall": true,
+    "startupWithoutMetro": true,
+    "realNaverMapAndMarkers": true,
+    "automaticDemoServerConnection": true,
+    "mapToFivePointRating": true,
+    "demoRatingExcluded": true,
+    "releaseFontScale2RestoresCompletedRatedRide": true
+  },
+  "runtime": {
+    "android": "API35 AOSP ARM64 emulator",
+    "emulatorVersion": "37.2.13.0",
+    "pixels": [
+      720,
+      1280
+    ],
+    "densityDpi": 320,
+    "backend": "same source bootTestRun / Java21 / disposable PostgreSQL Docker / DEMO"
+  },
+  "sourceHashes": {
+    "App.tsx": "6e653c4baba95fa5f1aff421ebd39c3a7a79a2e6fb6d7deaae71d0be88482e6b",
+    "DevelopmentDemo.tsx": "b63d71a0f7a3373fdbad82ec5ed4487565fef4601de554b3f549baaf65626982",
+    "app.config.js": "32aa2e9ec0a68437420310c676ad67028f3233ce1cdc8d198ee9364c44735000",
+    "src/ConnectedDemo.tsx": "c6fb7dcd04f5eca853ffb68bf9b0e298c7f7f58a1d419e4b200cc7663b63aaf1",
+    "src/RideJourney.tsx": "074c94e415f7aab05c9b23461e35ecd6a28d9942a322e15a5f8115ece0c052dc",
+    "src/NotificationControls.tsx": "8fc34805c1c5c1f5a020b76fceedd7a2aa010d53d93afe1724bdc7e90c9f9cb6",
+    "src/StopMap.native.tsx": "0ec70b2a09a753ee657c77854c4b4c4a502c95c349dd8836518c51e16544cedd",
+    "src/rideNotifications.native.ts": "eb2c308c09615ed023023cc430786d50f23632ed4fe43d76db858e0620d16c13",
+    "scripts/verify-demo-network.cjs": "36207a2d92db4f7d5369c415fbe8ce27268e4e0884f22ca13f2c29c4b66c3ed1"
+  },
+  "limits": [
+    "x86_64 binary included; Windows runtime not executed by this agent",
+    "new iPhone UI/signing not verified",
+    "no live bus, participant observation or remote push success",
+    "Platform overall final freeze is separate"
+  ]
+}
