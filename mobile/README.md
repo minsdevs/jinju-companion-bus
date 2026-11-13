@@ -1,5 +1,7 @@
 # 모바일 DEMO 화면 실행
 
+**2026-11-09 사용자 화면 정리:** 기본 화면은 기존 HTTP DEMO의 지도→정류장·버스 비교→목적지→탑승→하차→평가로 연결합니다. 서버 주소는 `EXPO_PUBLIC_API_URL`, 시험 화면은 `EXPO_PUBLIC_DEVELOPMENT_TOOLS=1` 개발 빌드에서만 표시합니다. [현재 실행·시연·검증·제약](USER_DEMO.md)을 먼저 읽으세요. 아래 10월 기록은 당시 시험 화면의 이력입니다. 실차·원격 푸시 성공으로 해석하지 않습니다.
+
 **2026-10-27 QA/시연 갱신:** Windows 시험 호스트 수정·입력 키보드 닫기·익명 설치 격리·iPhone Release 서명 갱신은 [MIN-67 결과](QA_CHECKS.md), 발표용 빌드/영상과 남은 인계는 [MIN-74](MIN74_HANDOFF.md)를 따른다. iPhone 내장 번들 빌드와 Metro가 필요한 Android debug APK를 구분한다.
 
 **2026-10-24 현재 안내:** 아래 날짜별 기록은 당시 결과다. NAVER 실제 지도는 로컬 iOS·Android 개발 빌드에 연결했다. 설정·무료량·실패 경로는 [지도 안내](MAPS_SETUP.md), Android 가상 기기 실행은 [검증 기록](ANDROID_CHECKS.md), 선택 기능 제외는 [고정 기록](OPTIONAL_FEATURES.md)을 따른다. 기존 100번 Mock, 정적 110/120번 자료, 실제 HTTP DEMO 서버 패널을 구분한다. LIVE 운행·원격 푸시·실차 관찰은 완료로 주장하지 않는다.
