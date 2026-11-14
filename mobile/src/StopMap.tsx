@@ -2,6 +2,7 @@ import React from 'react';
 import { Notice } from './ui';
 import type { RouteStop } from './destinations';
 export interface StopMapProps {
+  compact?: boolean;
   stops: RouteStop[];
   selectedId?: string | null;
   showSequence?: boolean;

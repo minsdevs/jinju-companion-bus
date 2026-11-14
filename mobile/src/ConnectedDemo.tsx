@@ -4,7 +4,7 @@ import * as Crypto from 'expo-crypto';
 import type { components } from './api.generated';
 import { ServerClient, ServerError, type RatingDraft } from './serverClient';
 import { serverStore } from './serverStore';
-import { Button, Card, Notice, RatingSummary, styles } from './ui';
+import { BusIcon, Button, Card, LineIcon, mint, Notice, RatingSummary, styles } from './ui';
 import { RideJourney } from './RideJourney';
 import { NotificationControls } from './NotificationControls';
 import { StopMap } from './StopMap';
@@ -15,7 +15,7 @@ async function lookupResponse<T>(request: Promise<T>): Promise<T> {
   catch (error) { if (error instanceof ServerError) throw error; throw new Error(`${error instanceof Error ? error.message : '조회를 확인하지 못했어요'} · 정류장 검색 또는 정류장·후보 버튼으로 다시 조회해주세요. 이전 목적지 선택은 사용하지 않아요.`); }
 }
 
-export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, developer = false }: { developer?: boolean; notificationOpen?: RideOpen | null; onNotificationHandled?: (requestId: string) => void }) {
+export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, developer = false, tab = 'map', onTabChange }: { tab?: 'map' | 'bus' | 'ride'; onTabChange?: (tab: 'map' | 'bus' | 'ride') => void; developer?: boolean; notificationOpen?: RideOpen | null; onNotificationHandled?: (requestId: string) => void }) {
   const [open, setOpen] = useState(!developer);
   const [address, setAddress] = useState<string>(process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === 'web' ? 'http://127.0.0.1:8080' : ''));
   const [client, setClient] = useState<ServerClient | null>(null);
@@ -129,12 +129,30 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const boarding = route?.stops.find(stop => stop.routeStopId === candidate?.boardingRouteStopId);
   const later = boarding ? route!.stops.filter(stop => stop.sequence > boarding.sequence) : [];
   const active = ride?.status === 'SELECTED' || ride?.status === 'RIDING';
-  return <Card>
-    <Text accessibilityRole="header" style={styles.body}>{developer ? '앱·서버 연결 시험' : ride ? '나의 이용' : route ? '목적지를 골라주세요' : arrivals ? '버스를 비교해요' : '어디서 타시나요?'}</Text>
+  const showLookup = developer || tab !== 'ride';
+  const mapStops = route?.stops ?? stops?.items.map((stop, index) => ({ ...stop, routeStopId: stop.stopId, sequence: index + 1 })) ?? [];
+  async function searchStops() {
+    if (!client) return;
+    const generation = clearLookup('stops');
+    const result = await lookupResponse(client.stops(query));
+    if (generation === lookupGeneration.current) setStops(result);
+  }
+  return <View style={developer ? styles.card : undefined}>
+    {developer && <Text accessibilityRole="header" style={styles.body}>{developer ? '앱·서버 연결 시험' : ride ? '나의 이용' : route ? '목적지를 골라주세요' : arrivals ? '버스를 비교해요' : '어디서 타시나요?'}</Text>}
     {developer && <Button secondary label={open ? '서버 시험 접기' : '서버 연결 시험 열기'} onPress={() => setOpen(!open)} />}
     {open && <>
-      {client && !ride && !!stops?.items.length && !arrivals && !route && <StopMap initiallyVisible showSequence={false} stops={stops.items.map((stop, index) => ({ ...stop, routeStopId: stop.stopId, sequence: index + 1 }))} onSelect={stop => { if (!busy) void run(() => chooseServerStop(client, stop.stopId)); }} />}
-      <Notice>시연 데이터로 이용 흐름을 체험해요. 지도 배경은 실제 지도이며 정류장·버스 정보는 시연용이에요.</Notice>
+      {developer && client && !ride && !!stops?.items.length && !arrivals && !route && <StopMap initiallyVisible showSequence={false} stops={mapStops} onSelect={stop => { if (!busy) void run(() => chooseServerStop(client, stop.stopId)); }} />}
+      {!developer && !ride && showLookup && <>
+        <View style={mint.search}><LineIcon name="search" color="#586B65" /><TextInput accessibilityLabel="정류장 이름 검색" placeholder="어디서 타시나요?" style={mint.searchInput} value={query} onChangeText={setQuery} returnKeyType="search" onSubmitEditing={() => { Keyboard.dismiss(); void run(searchStops); }} /><Button secondary label="검색" disabled={busy || !client || !query.trim()} onPress={() => { Keyboard.dismiss(); void run(searchStops); }} /></View>
+        {tab === 'map' && mapStops.length > 0 && <StopMap initiallyVisible compact showSequence={false} stops={mapStops} selectedId={destination} onSelect={stop => {
+          if (busy || !client) return;
+          if (route) { if (later.some(item => item.routeStopId === stop.routeStopId)) setDestination(stop.routeStopId); else setError('탑승 위치 이후의 정류장만 목적지로 선택할 수 있어요.'); }
+          else void run(() => chooseServerStop(client, stop.stopId));
+        }} />}
+      </>}
+      <View style={developer ? { gap: 12 } : [mint.sheet, (ride || tab !== 'map' || !mapStops.length) && { marginTop: 0 }]}>
+      {!developer && <><View style={mint.handle} /><View style={mint.station}><View style={mint.stationIcon}><BusIcon size={28} /></View><View style={{ flex: 1, minWidth: 130 }}><Text style={styles.muted}>{ride ? '내 이동' : arrivals ? '선택한 정류장' : '탑승 정류장을 선택하세요'}</Text><Text accessibilityRole="header" style={mint.stationName}>{ride ? '하차 도우미' : arrivals?.stop.name ?? '어디서 출발하시나요?'}</Text></View></View></>}
+      {developer && <Notice>시연 데이터로 이용 흐름을 체험해요. 지도 배경은 실제 지도이며 정류장·버스 정보는 시연용이에요.</Notice>}
       {developer && Platform.OS === 'web' && <Text style={styles.muted}>웹 시험 토큰은 메모리에만 보관해요. 페이지를 새로 열면 새 설치로 연결돼요. 휴대폰은 보안 저장소를 사용해요.</Text>}
       {!client ? <>
         {developer && <TextInput accessibilityLabel="시험 서버 주소" autoCapitalize="none" autoCorrect={false} style={styles.input} value={address} onChangeText={setAddress} returnKeyType="done" blurOnSubmit submitBehavior="blurAndSubmit" onSubmitEditing={Keyboard.dismiss} placeholder="https://시험서버 또는 Mac의 로컬 주소:8080" />}
@@ -142,17 +160,13 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
         <Button label={developer ? '서버 연결 시작' : '다시 연결하기'} disabled={busy || !address} onPress={() => void run(connect)} />
       </> : <>
         {developer && <Text style={styles.muted}>시험 서버 연결됨 · {client.origin}</Text>}
-        <Button secondary label={developer ? "서버에서 이용 상태 복구" : "이용 상태 다시 확인"} disabled={busy} onPress={() => void run(async () => updateRide(await client.restore(), client))} />
+        {(developer || !!ride || tab === 'ride') && <Button secondary label={developer ? "서버에서 이용 상태 복구" : "이용 상태 다시 확인"} disabled={busy} onPress={() => void run(async () => updateRide(await client.restore(), client))} />}
         {!!notificationNotice && <Notice>{notificationNotice}</Notice>}
         <NotificationControls developer={developer} api={client} ridingId={ride?.status==='RIDING'?ride.rideId:null} busy={busy} run={run} />
-        {!ride && <>
+        {!ride && !showLookup && <><Notice>현재 표시할 이용이 없어요. 지도에서 정류장과 버스를 골라주세요.</Notice><Button label="지도에서 시작하기" onPress={() => onTabChange?.('map')} /></>}
+        {!ride && showLookup && <>
           {(developer || !!error) && <Button secondary label="선택 결과 다시 확인" disabled={busy} onPress={() => void run(async () => updateRide(await client.retrySelection(), client))} />}
-          <TextInput accessibilityLabel="정류장 이름 검색" style={styles.input} value={query} onChangeText={setQuery} />
-          <Button label="정류장 검색" disabled={busy || !query.trim()} onPress={() => void run(async () => {
-            const generation = clearLookup('stops');
-            const result = await lookupResponse(client.stops(query));
-            if (generation === lookupGeneration.current) setStops(result);
-          })} />
+          {developer && <><TextInput accessibilityLabel="정류장 이름 검색" style={styles.input} value={query} onChangeText={setQuery} /><Button label="정류장 검색" disabled={busy || !query.trim()} onPress={() => void run(searchStops)} /></>}
           {developer && stops && <Text style={styles.muted}>정류장 데이터: {stops.sourceMode}</Text>}
           {stops?.items.length === 0 && <Notice>검색 결과가 없어요. 검색어를 바꿔주세요.</Notice>}
           {!arrivals && !route && stops?.items.map(stop => <Button key={stop.stopId} secondary label={developer ? `${stop.name} · 정류장 ${stop.stopId}` : stop.name} disabled={busy} onPress={() => void run(async () => {
@@ -162,10 +176,10 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             {developer ? <Notice>도착 데이터: {arrivals.meta.sourceMode} · 최신 여부: {arrivals.meta.freshnessState} · 원천시각 {arrivals.meta.observedAt ?? '확인 불가'} · 수신시각 {arrivals.meta.fetchedAt}</Notice> : <Notice>{arrivals.meta.freshnessState === 'FRESH' ? '시연용 도착 정보예요.' : '최신 정보인지 확인할 수 없어요. 다시 조회해주세요.'}</Notice>}
             {!arrivals.arrivals.length && <Notice>현재 도착 정보가 없어요. 정류장을 다시 조회해주세요.</Notice>}
             {arrivals.arrivals.map((bus, index) => <Card key={`${bus.routeId}:${bus.direction?.code}:${bus.vehicle?.vehicleId ?? index}`}>
-              <Text style={styles.body}>{bus.routeNo}번 · {bus.direction?.label ?? '방향 확인 불가'}</Text>
-              <Text style={styles.body}>{arrivals.meta.freshnessState !== 'FRESH' ? '도착 시간 확인 보류' : bus.etaSeconds === null ? '도착 시간 확인 불가' : `도착 예정 약 ${Math.ceil(bus.etaSeconds / 60)}분`} · {bus.vehicle?.vehicleNo?.replace(/^DEMO-V(\d+)$/, '시연 차량 $1') ?? '차량 확인 불가'}</Text>
+              <View style={mint.busRow}><BusIcon size={28} /><Text style={mint.busNumber}>{bus.routeNo}</Text><Text style={[styles.body, { flex: 1, minWidth: 110 }]}>{bus.direction?.label ?? '방향 확인 불가'}</Text></View>
+              <Text style={mint.eta}>{arrivals.meta.freshnessState !== 'FRESH' ? '도착 시간 확인 보류' : bus.etaSeconds === null ? '도착 시간 확인 불가' : `도착 예정 약 ${Math.ceil(bus.etaSeconds / 60)}분`} · {bus.vehicle?.vehicleNo?.replace(/^DEMO-V(\d+)$/, '시연 차량 $1') ?? '차량 확인 불가'}</Text>
               {bus.vehicleMatch === 'CONFIRMED' ? <RatingSummary summary={bus.ratingSummary} /> : <Notice>차량이 불확실해 공개 점수를 표시하지 않아요.</Notice>}
-              <Button label={developer ? `서버 후보 ${index + 1} 선택` : `${index + 1}번째 버스 선택`} secondary disabled={busy || !bus.direction || !bus.boardingRouteStopId} onPress={() => void run(async () => {
+              <Button label={developer ? `서버 후보 ${index + 1} 선택` : `${index + 1}번째 버스 · 목적지 선택 →`} secondary disabled={busy || !bus.direction || !bus.boardingRouteStopId} onPress={() => void run(async () => {
                 const generation = clearLookup('route');
                 const result = await lookupResponse(client.route(bus.routeId, bus.direction!.code));
                 if (generation !== lookupGeneration.current) return;
@@ -182,11 +196,11 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
           {(arrivals || route) && <Button secondary label="다른 정류장 선택" onPress={() => clearLookup('stops')} disabled={busy} />}
           {route && candidate && <Card>
             <Text style={styles.body}>어디서 내리시나요?</Text>
-            <StopMap initiallyVisible key={`${route.routeId}:${route.direction.code}`} stops={route.stops} selectedId={destination} onSelect={stop => {
+            {(developer || tab !== 'map') && <StopMap initiallyVisible key={`${route.routeId}:${route.direction.code}`} stops={route.stops} selectedId={destination} onSelect={stop => {
               if (busy) return;
               if (later.some(item => item.routeStopId === stop.routeStopId)) setDestination(stop.routeStopId);
               else setError('탑승 위치 이후의 정류장만 목적지로 선택할 수 있어요. 아래 목록에서도 고를 수 있어요.');
-            }} />
+            }} />}
             {!boarding && <Notice>탑승 위치를 확인할 수 없어 선택할 수 없어요.</Notice>}
             {boarding && !later.length && <Notice>이후 정류장이 없어요. 다른 정류장을 선택해주세요.</Notice>}
             {later.map(stop => <Button key={stop.routeStopId} secondary selected={destination === stop.routeStopId} label={`${stop.name} · ${stop.sequence}번째`} disabled={busy} onPress={() => setDestination(stop.routeStopId)} />)}
@@ -225,6 +239,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
       </>}
       {busy && <Notice>불러오는 중이에요. 잠시 기다려주세요.</Notice>}
       {!!error && <Notice>{error}</Notice>}
+      </View>
     </>}
-  </Card>;
+  </View>;
 }
