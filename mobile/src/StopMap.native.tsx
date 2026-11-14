@@ -23,7 +23,7 @@ function NativeMap({ stops, selectedId, showSequence = true, compact = false, on
     {!compact && <Text style={styles.muted}>시연 정류장이에요. 현재 차량 위치는 표시하지 않아요.</Text>}
     <View style={{ height: compact ? Math.max(160, Math.min(300, height * .28)) : 280, marginBottom: compact ? 24 : 0, borderRadius: compact ? 0 : 12, overflow: 'hidden' }}>
       <NaverMapView key={center.routeStopId} style={{ flex: 1 }} initialCamera={{ latitude: center.location.lat, longitude: center.location.lng, zoom: 13 }} isShowLocationButton={false} onInitialized={() => setReady(true)}>
-        {located.map(stop => <NaverMapMarkerOverlay key={stop.routeStopId} latitude={stop.location.lat} longitude={stop.location.lng} caption={{ text: showSequence ? `${stop.name} · ${stop.sequence}` : stop.name, requestedWidth: 130 }} width={selectedId === stop.routeStopId ? 32 : 24} height={selectedId === stop.routeStopId ? 40 : 32} onTap={() => onSelect(stop)} />)}
+        {located.map(stop => <NaverMapMarkerOverlay key={stop.routeStopId} latitude={stop.location.lat} longitude={stop.location.lng} caption={compact && selectedId !== stop.routeStopId ? undefined : { text: showSequence ? `${stop.name} · ${stop.sequence}` : stop.name, requestedWidth: 130 }} width={selectedId === stop.routeStopId ? 32 : 24} height={selectedId === stop.routeStopId ? 40 : 32} onTap={() => onSelect(stop)} />)}
       </NaverMapView>
     </View>
     {!compact && <Notice>{waiting || ready ? '지도가 보이지 않으면 아래 목록·검색으로 선택해주세요.' : '지도를 준비하고 있어요. 기다리는 동안 아래 목록·검색을 사용할 수 있어요.'}</Notice>}
