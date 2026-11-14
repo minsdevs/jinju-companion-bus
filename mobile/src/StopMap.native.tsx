@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Text, View } from 'react-native';
+import { Text, useWindowDimensions, View } from 'react-native';
 import { Button, Notice, styles } from './ui';
 import type { StopMapProps } from './StopMap';
 import type { RouteStop } from './destinations';
@@ -12,6 +12,7 @@ class MapBoundary extends React.Component<{ children: React.ReactNode }, { faile
 function NativeMap({ stops, selectedId, showSequence = true, compact = false, onSelect }: StopMapProps) {
   // Lazy load so older development builds still retain the manual path.
   const { NaverMapView, NaverMapMarkerOverlay } = require('@mj-studio/react-native-naver-map') as typeof import('@mj-studio/react-native-naver-map');
+  const { height } = useWindowDimensions();
   const [ready, setReady] = useState(false);
   const [waiting, setWaiting] = useState(false);
   useEffect(() => { const timer = setTimeout(() => setWaiting(true), 10000); return () => clearTimeout(timer); }, []);
@@ -20,7 +21,7 @@ function NativeMap({ stops, selectedId, showSequence = true, compact = false, on
   if (!center) return <Notice>선택 목록에 지도 좌표가 없어요. 아래 이름 목록으로 선택해주세요.</Notice>;
   return <>
     {!compact && <Text style={styles.muted}>시연 정류장이에요. 현재 차량 위치는 표시하지 않아요.</Text>}
-    <View style={{ height: 280, marginBottom: compact ? 24 : 0, borderRadius: compact ? 0 : 12, overflow: 'hidden' }}>
+    <View style={{ height: compact ? Math.max(160, Math.min(300, height * .28)) : 280, marginBottom: compact ? 24 : 0, borderRadius: compact ? 0 : 12, overflow: 'hidden' }}>
       <NaverMapView key={center.routeStopId} style={{ flex: 1 }} initialCamera={{ latitude: center.location.lat, longitude: center.location.lng, zoom: 13 }} isShowLocationButton={false} onInitialized={() => setReady(true)}>
         {located.map(stop => <NaverMapMarkerOverlay key={stop.routeStopId} latitude={stop.location.lat} longitude={stop.location.lng} caption={{ text: showSequence ? `${stop.name} · ${stop.sequence}` : stop.name, requestedWidth: 130 }} width={selectedId === stop.routeStopId ? 32 : 24} height={selectedId === stop.routeStopId ? 40 : 32} onTap={() => onSelect(stop)} />)}
       </NaverMapView>

@@ -54,11 +54,11 @@ export function LineIcon({ name, color = tokens.color.primary }: { name: 'pin' |
   </View>;
 }
 export const mint = StyleSheet.create({
-  header: { paddingHorizontal: 22, paddingTop: 52, paddingBottom: 20, backgroundColor: '#DDF8EE', gap: 8 },
+  header: { paddingHorizontal: 22, paddingTop: 40, paddingBottom: 12, backgroundColor: '#DDF8EE', gap: 8 },
   brandRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10 },
   brand: { fontSize: 25, fontWeight: '800', color: '#102522', flexShrink: 1 },
   badge: { backgroundColor: '#B9EFDB', color: '#006D45', paddingHorizontal: 12, paddingVertical: 5, borderRadius: 18, fontSize: 13, fontWeight: '800' },
-  search: { margin: 18, borderRadius: 28, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#D5EDE2', paddingLeft: 18, paddingRight: 8, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', gap: 10, boxShadow: '0px 4px 16px rgba(0,80,50,0.09)' },
+  search: { marginHorizontal: 18, marginVertical: 10, borderRadius: 28, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#D5EDE2', paddingLeft: 18, paddingRight: 8, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', gap: 10, boxShadow: '0px 4px 16px rgba(0,80,50,0.09)' },
   searchInput: { flex: 1, minWidth: 0, fontSize: 17, color: '#102522', paddingVertical: 8 },
   sheet: { borderTopLeftRadius: 30, borderTopRightRadius: 30, backgroundColor: '#FFFFFF', padding: 20, gap: 16, marginTop: -24, borderWidth: 1, borderColor: '#DFEBE6' },
   handle: { alignSelf: 'center', width: 44, height: 4, borderRadius: 4, backgroundColor: '#C2CCC8', marginBottom: 4 },
