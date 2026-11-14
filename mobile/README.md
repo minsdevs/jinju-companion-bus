@@ -1,5 +1,7 @@
 # 모바일 DEMO 화면 실행
 
+**2026-11-13 시연 전달:** 사용자용 코드 PR69(main `f2abc20`)의 소스 `08180e5`로 JS 내장 Android Release를 빌드·새 가상 기기 전체 흐름·2배 글자·실제 지도·83.75초 영상을 확인했습니다. APK/영상·분할 파일 복원·기여·제한은 [MIN-71 인계](MIN71_HANDOFF.md)를 따릅니다. 최종 발표 PDF/PPT 대조는 자료 미준비로 남아 있습니다.
+
 **2026-11-09 사용자 화면 정리:** 기본 화면은 기존 HTTP DEMO의 지도→정류장·버스 비교→목적지→탑승→하차→평가로 연결합니다. 서버 주소는 `EXPO_PUBLIC_API_URL`, 시험 화면은 `EXPO_PUBLIC_DEVELOPMENT_TOOLS=1` 개발 빌드에서만 표시합니다. [현재 실행·시연·검증·제약](USER_DEMO.md)을 먼저 읽으세요. 아래 10월 기록은 당시 시험 화면의 이력입니다. 실차·원격 푸시 성공으로 해석하지 않습니다.
 
 **2026-10-27 QA/시연 갱신:** Windows 시험 호스트 수정·입력 키보드 닫기·익명 설치 격리·iPhone Release 서명 갱신은 [MIN-67 결과](QA_CHECKS.md), 발표용 빌드/영상과 남은 인계는 [MIN-74](MIN74_HANDOFF.md)를 따른다. iPhone 내장 번들 빌드와 Metro가 필요한 Android debug APK를 구분한다.
