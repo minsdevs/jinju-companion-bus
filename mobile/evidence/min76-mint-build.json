@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "33496ad",
+  "builtBy": "Codex AI at Huiwon/mobile request",
+  "date": "2026-11-14 Asia/Seoul",
+  "apkBytes": 96370028,
+  "apkSha256": "89148124f085062612a87c5fd10e01db934b5049600f99927745503292903422",
+  "internalDebugSignedRelease": true,
+  "apiOrigin": "http://10.0.2.2:8080",
+  "runtime": "Android API35 ARM64 emulator",
+  "iosNewDesignVerified": false,
+  "oldVideoIsBeforeMintDesign": true,
+  "fullJourneyTestCommit": "2f10475"
+}
