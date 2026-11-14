@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "decodedFrames": 1274,
+  "durationSeconds": 83.7468,
+  "error": "none",
+  "height": 1280,
+  "width": 720,
+  "execution": "Codex AI at Huiwon/mobile request",
+  "dateKST": "2026-11-13",
+  "sourceCommit": "08180e5aa30ce69f14d0fd5e573d38420ac8f327",
+  "bytes": 9623979,
+  "sha256": "b87559d8a242abb4b7fec76e21f6e86606db1d100b0cb588e265eb4ec38e61f9",
+  "linearDownloadVerified": true,
+  "openingRealMapAndDemoLabelReviewed": true,
+  "exactTimeClosingRatingConfirmationReviewed": true,
+  "silentAndroidEmulatorRecording": true,
+  "originalPhoneFootageReused": false,
+  "downloadedFileSha256": "b87559d8a242abb4b7fec76e21f6e86606db1d100b0cb588e265eb4ec38e61f9"
+}

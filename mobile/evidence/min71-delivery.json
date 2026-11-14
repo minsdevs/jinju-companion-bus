@@ -1,0 +1,34 @@
+{
+  "filename": "jinju-demo-08180e5.zip",
+  "bytes": 36623789,
+  "sha256": "a89b2196057592983d1c2c089310cac6b7738bdbea7514284c8f2605227ebf5f",
+  "sourceCommit": "08180e5aa30ce69f14d0fd5e573d38420ac8f327",
+  "apkSha256": "9df09f249712b6f67dd1d8281bd1db5344f63ffa1b7ef3880396ccd82b434c45",
+  "parts": [
+    {
+      "name": "jinju-demo-08180e5.zip.part001",
+      "bytes": 8388608,
+      "sha256": "dc1bb996ba55138b47df96c55a05dbdc6be8517328edc0d8e222c636fc970c1c"
+    },
+    {
+      "name": "jinju-demo-08180e5.zip.part002",
+      "bytes": 8388608,
+      "sha256": "2b649bf21efed81564e2dc929fc410e90f93e56329af74a65ab27d0dd5e598ef"
+    },
+    {
+      "name": "jinju-demo-08180e5.zip.part003",
+      "bytes": 8388608,
+      "sha256": "494a41792702f5c44d4cd9f98024d00ba149a6056d7bd95e6cceeec6a486bba4"
+    },
+    {
+      "name": "jinju-demo-08180e5.zip.part004",
+      "bytes": 8388608,
+      "sha256": "e44989dd44390cd81fb645b756487ec513a5be2308f0ee417a8df104e47446da"
+    },
+    {
+      "name": "jinju-demo-08180e5.zip.part005",
+      "bytes": 3069357,
+      "sha256": "96c4624dc13a445fc83b8f1abd32f1dface23b0b412a4031d352ea6932b13546"
+    }
+  ]
+}
