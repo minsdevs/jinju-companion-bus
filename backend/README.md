@@ -8,7 +8,7 @@
 - DB 구조: [docs/ERD.md](docs/ERD.md)
 - 출시 후보 고정 목록·시험 DB 백업/복구·되돌리는 법(MIN-65): [docs/RC_MANIFEST.md](docs/RC_MANIFEST.md)
 - 데모 시연 서버 실행·DEMO 데이터·설정 고정과 녹화 전 주의(MIN-65, 11/04): [docs/RC_MANIFEST.md §8](docs/RC_MANIFEST.md#8-데모-시연-서버-고정-2026-11-04)
-- 서버 설계 설명·인수(핵심 설계 3가지, 상태도, 가중평가, 기여 PR)(MIN-69): [docs/HANDOVER.md](docs/HANDOVER.md)
+- 서버 설계 설명·인수(API·ERD·상태 전이·소유권/중복 방지·가중평가·기여 PR, 실행·요청·복구 재현, 11/15 검사 기록)(MIN-69): [docs/HANDOVER.md](docs/HANDOVER.md)
 
 ## 준비물
 
@@ -43,7 +43,7 @@ curl -i -H "Authorization: Bearer abc" http://localhost:8080/api/v1/rides/1
 # 4) 설치 등록: 201과 installationId·token (token은 이번 한 번만 보임)
 curl -i -X POST http://localhost:8080/api/v1/installations
 
-# 5) 받은 token으로 호출: 401이 아니면 인증 통과 (ride API는 아직 없어 404)
+# 5) 받은 token으로 호출: 401이 아니면 인증 통과 (1은 없는 Ride라 404)
 curl -i -H "Authorization: Bearer <위에서 받은 token>" http://localhost:8080/api/v1/rides/1
 ```
 
