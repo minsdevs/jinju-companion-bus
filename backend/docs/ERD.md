@@ -1,6 +1,8 @@
 # DB 구조 (ERD)
 
 > MIN-40 · v1 (2026-10-07). 실제 정의는 [`V1__initial_schema.sql`](../src/main/resources/db/migration/V1__initial_schema.sql)이 원본입니다. 이미 적용한 migration은 고치지 않고 `V2__설명.sql`을 추가합니다. migration 병합 순서는 민석이 정합니다.
+>
+> 2026-11-15 대조(MIN-69): 실제 DB는 V1 + V2(`V2__notification_retry.sql`)이며 아래 표·제약과 같습니다(`SchemaMigrationTests` 통과, 시험 DB 직접 조회). 본문의 "V2로 추가"는 작성 당시 표현이고 지금 다음 migration 번호는 V3입니다. 쉬운 설명과 실제 예시는 [HANDOVER.md §4](HANDOVER.md#4-db-구조-erd)에 있습니다.
 
 ## 관계도
 

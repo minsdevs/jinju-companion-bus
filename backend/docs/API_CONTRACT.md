@@ -132,7 +132,7 @@
 - 탑승 확인: `USER_CONFIRM`만 받습니다(`NFC`는 P1이라 `400`). 확인된 차량이 있으면 `CONFIRMED`, 없으면 `UNCERTAIN`. GPS는 보조 근거로만 저장하며(좌표 저장·로그 없음, 거리·정확도 정수 m만), 가까워도 `CONFIRMED`로 올리지 않고 반대 근거(`CONTRADICTS`)면 `UNCERTAIN`으로 낮춥니다.
 - GPS 판정 기준(`jinjubus.gps.*`)이 비어 있으면(MIN-48 전) 위치가 있어도 `INCONCLUSIVE`, 위치가 없으면 `UNAVAILABLE`.
 - 목적지 통과·차량 정보 소실만으로 자동 완료·취소하지 않습니다. 중간 하차도 `complete`, 잘못 고른 버스는 `cancel`.
-- `progress`는 실시간 차량 위치(MIN-52) 전이라 RIDING이어도 `null`입니다(남은 정류장 수를 추측하지 않음).
+- `progress`는 MIN-57부터 DEMO에서 차량이 정해진 RIDING일 때만 값이 있습니다. LIVE·차량 없음·원천 실패면 RIDING이어도 `null`입니다(남은 정류장 수를 추측하지 않음).
 - `rating`: COMPLETED이고 아직 평가 전이면 `canSubmit: true`. `publicEligible`은 LIVE·차량 CONFIRMED일 때만 true, COMPLETED 전에는 null. 취소·만료 Ride는 평가 대상이 아닙니다.
  openapi.yaml의 `x-implemented-in`은 계약 문서 기준 담당 이슈이며, 평가 요약·상세 읽기 경로는 MIN-45 범위에서 먼저 구현했습니다.
 
@@ -198,7 +198,7 @@
 | 목적지 선택 | `GET /api/v1/routes/{routeId}/stops?direction=` | MIN-45 ✅ |
 | 탑승 선택·복구 | `POST /api/v1/rides` (`Idempotency-Key`), `GET /api/v1/rides/active`, `GET /api/v1/rides/{rideId}` | MIN-49 ✅ |
 | 탑승·하차·취소·목적지 변경 | `POST .../board`, `POST .../complete`, `POST .../cancel`, `PATCH .../destination` | MIN-49 ✅ |
-| 하차 알림 | `PUT`·`DELETE /api/v1/installations/me/push-token` ✅, 푸시 `data` = `PushRideAlert` (발송 구현 전) | MIN-47 |
+| 하차 알림 | `PUT`·`DELETE /api/v1/installations/me/push-token` ✅, 푸시 `data` = `PushRideAlert` (발송은 구현됨·기본 꺼짐, 위 MIN-47 절) | MIN-47 |
 | 평가 | `GET /api/v1/rating-reasons`, `POST /api/v1/rides/{rideId}/rating` | MIN-53 ✅ |
 | 차량 평가 보기 | `GET /api/v1/vehicles/{vehicleId}/rating-summary`, `.../ratings` (`routeId` 필수) | MIN-45 ✅ |
 
