@@ -1,0 +1,32 @@
+{
+  "filename": "jinju-mint-33496ad.zip",
+  "bytes": 36628067,
+  "sha256": "2f2d4017ea7f47c3a0bf82171dbf3d6ed652679dbba710e250b662677e311bdc",
+  "parts": [
+    {
+      "name": "jinju-mint-33496ad.zip.part001",
+      "bytes": 8388608,
+      "sha256": "35d71e88b082c8f4d3b74d41a17d2e8d697f0fafc65f34648b1dc86ef5c9d9e8"
+    },
+    {
+      "name": "jinju-mint-33496ad.zip.part002",
+      "bytes": 8388608,
+      "sha256": "2b649bf21efed81564e2dc929fc410e90f93e56329af74a65ab27d0dd5e598ef"
+    },
+    {
+      "name": "jinju-mint-33496ad.zip.part003",
+      "bytes": 8388608,
+      "sha256": "494a41792702f5c44d4cd9f98024d00ba149a6056d7bd95e6cceeec6a486bba4"
+    },
+    {
+      "name": "jinju-mint-33496ad.zip.part004",
+      "bytes": 8388608,
+      "sha256": "e44989dd44390cd81fb645b756487ec513a5be2308f0ee417a8df104e47446da"
+    },
+    {
+      "name": "jinju-mint-33496ad.zip.part005",
+      "bytes": 3073635,
+      "sha256": "781e2bc0ed947d9d522553e83b0466038b2684bea803d22f438beefba0781058"
+    }
+  ]
+}

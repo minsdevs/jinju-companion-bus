@@ -1,6 +1,42 @@
 # Mobile 시연·설명·전달 · MIN-71
 
-**11/14 추가 요청:** 희원 요청으로 민트 디자인을 적용했습니다. 아래 APK·영상은 변경 전 화면의 전달 이력입니다. 새 화면·검증·빌드 구분은 [민트 UI 기록](MINT_UI.md)을 따르며, 이전 영상을 새 디자인의 최종본이라고 표현하지 않습니다. 최종 발표자료는 계속 미준비 상태입니다.
+## 현재 전달본 · 민트 디자인 (11/14 녹화·업로드, 11/17 재다운로드 검증)
+
+희원/mobile 요청으로 Codex AI가 앱 소스 `33496ad`(민트 PR71/main `2c80d5c`)의 실제 지도를 포함해 지도→정류장→두 버스 비교→목적지→탑승→하차→5점 평가 저장·공개 집계 제외를 녹화했다. 새 화면의 최종 시연 파일은 아래 민트 파일이다. 이전 파일은 역사로 보존한다.
+
+| 산출물 | 실제 파일·검증 |
+| --- | --- |
+| APK | `jinju-demo-33496ad.apk`, 96,370,028바이트. SHA256 `89148124f085062612a87c5fd10e01db934b5049600f99927745503292903422`. 기존 debug 서명/JS 내장 Release, ARM64/x86_64 포함. [빌드 manifest](evidence/min76-mint-build.json) |
+| 영상 | `min71-mint-demo.mp4`, 80.1971초·720×1280·1,027프레임 전부 디코딩 성공. 6,847,261바이트, SHA256 `95db36051d09d0b628956fa0583a68ac3f7114ae6d5d063e55aa2bfaa3a7310b`. 시작 실제 지도/DEMO와 마지막 저장·공개 제외까지 정확한 시각 프레임 검수. 무음 가상 기기 영상이며 iPhone 촬영이 아님. [영상 manifest](evidence/min71-mint-media.json) |
+| 다운로드 | APK는 MIN-71·MIN-68 Resources의 **‘민트 ·’ 파일 7개**, 영상은 MIN-71·MIN-72의 **‘민트 DEMO 시연 · 80.20초’**. 8/8 재다운로드 해시 일치·분할 ZIP 복원·CRC·내부 APK 해시 통과. [전달 manifest](evidence/min71-mint-delivery.json), [검증](evidence/min71-mint-verification.json) |
+
+무료 10MB/파일 한도로 ZIP을5개 파트로 나눴다. `jinju-mint-33496ad.zip.part001`~`part005`와 **민트** `delivery-manifest.json`, `reassemble-demo.py`를 같은 빈 폴더에 받는다. 변경 전 소스08180e5의 manifest/파트와 섞지 않는다.
+
+```sh
+python reassemble-demo.py delivery-manifest.json
+python -m zipfile -e jinju-mint-33496ad.zip expanded
+```
+
+ZIP은 APK·INSTALL.md·공개 빌드 manifest만 포함하며 Secret/토큰을 넣지 않았다. ZIP36,628,067바이트, SHA256 `2f2d4017ea7f47c3a0bf82171dbf3d6ed652679dbba710e250b662677e311bdc`. 로컬 파일은 `mobile/android/app/build/outputs/demo/min76-mint-33496ad.apk`, `mobile/android/app/build/outputs/demo/min71-mint-demo.mp4`다. 실행 주소 `10.0.2.2:8080`은 에뮬레이터 호스트용이고 Metro는 필요 없다.
+
+11/16 석환/platform 요청으로 Codex AI가 같은 APK·영상 다운로드/검수 및 Windows API35 x86_64 변경분 설치를 기록했다(MIN-71 댓글·MIN-72 설명). 이는 **Platform 실행 근거**이며 희원/Codex의 Mac ARM64 전체 흐름을 Windows 재실행으로 표현하지 않는다. MIN-68은 내부 DEMO 기준 Done이다. 새 빌드나 검사 전체 재실행 없이 최신 main `1e23c02`의 Backend 문서 변경만 반영했다.
+
+새 iPhone 설치는 선택/미실행이다. 최종 발표 PDF/PPT는 희원의 최근 답변 ‘아직없음’과 MIN-72 11/16 기록에서 미준비여서 자료 대조만 계속 미실행이다. MIN-71은 이 항목 때문에 In Progress를 유지한다. MIN-33은 안내 부모 이슈로 같은 잔여 항목을 따른다. 새 필수 Mobile 배정은11/17 재조회에서 없었다. 소급 완료·다른 팀원 승인 대기를 조건으로 추가하지 않는다.
+
+### 알려진 안내 문제와 시연 우회
+
+MIN-58의 Platform 실제 관찰은 미해결로 보존한다. 새 기능/일반 개선을 중단한 MIN-75 기준에 따라 이번 전달 작업에서 P2를 고쳤다고 쓰지 않는다.
+
+- 정류장 조회 실패는 **검색**으로 재조회한다. ‘선택 결과 다시 확인’은 결과 미확인 이용 선택을 위한 버튼이며 정류장 검색 복구용으로 쓰지 않는다.
+- 평가 입력 오류 또는 위치 거부 때 연결 장애 문구가 함께 보일 수 있다. 유효 점수/사유를 입력하거나 **위치 없이 탑승했어요**로 진행한다. 실제 통신 장애 여부와 구분한다.
+- 오프라인 재시도 후 저장은 됐는데 연결 실패 안내가 남으면 **이용 상태 다시 확인**을 누른다. 이미 평가한 이용에는 새 평가를 만들지 않는다.
+- Windows 헤더 종 모양 아이콘의 일부 터치 관찰은 원인 미확정이다. **하단 내 이동 탭**이 정상 우회 경로다. 원인 확정/수정 완료로 표현하지 않는다.
+
+[영상 시작](evidence/min71-mint-video-start.jpg) · [마지막 저장 안내](evidence/min71-mint-video-final.jpg) · [사용자 UI](MINT_UI.md).
+
+---
+
+## 이전 전달 이력 · 소스08180e5 / 11/13~14
 
 희원/mobile 요청, Codex AI 실행. 최신 기준은 MIN-75의 재생/DEMO 시연이다. 실차·실사용자 관찰·LIVE·원격 푸시를 완료로 표현하지 않는다. 기기 조작과 자동 검사 실행 주체는 아래처럼 구분한다.
 
@@ -10,6 +46,7 @@
 
 | 변경 | 근거 |
 | --- | --- |
+| 민트 디자인·탭·작은 화면/큰 글자 정리 | [PR71](https://github.com/minsdevs/jinju-companion-bus/pull/71), [민트 검사](MINT_UI.md) |
 | 사용자용 지도→정류장·버스 비교→목적지→탑승→하차→평가 통합, 개발 설정 숨김, 한국어 표시 | [PR69](https://github.com/minsdevs/jinju-companion-bus/pull/69), [실행·검증·대본](USER_DEMO.md) |
 | Windows 웹 시험 호스트의 정상 경로 403 수정, 탈출 경로 차단 유지 | [PR64](https://github.com/minsdevs/jinju-companion-bus/pull/64), [QA](QA_CHECKS.md) |
 | 주소/기타 입력의 키보드 완료 동작·입력 보존, 익명 설치 격리 검증 | [PR65](https://github.com/minsdevs/jinju-companion-bus/pull/65), [QA](QA_CHECKS.md) |
@@ -46,7 +83,7 @@ Release 후보에는 JS가 들어가며 Metro와 구분한다. 실제 빌드·�
 
 11/13 희원이 최종 발표자료가 ‘아직 없음’이라고 직접 답했다. 바탕화면·다운로드의 관련 PDF/PPT도 확인되지 않았다. 위 표는 검증 결과에 근거한 발표 자료 대조 기준이며, 아직 받지 않은 최종 슬라이드/PDF를 열어 대조했다고 기록하지 않는다. 전체 팀 최종본 판정·자료 취합은 MIN-68·MIN-72 담당 범위다.
 
-## 최종 파일·다운로드 검증
+## 이전 파일·다운로드 검증
 
 소스 `08180e5`, PR69 main 병합 `f2abc20`. 빌드 정보는 [manifest](evidence/min76-build.json), 파일 복원 정보는 [delivery manifest](evidence/min71-delivery.json), 영상 검사는 [media](evidence/min71-media.json)다.
 
