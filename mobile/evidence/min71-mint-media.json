@@ -1,0 +1,24 @@
+{
+  "completed": true,
+  "decodedFrames": 1027,
+  "durationSeconds": 80.1971,
+  "error": "none",
+  "height": 1280,
+  "width": 720,
+  "sourceCommit": "33496ad",
+  "recordedDate": "2026-11-14 Asia/Seoul",
+  "downloadVerifiedDate": "2026-11-17 Asia/Seoul",
+  "bytes": 6847261,
+  "sha256": "95db36051d09d0b628956fa0583a68ac3f7114ae6d5d063e55aa2bfaa3a7310b",
+  "sameDownloadedHash": true,
+  "reviewedFractions": [
+    0.02,
+    0.25,
+    0.5,
+    0.75,
+    0.98
+  ],
+  "silent": true,
+  "recordedBy": "Codex AI at Huiwon/mobile request",
+  "device": "Android API35 ARM64 emulator"
+}
