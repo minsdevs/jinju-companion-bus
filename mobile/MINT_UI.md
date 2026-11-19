@@ -36,3 +36,9 @@
 ## 캡처
 
 [지도 홈](evidence/min76-mint-home.png) · [버스 탭](evidence/min76-mint-buses.png) · [평가 저장](evidence/min76-mint-rating.png) · [2배 글자](evidence/min76-mint-large.png). 화면 밖 내용은 스크롤로 확인하며 고정 높이 텍스트/말줄임은 추가하지 않았다.
+
+## 11/20 iPhone 설치·표시 확인
+
+희원 요청으로 Codex AI가 최신 main48f6d8d(동일 민트 런타임33496ad)의 JS 내장 Release를 로컬 빌드·deep/strict 서명 검증·기존 앱 위 업데이트 설치했다. 희원이 iPhone의 개발자 프로파일 신뢰를 직접 허용한 뒤 실행 요청이 성공했고, **민트 헤더·DEMO·하단 지도/버스/내 이동 탭·실제 지도 배경/마커 표시를 희원이 직접 확인**했다. iPhone17/iOS27.0.1, Xcode27.0. 기존 앱 삭제·저장 입력 초기화 없음. 전체 탑승/평가 흐름·알림·큰 글자의 신규 iPhone 검사는 이번 범위에서 미실행이다.
+
+Metro 없이 시작하며 Mac의 `http://172.21.20.217:8080` 로컬 DEMO 서버와 같은 Wi-Fi를 사용한다. 서버 중지나 Mac 주소 변경 후 연결은 보장하지 않는다. 기존 개인 개발 서명 만료는 **11/27 00:14:33 KST**이며 이후 새 서명/설치가 필요할 수 있다. [실제 빌드·설치·사용자 확인 manifest](evidence/min71-iphone-mint-1120.json).
