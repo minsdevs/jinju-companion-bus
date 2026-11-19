@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-20 Asia/Seoul",
+  "sourceMain": "48f6d8d0da4967845422f2695c1f1d9d827ec889",
+  "runtimeSource": "33496ad mint UI",
+  "preparedBy": "Codex AI at Huiwon/mobile request",
+  "device": "iPhone 17",
+  "os": "27.0.1",
+  "xcode": "27.0 (27A266a)",
+  "bundleIdentifier": "com.minsdevs.jinjucompanionbus.demo",
+  "version": "0.0.1",
+  "build": "1",
+  "configuration": "Release with embedded JS, existing free Personal Team signing",
+  "codesignDeepStrictPassed": true,
+  "profileExpiresKST": "2026-11-27T00:14:33+09:00",
+  "embeddedJsSha256": "4b615a3de7d128eb98523b0546ac335227ac4c4eeffad151bb28958da1ecf3fc",
+  "apiOrigin": "http://172.21.20.217:8080",
+  "localBackendHealth": "UP on loopback and LAN",
+  "installed": true,
+  "launchSucceededAfterUserTrust": true,
+  "observedBy": "Huiwon on physical iPhone",
+  "observed": "Mint header, DEMO, map/bus/my ride tabs, actual map background and markers visible",
+  "fullJourneyRetestedOnIPhone": false,
+  "metroRequiredToStart": false,
+  "trackedAppSourceChanged": false,
+  "sourceFileSha256": {
+    "App.tsx": "1885f16b62b25c7f3f5f412816c433aef7dcdbe6053fde0ce8bb5e6644835cda",
+    "src/ConnectedDemo.tsx": "7f1486a520d61dfa96cfebbb04af5430821f9c361142c818bc77017bc29e914d",
+    "src/ui.tsx": "cfb8976832373964774ca4ca5d59ad7d84c2262d1d02c71441e29ffc32eadb3d",
+    "src/StopMap.native.tsx": "e200cbacb4c1e2b389a347862c0f165fa7ad69e2b4378ecb23a812225f8c58f3"
+  },
+  "nativeBuildOnlyOverride": "Local network permission text explains Mac demo server; no APNs entitlement"
+}
