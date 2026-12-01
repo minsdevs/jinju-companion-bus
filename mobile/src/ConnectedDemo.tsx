@@ -1,22 +1,49 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Keyboard, Platform, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, AppState, Keyboard, Platform, Pressable, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import type { components } from './api.generated';
 import { ServerClient, ServerError, type RatingDraft } from './serverClient';
 import { serverStore } from './serverStore';
-import { BusIcon, Button, Card, LineIcon, mint, Notice, RatingSummary, styles } from './ui';
+import { Button, Card, Chip, elevation, EmptyState, font, Icon, IconButton, ListRow, Notice, RatingSummary, RouteBadge, SectionTitle, Skeleton, styles, T, tap, tokens, type } from './ui';
 import { RideJourney } from './RideJourney';
 import { NotificationControls } from './NotificationControls';
 import { StopMap } from './StopMap';
 import { resolveRideOpen, type RideOpen } from './notificationData';
+import { rideProgress } from './ridePresentation';
+import { notificationPermission } from './rideNotifications';
+import { RideLive } from '../modules/ride-live';
 type S = components['schemas'];
+/** 같은 노선 후보를 응답의 도착 예정 초(없으면 응답 순서)로 구분한다. 차량 위치·실시간 순위를 새로 만들지 않는다. */
+export function candidateNames(list: S['Arrival'][]): string[] {
+  return list.map((bus, index) => {
+    const same = list.map((other, at) => ({ other, at })).filter(({ other }) => other.routeNo === bus.routeNo);
+    if (same.length < 2) return bus.routeNo;
+    const known = same.every(({ other }) => other.etaSeconds !== null);
+    const ordered = known ? [...same].sort((a, b) => a.other.etaSeconds! - b.other.etaSeconds! || a.at - b.at) : same;
+    const order = ordered.findIndex(({ at }) => at === index);
+    return known ? `${order === 0 ? '먼저 오는' : order === 1 ? '다음' : `${order + 1}번째`} ${bus.routeNo}` : `${bus.routeNo} 후보 ${order + 1}`;
+  });
+}
+/** 정류장 보조 설명: 방면(서버 노선으로 계산)이 있으면 그것을, 없으면 거리만 쓴다. */
+export function stopDetails(items: S['Stop'][], headings: Record<string, string> = {}): string[] {
+  return items.map(stop => headings[stop.stopId] ?? (stop.distanceM !== null ? `${stop.distanceM}m` : ''));
+}
+/** 노선의 탑승 정류장 다음 정류장으로 ‘OO 방면’을 만든다. 마지막 정류장이면 ‘종점’. */
+export function headingFrom(route: S['RouteStops'], boardingRouteStopId: string | null): string | null {
+  const boarding = route.stops.find(stop => stop.routeStopId === boardingRouteStopId);
+  if (!boarding) return null;
+  const next = route.stops.find(stop => stop.sequence === boarding.sequence + 1);
+  return next ? `${next.name} 방면` : '종점';
+}
+export const vehicleName = (vehicleNo?: string | null) => vehicleNo?.replace(/^DEMO-V(\d+)$/, '$1호차') ?? null;
 async function lookupResponse<T>(request: Promise<T>): Promise<T> {
   try { return await request; }
-  catch (error) { if (error instanceof ServerError) throw error; throw new Error(`${error instanceof Error ? error.message : '조회를 확인하지 못했어요'} · 정류장 검색 또는 정류장·후보 버튼으로 다시 조회해주세요. 이전 목적지 선택은 사용하지 않아요.`); }
+  catch (error) { if (error instanceof ServerError) throw error; throw new Error('정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'); }
 }
 
 export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, developer = false, tab = 'map', onTabChange }: { tab?: 'map' | 'bus' | 'ride'; onTabChange?: (tab: 'map' | 'bus' | 'ride') => void; developer?: boolean; notificationOpen?: RideOpen | null; onNotificationHandled?: (requestId: string) => void }) {
   const [open, setOpen] = useState(!developer);
+  const { fontScale } = useWindowDimensions();
   const [address, setAddress] = useState<string>(process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === 'web' ? 'http://127.0.0.1:8080' : ''));
   const [client, setClient] = useState<ServerClient | null>(null);
   const [busy, setBusy] = useState(false);
@@ -29,7 +56,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     return () => { current=false; };
   }, []);
   const [error, setError] = useState('');
-  const [query, setQuery] = useState('시연 대학');
+  const [query, setQuery] = useState('경상국립대');
   const [stops, setStops] = useState<S['StopList'] | null>(null);
   const [arrivals, setArrivals] = useState<S['StopArrivals'] | null>(null);
   const [candidate, setCandidate] = useState<S['Arrival'] | null>(null);
@@ -39,6 +66,19 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [lastReceivedAt, setLastReceivedAt] = useState<string | null>(null);
   const [confirmedAt, setConfirmedAt] = useState<string | null>(null);
   const lookupGeneration = useRef(0);
+  // 방면 표시용 노선 조회. 화면 보조 정보라 실패해도 흐름을 막지 않는다.
+  const routeCache = useRef(new Map<string, Promise<S['RouteStops']>>());
+  const [stopHeadings, setStopHeadings] = useState<Record<string, string>>({});
+  const [arrivalHeadings, setArrivalHeadings] = useState<Record<string, string>>({});
+  const cachedRoute = useCallback((api: ServerClient, routeId: string, code: string) => {
+    const key = `${api.origin}|${routeId}|${code}`;
+    if (!routeCache.current.has(key)) routeCache.current.set(key, api.route(routeId, code).catch(error => { routeCache.current.delete(key); throw error; }));
+    return routeCache.current.get(key)!;
+  }, []);
+  const headingOf = useCallback(async (api: ServerClient, bus: S['Arrival']) => {
+    if (!bus.direction || !bus.boardingRouteStopId) return null;
+    return headingFrom(await cachedRoute(api, bus.routeId, bus.direction.code), bus.boardingRouteStopId);
+  }, [cachedRoute]);
   const clearLookup = useCallback((scope: 'stops' | 'arrivals' | 'route' = 'arrivals') => {
     const generation = ++lookupGeneration.current;
     if (scope === 'stops') setStops(null);
@@ -63,7 +103,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     if (lock.current) return;
     lock.current = true; setBusy(true); setError('');
     try { await action(); }
-    catch (problem) { setConfirmedAt(null); setError(!developer && problem instanceof ServerError ? (problem.status === 401 ? '연결 정보가 만료됐어요. 시연 담당자에게 연결 점검을 요청해주세요. 이전 이용을 새 이용으로 바꾸지 않아요.' : '요청을 완료하지 못했어요. 입력과 이용을 유지했어요. 연결을 확인한 뒤 다시 시도해주세요.') : problem instanceof Error ? problem.message : '요청을 확인하지 못했어요'); }
+    catch (problem) { setConfirmedAt(null); setError(!developer && problem instanceof ServerError ? (problem.status === 401 ? '연결이 끊겼어요. 앱을 다시 열어 주세요.' : '요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.') : problem instanceof Error ? (!developer && /연결|서버|응답|네트워크|network|fetch/i.test(problem.message) ? '인터넷 연결을 확인하고 다시 시도해 주세요.' : problem.message) : '요청을 처리하지 못했어요.'); }
     finally { lock.current = false; setBusy(false); }
   }
   async function updateRide(next: S['Ride'] | null, api: ServerClient) {
@@ -98,8 +138,8 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
       }
       const current=await resolveRideOpen(api,event);
       setClient(api);
-      if(current){await updateRide(current,api);setNotificationNotice('알림에서 현재 탑승 중인 이용을 열었어요.');}
-      else {await updateRide(await api.restore(),api);setNotificationNotice('이전 또는 종료된 이용 알림을 무시했어요. 현재 서버 이용 상태를 확인했어요.');}
+      if(current){await updateRide(current,api);setNotificationNotice('알림에서 지금 이동을 열었어요.');}
+      else {await updateRide(await api.restore(),api);setNotificationNotice('이미 끝난 이동의 알림이에요. 지금 상태로 보여드려요.');}
       } finally { onNotificationHandled?.(event.requestId); }
     });
   },[notificationOpen,client,busy,onNotificationHandled]);
@@ -109,7 +149,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     setScore(draft.score); setCodes(draft.reasonCodes); setText(draft.otherText); setDraftSaved(false);
     void client.saveRatingDraft(ride.rideId, draft).then(() => { if (version === draftVersion.current) setDraftSaved(true); }).catch(() => {
       if (version !== draftVersion.current) return;
-      setDraftSaved(false); setError('기기 저장에 실패했어요. 입력을 유지하고 앱을 닫기 전에 다시 시도해주세요');
+      setDraftSaved(false); setError('작성 내용을 저장하지 못했어요. 다시 저장해 주세요.');
     });
   }
 
@@ -118,7 +158,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     const restored = await api.connect();
     await serverStore.set('server.lastOrigin', api.origin);
     handledOpen.current = ''; setClient(api); await updateRide(restored, api);
-    if (!restored) setStops(await api.stops('시연 대학'));
+    if (!restored) setStops(await api.stops('경상국립대'));
   }
   const started = useRef(false);
   useEffect(() => {
@@ -126,119 +166,373 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     started.current = true; void run(connect);
   }, []);
 
+  // 같은 이름 정류장은 첫 도착 노선의 다음 정류장으로 방면을 구분한다(최대 6곳만 조회).
+  useEffect(() => {
+    if (developer || !client || !stops?.items.length) return;
+    let current = true;
+    const items = stops.items;
+    const duplicated = items.filter(stop => items.filter(other => other.name === stop.name).length > 1).slice(0, 6);
+    void Promise.all(duplicated.map(async stop => {
+      try {
+        const result = await client.arrivals(stop.stopId);
+        for (const bus of result.arrivals) { const heading = await headingOf(client, bus); if (heading) return [stop.stopId, heading] as [string, string]; }
+      } catch { /* 방면을 못 구하면 표시하지 않는다 */ }
+      return null;
+    })).then(pairs => { if (current) setStopHeadings(Object.fromEntries(pairs.filter((pair): pair is [string, string] => !!pair))); });
+    return () => { current = false; };
+  }, [stops, client, developer, headingOf]);
+  useEffect(() => {
+    if (developer || !client || !arrivals?.arrivals.length) return;
+    let current = true;
+    void Promise.all(arrivals.arrivals.map(async bus => {
+      try { const heading = await headingOf(client, bus); return heading ? [`${bus.routeId}:${bus.direction?.code}:${bus.boardingRouteStopId}`, heading] as [string, string] : null; } catch { return null; }
+    })).then(pairs => { if (current) setArrivalHeadings(Object.fromEntries(pairs.filter((pair): pair is [string, string] => !!pair))); });
+    return () => { current = false; };
+  }, [arrivals, client, developer, headingOf]);
+  // 이용을 새로 선택·복구하면 하단 탭도 내 이동으로 맞춘다(이용 생성·취소는 하지 않음).
+  useEffect(() => { if (!developer && ride?.rideId) onTabChange?.('ride'); }, [ride?.rideId]);
+  // 탑승 중에는 서버 진행 정보를 주기적으로 다시 받아 화면과 상단 알림을 갱신한다(로딩 표시 없이 조용히).
+  const rideRef = useRef(ride);
+  rideRef.current = ride;
+  useEffect(() => {
+    if (developer || !client || ride?.status !== 'RIDING') return;
+    const rideId = ride.rideId;
+    const refresh = () => {
+      if (lock.current) return;
+      void client.restore().then(next => {
+        if (!next || next.rideId !== rideId || rideRef.current?.rideId !== rideId) return;
+        if (next.status !== 'RIDING') { void updateRide(next, client); return; }
+        const now = new Date().toISOString();
+        setRide(next); setConfirmedAt(now); setLastReceivedAt(now);
+      }).catch(() => { /* 다음 주기에 다시 시도한다 */ });
+    };
+    // Android 네이티브 신호는 앱이 뒤에 있어도 온다. 없으면 일반 타이머를 쓴다.
+    const stop = RideLive.onTick(8000, refresh);
+    if (stop) return stop;
+    const timer = setInterval(refresh, 8000);
+    return () => clearInterval(timer);
+  }, [ride?.rideId, ride?.status, client, developer]);
+  // 다른 앱을 쓰는 동안에도 상단(알림·Android 16 상태바 칩)에서 남은 정류장을 보여준다.
+  const liveState = useRef<{ rideId: string; alerted: number | null; last: string; asked: boolean } | null>(null);
+  useEffect(() => {
+    if (developer || !RideLive.available) return;
+    if (!ride || ride.status !== 'RIDING') { if (liveState.current) { RideLive.end(); liveState.current = null; } return; }
+    if (liveState.current?.rideId !== ride.rideId) {
+      liveState.current = { rideId: ride.rideId, alerted: null, last: '', asked: false };
+    }
+    const state = liveState.current!;
+    if (!state.asked && !RideLive.notificationsEnabled()) { state.asked = true; void notificationPermission(true).catch(() => {}); }
+    const progress = rideProgress(ride, rideRoute, !!confirmedAt);
+    const remaining = progress.remaining;
+    // 앱 전환 직후처럼 잠시 확인되지 않은 순간에는 이전 표시를 유지한다.
+    if (remaining === null && state.last) return;
+    const total = Math.max(1, ride.destination.sequence - ride.boarding.sequence);
+    const destination = ride.destination.name;
+    const payload = {
+      title: remaining === null ? `${destination}까지 가는 중` : remaining === 0 ? '이번 정류장에서 내려요' : `${destination}까지 ${remaining}정거장`,
+      body: [`${ride.route.routeNo}번`, remaining === 0 ? destination : progress.next ? `다음 정류장 ${progress.next.name}` : null].filter(Boolean).join(' · '),
+      chip: remaining === null ? ride.route.routeNo : remaining === 0 ? '하차' : `${remaining}정거장`,
+      total,
+      done: remaining === null ? 0 : Math.min(total, Math.max(0, total - remaining)),
+    };
+    const key = JSON.stringify(payload);
+    if (key !== state.last) {
+      state.last = key; RideLive.update(payload);
+      RideLive.islandUpdate({ remaining, progress: payload.done / total, destination, message: remaining === 0 ? '지금 내리세요' : remaining === 1 ? '다음 정류장에서 내려요' : '' });
+    }
+    if (remaining !== null && remaining <= 1 && (state.alerted === null || remaining < state.alerted)) {
+      state.alerted = remaining;
+      RideLive.alert(remaining === 0 ? '지금 내리세요' : '다음 정류장에서 내려요', remaining === 0 ? `${destination}에 도착했어요` : `${destination} · 내릴 준비를 해 주세요`);
+    }
+  }, [ride, rideRoute, confirmedAt, developer]);
+  useEffect(() => () => RideLive.end(), []);
+  // 다이나믹 아일랜드형 상단 알약: 앱을 벗어나 있을 때만 띄우고, 앱으로 돌아오면 숨긴다.
+  const [overlayAllowed, setOverlayAllowed] = useState(() => RideLive.canDrawOverlays());
+  const riding = !developer && ride?.status === 'RIDING';
+  useEffect(() => {
+    if (!RideLive.available) return;
+    const listener = AppState.addEventListener('change', next => {
+      if (next === 'active') { RideLive.islandHide(); setOverlayAllowed(RideLive.canDrawOverlays()); }
+      else if (rideRef.current?.status === 'RIDING' && !developer) RideLive.islandShow();
+    });
+    return () => listener.remove();
+  }, [developer]);
+  useEffect(() => { if (!riding) RideLive.islandHide(); }, [riding]);
   const boarding = route?.stops.find(stop => stop.routeStopId === candidate?.boardingRouteStopId);
   const later = boarding ? route!.stops.filter(stop => stop.sequence > boarding.sequence) : [];
   const active = ride?.status === 'SELECTED' || ride?.status === 'RIDING';
   const showLookup = developer || tab !== 'ride';
   const mapStops = route?.stops ?? stops?.items.map((stop, index) => ({ ...stop, routeStopId: stop.stopId, sequence: index + 1 })) ?? [];
+  const names = arrivals ? candidateNames(arrivals.arrivals) : [];
+  const details = stops ? stopDetails(stops.items, stopHeadings) : [];
+  const selectedStopDetail = arrivals && stops ? details[stops.items.findIndex(stop => stop.stopId === arrivals.stop.stopId)] ?? '' : '';
+  const candidateName = candidate && arrivals ? names[arrivals.arrivals.indexOf(candidate)] ?? candidate.routeNo : candidate?.routeNo ?? '';
   async function searchStops() {
     if (!client) return;
     const generation = clearLookup('stops');
     const result = await lookupResponse(client.stops(query));
     if (generation === lookupGeneration.current) setStops(result);
   }
+  function resetRide() {
+    setRide(null); setRating(null); setRoute(null); setCandidate(null); setDestination(null); setScore(null); setCodes([]); setText('');
+    onTabChange?.('map');
+    // 복구된 이용으로 시작한 경우 정류장 목록이 비어 있으므로 기존 검색어로 다시 불러온다.
+    if (!stops && query.trim()) void run(searchStops);
+  }
+  const errorNotice = !!error && <Notice tone="error">{error}</Notice>;
+  const exclusion = rating ? (rating.publicEligible ? '다른 사람들이 보는 평점에 반영돼요.' : '이번 평가는 공개 평점에는 반영되지 않아요.') : '';
+  const hasMap = Platform.OS !== 'web' && tab === 'map' && mapStops.length > 0;
+  const submitSearch = () => { Keyboard.dismiss(); void run(searchStops); };
+  const searchBar = <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FFFFFF', borderRadius: 16, paddingLeft: 14, paddingRight: 6, paddingVertical: 6, borderWidth: 1, borderColor: tokens.color.line }, elevation.floating]}>
+    <Icon name="search" size={22} color={tokens.color.tertiary} />
+    <TextInput accessibilityLabel="정류장 이름으로 검색" placeholder="정류장 이름으로 검색" placeholderTextColor={tokens.color.tertiary} style={{ flex: 1, minWidth: 0, minHeight: 48, fontFamily: font.regular, fontSize: 16, color: tokens.color.ink, paddingVertical: 8 }} value={query} onChangeText={setQuery} returnKeyType="search" onSubmitEditing={submitSearch} />
+    {!!query && <IconButton icon="x" label="검색어 지우기" color={tokens.color.tertiary} onPress={() => setQuery('')} />}
+    <Button size="md" label="검색" accessibilityLabel="정류장 검색" disabled={busy || !client || !query.trim()} onPress={submitSearch} />
+  </View>;
+  const ratingWords = ['', '아쉬워요', '조금 아쉬워요', '보통이에요', '좋아요', '아주 좋아요'];
   return <View style={developer ? styles.card : undefined}>
-    {developer && <Text accessibilityRole="header" style={styles.body}>{developer ? '앱·서버 연결 시험' : ride ? '나의 이용' : route ? '목적지를 골라주세요' : arrivals ? '버스를 비교해요' : '어디서 타시나요?'}</Text>}
+    {developer && <Text accessibilityRole="header" style={styles.body}>앱·서버 연결 시험</Text>}
     {developer && <Button secondary label={open ? '서버 시험 접기' : '서버 연결 시험 열기'} onPress={() => setOpen(!open)} />}
     {open && <>
       {developer && client && !ride && !!stops?.items.length && !arrivals && !route && <StopMap initiallyVisible showSequence={false} stops={mapStops} onSelect={stop => { if (!busy) void run(() => chooseServerStop(client, stop.stopId)); }} />}
-      {!developer && !ride && showLookup && <>
-        <View style={mint.search}><LineIcon name="search" color="#586B65" /><TextInput accessibilityLabel="정류장 이름 검색" placeholder="어디서 타시나요?" style={mint.searchInput} value={query} onChangeText={setQuery} returnKeyType="search" onSubmitEditing={() => { Keyboard.dismiss(); void run(searchStops); }} /><Button secondary label="검색" disabled={busy || !client || !query.trim()} onPress={() => { Keyboard.dismiss(); void run(searchStops); }} /></View>
-        {tab === 'map' && mapStops.length > 0 && <StopMap initiallyVisible compact showSequence={false} stops={mapStops} selectedId={destination} onSelect={stop => {
-          if (busy || !client) return;
-          if (route) { if (later.some(item => item.routeStopId === stop.routeStopId)) setDestination(stop.routeStopId); else setError('탑승 위치 이후의 정류장만 목적지로 선택할 수 있어요.'); }
-          else void run(() => chooseServerStop(client, stop.stopId));
-        }} />}
-      </>}
-      <View style={developer ? { gap: 12 } : [mint.sheet, (ride || tab !== 'map' || !mapStops.length) && { marginTop: 0 }]}>
-      {!developer && <><View style={mint.handle} /><View style={mint.station}><View style={mint.stationIcon}><BusIcon size={28} /></View><View style={{ flex: 1, minWidth: 130 }}><Text style={styles.muted}>{ride ? '내 이동' : arrivals ? '선택한 정류장' : '탑승 정류장을 선택하세요'}</Text><Text accessibilityRole="header" style={mint.stationName}>{ride ? '하차 도우미' : arrivals?.stop.name ?? '어디서 출발하시나요?'}</Text></View></View></>}
+      {!developer && !ride && showLookup && (hasMap
+        ? <View style={{ paddingBottom: 20, backgroundColor: '#E9EEEC' }}>
+            <StopMap initiallyVisible compact compactRatio={arrivals || route ? .24 : .32} showSequence={false} stops={mapStops} selectedId={destination} onSelect={stop => {
+              if (busy || !client) return;
+              if (route) { if (later.some(item => item.routeStopId === stop.routeStopId)) { tap('select'); setDestination(stop.routeStopId); } else setError('타는 곳 다음 정류장부터 고를 수 있어요.'); }
+              else void run(() => chooseServerStop(client, stop.stopId));
+            }} />
+            <View style={{ position: 'absolute', top: 12, left: 16, right: 16 }}>{searchBar}</View>
+          </View>
+        : <View style={{ paddingHorizontal: 16, paddingTop: 16 }}>{searchBar}</View>)}
+      <View style={developer ? { gap: 12 } : [{ paddingHorizontal: 16, paddingTop: 20, paddingBottom: 8, gap: 16 }, !ride && showLookup && hasMap && { marginTop: -20, borderTopLeftRadius: 28, borderTopRightRadius: 28, backgroundColor: tokens.color.canvas }]}>
       {developer && <Notice>시연 데이터로 이용 흐름을 체험해요. 지도 배경은 실제 지도이며 정류장·버스 정보는 시연용이에요.</Notice>}
       {developer && Platform.OS === 'web' && <Text style={styles.muted}>웹 시험 토큰은 메모리에만 보관해요. 페이지를 새로 열면 새 설치로 연결돼요. 휴대폰은 보안 저장소를 사용해요.</Text>}
+      {developer && busy && <ActivityIndicator color={tokens.color.primary} />}
+      {!ride && errorNotice}
       {!client ? <>
         {developer && <TextInput accessibilityLabel="시험 서버 주소" autoCapitalize="none" autoCorrect={false} style={styles.input} value={address} onChangeText={setAddress} returnKeyType="done" blurOnSubmit submitBehavior="blurAndSubmit" onSubmitEditing={Keyboard.dismiss} placeholder="https://시험서버 또는 Mac의 로컬 주소:8080" />}
-        {!address && !developer && <Notice>연결 주소가 설정되지 않았어요. 시연 담당자가 앱의 연결 설정을 확인해야 해요.</Notice>}
-        <Button label={developer ? '서버 연결 시작' : '다시 연결하기'} disabled={busy || !address} onPress={() => void run(connect)} />
+        {!developer && busy && <><Skeleton height={28} radius={8} /><Skeleton /><Skeleton /></>}
+        {!address && !developer && <Notice tone="warn" title="서버에 연결할 수 없어요">잠시 후 다시 시도해 주세요.</Notice>}
+        {(developer || !busy) && <Button label={developer ? '서버 연결 시작' : '다시 연결하기'} icon={developer ? undefined : 'refresh'} disabled={busy || !address} onPress={() => void run(connect)} />}
       </> : <>
         {developer && <Text style={styles.muted}>시험 서버 연결됨 · {client.origin}</Text>}
-        {(developer || !!ride || tab === 'ride') && <Button secondary label={developer ? "서버에서 이용 상태 복구" : "이용 상태 다시 확인"} disabled={busy} onPress={() => void run(async () => updateRide(await client.restore(), client))} />}
-        {!!notificationNotice && <Notice>{notificationNotice}</Notice>}
-        <NotificationControls developer={developer} api={client} ridingId={ride?.status==='RIDING'?ride.rideId:null} busy={busy} run={run} />
-        {!ride && !showLookup && <><Notice>현재 표시할 이용이 없어요. 지도에서 정류장과 버스를 골라주세요.</Notice><Button label="지도에서 시작하기" onPress={() => onTabChange?.('map')} /></>}
+        {!ride && !developer && !!notificationNotice && <Notice>{notificationNotice}</Notice>}
+        {!ride && !showLookup && <Card>
+          <EmptyState icon="route" title="타고 있는 버스가 없어요" body="정류장에서 탈 버스를 골라 보세요.">
+            <Button label="정류장 찾기" icon="search" onPress={() => onTabChange?.('map')} />
+            <Button variant="text" label="새로고침" icon="refresh" disabled={busy} onPress={() => void run(async () => updateRide(await client.restore(), client))} />
+          </EmptyState>
+        </Card>}
         {!ride && showLookup && <>
-          {(developer || !!error) && <Button secondary label="선택 결과 다시 확인" disabled={busy} onPress={() => void run(async () => updateRide(await client.retrySelection(), client))} />}
+          {(developer || !!error) && <Button secondary label="다시 불러오기" disabled={busy} onPress={() => void run(async () => updateRide(await client.retrySelection(), client))} />}
           {developer && <><TextInput accessibilityLabel="정류장 이름 검색" style={styles.input} value={query} onChangeText={setQuery} /><Button label="정류장 검색" disabled={busy || !query.trim()} onPress={() => void run(searchStops)} /></>}
           {developer && stops && <Text style={styles.muted}>정류장 데이터: {stops.sourceMode}</Text>}
-          {stops?.items.length === 0 && <Notice>검색 결과가 없어요. 검색어를 바꿔주세요.</Notice>}
-          {!arrivals && !route && stops?.items.map(stop => <Button key={stop.stopId} secondary label={developer ? `${stop.name} · 정류장 ${stop.stopId}` : stop.name} disabled={busy} onPress={() => void run(async () => {
-            await chooseServerStop(client, stop.stopId);
-          })} />)}
+
+          {!arrivals && !route && <>
+            {!developer && <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>{stops?.items.length ? '어디서 타세요?' : '정류장 이름을 검색해 보세요'}</T>}
+            {!developer && busy && !stops && <><Skeleton height={64} /><Skeleton height={64} /></>}
+            {stops?.items.length === 0 && <Notice tone="warn" title="검색 결과가 없어요">다른 이름으로 검색해 보세요.</Notice>}
+            {stops?.items.map((stop, index) => developer
+              ? <Button key={stop.stopId} secondary label={`${stop.name} · 정류장 ${stop.stopId}`} disabled={busy} onPress={() => void run(async () => chooseServerStop(client, stop.stopId))} />
+              : null)}
+            {!developer && !!stops?.items.length && <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
+              {stops.items.map((stop, index) => <View key={stop.stopId}>
+                {index > 0 && <View style={[styles.divider, { marginLeft: 52 }]} />}
+                <Pressable accessibilityRole="button" accessibilityLabel={[stop.name, details[index]].filter(Boolean).join(', ')} disabled={busy} onPress={() => { tap('select'); void run(async () => chooseServerStop(client, stop.stopId)); }}
+                  style={({ pressed }) => [{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14 }, pressed && { backgroundColor: '#F2F7F5' }]}>
+                  <Icon name="pin" size={22} color={tokens.color.routeFg} />
+                  <View style={{ flex: 1 }}>
+                    <T v="bodyStrong">{stop.name}</T>
+                    {!!details[index] && <T v="caption">{details[index]}</T>}
+                  </View>
+                  <Icon name="chevron" size={18} color={tokens.color.tertiary} />
+                </Pressable>
+              </View>)}
+            </Card>}
+          </>}
+
           {arrivals && !route && <>
-            {developer ? <Notice>도착 데이터: {arrivals.meta.sourceMode} · 최신 여부: {arrivals.meta.freshnessState} · 원천시각 {arrivals.meta.observedAt ?? '확인 불가'} · 수신시각 {arrivals.meta.fetchedAt}</Notice> : <Notice>{arrivals.meta.freshnessState === 'FRESH' ? '시연용 도착 정보예요.' : '최신 정보인지 확인할 수 없어요. 다시 조회해주세요.'}</Notice>}
-            {!arrivals.arrivals.length && <Notice>현재 도착 정보가 없어요. 정류장을 다시 조회해주세요.</Notice>}
-            {arrivals.arrivals.map((bus, index) => <Card key={`${bus.routeId}:${bus.direction?.code}:${bus.vehicle?.vehicleId ?? index}`}>
-              <View style={mint.busRow}><BusIcon size={28} /><Text style={mint.busNumber}>{bus.routeNo}</Text><Text style={[styles.body, { flex: 1, minWidth: 110 }]}>{bus.direction?.label ?? '방향 확인 불가'}</Text></View>
-              <Text style={mint.eta}>{arrivals.meta.freshnessState !== 'FRESH' ? '도착 시간 확인 보류' : bus.etaSeconds === null ? '도착 시간 확인 불가' : `도착 예정 약 ${Math.ceil(bus.etaSeconds / 60)}분`} · {bus.vehicle?.vehicleNo?.replace(/^DEMO-V(\d+)$/, '시연 차량 $1') ?? '차량 확인 불가'}</Text>
-              {bus.vehicleMatch === 'CONFIRMED' ? <RatingSummary summary={bus.ratingSummary} /> : <Notice>차량이 불확실해 공개 점수를 표시하지 않아요.</Notice>}
-              <Button label={developer ? `서버 후보 ${index + 1} 선택` : `${index + 1}번째 버스 · 목적지 선택 →`} secondary disabled={busy || !bus.direction || !bus.boardingRouteStopId} onPress={() => void run(async () => {
+            {!developer && <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 }}>
+              <View style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: tokens.color.routeBg, alignItems: 'center', justifyContent: 'center' }}><Icon name="pin" size={24} color={tokens.color.routeFg} filled /></View>
+              <View style={{ flex: 1 }}>
+                <T v="caption">타는 곳</T>
+                <T v="title" accessibilityRole="header">{arrivals.stop.name}</T>
+                {!!selectedStopDetail && <T v="caption">{selectedStopDetail}</T>}
+              </View>
+              <Button variant="text" size="md" label="변경" accessibilityLabel="정류장 바꾸기" disabled={busy} onPress={() => clearLookup('arrivals')} />
+            </Card>}
+            {developer ? <Notice>도착 데이터: {arrivals.meta.sourceMode} · 최신 여부: {arrivals.meta.freshnessState} · 원천시각 {arrivals.meta.observedAt ?? '확인 불가'} · 수신시각 {arrivals.meta.fetchedAt}</Notice>
+              : arrivals.meta.freshnessState === 'FRESH'
+                ? null
+                : <Notice tone="warn" title="도착 정보를 다시 불러와 주세요" action={<Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseServerStop(client, arrivals.stop.stopId))} />}>정보가 오래돼서 도착 시간을 숨겼어요.</Notice>}
+            {!developer && busy && <Skeleton height={140} radius={20} />}
+            {!arrivals.arrivals.length && <Card><EmptyState icon="bus" title="곧 오는 버스가 없어요" body="잠시 후 다시 확인해 보세요.">
+              {!developer && <Button variant="tonal" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseServerStop(client, arrivals.stop.stopId))} />}
+            </EmptyState></Card>}
+            {!developer && arrivals.arrivals.length > 0 && <SectionTitle>곧 도착하는 버스</SectionTitle>}
+            {arrivals.arrivals.map((bus, index) => {
+              const fresh = arrivals.meta.freshnessState === 'FRESH';
+              const minutes = fresh && bus.etaSeconds !== null ? Math.ceil(bus.etaSeconds / 60) : null;
+              const selectable = !!bus.direction && !!bus.boardingRouteStopId;
+              const meta = [arrivalHeadings[`${bus.routeId}:${bus.direction?.code}:${bus.boardingRouteStopId}`] ?? bus.direction?.label ?? (bus.direction ? null : '방면 정보 없음'), vehicleName(bus.vehicle?.vehicleNo) ?? '차량 정보 없음'].filter(Boolean).join(' · ');
+              const key = `${bus.routeId}:${bus.direction?.code}:${bus.vehicle?.vehicleId ?? index}`;
+              const choose = () => void run(async () => {
                 const generation = clearLookup('route');
                 const result = await lookupResponse(client.route(bus.routeId, bus.direction!.code));
                 if (generation !== lookupGeneration.current) return;
                 setRoute(result); setCandidate(bus); setDestination(null);
-              })} />
-              {developer && bus.vehicle && bus.direction && bus.boardingRouteStopId && <Button secondary label={`차량 지정 없이 후보 ${index + 1} 노선 선택`} disabled={busy} onPress={() => void run(async () => {
-                const generation = clearLookup('route');
-                const result = await lookupResponse(client.route(bus.routeId, bus.direction!.code));
-                if (generation !== lookupGeneration.current) return;
-                setRoute(result); setCandidate({ ...bus, vehicle: null, vehicleMatch: 'UNCERTAIN' }); setDestination(null);
-              })} />}
-            </Card>)}
+              });
+              if (developer) return <Card key={key}>
+                <Text style={styles.body}>{bus.routeNo} · {minutes !== null ? `약 ${minutes}분` : '시간 확인 불가'} · {meta}</Text>
+                <Button secondary label={`서버 후보 ${index + 1} 선택`} disabled={busy || !selectable} onPress={choose} />
+                {bus.vehicle && bus.direction && bus.boardingRouteStopId && <Button secondary label={`차량 지정 없이 후보 ${index + 1} 노선 선택`} disabled={busy} onPress={() => void run(async () => {
+                  const generation = clearLookup('route');
+                  const result = await lookupResponse(client.route(bus.routeId, bus.direction!.code));
+                  if (generation !== lookupGeneration.current) return;
+                  setRoute(result); setCandidate({ ...bus, vehicle: null, vehicleMatch: 'UNCERTAIN' }); setDestination(null);
+                })} />}
+              </Card>;
+              const tag = names[index] !== bus.routeNo ? (names[index].startsWith(bus.routeNo) ? names[index].replace(bus.routeNo, '').trim() : names[index].replace(` ${bus.routeNo}`, ' 버스')) : null;
+              return <Pressable key={key} accessibilityRole="button" accessibilityState={{ disabled: busy || !selectable }} disabled={busy || !selectable}
+                accessibilityLabel={`${names[index]}, 도착 예정 ${minutes !== null ? `약 ${minutes}분` : fresh ? '정보 없음' : '새로고침 필요'}, ${meta}${selectable ? ', 이 버스 타기' : ', 선택할 수 없음'}`}
+                onPress={() => { tap('select'); choose(); }}
+                style={({ pressed }) => [styles.card, elevation.card, { gap: 10 }, pressed && { backgroundColor: '#F1F6F4', transform: [{ scale: 0.99 }] }]}>
+                <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
+                  <View style={{ flex: 1, minWidth: 140, gap: 8 }}>
+                    <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                      <RouteBadge routeNo={bus.routeNo} />
+                      {!!tag && <Chip label={tag} tone="neutral" />}
+                      {minutes !== null && minutes <= 3 && <Chip label="곧 도착" icon="clock" tone="peach" />}
+                    </View>
+                    <T v="caption">{meta}</T>
+                  </View>
+                  <View style={{ alignItems: 'flex-end', marginLeft: 'auto' }}>
+                    <T v="caption">도착 예정</T>
+                    {minutes !== null
+                      ? <Text maxFontSizeMultiplier={2.2} style={[type.number, { fontSize: 30, lineHeight: 36, color: tokens.color.ink }]}>{minutes}<Text style={{ fontFamily: font.bold, fontSize: 17 }}>분</Text></Text>
+                      : <T v="label" color={tokens.color.warn} style={{ marginTop: 6 }}>{fresh ? '정보 없음' : '새로고침 필요'}</T>}
+                  </View>
+                </View>
+                {bus.vehicleMatch === 'CONFIRMED' ? <RatingSummary summary={bus.ratingSummary} /> : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="star" size={16} color={tokens.color.tertiary} /><T v="caption">평점 정보 없음</T></View>}
+                <View style={styles.divider} />
+                {selectable
+                  ? <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}><T v="label" color={tokens.color.primaryText}>이 버스 타기</T><Icon name="chevron" size={20} color={tokens.color.primaryText} /></View>
+                  : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="alert" size={18} color={tokens.color.warn} /><T v="label" color={tokens.color.warn} style={{ flex: 1 }}>지금은 이 버스를 고를 수 없어요</T></View>}
+              </Pressable>;
+            })}
           </>}
-          {(arrivals || route) && <Button secondary label="다른 정류장 선택" onPress={() => clearLookup('stops')} disabled={busy} />}
-          {route && candidate && <Card>
-            <Text style={styles.body}>어디서 내리시나요?</Text>
+
+          {route && candidate && <>
+            <Card style={{ gap: 10 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <RouteBadge routeNo={candidate.routeNo} size="lg" />
+                {candidateName !== candidate.routeNo && <Chip label={candidateName.replace(candidate.routeNo, '').trim() || candidateName} tone="neutral" />}
+              </View>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Icon name="pin" size={18} color={tokens.color.routeFg} /><T v="bodyStrong" style={{ flex: 1 }}>{boarding?.name ?? arrivals?.stop.name ?? '타는 곳'}에서 타요</T></View>
+            </Card>
+            <SectionTitle>어디서 내리세요?</SectionTitle>
             {(developer || tab !== 'map') && <StopMap initiallyVisible key={`${route.routeId}:${route.direction.code}`} stops={route.stops} selectedId={destination} onSelect={stop => {
               if (busy) return;
               if (later.some(item => item.routeStopId === stop.routeStopId)) setDestination(stop.routeStopId);
-              else setError('탑승 위치 이후의 정류장만 목적지로 선택할 수 있어요. 아래 목록에서도 고를 수 있어요.');
+              else setError('타는 곳 다음 정류장부터 고를 수 있어요.');
             }} />}
-            {!boarding && <Notice>탑승 위치를 확인할 수 없어 선택할 수 없어요.</Notice>}
-            {boarding && !later.length && <Notice>이후 정류장이 없어요. 다른 정류장을 선택해주세요.</Notice>}
-            {later.map(stop => <Button key={stop.routeStopId} secondary selected={destination === stop.routeStopId} label={`${stop.name} · ${stop.sequence}번째`} disabled={busy} onPress={() => setDestination(stop.routeStopId)} />)}
-            <Button label="이 목적지로 선택" disabled={busy || !boarding || !destination} onPress={() => void run(async () => {
-              if (!later.some(stop => stop.routeStopId === destination)) throw new Error('이후 정류장을 다시 선택해주세요');
+            {!boarding && <Notice tone="warn" title="이 버스는 고를 수 없어요">다른 버스를 골라 주세요.</Notice>}
+            {boarding && !later.length && <Notice tone="warn" title="마지막 정류장이에요">다른 버스나 정류장을 골라 주세요.</Notice>}
+            {later.map(stop => developer
+              ? <Button key={stop.routeStopId} secondary selected={destination === stop.routeStopId} label={`${stop.name} · ${stop.sequence}번째`} disabled={busy} onPress={() => setDestination(stop.routeStopId)} />
+              : <ListRow key={stop.routeStopId} title={stop.name} detail={`${stop.sequence - boarding!.sequence}정거장`} selected={destination === stop.routeStopId} disabled={busy} onPress={() => setDestination(stop.routeStopId)} />)}
+            <Button label={developer ? '이 목적지로 선택' : '여기서 내릴게요'} icon={developer ? undefined : 'flag'} haptic="success" disabled={busy || !boarding || !destination} accessibilityHint={destination ? undefined : '먼저 내릴 정류장을 골라 주세요'} onPress={() => void run(async () => {
+              if (!later.some(stop => stop.routeStopId === destination)) throw new Error('내릴 정류장을 다시 골라 주세요.');
               const result = await client.select({ boardingRouteStopId: boarding!.routeStopId, destinationRouteStopId: destination!, candidateVehicleId: candidate.vehicle?.vehicleId ?? null });
               setScore(null); setCodes([]); setText(''); await updateRide(result, client);
             })} />
-          </Card>}
-        </>}
-        {ride && <Card>
-          <RideJourney developer={developer} key={ride.rideId} api={client} ride={ride} route={rideRoute} busy={busy} confirmedAt={confirmedAt} lastReceivedAt={lastReceivedAt} run={run} onRide={next => updateRide(next, client)} />
-          {ride.status === 'COMPLETED' && ride.rating.canSubmit && !rating && <>
-            <Text style={styles.body}>평가 입력 · 1~4점은 사유가 필요해요</Text>
-            <View style={styles.row}>{[1,2,3,4,5].map(value => <Button key={value} secondary label={`${value}점`} selected={score === value} disabled={busy || pendingRating} onPress={() => editRating({ score: value, reasonCodes: codes, otherText: text })} />)}</View>
-            {score !== 5 && reasons.map(reason => <Button key={reason.code} secondary label={reason.label} selected={codes.includes(reason.code)} disabled={busy || pendingRating} onPress={() => editRating({ score, reasonCodes: codes.includes(reason.code) ? codes.filter(code => code !== reason.code) : [...codes, reason.code], otherText: text })} />)}
-            {score !== 5 && codes.includes('OTHER') && <><Text style={styles.muted}>개인정보 입력 금지 · 기타 글은 비공개 · 1~100자</Text><TextInput accessibilityLabel="기타 사유" multiline style={styles.input} value={text} editable={!busy && !pendingRating} returnKeyType="done" blurOnSubmit submitBehavior="blurAndSubmit" onSubmitEditing={Keyboard.dismiss} onChangeText={otherText => editRating({ score, reasonCodes: codes, otherText })} /></>}
-            {draftSaved && <Text style={styles.muted}>입력을 기기에 보관했어요. 같은 서버·이용을 복구하면 이어 쓸 수 있어요.</Text>}
-            {!draftSaved && !pendingRating && <Button secondary label="입력을 기기에 다시 보관" disabled={busy} onPress={() => editRating({ score, reasonCodes: codes, otherText: text })} />}
-            {pendingRating && <Notice>이전 제출 결과를 확인하지 못했어요. 입력을 유지했으며 같은 내용으로만 재시도해요.</Notice>}
-            <Button label={pendingRating ? "같은 내용으로 다시 제출" : "평가 제출"} disabled={busy} onPress={() => void run(async () => {
-              if (!score || (score < 5 && !codes.length)) throw new Error('별점과 필요한 사유를 선택해주세요');
-              const other = score < 5 && codes.includes('OTHER') ? text.trim() : null;
-              if (other !== null && (!other || [...other].length > 100 || /[\u0000-\u001f\u007f]/u.test(text))) throw new Error('기타는 줄바꿈 없이 1~100자로 입력해주세요');
-              try {
-                setRating(await client.rate(ride.rideId, { score, reasonCodes: score === 5 ? [] : codes, otherText: other }));
-                setScore(null); setCodes([]); setText(''); setDraftSaved(false);
-              } finally { setPendingRating(!!await client.pendingRating(ride.rideId)); }
-            })} />
-            <Button secondary label="평가 나중에 하기" disabled={busy} onPress={() => { setRide(null); clearLookup("stops"); }} />
+            {!developer && <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <Button variant="text" size="md" label="버스 다시 고르기" disabled={busy} onPress={() => clearLookup('route')} />
+              <Button variant="text" size="md" label="정류장 바꾸기" disabled={busy} onPress={() => clearLookup('arrivals')} />
+            </View>}
           </>}
-          {rating && <Notice>평가를 저장했어요 · {rating.score}점 · {rating.publicEligible ? '공개 평가에 포함돼요.' : rating.excludedReason === 'DEMO_DATA' ? '시연 데이터로 공개 평가에는 포함되지 않아요.' : '차량 확인 조건을 충족하지 않아 공개 평가에는 포함되지 않아요.'}</Notice>}
-          {!rating && ride.rating.submitted && <Notice>이미 평가한 이용이에요. 평가를 중복으로 저장하지 않아요.</Notice>}
-          {!active && <Button secondary label="다른 이용 조회" disabled={busy} onPress={() => { setRide(null); setRating(null); setRoute(null); setCandidate(null); setDestination(null); setScore(null); setCodes([]); setText(''); }} />}
+          {developer && (arrivals || route) && <Button variant="text" label="다른 정류장 선택" onPress={() => clearLookup('arrivals')} disabled={busy} />}
+        </>}
+
+        {ride && <Card style={{ gap: 14 }}>
+          <RideJourney developer={developer} key={ride.rideId} api={client} ride={ride} route={rideRoute} busy={busy} confirmedAt={confirmedAt} lastReceivedAt={lastReceivedAt} run={run} onRide={next => updateRide(next, client)} />
+          {ride.status === 'RIDING' && RideLive.available && <View style={{ gap: 8 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="bell" size={16} color={tokens.color.tertiary} /><T v="caption" style={{ flex: 1 }}>{overlayAllowed ? '다른 앱을 쓰는 동안 화면 위쪽에 남은 정거장이 떠 있어요' : '다른 앱을 쓰는 동안에도 상단 알림에서 남은 정류장을 볼 수 있어요'}</T></View>
+            {!overlayAllowed && <Button variant="tonal" size="md" icon="route" label="화면 위에 남은 정거장 띄우기" accessibilityHint="다른 앱 위에 표시 권한 설정 화면이 열려요" onPress={() => RideLive.openOverlaySettings()} />}
+          </View>}
+          {ride.status !== 'COMPLETED' && errorNotice}
+          {!rating && ride.rating.submitted && <Notice title="이미 평가했어요">평가는 한 번만 남길 수 있어요.</Notice>}
+          {ride.status !== 'COMPLETED' && !active && <Button secondary label="처음으로" icon="map" accessibilityHint="지도 탭으로 돌아가요" disabled={busy} onPress={resetRide} />}
+          {ride.status === 'COMPLETED' && !(ride.rating.canSubmit && !rating) && !rating && <Button secondary label="처음으로" icon="map" accessibilityHint="지도 탭으로 돌아가요" disabled={busy} onPress={resetRide} />}
         </Card>}
+
+        {ride?.status === 'COMPLETED' && ride.rating.canSubmit && !rating && <Card style={{ gap: 14 }}>
+          <SectionTitle>이번 버스는 어땠나요?</SectionTitle>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', flexWrap: fontScale > 1.3 ? 'wrap' : 'nowrap', gap: 4 }}>{[1,2,3,4,5].map(value => {
+            const on = score !== null && value <= score;
+            return <Pressable key={value} accessibilityRole="button" accessibilityLabel={`${value}점, ${ratingWords[value]}${score === value ? ', 선택됨' : ''}`} accessibilityState={{ selected: score === value, disabled: busy || pendingRating }} disabled={busy || pendingRating}
+              onPress={() => { tap('select'); editRating({ score: value, reasonCodes: codes, otherText: text }); }}
+              style={({ pressed }) => [{ flex: fontScale > 1.3 ? undefined : 1, width: fontScale > 1.3 ? '30%' : undefined, minHeight: 64, alignItems: 'center', justifyContent: 'center', borderRadius: 14, gap: 2 }, pressed && { backgroundColor: tokens.color.tint }]}>
+              <Icon name="star" size={38} color={on ? tokens.color.star : tokens.color.starOff} filled={on} strokeWidth={1.8} />
+              <Text maxFontSizeMultiplier={2} style={{ fontFamily: score === value ? font.bold : font.regular, fontSize: 13, lineHeight: 18, color: score === value ? tokens.color.ink : tokens.color.tertiary }}>{value}점</Text>
+            </Pressable>;
+          })}</View>
+          <T v="bodyStrong" color={score ? tokens.color.ink : tokens.color.tertiary} style={{ textAlign: 'center' }} accessibilityLiveRegion="polite">{score ? `${score}점 · ${ratingWords[score]}` : '별을 눌러 주세요'}</T>
+          {score !== null && score < 5 && <>
+            <View style={styles.divider} />
+            <T v="label">어떤 점이 아쉬웠나요?</T>
+            {reasons.map(reason => <ListRow key={reason.code} title={reason.label} selected={codes.includes(reason.code)} disabled={busy || pendingRating} onPress={() => editRating({ score, reasonCodes: codes.includes(reason.code) ? codes.filter(code => code !== reason.code) : [...codes, reason.code], otherText: text })} />)}
+            {codes.includes('OTHER') && <View style={{ gap: 6 }}>
+              <T v="label">자세히 알려 주세요</T>
+              <T v="caption">다른 사람에게 공개되지 않아요. 이름이나 연락처는 적지 말아 주세요.</T>
+              <TextInput accessibilityLabel="기타 사유, 1자에서 100자" multiline style={[styles.input, { minHeight: 88, textAlignVertical: 'top' }]} value={text} editable={!busy && !pendingRating} returnKeyType="done" blurOnSubmit submitBehavior="blurAndSubmit" onSubmitEditing={Keyboard.dismiss} onChangeText={otherText => editRating({ score, reasonCodes: codes, otherText })} placeholder="예: 안내 방송이 잘 들리지 않았어요" placeholderTextColor={tokens.color.tertiary} />
+              <T v="caption" style={{ alignSelf: 'flex-end' }}>{[...text].length}/100</T>
+            </View>}
+          </>}
+          {draftSaved && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="check" size={16} color={tokens.color.tertiary} /><T v="caption" style={{ flex: 1 }}>작성 중인 내용은 자동으로 저장돼요</T></View>}
+          {pendingRating && <Notice tone="warn" title="전송됐는지 확인하지 못했어요">같은 내용으로 다시 보내 주세요.</Notice>}
+          {errorNotice}
+          <Button label={pendingRating ? '다시 보내기' : '평가 보내기'} haptic="success" disabled={busy} onPress={() => void run(async () => {
+            if (!score || (score < 5 && !codes.length)) throw new Error(score ? '아쉬운 점을 하나 이상 골라 주세요.' : '별점을 먼저 골라 주세요.');
+            const other = score < 5 && codes.includes('OTHER') ? text.trim() : null;
+            if (other !== null && (!other || [...other].length > 100 || /[\u0000-\u001f\u007f]/u.test(text))) throw new Error('100자 이내로 한 줄만 적어 주세요.');
+            try {
+              setRating(await client.rate(ride.rideId, { score, reasonCodes: score === 5 ? [] : codes, otherText: other }));
+              setScore(null); setCodes([]); setText(''); setDraftSaved(false); tap('success');
+            } finally { setPendingRating(!!await client.pendingRating(ride.rideId)); }
+          })} />
+          <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap' }}>
+            {!draftSaved && !pendingRating && <Button variant="text" size="md" label="다시 저장" disabled={busy} onPress={() => editRating({ score, reasonCodes: codes, otherText: text })} />}
+            <Button variant="text" size="md" label="다음에 할게요" disabled={busy} onPress={() => { setRide(null); clearLookup('stops'); onTabChange?.('map'); if (query.trim()) void run(searchStops); }} />
+          </View>
+        </Card>}
+
+        {rating && <Card style={{ alignItems: 'center', gap: 10, paddingVertical: 28 }}>
+          <View accessible accessibilityRole="summary" accessibilityLiveRegion="assertive" accessibilityLabel={`평가를 보냈어요. ${rating.score}점. ${exclusion}`} style={{ alignItems: 'center', gap: 10 }}>
+            <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: tokens.color.routeBg, alignItems: 'center', justifyContent: 'center' }}><Icon name="check" size={40} color={tokens.color.routeFg} strokeWidth={3} /></View>
+            <T v="title" accessibilityRole="header">평가해 주셔서 고마워요</T>
+            <View style={{ flexDirection: 'row', gap: 2 }}>{[1,2,3,4,5].map(value => <Icon key={value} name="star" size={22} color={value <= rating.score ? tokens.color.star : tokens.color.starOff} filled={value <= rating.score} />)}</View>
+            <T v="headline">{rating.score}점 · {ratingWords[rating.score]}</T>
+            <T v="body" color={tokens.color.secondary} style={{ textAlign: 'center' }}>{exclusion}</T>
+          </View>
+          <View style={{ alignSelf: 'stretch', marginTop: 8 }}><Button label="처음으로" icon="map" accessibilityHint="지도 탭으로 돌아가요" disabled={busy} onPress={resetRide} /></View>
+        </Card>}
+
+        {(developer || !!ride) && <View style={{ gap: 4 }}>
+                    {!!notificationNotice && <Notice>{notificationNotice}</Notice>}
+          <Card flat style={{ paddingVertical: 6, paddingHorizontal: 6, gap: 0 }}>
+            <Pressable accessibilityRole="button" accessibilityLabel={developer ? '서버에서 이용 상태 복구' : '새로고침'} disabled={busy} onPress={() => { tap('select'); void run(async () => updateRide(await client.restore(), client)); }}
+              style={({ pressed }) => [{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, borderRadius: 14 }, pressed && { backgroundColor: '#F1F6F4' }]}>
+              <Icon name="refresh" size={22} color={tokens.color.routeFg} />
+              <View style={{ flex: 1 }}><T v="bodyStrong">{developer ? '서버에서 이용 상태 복구' : '새로고침'}</T><T v="caption">이동 상태를 다시 불러와요</T></View>
+              <Icon name="chevron" size={20} color={tokens.color.tertiary} />
+            </Pressable>
+          </Card>
+        </View>}
+        {/* 화면에 보이지 않을 때도 이전 시연 알림 취소 effect가 실행되도록 연결 중에는 항상 유지한다. */}
+        <NotificationControls developer={developer} api={client} ridingId={ride?.status === 'RIDING' ? ride.rideId : null} busy={busy} run={run} />
       </>}
-      {busy && <Notice>불러오는 중이에요. 잠시 기다려주세요.</Notice>}
-      {!!error && <Notice>{error}</Notice>}
       </View>
     </>}
   </View>;

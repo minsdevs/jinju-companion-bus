@@ -49,11 +49,11 @@ export function arrivals(scenario: Scenario): Schema['StopArrivals'] {
 }
 
 export function summaryLabel(summary: Schema['RatingSummary'] | null): string {
-  if (!summary) return '차량을 확인하지 못했어요';
+  if (!summary) return '평점 정보 없음';
   if (summary.displayState === 'NO_RATINGS') return '아직 평가가 없어요';
   if (summary.displayState !== 'PUBLISHED' || summary.publicCount < 5 || summary.score === null)
-    return `평가가 부족해요 · ${summary.publicCount}/5건`;
-  return `시연 점수 ${summary.score.toFixed(1)} · ${summary.publicCount}건`;
+    return `평가 모으는 중 · ${summary.publicCount}/5`;
+  return `평점 ${summary.score.toFixed(1)} · ${summary.publicCount}명 참여`;
 }
 
 // Only resolved occurrences can populate a selectable route/direction menu.
