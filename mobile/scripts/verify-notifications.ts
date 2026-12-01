@@ -19,7 +19,7 @@ async function main(){
   await api.setPushToken({expoPushToken:'ExponentPushToken[synthetic-local-only]',platform:'IOS'});
   await api.removePushToken();await api.removePushToken();
   await assert.rejects(api.setPushToken({expoPushToken:'',platform:'IOS'}),error=>error instanceof ServerError&&error.status===400);
-  const stop=(await api.stops('시연 대학')).items[0];
+  const stop=(await api.stops('경상국립대')).items[0];
   const bus=(await api.arrivals(stop.stopId)).arrivals.find(bus=>bus.direction&&bus.boardingRouteStopId)!;
   const route=await api.route(bus.routeId,bus.direction!.code);
   const boarding=route.stops.find(stop=>stop.routeStopId===bus.boardingRouteStopId)!;

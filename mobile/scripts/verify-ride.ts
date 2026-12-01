@@ -9,7 +9,7 @@ async function main() {
   const store: LocalStore = { get:async key=>data.get(key)??null,set:async(key,value)=>{data.set(key,value);},remove:async key=>{data.delete(key);} };
   const make = () => new ServerClient(process.env.TEST_API_ORIGIN!,store,randomUUID);
   const api=make();await api.connect();
-  const stop=(await api.stops('시연 대학')).items[0];
+  const stop=(await api.stops('경상국립대')).items[0];
   const bus=(await api.arrivals(stop.stopId)).arrivals.find(bus=>bus.direction&&bus.boardingRouteStopId)!;
   const route=await api.route(bus.routeId,bus.direction!.code);
   const boarding=route.stops.find(stop=>stop.routeStopId===bus.boardingRouteStopId)!;

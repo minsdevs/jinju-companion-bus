@@ -94,7 +94,7 @@ class SecurityChecksTests {
 		assertThat(limited.getResponse().getHeader(HttpHeaders.RETRY_AFTER)).isNotBlank();
 
 		assertThat(as(b, get(uri)).getResponse().getStatus()).as("다른 설치는 영향 없음").isEqualTo(200);
-		assertThat(as(a, get("/api/v1/stops?query=시연")).getResponse().getStatus())
+		assertThat(as(a, get("/api/v1/stops?query=진주")).getResponse().getStatus())
 			.as("429가 계약에 없는 조회는 제한하지 않음").isEqualTo(200);
 	}
 
@@ -236,7 +236,7 @@ class SecurityChecksTests {
 		return ride;
 	}
 
-	/** 시연100 방향 0: 시연 대학 앞(1) → 시연 시장(2) → 시연 역(3). */
+	/** 100 방향 0: 경상국립대 정문(1) → 중앙시장(2) → 진주역(3). */
 	private long[] demoOccurrences() {
 		return jdbc.sql("""
 				SELECT rs.id FROM jinjubus.route_stop rs JOIN jinjubus.route r ON r.id = rs.route_id

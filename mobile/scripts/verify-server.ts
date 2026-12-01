@@ -17,7 +17,7 @@ const transport: typeof fetch = async (url, options) => {
 };
 const api = new ServerClient(origin, store, randomUUID, transport);
 await api.connect();
-const stops = await api.stops('시연 대학');
+const stops = await api.stops('경상국립대');
 assert.equal(stops.sourceMode,'DEMO');
 assert.equal(stops.items.length,2);
 const arrivals = await api.arrivals(stops.items[0].stopId);
