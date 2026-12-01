@@ -1,10 +1,14 @@
 package io.github.minsdevs.jinjubus.ride;
 
+import java.time.Clock;
+import java.time.Duration;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import io.github.minsdevs.jinjubus.alert.RideAlertService;
@@ -35,6 +39,8 @@ import io.github.minsdevs.jinjubus.transit.VehiclePositionSource.VehiclePosition
  * <li>원천 실패면 progress null이며 Ride는 그대로다. 관측 시각이 없거나 오래되면 FRESH가 아니므로 알림을 보내지 않는다.</li>
  * <li>위치 점프·역행 판정 기준은 미정(MIN-52 운영 policy null)이라 숫자 기준으로 거르지 않는다. 같은 기준 알림은
  * notification_delivery UNIQUE로 한 번만 나가므로 다시 앞 정류장이 보여도 지난 알림을 다시 보내지 않는다.</li>
+ * <li>DEMO 전용: jinjubus.demo.seconds-per-stop(&gt;0)을 설정하면 고정 fixture 차량이 탑승 시각부터 그 초마다 한
+ * 정류장씩 앞으로 간 것으로 계산한다(시연 영상용). 목적지에서 멈추며 LIVE에는 적용하지 않는다. 기본값 0은 기존 동작.</li>
  * </ul>
  */
 @Service
@@ -50,12 +56,18 @@ class RideProgressService {
 
 	private final RideAlertService alerts;
 
+	private final Clock clock;
+
+	private final long demoSecondsPerStop;
+
 	RideProgressService(RideRepository rides, VehiclePositionSource positions, ArrivalService arrivals,
-			RideAlertService alerts) {
+			RideAlertService alerts, Clock clock, @Value("${jinjubus.demo.seconds-per-stop:0}") long demoSecondsPerStop) {
 		this.rides = rides;
 		this.positions = positions;
 		this.arrivals = arrivals;
 		this.alerts = alerts;
+		this.clock = clock;
+		this.demoSecondsPerStop = demoSecondsPerStop;
 	}
 
 	/** Ride 응답에 넣을 진행 정보. 계산할 근거가 없으면 null. */
@@ -111,7 +123,7 @@ class RideProgressService {
 		if (freshness == FreshnessState.STALE) {
 			notices.add(NoticeCode.STALE_DATA);
 		}
-		Integer current = currentSequence(ride, snapshot.position());
+		Integer current = demoAdvance(mode, ride, currentSequence(ride, snapshot.position()));
 		if (current == null) {
 			notices.add(NoticeCode.VEHICLE_UNCERTAIN);
 		}
@@ -119,6 +131,18 @@ class RideProgressService {
 				: ride.destination().sequence() - current;
 		DataMeta meta = new DataMeta(mode, freshness, snapshot.observedAt(), snapshot.fetchedAt(), List.copyOf(notices));
 		return new RideProgress(meta, current, remaining);
+	}
+
+	/** DEMO 시연 전용 진행(클래스 설명 참고). 근거 위치가 없으면 그대로 둔다. */
+	private Integer demoAdvance(SourceMode mode, RideRow ride, Integer current) {
+		if (mode != SourceMode.DEMO || demoSecondsPerStop <= 0 || current == null || ride.boardedAt() == null) {
+			return current;
+		}
+		long elapsed = Duration.between(ride.boardedAt(), OffsetDateTime.now(clock)).getSeconds();
+		if (elapsed <= 0) {
+			return current;
+		}
+		return (int) Math.min((long) current + elapsed / demoSecondsPerStop, ride.destination().sequence());
 	}
 
 	private Integer currentSequence(RideRow ride, VehiclePosition position) {
