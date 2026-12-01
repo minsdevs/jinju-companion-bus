@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Android 16 Live Updates(상태바 칩) 요청 권한. 일반 권한이라 설치 시 허용된다. -->
+  <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+  <!-- 다이나믹 아일랜드형 상단 표시(다른 앱 위에 표시). 사용자가 설정에서 허용해야 그려진다. -->
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+</manifest>
