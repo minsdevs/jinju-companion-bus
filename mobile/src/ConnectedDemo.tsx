@@ -41,7 +41,7 @@ async function lookupResponse<T>(request: Promise<T>): Promise<T> {
   catch (error) { if (error instanceof ServerError) throw error; throw new Error('정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'); }
 }
 
-export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, developer = false, tab = 'map', onTabChange }: { tab?: 'map' | 'bus' | 'ride'; onTabChange?: (tab: 'map' | 'bus' | 'ride') => void; developer?: boolean; notificationOpen?: RideOpen | null; onNotificationHandled?: (requestId: string) => void }) {
+export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, developer = false, tab = 'map', onTabChange, onSourceMode }: { tab?: 'map' | 'bus' | 'ride'; onTabChange?: (tab: 'map' | 'bus' | 'ride') => void; developer?: boolean; notificationOpen?: RideOpen | null; onNotificationHandled?: (requestId: string) => void; onSourceMode?: (mode: string) => void }) {
   const [open, setOpen] = useState(!developer);
   const { fontScale } = useWindowDimensions();
   const [address, setAddress] = useState<string>(process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === 'web' ? 'http://127.0.0.1:8080' : ''));
@@ -96,6 +96,10 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [codes, setCodes] = useState<string[]>([]);
   const [text, setText] = useState('');
   const [pendingRating, setPendingRating] = useState(false);
+  useEffect(() => {
+    const mode = arrivals?.meta.sourceMode ?? stops?.sourceMode ?? ride?.sourceMode;
+    if (mode) onSourceMode?.(mode);
+  }, [arrivals, stops, ride, onSourceMode]);
   const [draftSaved, setDraftSaved] = useState(false);
   const draftVersion = useRef(0);
   const [rating, setRating] = useState<S['Rating'] | null>(null);
@@ -367,7 +371,9 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             {developer ? <Notice>도착 데이터: {arrivals.meta.sourceMode} · 최신 여부: {arrivals.meta.freshnessState} · 원천시각 {arrivals.meta.observedAt ?? '확인 불가'} · 수신시각 {arrivals.meta.fetchedAt}</Notice>
               : arrivals.meta.freshnessState === 'FRESH'
                 ? null
-                : <Notice tone="warn" title="도착 정보를 다시 불러와 주세요" action={<Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseServerStop(client, arrivals.stop.stopId))} />}>정보가 오래돼서 도착 시간을 숨겼어요.</Notice>}
+                : arrivals.meta.freshnessState === 'STALE'
+                  ? <Notice tone="warn" title="도착 정보를 다시 불러와 주세요" action={<Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseServerStop(client, arrivals.stop.stopId))} />}>정보가 오래돼서 도착 시간을 숨겼어요.</Notice>
+                  : <Notice tone="info" title="도착 시간을 확인할 수 없어요" action={<Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseServerStop(client, arrivals.stop.stopId))} />}>지금은 도착 예정 시간을 제공하지 않아요. 버스는 목록에서 고를 수 있어요.</Notice>}
             {!developer && busy && <Skeleton height={140} radius={20} />}
             {!arrivals.arrivals.length && <Card><EmptyState icon="bus" title="곧 오는 버스가 없어요" body="잠시 후 다시 확인해 보세요.">
               {!developer && <Button variant="tonal" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseServerStop(client, arrivals.stop.stopId))} />}
@@ -397,7 +403,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
               </Card>;
               const tag = names[index] !== bus.routeNo ? (names[index].startsWith(bus.routeNo) ? names[index].replace(bus.routeNo, '').trim() : names[index].replace(` ${bus.routeNo}`, ' 버스')) : null;
               return <Pressable key={key} accessibilityRole="button" accessibilityState={{ disabled: busy || !selectable }} disabled={busy || !selectable}
-                accessibilityLabel={`${names[index]}, 도착 예정 ${minutes !== null ? `약 ${minutes}분` : fresh ? '정보 없음' : '새로고침 필요'}, ${meta}${selectable ? `, ${names[index]}번 타기` : ', 선택할 수 없음'}`}
+                accessibilityLabel={`${names[index]}, ${minutes !== null ? `도착 예정 약 ${minutes}분` : bus.remainingStops !== null && bus.remainingStops !== undefined ? `남은 정류장 ${bus.remainingStops}개` : fresh ? '도착 예정 정보 없음' : '새로고침 필요'}, ${meta}${selectable ? `, ${names[index]}번 타기` : ', 선택할 수 없음'}`}
                 onPress={() => { tap('select'); choose(); }}
                 style={({ pressed }) => [styles.card, elevation.card, { gap: 10 }, pressed && { backgroundColor: '#F1F6F4', transform: [{ scale: 0.99 }] }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
@@ -410,10 +416,12 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                     <T v="caption">{meta}</T>
                   </View>
                   <View style={{ alignItems: 'flex-end', marginLeft: 'auto' }}>
-                    <T v="caption">도착 예정</T>
+                    <T v="caption">{minutes !== null ? '도착 예정' : bus.remainingStops !== null && bus.remainingStops !== undefined ? '남은 정류장' : '도착 예정'}</T>
                     {minutes !== null
                       ? <Text maxFontSizeMultiplier={2.2} style={[type.number, { fontSize: 26, lineHeight: 32, color: tokens.color.ink }]}>{minutes}<Text style={{ fontFamily: font.bold, fontSize: 17 }}>분</Text></Text>
-                      : <T v="label" color={tokens.color.warn} style={{ marginTop: 6 }}>{fresh ? '정보 없음' : '새로고침 필요'}</T>}
+                      : bus.remainingStops !== null && bus.remainingStops !== undefined
+                        ? <Text maxFontSizeMultiplier={2.2} style={[type.number, { fontSize: 22, lineHeight: 30, color: tokens.color.ink }]}>{bus.remainingStops}<Text style={{ fontFamily: font.bold, fontSize: 15 }}>정거장 전</Text></Text>
+                        : <T v="label" color={fresh ? tokens.color.warn : tokens.color.secondary} style={{ marginTop: 6 }}>{fresh ? '정보 없음' : arrivals.meta.freshnessState === 'STALE' ? '새로고침 필요' : '시간 미제공'}</T>}
                   </View>
                 </View>
                 {bus.vehicleMatch === 'CONFIRMED' ? <RatingSummary summary={bus.ratingSummary} /> : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="star" size={16} color={tokens.color.tertiary} /><T v="caption">평점 정보 없음</T></View>}

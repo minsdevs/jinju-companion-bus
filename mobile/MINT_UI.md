@@ -30,6 +30,16 @@
 - 캡처: [도착 목록](evidence/android-arrivals.png), [별점 전 비활성](evidence/android-rating.png), [완료·저장 점수](evidence/android-done.png), [검색 결과 없음](evidence/android-empty-search.png), [도착 시간 확인 불가](evidence/android-unknown-eta.png), [2.0 도착 목록](evidence/android-large-arrivals.png), [2.0 점수 버튼 3+2](evidence/android-large-rating.png), [360dp](evidence/android-360dp.png), [위치 거부](evidence/android-location-denied.png), [연결 실패](evidence/android-offline-error.png), [지도 인증 실패](evidence/android-map-auth.png).
 - **미검증:** TalkBack 실제 낭독, 실기기(iPhone·Android 실단말), 실제 지도 배경(Client ID 없음). 개발 빌드의 우측 상단 회색 톱니(expo-dev-client)는 Release에 없으며 알림 아이콘과 겹쳐 보인다.
 
+### LIVE(실제 원천) 표시 정리 (같은 날)
+
+실제 진주 원천으로 켜 보니 화면이 사실과 다르게 안내하고 있었다. 서버·API 계약은 바꾸지 않고 앱 표시만 고쳤다.
+
+- **신선도 문구 분리:** 원천이 관측 시각을 주지 않아 `freshnessState`가 `UNKNOWN`인데, 앱이 `정보가 오래돼서 도착 시간을 숨겼어요`(오래됨)로 안내했다. `STALE`만 기존 경고를 쓰고, `UNKNOWN`은 `도착 시간을 확인할 수 없어요 · 지금은 도착 예정 시간을 제공하지 않아요. 버스는 목록에서 고를 수 있어요.`로 바꿨다(정보 톤, 새로고침 유지).
+- **남은 정류장 표시:** 원천이 주는 `resdlBstaCnt`(remainingStops)를 ETA 대신 `남은 정류장 · N정거장 전`으로 보여 준다. LIVE 카드가 `시간 미제공`만 보여 주던 것을 실제 값으로 채웠다. 접근성 라벨도 같게 고쳤다.
+- **헤더 모드 표시:** 헤더 `DEMO` 칩이 고정값이어서 실제 데이터(LIVE)에도 DEMO로 보였다. 서버 응답의 `sourceMode`를 앱 셸로 올려 `LIVE`·`DEMO`로 표시한다.
+- **검증:** API35 에뮬레이터에서 실제 원천(공공데이터포털) + 전체 노선 seed(207계통·1,985정류장·17,891경유)로 확인. 실제 정류장 `경상국립대학교가좌캠퍼스정문`(가좌주공그린빌 방면)에서 `120 · 남은 정류장 5정거장 전`, 헤더 `LIVE`. [LIVE 도착](evidence/live-arrivals-remaining.png) · [LIVE 헤더](evidence/live-header-chip.png)
+- **남은 한계(백엔드·데이터 결정 필요):** `resdlTime`(잔여 시간) 단위와 `timestamp`(응답일시) 의미가 공개 명세에 없어 서버가 `etaSeconds=null`·`observedAt=null`로 둔다. 그래서 LIVE는 도착 시간·신선도가 없고, 원천 한계로 차량 미확정·진행 정보·하차 알림 없음(평가 공개 제외)은 그대로다.
+
 ### 추가 정리와 360dp·사유 입력 검증 (같은 날)
 
 - **노선 번호 ↔ 도착 시간 위계:** 도착 카드의 노선 배지를 `lg`(20)로 키우고 도착 시간을 30→26으로 줄여 두 정보가 같은 무게로 읽히게 했다(스펙 2: 같은 시각적 위계). 320·360·390dp에서 칩이 잘리지 않는 것을 확인했다. [360dp 도착 목록](evidence/android-360-arrivals.png)

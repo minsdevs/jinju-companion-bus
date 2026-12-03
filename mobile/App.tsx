@@ -29,6 +29,7 @@ function Shell() {
   const [tab, setTab] = useState<Tab>('map');
   const selectTab = (next: Tab) => { setTab(next); scroll.current?.scrollTo({ y: 0, animated: true }); };
   const [development, setDevelopment] = useState(false);
+  const [sourceMode, setSourceMode] = useState<string>('DEMO');
   const [notificationOpen, setNotificationOpen] = useState<RideOpen | null>(null);
   const acknowledge = useCallback((id: string) => setNotificationOpen(current => current?.requestId === id ? null : current), []);
   useEffect(() => subscribeRideOpens(event => { setDevelopment(false); selectTab('ride'); setNotificationOpen(event); }), []);
@@ -58,14 +59,14 @@ function Shell() {
         <BrandMark size={34} />
         <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
           <Text accessibilityRole="header" maxFontSizeMultiplier={1.4} style={{ fontFamily: font.extrabold, fontSize: 20, lineHeight: 26, letterSpacing: -0.5, color: tokens.color.ink }}>진주동행버스</Text>
-          <Chip label="DEMO" tone="neutral" />
+          <Chip label={sourceMode === 'LIVE' ? 'LIVE' : 'DEMO'} tone={sourceMode === 'LIVE' ? 'sky' : 'neutral'} />
         </View>
         <IconButton icon="bell" label="내 이동 열기" onPress={() => selectTab('ride')} />
       </View>
     </View>
     <ScrollView ref={scroll} onScroll={event => { offset.current = event.nativeEvent.contentOffset.y; }} scrollEventThrottle={64}
       contentContainerStyle={{ paddingBottom: 32 + keyboard, maxWidth: 620, width: '100%', alignSelf: 'center' }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
-      <ConnectedDemo tab={tab} onTabChange={selectTab} notificationOpen={notificationOpen} onNotificationHandled={acknowledge} />
+      <ConnectedDemo tab={tab} onTabChange={selectTab} notificationOpen={notificationOpen} onNotificationHandled={acknowledge} onSourceMode={setSourceMode} />
       {tools && <View style={{ padding: 16 }}><Button secondary label="개발 설정 · 시험 화면" onPress={() => setDevelopment(true)} /></View>}
     </ScrollView>
     {keyboard === 0 && <View accessibilityRole="tablist" style={{ flexDirection: 'row', paddingHorizontal: 8, paddingTop: 4, paddingBottom: Math.max(insets.bottom, 8), backgroundColor: '#FFFFFF', borderTopWidth: 1, borderColor: tokens.color.line }}>
