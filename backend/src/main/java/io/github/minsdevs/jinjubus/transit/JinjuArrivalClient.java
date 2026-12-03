@@ -9,7 +9,11 @@ import java.net.http.HttpResponse;
 import java.net.http.HttpTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
+import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -31,9 +35,10 @@ import tools.jackson.databind.json.JsonMapper;
  * <ul>
  * <li>정류소: DB source_stop_id {@code JINJU:stop:<bstaSrvcId>}(MIN-44 seed). 다른 형식은 원천을 쓸 수 없음.</li>
  * <li>노선: routeNo·suptNo → {@code JINJU:route:<routeNo>:<suptNo>}. DB에 없는 노선은 ArrivalService가 뺀다.</li>
- * <li>방향(drctNm)은 정적 방향 코드와의 대응이 미확인이라 null. timestamp는 응답일시라 관측 시각(observedAt)으로
- * 쓰지 않는다(null → UNKNOWN).</li>
- * <li>resdlTime은 단위 미확인이라 etaSeconds null. resdlBstaCnt(잔여 정류소 수)는 원형 그대로 remainingStops.</li>
+ * <li>방향(drctNm)은 정적 방향 코드와의 대응이 미확인이라 null. timestamp(응답일시, KST)는 관측 시각으로 옮기되
+ * 응답 시각일 뿐 원천 관측 시각이 아니므로 freshness 판단은 stale-after 설정에 맡긴다.</li>
+ * <li>resdlTime은 남은 초로 옮긴다(2026-12-03 실측: 60초 간격 215→116→72, 남은 정류소 5→3→2와 일치).
+ * resdlBstaCnt(잔여 정류소 수)는 원형 그대로 remainingStops.</li>
  * <li>차량 연결은 G1 FAIL_FOR_LIVE라 모두 UNCERTAIN. 차량번호(vhno)가 같아도 CONFIRMED로 올리지 않는다.</li>
  * <li>HTTP 200 + resultCode 100 "[101] 요청하신 데이터가 존재하지 않습니다." = 명시적 데이터 없음 → 0건(도착 0분이나
  * 다른 차량으로 채우지 않음). 그 밖의 resultCode·HTTP 오류·해석 실패 = UNAVAILABLE, 시간 초과 = TIMEOUT,
@@ -51,6 +56,10 @@ class JinjuArrivalClient {
 	private static final Logger log = LoggerFactory.getLogger(JinjuArrivalClient.class);
 
 	private static final Pattern NUMERIC = Pattern.compile("\\d{1,10}");
+
+	private static final DateTimeFormatter TIMESTAMP = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
+
+	private static final ZoneOffset KST = ZoneOffset.ofHours(9);
 
 	/** 원천이 보내는 응답 크기 상한(Data 수집 도구와 같은 2MB). 넘으면 해석하지 않는다. */
 	private static final int MAX_BODY_CHARS = 2_000_000;
@@ -139,15 +148,29 @@ class JinjuArrivalClient {
 		else if (!items.isMissingNode() && !items.isNull()) {
 			throw unrecognized(bstaSrvcId);
 		}
-		return new ArrivalSnapshot(null, fetchedAt, List.copyOf(arrivals));
+		return new ArrivalSnapshot(observedAt(root), fetchedAt, List.copyOf(arrivals));
 	}
 
 	private static SourceArrival arrival(JsonNode item) {
 		String routeNo = text(item, "routeNo");
 		String suptNo = text(item, "suptNo");
 		String routeId = routeNo == null || suptNo == null ? null : ROUTE_PREFIX + routeNo + ":" + suptNo;
-		return new SourceArrival(routeId, null, null, null, count(item, "resdlBstaCnt"), text(item, "vhno"),
-				VehicleMatch.UNCERTAIN);
+		return new SourceArrival(routeId, null, null, count(item, "resdlTime"), count(item, "resdlBstaCnt"),
+				text(item, "vhno"), VehicleMatch.UNCERTAIN);
+	}
+
+	/** 원천 timestamp(yyyyMMddHHmmss, KST)를 관측 시각 후보로 옮긴다. 형식이 다르면 null(UNKNOWN). */
+	private static OffsetDateTime observedAt(JsonNode root) {
+		String value = text(root, "timestamp");
+		if (value == null || !value.matches("\\d{14}")) {
+			return null;
+		}
+		try {
+			return LocalDateTime.parse(value, TIMESTAMP).atOffset(KST);
+		}
+		catch (DateTimeParseException ex) {
+			return null;
+		}
 	}
 
 	private JsonNode readJson(String bstaSrvcId, String body) {

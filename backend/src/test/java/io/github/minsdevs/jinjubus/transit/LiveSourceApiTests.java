@@ -164,7 +164,8 @@ class LiveSourceApiTests {
 
 		assertThat(body.at("/meta/sourceMode").asString()).isEqualTo("LIVE");
 		assertThat(body.at("/meta/freshnessState").asString()).as("관측 시각 미확인").isEqualTo("UNKNOWN");
-		assertThat(body.at("/meta/observedAt").isNull()).isTrue();
+		assertThat(body.at("/meta/observedAt").asString()).as("timestamp(응답일시)를 관측 시각으로 옮김")
+			.isEqualTo("2026-10-07T17:17:07+09:00");
 		assertThat(body.at("/meta/fetchedAt").isNull()).isFalse();
 		assertThat(texts(body.at("/meta/notices"))).containsExactly("VEHICLE_UNCERTAIN");
 		// 원본 18행 중 seed에 있는 노선(120/0)만 남는다. 미지원 노선의 routeId를 만들지 않는다.
@@ -175,7 +176,7 @@ class LiveSourceApiTests {
 		assertThat(a.at("/direction/code").asString()).as("정적 seed에서 120은 35005를 방향 2로 한 번만 지남")
 			.isEqualTo("2");
 		assertThat(a.get("boardingRouteStopId").asString()).isEqualTo(s(occurrence(ROUTE_120, "2", 26)));
-		assertThat(a.get("etaSeconds").isNull()).isTrue();
+		assertThat(a.get("etaSeconds").asInt()).as("resdlTime을 초로 옮김").isEqualTo(228);
 		assertThat(a.get("remainingStops").asInt()).isEqualTo(3);
 		assertThat(a.get("vehicle").isNull()).isTrue();
 		assertThat(a.get("vehicleMatch").asString()).isEqualTo("UNCERTAIN");
