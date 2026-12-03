@@ -6,10 +6,9 @@ import { ServerClient, ServerError, type RatingDraft } from './serverClient';
 import { serverStore } from './serverStore';
 import { Button, Card, Chip, elevation, EmptyState, font, Icon, IconButton, ListRow, Notice, RatingSummary, RouteBadge, SectionTitle, Skeleton, styles, T, tap, tokens, type } from './ui';
 import { RideJourney } from './RideJourney';
-import { NotificationControls } from './NotificationControls';
 import { StopMap } from './StopMap';
 import { resolveRideOpen, type RideOpen } from './notificationData';
-import { readBoardLocation } from './deviceLocation';
+import { currentPosition, readBoardLocation } from './deviceLocation';
 import { loadRecentStops, rememberStop, type RecentStop } from './recentStops';
 import { rideProgress } from './ridePresentation';
 import { busesToDestination, distanceMeters, formatDistance, groupStopsByName, reachableStops, type CandidateRoute, type ReachableStop, type StopGroup } from './routePlan';
@@ -111,6 +110,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [boardGroup, setBoardGroup] = useState<StopGroup | null>(null);
   const [recentStops, setRecentStops] = useState<RecentStop[]>([]);
   const [origin, setOrigin] = useState<{ lat: number; lng: number } | null>(null);
+  const [gps, setGps] = useState<{ lat: number; lng: number } | null>(null);
   const [destFilter, setDestFilter] = useState('');
   const [destLimit, setDestLimit] = useState(8);
   const [busLimit, setBusLimit] = useState(8);
@@ -240,11 +240,21 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
       }).catch(() => { /* 다음 주기에 다시 시도한다 */ });
     };
     // Android 네이티브 신호는 앱이 뒤에 있어도 온다. 없으면 일반 타이머를 쓴다.
-    const stop = RideLive.onTick(8000, refresh);
+    const stop = RideLive.onTick(5000, refresh);
     if (stop) return stop;
-    const timer = setInterval(refresh, 8000);
+    const timer = setInterval(refresh, 5000);
     return () => clearInterval(timer);
   }, [ride?.rideId, ride?.status, client, developer]);
+  // 서버 진행 정보가 없을 때(차량 미확인·원천 지연) 내 위치로 다음 정류장을 보정한다.
+  useEffect(() => {
+    if (developer || ride?.status !== 'RIDING') { setGps(null); return; }
+    if (rideProgress(ride, rideRoute, !!confirmedAt).remaining !== null) return;
+    let cancelled = false;
+    const sample = async () => { const here = await currentPosition().catch(() => null); if (!cancelled) setGps(here); };
+    const timer = setInterval(() => void sample(), 15000);
+    void sample();
+    return () => { cancelled = true; clearInterval(timer); };
+  }, [ride?.rideId, ride?.status, ride?.progress, rideRoute, confirmedAt, developer]);
   // 다른 앱을 쓰는 동안에도 상단(알림·Android 16 상태바 칩)에서 남은 정류장을 보여준다.
   const liveState = useRef<{ rideId: string; alerted: number | null; last: string; asked: boolean } | null>(null);
   useEffect(() => {
@@ -588,7 +598,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
         </>}
 
         {ride && <Card style={{ gap: 14 }}>
-          <RideJourney developer={developer} key={ride.rideId} api={client} ride={ride} route={rideRoute} busy={busy} confirmedAt={confirmedAt} lastReceivedAt={lastReceivedAt} run={run} onRide={next => updateRide(next, client)} />
+          <RideJourney developer={developer} key={ride.rideId} api={client} ride={ride} route={rideRoute} busy={busy} confirmedAt={confirmedAt} lastReceivedAt={lastReceivedAt} run={run} onRide={next => updateRide(next, client)} gps={gps} onRefresh={() => void run(async () => updateRide(await client.restore(), client))} />
           {ride.status === 'RIDING' && RideLive.available && <View style={{ gap: 8 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="bell" size={16} color={tokens.color.tertiary} /><T v="caption" style={{ flex: 1 }}>{overlayAllowed ? '다른 앱을 쓰는 동안 화면 위쪽에 남은 정거장이 떠 있어요' : '다른 앱을 쓰는 동안에도 상단 알림에서 남은 정류장을 볼 수 있어요'}</T></View>
             {!overlayAllowed && <Button variant="tonal" size="md" icon="route" label="화면 위에 남은 정거장 띄우기" accessibilityHint="다른 앱 위에 표시 권한 설정 화면이 열려요" onPress={() => RideLive.openOverlaySettings()} />}
@@ -652,7 +662,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
           <View style={{ alignSelf: 'stretch', marginTop: 8 }}><Button label="처음으로" icon="search" accessibilityHint="지도 탭으로 돌아가요" disabled={busy} onPress={resetRide} /></View>
         </Card>}
 
-        {(developer || !!ride) && <View style={{ gap: 4 }}>
+        {developer && <View style={{ gap: 4 }}>
                     {!!notificationNotice && <Notice>{notificationNotice}</Notice>}
           <Card flat style={{ paddingVertical: 6, paddingHorizontal: 6, gap: 0 }}>
             <Pressable accessibilityRole="button" accessibilityLabel={developer ? '서버에서 이용 상태 복구' : '새로고침'} disabled={busy} onPress={() => { tap('select'); void run(async () => updateRide(await client.restore(), client)); }}
@@ -663,8 +673,6 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             </Pressable>
           </Card>
         </View>}
-        {/* 화면에 보이지 않을 때도 이전 시연 알림 취소 effect가 실행되도록 연결 중에는 항상 유지한다. */}
-        <NotificationControls developer={developer} api={client} ridingId={ride?.status === 'RIDING' ? ride.rideId : null} busy={busy} run={run} />
       </>}
       </View>
     </>}

@@ -9,3 +9,12 @@ export function readBoardLocation() {
     },
   });
 }
+
+/** 한 번만 위치를 읽는다. 권한이 없으면 묻지 않고 null을 준다. */
+export async function currentPosition(): Promise<{ lat: number; lng: number } | null> {
+  try {
+    if (!(await Location.getForegroundPermissionsAsync()).granted) return null;
+    const sample = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+    return { lat: sample.coords.latitude, lng: sample.coords.longitude };
+  } catch { return null; }
+}

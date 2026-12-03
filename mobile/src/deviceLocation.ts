@@ -20,3 +20,14 @@ export async function readBoardLocation(): Promise<{ location: BoardLocation; ob
     },
   });
 }
+
+/** 한 번만 위치를 읽는다(권한이 이미 허용된 경우에만). 웹은 브라우저 위치를 쓴다. */
+export async function currentPosition(): Promise<{ lat: number; lng: number } | null> {
+  if (typeof navigator === 'undefined' || !navigator.geolocation) return null;
+  try {
+    const sample = await new Promise<GeolocationPosition>((resolve, reject) => {
+      navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 8000, maximumAge: 5000 });
+    });
+    return { lat: sample.coords.latitude, lng: sample.coords.longitude };
+  } catch { return null; }
+}
