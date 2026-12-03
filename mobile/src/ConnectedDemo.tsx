@@ -115,6 +115,9 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   // 목록을 불러오는 기준(지도 중심). 거리 표시 기준은 origin(내 위치)이다.
   const [mapCenter, setMapCenter] = useState<{ lat: number; lng: number }>({ lat: 35.1802, lng: 128.1076 });
   const viewportTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // 지도 이동 시 같은 구역을 반복 조회하지 않도록 좌표를 반올림해 캐시한다(반경 1km, 60초).
+  const nearbyCache = useRef(new Map<string, { at: number; data: Awaited<ReturnType<ServerClient['nearby']>>; lat: number; lng: number }>());
+  const lastNearby = useRef<{ lat: number; lng: number } | null>(null);
   const [destFilter, setDestFilter] = useState('');
   const [destLimit, setDestLimit] = useState(8);
   const [busLimit, setBusLimit] = useState(8);
@@ -222,7 +225,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
       if (!restored && Platform.OS !== 'web') {
         const center = { lat: 35.1802, lng: 128.1076 };
         setMapCenter(center);
-        setStops(await api.nearby(center.lat, center.lng, 1000));
+        setStops(await nearbyCached(api, center.lat, center.lng, 1000));
         // 거리 표시는 내 위치 기준. 권한이 이미 허용된 경우에만 조용히 읽는다(팝업 없음).
         const here = await currentPosition().catch(() => null);
         if (here) setOrigin(here);
@@ -349,14 +352,31 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     });
   }
 
+  /** 가까운 구역은 캐시에서, 그 외에는 원천에서 주변 정류장을 읽는다. */
+  async function nearbyCached(api: ServerClient, lat: number, lng: number, radiusM = 1000) {
+    const key = `${lat.toFixed(3)},${lng.toFixed(3)},${radiusM}`;
+    const hit = nearbyCache.current.get(key);
+    if (hit && Date.now() - hit.at < 60_000) return hit.data;
+    const data = await api.nearby(lat, lng, radiusM);
+    nearbyCache.current.set(key, { at: Date.now(), data, lat, lng });
+    if (nearbyCache.current.size > 30) {
+      const oldest = [...nearbyCache.current.entries()].sort((a, b) => a[1].at - b[1].at)[0];
+      nearbyCache.current.delete(oldest[0]);
+    }
+    return data;
+  }
+
   /** 지도를 옮겨 멈추면 그 중심의 주변 정류장을 다시 불러온다(디바운스). */
   function handleViewport(center: { lat: number; lng: number }) {
     if (developer || busy || !client || arrivals || route) return;
+    // 이미 불러온 중심에서 150m 안쪽이면 요청하지 않는다(작은 흔들림 무시).
+    if (lastNearby.current && distanceMeters(lastNearby.current, center) < 150) { setMapCenter(center); return; }
     if (viewportTimer.current) clearTimeout(viewportTimer.current);
     viewportTimer.current = setTimeout(() => {
       void run(async () => {
         setMapCenter(center);
-        setStops(await client.nearby(center.lat, center.lng, 1000));
+        lastNearby.current = center;
+        setStops(await nearbyCached(client, center.lat, center.lng, 1000));
       });
     }, 500);
   }
@@ -367,7 +387,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     if (!here) { setError('위치를 사용할 수 없어요. 정류장 이름으로 검색해 주세요.'); return; }
     setOrigin({ lat: here.location.lat, lng: here.location.lng });
     setMapFocus({ lat: here.location.lat, lng: here.location.lng, zoom: 14 });
-    setStops(await api.nearby(here.location.lat, here.location.lng, 800));
+    setStops(await nearbyCached(api, here.location.lat, here.location.lng, 800));
   }
 
   async function searchStops() {
