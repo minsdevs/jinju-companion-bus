@@ -178,7 +178,8 @@ class LiveSourceApiTests {
 		assertThat(a.get("boardingRouteStopId").asString()).isEqualTo(s(occurrence(ROUTE_120, "2", 26)));
 		assertThat(a.get("etaSeconds").asInt()).as("resdlTime을 초로 옮김").isEqualTo(228);
 		assertThat(a.get("remainingStops").asInt()).isEqualTo(3);
-		assertThat(a.get("vehicle").isNull()).isTrue();
+		// 원천 차량번호(vhno)는 차량 레코드로 확보해 내려간다. 확정 판정은 여전히 UNCERTAIN이다.
+		assertThat(a.at("/vehicle/vehicleNo").asString()).isEqualTo("5447");
 		assertThat(a.get("vehicleMatch").asString()).isEqualTo("UNCERTAIN");
 		assertThat(a.get("ratingSummary").isNull()).isTrue();
 	}

@@ -146,9 +146,16 @@ class RideProgressService {
 	}
 
 	private Integer currentSequence(RideRow ride, VehiclePosition position) {
-		if (position == null || position.sourceStopId() == null || position.direction() == null
-				|| !ride.sourceRouteId().equals(position.sourceRouteId())
-				|| !ride.direction().equals(position.direction())) {
+		if (position == null || position.sourceStopId() == null
+				|| !ride.sourceRouteId().equals(position.sourceRouteId())) {
+			return null;
+		}
+		// 방향이 없으면 LIVE 위치 원천(계통이 한 방향)만 허용한다. DEMO는 방향을 모르면 보류한다.
+		boolean liveWithoutDirection = position.direction() == null && "LIVE".equals(ride.sourceMode());
+		if (position.direction() != null && !ride.direction().equals(position.direction())) {
+			return null;
+		}
+		if (position.direction() == null && !liveWithoutDirection) {
 			return null;
 		}
 		List<Occurrence> candidates = rides.occurrences(ride.routeId(), ride.direction(), position.sourceStopId());

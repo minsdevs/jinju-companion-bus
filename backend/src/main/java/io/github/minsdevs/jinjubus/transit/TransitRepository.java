@@ -138,6 +138,17 @@ class TransitRepository {
 			.list();
 	}
 
+	/** LIVE 도착 응답의 차량번호(vhno)를 차량 레코드로 확보한다. 없으면 만들고, 있으면 그대로 쓴다. */
+	VehicleRow ensureVehicle(SourceMode mode, String vehicleNo) {
+		jdbc.sql("""
+				INSERT INTO jinjubus.vehicle(source_mode, vehicle_no) VALUES (:mode, :no)
+				ON CONFLICT (source_mode, vehicle_no) DO NOTHING
+				""").param("mode", mode.name()).param("no", vehicleNo).update();
+		return findVehiclesByNo(mode, List.of(vehicleNo)).stream()
+			.findFirst()
+			.orElseThrow(() -> new IllegalStateException("차량 레코드를 확보하지 못했습니다"));
+	}
+
 	private static StopRow stopRow(ResultSet rs, int rowNum) throws SQLException {
 		return new StopRow(rs.getLong("id"), rs.getString("source_stop_id"), rs.getString("name"),
 				rs.getObject("latitude", Double.class), rs.getObject("longitude", Double.class),
