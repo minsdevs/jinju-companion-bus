@@ -15,6 +15,18 @@
 - 캡처: [도착 목록](evidence/ui3-arrivals.png), [목적지](evidence/ui3-destination.png), [완료](evidence/ui3-done.png), [검색 결과 없음](evidence/ui3-empty-search.png), [도착 시간 확인 불가](evidence/ui3-unknown-eta.png).
 - **미검증:** Android 실행(이 PC에 SDK·에뮬레이터가 없고 `/dev/kvm`도 없어 가속 불가), iOS, 실기기, 글자 배율 2.0, TalkBack, 지도 화면(웹에는 지도 없음). 웹 캡처는 Chrome 헤드리스 390×844이며 320×700 레이아웃은 도착 목록에서만 확인했다.
 
+### Android 실행 검증 (에뮬레이터, 2026-12-03)
+
+스펙이 요구한 Android 실행을 실제로 했다. 이 PC에서 가능하도록 SDK·에뮬레이터를 저장소 안(`.dsh/android-sdk`)에 무설치·비루트로 구성했다.
+
+- 환경: Ubuntu 24.04 VM(+KVM 가속), Android **API 35 x86_64** AVD(Pixel 6, 2 core, 1080×2400/420dpi = 411dp), **debug APK**(`expo prebuild` + `assembleDebug`) + Metro(8081, `adb reverse`), 백엔드는 `bootTestRun`(DEMO, `10.0.2.2:8080`). 실제 지도 배경은 Client ID가 없어 격자로 표시된다(기존 한계).
+- **정상 흐름 통과:** 첫 화면(지도·검색·정류장 목록) → `경상국립대 정문`(중앙시장 방면) → 두 후보 비교(`먼저 오는 100번 타기` 3분 / `다음 100번 타기` 15분) → 목적지 `중앙시장` → `여기서 내릴게요` → `버스에 탔어요`(수동 탑승, 알림 권한 1회 허용) → `내렸어요` → 5점 → `평가 보내기` → 완료(`저장한 점수`, `5점 · 아주 좋아요`, 공개 제외 안내).
+- **예외 통과:** 검색 결과 없음(안내 카드 1개, 제목 중복 없음), 도착 시간 확인 불가(오래된 정보 경고 + `새로고침 필요`, 빈 별 대신 `평점 정보 없음`).
+- **큰 글자 2.0:** 홈·도착 목록·목적지·탑승 전·탑승 중·평가 화면을 직접 확인. 긴 정류장 이름은 줄바꿈, 칩은 세로로 쌓이고, **점수 버튼은 3+2로 줄바꿈**되며 잘림·겹침이 없었다. 확인 후 1.0으로 되돌렸다.
+- **360dp:** `wm size 720×1600`·`density 320`으로 360dp를 만들어 별 5개가 한 줄에 들어가고 하단 탭 3개가 모두 보이는 것을 확인했다. 확인 후 원래 값으로 되돌렸다.
+- 캡처: [도착 목록](evidence/android-arrivals.png), [별점 전 비활성](evidence/android-rating.png), [완료·저장 점수](evidence/android-done.png), [검색 결과 없음](evidence/android-empty-search.png), [도착 시간 확인 불가](evidence/android-unknown-eta.png), [2.0 도착 목록](evidence/android-large-arrivals.png), [2.0 점수 버튼 3+2](evidence/android-large-rating.png), [360dp](evidence/android-360dp.png).
+- **미검증:** 위치 권한 거부 경로(권한을 되돌려 새 이용을 만들어야 해서 이번에는 누르지 않았다), 연결 실패 경로, TalkBack 실제 낭독, 실기기(iPhone·Android 실단말), 실제 지도 배경(Client ID 없음). 개발 빌드의 우측 상단 회색 톱니(expo-dev-client)는 Release에 없으며 알림 아이콘과 겹쳐 보인다.
+
 # UI 이어서 정리 · 2026-12-03
 
 현준/mobile 요청("MIN-77·MINT_UI를 그대로 이어서 개선"), Claude Code AI 실행. 브랜치 `mobile/ui-improvement`(기준 `origin/main` `54fcfa8`, MIN-77 병합 이후). 연결 Linear 이슈는 확인하지 못했다(도구 없음). 화면 전이·API·인증·저장·위치·알림·탑승/하차/평가 규칙은 바꾸지 않았고, 표시와 활성 상태만 손봤다.
