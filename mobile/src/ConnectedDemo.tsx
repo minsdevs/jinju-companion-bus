@@ -330,7 +330,8 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
           {developer && stops && <Text style={styles.muted}>정류장 데이터: {stops.sourceMode}</Text>}
 
           {!arrivals && !route && <>
-            {!developer && <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>{stops?.items.length ? '어디서 타세요?' : '정류장 이름을 검색해 보세요'}</T>}
+            {!developer && (stops?.items.length ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>어디서 타세요?</T>
+              : !stops ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>정류장 이름을 검색해 보세요</T> : null)}
             {!developer && busy && !stops && <><Skeleton height={64} /><Skeleton height={64} /></>}
             {stops?.items.length === 0 && <Notice tone="warn" title="검색 결과가 없어요">다른 이름으로 검색해 보세요.</Notice>}
             {stops?.items.map((stop, index) => developer
@@ -395,7 +396,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
               </Card>;
               const tag = names[index] !== bus.routeNo ? (names[index].startsWith(bus.routeNo) ? names[index].replace(bus.routeNo, '').trim() : names[index].replace(` ${bus.routeNo}`, ' 버스')) : null;
               return <Pressable key={key} accessibilityRole="button" accessibilityState={{ disabled: busy || !selectable }} disabled={busy || !selectable}
-                accessibilityLabel={`${names[index]}, 도착 예정 ${minutes !== null ? `약 ${minutes}분` : fresh ? '정보 없음' : '새로고침 필요'}, ${meta}${selectable ? ', 이 버스 타기' : ', 선택할 수 없음'}`}
+                accessibilityLabel={`${names[index]}, 도착 예정 ${minutes !== null ? `약 ${minutes}분` : fresh ? '정보 없음' : '새로고침 필요'}, ${meta}${selectable ? `, ${names[index]}번 타기` : ', 선택할 수 없음'}`}
                 onPress={() => { tap('select'); choose(); }}
                 style={({ pressed }) => [styles.card, elevation.card, { gap: 10 }, pressed && { backgroundColor: '#F1F6F4', transform: [{ scale: 0.99 }] }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
@@ -417,7 +418,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                 {bus.vehicleMatch === 'CONFIRMED' ? <RatingSummary summary={bus.ratingSummary} /> : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="star" size={16} color={tokens.color.tertiary} /><T v="caption">평점 정보 없음</T></View>}
                 <View style={styles.divider} />
                 {selectable
-                  ? <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}><T v="label" color={tokens.color.primaryText}>이 버스 타기</T><Icon name="chevron" size={20} color={tokens.color.primaryText} /></View>
+                  ? <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}><T v="label" color={tokens.color.primaryText}>{names[index]}번 타기</T><Icon name="chevron" size={20} color={tokens.color.primaryText} /></View>
                   : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="alert" size={18} color={tokens.color.warn} /><T v="label" color={tokens.color.warn} style={{ flex: 1 }}>지금은 이 버스를 고를 수 없어요</T></View>}
               </Pressable>;
             })}
@@ -512,6 +513,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
           <View accessible accessibilityRole="summary" accessibilityLiveRegion="assertive" accessibilityLabel={`평가를 보냈어요. ${rating.score}점. ${exclusion}`} style={{ alignItems: 'center', gap: 10 }}>
             <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: tokens.color.routeBg, alignItems: 'center', justifyContent: 'center' }}><Icon name="check" size={40} color={tokens.color.routeFg} strokeWidth={3} /></View>
             <T v="title" accessibilityRole="header">평가해 주셔서 고마워요</T>
+            <T v="caption">저장한 점수</T>
             <View style={{ flexDirection: 'row', gap: 2 }}>{[1,2,3,4,5].map(value => <Icon key={value} name="star" size={22} color={value <= rating.score ? tokens.color.star : tokens.color.starOff} filled={value <= rating.score} />)}</View>
             <T v="headline">{rating.score}점 · {ratingWords[rating.score]}</T>
             <T v="body" color={tokens.color.secondary} style={{ textAlign: 'center' }}>{exclusion}</T>
