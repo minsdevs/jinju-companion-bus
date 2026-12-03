@@ -4,9 +4,12 @@ import type { components } from './api.generated';
 import type { ServerClient } from './serverClient';
 import { readBoardLocation } from './deviceLocation';
 import { destinationOptions, rideProgress } from './ridePresentation';
+import { distanceMeters } from './routePlan';
 import { Button, Chip, font, Icon, ListRow, Notice, RouteBadge, styles, T, tokens } from './ui';
 type S = components['schemas'];
 const INITIAL_LOCATION_NOTE = '';
+/** 서버 판정 기준(jinjubus.gps.evidence-max-distance-m)과 같은 값으로 먼저 거절한다. */
+const GPS_MAX_DISTANCE_M = 100;
 export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedAt, run, onRide, developer = false, gps = null, onRefresh }: { developer?: boolean;
   api: ServerClient; ride: S['Ride']; route: S['RouteStops'] | null; busy: boolean; confirmedAt: string | null; lastReceivedAt: string | null;
   run: (action: () => Promise<void>) => Promise<void>; onRide: (ride: S['Ride']) => Promise<void>;
@@ -103,6 +106,15 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
           }
           if (!mounted.current) return;
           if (!sample) { setLocationNote('위치 권한이 꺼져 있어요. ‘버스에 탔어요’로 계속할 수 있어요.'); return; }
+          // 탑승 전에 정류장과의 거리를 먼저 확인한다. 너무 멀면 탑승을 거절하고 다시 시도하게 한다.
+          const boardingStop = route?.stops.find(stop => stop.routeStopId === ride.boarding.routeStopId);
+          if (boardingStop?.location) {
+            const away = Math.round(distanceMeters(sample.location, boardingStop.location));
+            if (away > GPS_MAX_DISTANCE_M) {
+              setLocationNote(`탑승 정류장에서 ${away}m 떨어져 있어요. 정류장 근처에서 다시 시도해 주세요.`);
+              return;
+            }
+          }
           setLocationNote('위치를 확인했어요.');
           let boarded: S['Ride'];
           try { boarded = await api.board(ride.rideId, sample.location); }
