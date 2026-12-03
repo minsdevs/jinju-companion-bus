@@ -74,3 +74,11 @@ test('빨리 오는 버스가 있는 도착지를 먼저 보여 준다', () => {
   assert.deepEqual(ranked.filter(item => !item.walkable).map(item => item.name), ['B 먼곳', 'A 먼곳', 'C 먼곳']);
   assert.equal(ranked.find(item => item.name === 'B 먼곳')?.soonestSeconds, 120);
 });
+
+test('distanceMeters 는 좌표 사이 거리를 m로 계산한다', async () => {
+  const { distanceMeters } = await import('./routePlan');
+  const a = { lat: 35.1535, lng: 128.0985 };
+  const b = { lat: 35.1545, lng: 128.0985 }; // 위도 0.001도 ≈ 111m
+  assert.ok(Math.abs(distanceMeters(a, b) - 111) < 3, String(distanceMeters(a, b)));
+  assert.equal(Math.round(distanceMeters(a, a)), 0);
+});

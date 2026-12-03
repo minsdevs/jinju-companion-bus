@@ -12,7 +12,7 @@ import { resolveRideOpen, type RideOpen } from './notificationData';
 import { readBoardLocation } from './deviceLocation';
 import { loadRecentStops, rememberStop, type RecentStop } from './recentStops';
 import { rideProgress } from './ridePresentation';
-import { busesToDestination, groupStopsByName, reachableStops, type CandidateRoute, type ReachableStop, type StopGroup } from './routePlan';
+import { busesToDestination, distanceMeters, groupStopsByName, reachableStops, type CandidateRoute, type ReachableStop, type StopGroup } from './routePlan';
 import { notificationPermission } from './rideNotifications';
 import { RideLive } from '../modules/ride-live';
 type S = components['schemas'];
@@ -105,6 +105,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [reachable, setReachable] = useState<ReachableStop[] | null>(null);
   const [boardGroup, setBoardGroup] = useState<StopGroup | null>(null);
   const [recentStops, setRecentStops] = useState<RecentStop[]>([]);
+  const [origin, setOrigin] = useState<{ lat: number; lng: number } | null>(null);
   const [destFilter, setDestFilter] = useState('');
   const [destLimit, setDestLimit] = useState(8);
   const [busLimit, setBusLimit] = useState(8);
@@ -289,6 +290,11 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const showLookup = developer || tab !== 'ride';
   const mapStops = route?.stops ?? stops?.items.map((stop, index) => ({ ...stop, routeStopId: stop.stopId, sequence: index + 1 })) ?? [];
   const stopGroups = stops ? groupStopsByName(stops.items) : [];
+  // 이름이 같은 정류장이 여럿이면 처음 좌표를 거리 표시에 쓴다.
+  const stopLocations: Record<string, { lat: number; lng: number } | undefined> = {};
+  for (const item of stops?.items ?? []) {
+    if (item.location) stopLocations[item.name] = stopLocations[item.name] ?? { lat: item.location.lat, lng: item.location.lng };
+  }
   const groupOf = (name: string) => stopGroups.find(group => group.name === name) ?? { name, stopIds: stops?.items.filter(item => item.name === name).map(item => item.stopId) ?? [] };
   const busList = arrivals ? (dest ? (matches ?? []).map(match => ({ bus: match.bus, match })) : arrivals.arrivals.map(bus => ({ bus, match: null as { bus: S['Arrival']; destinationRouteStopId: string } | null }))) : [];
   // 가까운 순서(도착 예정)로 정렬하고, 이름은 화면에 실제로 보이는 후보 기준으로 붙인다.
@@ -316,6 +322,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   async function loadNearby(api: ServerClient) {
     const here = await readBoardLocation().catch(() => null);
     if (!here) { setError('위치를 사용할 수 없어요. 정류장 이름으로 검색해 주세요.'); return; }
+    setOrigin({ lat: here.location.lat, lng: here.location.lng });
     setStops(await api.nearby(here.location.lat, here.location.lng, 800));
   }
 
@@ -411,6 +418,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                   <Icon name="pin" size={22} color={tokens.color.routeFg} />
                   <View style={{ flex: 1 }}>
                     <T v="bodyStrong">{group.name}</T>
+                    {!!origin && !!stopLocations[group.name] && <T v="caption">{Math.round(distanceMeters(origin, stopLocations[group.name]!))}m</T>}
                   </View>
                   <Icon name="chevron" size={18} color={tokens.color.tertiary} />
                 </Pressable>
@@ -454,7 +462,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                       <Icon name="flag" size={20} color={tokens.color.routeFg} />
                       <View style={{ flex: 1 }}>
                         <T v="bodyStrong">{item.name}</T>
-                        <T v="caption">{item.walkable ? '걸어갈 수 있어요' : item.soonestSeconds !== null ? `${Math.ceil(item.soonestSeconds / 60)}분 후 출발` : `${item.stopsAway}정거장`} · 노선 {item.routeCount}개</T>
+                        {!!origin && !!item.location && <T v="caption">{Math.round(distanceMeters(origin, item.location))}m</T>}
                       </View>
                       <Icon name="chevron" size={18} color={tokens.color.tertiary} />
                     </Pressable>

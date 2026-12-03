@@ -18,18 +18,20 @@ export interface ReachableStop {
   soonestSeconds: number | null;
   /** 한 정거장 거리 = 걸어갈 수 있는 곳. 버스를 타지 않으므로 목록 뒤로 보낸다. */
   walkable: boolean;
+  /** 도착 정류장 좌표(거리 표시용). 원천에 없으면 null */
+  location: { lat: number; lng: number } | null;
 }
 
 /** 탑승 정류장에서 실제로 갈 수 있는 정류장을 가까운 순서로 모은다(같은 거리는 이름 순). */
 export function reachableStops(candidates: CandidateRoute[]): ReachableStop[] {
-  const found = new Map<string, { name: string; stopsAway: number; routes: Set<string>; soonest: number | null }>();
+  const found = new Map<string, { name: string; stopsAway: number; routes: Set<string>; soonest: number | null; location: { lat: number; lng: number } | null }>();
   for (const { bus, stops } of candidates) {
     const boarding = stops.find(stop => stop.routeStopId === bus.boardingRouteStopId);
     if (!boarding) continue;
     for (const stop of stops) {
       const away = stop.sequence - boarding.sequence;
       if (away <= 0) continue;
-      const entry = found.get(stop.stopId) ?? { name: stop.name, stopsAway: away, routes: new Set<string>(), soonest: null };
+      const entry = found.get(stop.stopId) ?? { name: stop.name, stopsAway: away, routes: new Set<string>(), soonest: null, location: stop.location ?? null };
       entry.stopsAway = Math.min(entry.stopsAway, away);
       entry.routes.add(bus.routeId);
       if (bus.etaSeconds !== null && bus.etaSeconds !== undefined) {
@@ -46,6 +48,7 @@ export function reachableStops(candidates: CandidateRoute[]): ReachableStop[] {
       routeCount: value.routes.size,
       soonestSeconds: value.soonest,
       walkable: value.stopsAway <= 1,
+      location: value.location,
     }))
     // 걸어갈 수 있는 곳은 뒤로. 그다음은 지금 탈 수 있는 버스가 빨리 오는 순서, 연결이 많은 순.
     .sort((a, b) => Number(a.walkable) - Number(b.walkable)
@@ -78,4 +81,14 @@ export function groupStopsByName(stops: { stopId: string; name: string }[]): Sto
     grouped.set(stop.name, list);
   }
   return [...grouped.entries()].map(([name, stopIds]) => ({ name, stopIds }));
+}
+
+/** 두 좌표 사이 거리(m). 표시용이며 정확도 보정은 하지 않는다. */
+export function distanceMeters(from: { lat: number; lng: number }, to: { lat: number; lng: number }): number {
+  const R = 6371000;
+  const rad = (value: number) => value * Math.PI / 180;
+  const dLat = rad(to.lat - from.lat);
+  const dLng = rad(to.lng - from.lng);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(from.lat)) * Math.cos(rad(to.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
 }
