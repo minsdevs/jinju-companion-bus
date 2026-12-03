@@ -84,6 +84,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     if (scope !== 'route') setArrivals(null);
     setCandidate(null); setRoute(null); setDestination(null);
     setDest(null); setMatches(null); setReachable(null); setCandidateRoutes(null); setBoardGroup(null);
+    setDestFilter(''); setDestLimit(8); setBusLimit(8);
     return generation;
   }, []);
   useEffect(() => {
@@ -101,6 +102,9 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [candidateRoutes, setCandidateRoutes] = useState<CandidateRoute[] | null>(null);
   const [reachable, setReachable] = useState<{ stopId: string; name: string; stopsAway: number; routeCount: number }[] | null>(null);
   const [boardGroup, setBoardGroup] = useState<StopGroup | null>(null);
+  const [destFilter, setDestFilter] = useState('');
+  const [destLimit, setDestLimit] = useState(8);
+  const [busLimit, setBusLimit] = useState(8);
   useEffect(() => {
     const mode = arrivals?.meta.sourceMode ?? stops?.sourceMode ?? ride?.sourceMode;
     if (mode) onSourceMode?.(mode);
@@ -281,8 +285,12 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const stopGroups = stops ? groupStopsByName(stops.items) : [];
   const groupOf = (name: string) => stopGroups.find(group => group.name === name) ?? { name, stopIds: stops?.items.filter(item => item.name === name).map(item => item.stopId) ?? [] };
   const busList = arrivals ? (dest ? (matches ?? []).map(match => ({ bus: match.bus, match })) : arrivals.arrivals.map(bus => ({ bus, match: null as { bus: S['Arrival']; destinationRouteStopId: string } | null }))) : [];
-  // 이름은 화면에 실제로 보이는 후보 기준으로 붙인다(도착지 필터 뒤에도 '먼저 오는/다음'이 맞도록).
-  const names = candidateNames(busList.map(item => item.bus));
+  // 가까운 순서(도착 예정)로 정렬하고, 이름은 화면에 실제로 보이는 후보 기준으로 붙인다.
+  const sortedBuses = [...busList].sort((a, b) => (a.bus.etaSeconds ?? Number.MAX_SAFE_INTEGER) - (b.bus.etaSeconds ?? Number.MAX_SAFE_INTEGER));
+  const names = candidateNames(sortedBuses.map(item => item.bus));
+  const destMatches = reachable?.filter(item => item.name.includes(destFilter.trim())) ?? [];
+  const shownDestinations = destMatches.slice(0, destLimit);
+  const shownBuses = sortedBuses.slice(0, busLimit);
   const candidateName = candidate && arrivals ? names[arrivals.arrivals.indexOf(candidate)] ?? candidate.routeNo : candidate?.routeNo ?? '';
   /** 도착지 목록: 이 정류장에 오는 노선들이 실제로 지나가는 뒤쪽 정류장을 모아 가까운 순으로 보여 준다. */
   function chooseDestination(stopId: string, name: string) {
@@ -401,8 +409,18 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
               {!dest && <>
                 <SectionTitle caption="이 정류장에서 갈 수 있는 곳을 가까운 순서로 보여 드려요.">어디서 내리세요?</SectionTitle>
                 {!reachable && <Skeleton height={56} radius={14} />}
-                {!!reachable?.length && <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
-                  {reachable.map((item, index) => <View key={item.stopId}>
+                {!!reachable?.length && <>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: tokens.color.surface, borderRadius: 16, paddingLeft: 14, paddingRight: 6, paddingVertical: 6, borderWidth: 1, borderColor: tokens.color.line }}>
+                    <Icon name="search" size={20} color={tokens.color.tertiary} />
+                    <TextInput accessibilityLabel="도착지 이름 검색" placeholder="도착지 이름 검색" placeholderTextColor={tokens.color.tertiary}
+                      style={{ flex: 1, minWidth: 0, minHeight: 44, fontFamily: font.regular, fontSize: 16, color: tokens.color.ink }}
+                      value={destFilter} onChangeText={setDestFilter} returnKeyType="search" />
+                    {!!destFilter && <IconButton icon="x" label="검색어 지우기" color={tokens.color.tertiary} onPress={() => setDestFilter('')} />}
+                  </View>
+                  <T v="caption">갈 수 있는 곳 {reachable.length}곳 · 가까운 순서</T>
+                </>}
+                {!!shownDestinations.length && <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
+                  {shownDestinations.map((item, index) => <View key={item.stopId}>
                     {index > 0 && <View style={[styles.divider, { marginLeft: 52 }]} />}
                     <Pressable accessibilityRole="button" accessibilityLabel={`${item.name}, ${item.stopsAway}정거장, 버스 ${item.routeCount}개`} disabled={busy} onPress={() => { tap('select'); chooseDestination(item.stopId, item.name); }}
                       style={({ pressed }) => [{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14 }, pressed && { backgroundColor: '#F2F7F5' }]}>
@@ -415,6 +433,8 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                     </Pressable>
                   </View>)}
                 </Card>}
+                {!!destMatches.length && destMatches.length > destLimit && <Button variant="tonal" size="md" label={`도착지 더 보기 (${destMatches.length - destLimit}곳)`} disabled={busy} onPress={() => setDestLimit(value => value + 20)} />}
+                {!!reachable?.length && !destMatches.length && <Notice tone="warn" title="검색 결과가 없어요">다른 이름으로 검색해 보세요.</Notice>}
                 {reachable?.length === 0 && <Notice tone="warn" title="갈 수 있는 곳이 없어요">이 정류장에서 내릴 곳까지 가는 버스가 없어요. 정류장을 바꿔 보세요.</Notice>}
               </>}
               {!!dest && <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 }}>
@@ -431,7 +451,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             {!developer && !!dest && !!matches && matches.length === 0 && <Card><EmptyState icon="bus" title="이 정류장에서 갈 수 있는 버스가 없어요" body="내릴 정류장을 바꾸거나 다른 정류장에서 타 보세요.">
               <Button variant="tonal" icon="refresh" label="도착지 바꾸기" disabled={busy} onPress={() => { setDest(null); setMatches(null); }} />
             </EmptyState></Card>}
-            {!!dest && busList.map(({ bus, match }, index) => {
+            {!!dest && shownBuses.map(({ bus, match }, index) => {
               const name = names[index] ?? bus.routeNo;
               const fresh = arrivals.meta.freshnessState === 'FRESH';
               const minutes = fresh && bus.etaSeconds !== null ? Math.ceil(bus.etaSeconds / 60) : null;
@@ -479,6 +499,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                   : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="flag" size={18} color={tokens.color.tertiary} /><T v="label" color={tokens.color.secondary} style={{ flex: 1 }}>{dest ? '이 버스로는 내릴 곳에 갈 수 없어요' : '내릴 곳을 먼저 골라 주세요'}</T></View>}
               </Pressable>;
             })}
+            {!!dest && sortedBuses.length > busLimit && <Button variant="tonal" size="md" label={`버스 더 보기 (${sortedBuses.length - busLimit}개)`} disabled={busy} onPress={() => setBusLimit(value => value + 10)} />}
           </>}
 
           {route && candidate && <>
