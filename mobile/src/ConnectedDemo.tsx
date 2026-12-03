@@ -382,7 +382,6 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                   <Icon name="pin" size={22} color={tokens.color.routeFg} />
                   <View style={{ flex: 1 }}>
                     <T v="bodyStrong">{group.name}</T>
-                    {group.stopIds.length > 1 && <T v="caption">정류장 {group.stopIds.length}곳 · 도착지를 고르면 갈 곳이 정해져요</T>}
                   </View>
                   <Icon name="chevron" size={18} color={tokens.color.tertiary} />
                 </Pressable>
@@ -407,7 +406,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                   : <Notice tone="info" title="도착 시간을 확인할 수 없어요" action={<Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, boardGroup ?? { name: arrivals.stop.name, stopIds: [arrivals.stop.stopId] }))} />}>지금은 도착 예정 시간을 제공하지 않아요. 버스는 목록에서 고를 수 있어요.</Notice>}
             {!developer && <>
               {!dest && <>
-                <SectionTitle caption="지금 탈 수 있는 버스가 빨리 오는 순서예요. 한 정거장 거리는 뒤로 보여 드려요.">어디서 내리세요?</SectionTitle>
+                <SectionTitle>어디서 내리세요?</SectionTitle>
                 {!reachable && <Skeleton height={56} radius={14} />}
                 {!!reachable?.length && <>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: tokens.color.surface, borderRadius: 16, paddingLeft: 14, paddingRight: 6, paddingVertical: 6, borderWidth: 1, borderColor: tokens.color.line }}>
@@ -417,7 +416,6 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                       value={destFilter} onChangeText={setDestFilter} returnKeyType="search" />
                     {!!destFilter && <IconButton icon="x" label="검색어 지우기" color={tokens.color.tertiary} onPress={() => setDestFilter('')} />}
                   </View>
-                  <T v="caption">갈 수 있는 곳 {reachable.length}곳 · 지금 탈 수 있는 순서</T>
                 </>}
                 {!!shownDestinations.length && <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
                   {shownDestinations.map((item, index) => <View key={item.stopId}>
@@ -447,7 +445,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             {!arrivals.arrivals.length && <Card><EmptyState icon="bus" title="곧 오는 버스가 없어요" body="잠시 후 다시 확인해 보세요.">
               {!developer && <Button variant="tonal" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, boardGroup ?? { name: arrivals.stop.name, stopIds: [arrivals.stop.stopId] }))} />}
             </EmptyState></Card>}
-            {!developer && !!dest && busList.length > 0 && <SectionTitle caption="내릴 곳까지 가는 버스만 보여 드려요.">이 버스로 갈 수 있어요</SectionTitle>}
+            {!developer && !!dest && busList.length > 0 && <SectionTitle>이 버스로 갈 수 있어요</SectionTitle>}
             {!developer && !!dest && !!matches && matches.length === 0 && <Card><EmptyState icon="bus" title="이 정류장에서 갈 수 있는 버스가 없어요" body="내릴 정류장을 바꾸거나 다른 정류장에서 타 보세요.">
               <Button variant="tonal" icon="refresh" label="도착지 바꾸기" disabled={busy} onPress={() => { setDest(null); setMatches(null); }} />
             </EmptyState></Card>}
