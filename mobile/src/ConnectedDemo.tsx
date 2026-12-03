@@ -44,7 +44,7 @@ async function lookupResponse<T>(request: Promise<T>): Promise<T> {
   catch (error) { if (error instanceof ServerError) throw error; throw new Error('정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'); }
 }
 
-export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, developer = false, tab = 'map', onTabChange, onSourceMode }: { tab?: 'map' | 'bus' | 'ride'; onTabChange?: (tab: 'map' | 'bus' | 'ride') => void; developer?: boolean; notificationOpen?: RideOpen | null; onNotificationHandled?: (requestId: string) => void; onSourceMode?: (mode: string) => void }) {
+export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, developer = false, tab = 'map', onTabChange, onSourceMode }: { tab?: 'map' | 'ride'; onTabChange?: (tab: 'map' | 'ride') => void; developer?: boolean; notificationOpen?: RideOpen | null; onNotificationHandled?: (requestId: string) => void; onSourceMode?: (mode: string) => void }) {
   const [open, setOpen] = useState(!developer);
   const { fontScale } = useWindowDimensions();
   const [address, setAddress] = useState<string>(process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === 'web' ? 'http://127.0.0.1:8080' : ''));

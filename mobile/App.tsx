@@ -8,8 +8,8 @@ import { subscribeRideOpens } from './src/rideNotifications';
 import type { RideOpen } from './src/notificationData';
 import { BrandMark, Button, Chip, font, Icon, IconButton, tap, tokens, type IconName } from './src/ui';
 
-type Tab = 'map' | 'bus' | 'ride';
-const TABS: { key: Tab; label: string; icon: IconName }[] = [{ key: 'map', label: '지도', icon: 'map' }, { key: 'bus', label: '버스', icon: 'bus' }, { key: 'ride', label: '내 이동', icon: 'route' }];
+type Tab = 'map' | 'ride';
+const TABS: { key: Tab; label: string; icon: IconName }[] = [{ key: 'map', label: '지도', icon: 'map' }, { key: 'ride', label: '내 이동', icon: 'route' }];
 // 네이티브 빌드는 expo-font 플러그인으로 글꼴을 내장한다. 웹은 실행 중에 불러온다.
 const FONTS = {
   'Pretendard-Regular': require('./assets/fonts/Pretendard-Regular.otf'),
