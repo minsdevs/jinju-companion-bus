@@ -321,7 +321,16 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const later = boarding ? route!.stops.filter(stop => stop.sequence > boarding.sequence) : [];
   const active = ride?.status === 'SELECTED' || ride?.status === 'RIDING';
   const showLookup = developer || tab !== 'ride';
-  const mapStops = route?.stops ?? stops?.items.map((stop, index) => ({ ...stop, routeStopId: stop.stopId, sequence: index + 1 })) ?? [];
+  // 지도에 그릴 정류장은 단계에 따라 다르다. 경로가 있으면 경로, 도착지를 고르는 중이면 갈 수 있는 곳만, 그 전에는 주변.
+  const reachableMarkers = arrivals && !route
+    ? (reachable ?? []).filter(item => !!item.location).map(item => ({ routeStopId: item.stopId, stopId: item.stopId, name: item.name, location: item.location!, sequence: item.stopsAway }))
+    : null;
+  const mapStopItems = route?.stops ?? reachableMarkers ?? stops?.items.map((stop, index) => ({ ...stop, routeStopId: stop.stopId, sequence: index + 1 })) ?? [];
+  // 지도를 옮겨도 이미 고른 탑승 정류장은 마커에서 사라지지 않게 유지한다.
+  const boardingMarker = arrivals && !mapStopItems.some(stop => stop.stopId === arrivals.stop.stopId) && arrivals.stop.location
+    ? [{ routeStopId: arrivals.stop.stopId, stopId: arrivals.stop.stopId, name: arrivals.stop.name, location: arrivals.stop.location, sequence: 0 }]
+    : [];
+  const mapStops = [...mapStopItems, ...boardingMarker];
   const listMax = Math.max(160, Math.min(240, windowHeight * 0.3));
   const stopGroups = stops ? groupStopsByName(stops.items) : [];
   // 이름이 같은 정류장이 여럿이면 처음 좌표를 거리 표시에 쓴다.
@@ -422,7 +431,15 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
         ? <View style={{ paddingBottom: 20, backgroundColor: '#E9EEEC' }}>
             <StopMap initiallyVisible compact compactRatio={arrivals || route ? .24 : .32} showSequence={false} stops={mapStops} selectedId={destination} onViewportChange={handleViewport} focus={mapFocus} onSelect={stop => {
               if (busy || !client) return;
-              if (route) { if (later.some(item => item.routeStopId === stop.routeStopId)) { tap('select'); setDestination(stop.routeStopId); } else setError('타는 곳 다음 정류장부터 고를 수 있어요.'); }
+              if (route) {
+                if (later.some(item => item.routeStopId === stop.routeStopId)) { tap('select'); setDestination(stop.routeStopId); }
+                else setError('타는 곳 다음 정류장부터 고를 수 있어요.');
+              }
+              else if (arrivals) {
+                const target = (reachable ?? []).find(item => item.stopId === stop.stopId);
+                if (target) { tap('select'); chooseDestination(target.stopId, target.name); }
+                else setError('이 정류장에서 갈 수 있는 곳이 아니에요.');
+              }
               else void run(async () => chooseStopGroup(client, groupOf(stop.name)));
             }} />
             {!arrivals && !route && <View style={{ position: 'absolute', top: 12, left: 16, right: 16 }}>{searchBar}</View>}
