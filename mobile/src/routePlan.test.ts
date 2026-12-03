@@ -19,11 +19,12 @@ const candidates: CandidateRoute[] = [
   { bus: bus('C', null as unknown as string), stops: [stop('C1', 1, 'S1', '출발')] },
 ];
 
-test('reachableStops 는 탑승지 뒤 정류장만 가까운 순서로 모은다', () => {
+test('reachableStops 는 걸어갈 거리(1정거장)를 뒤로 보내고 탈 수 있는 곳을 먼저 보여 준다', () => {
   const result = reachableStops(candidates);
-  assert.deepEqual(result.map(item => item.name), ['서쪽', '중앙', '종점']);
-  assert.equal(result[0].stopsAway, 1);
-  assert.equal(result[2].stopsAway, 2);
+  assert.deepEqual(result.map(item => item.name), ['종점', '서쪽', '중앙']);
+  assert.equal(result[0].stopsAway, 2);
+  assert.equal(result[0].walkable, false);
+  assert.deepEqual(result.slice(1).map(item => item.walkable), [true, true]);
   assert.equal(result[0].routeCount, 1);
 });
 
@@ -33,7 +34,7 @@ test('reachableStops 는 여러 노선이 가는 정류장의 노선 수를 센�
     { bus: bus('B', 'B1'), stops: [stop('B1', 1, 'S1', '출발'), stop('B2', 2, 'S2', '같은곳')] },
   ];
   const result = reachableStops(shared);
-  assert.deepEqual(result, [{ stopId: 'S2', name: '같은곳', stopsAway: 1, routeCount: 2 }]);
+  assert.deepEqual(result.map(item => [item.stopId, item.routeCount, item.walkable]), [['S2', 2, true]]);
 });
 
 test('busesToDestination 은 도착지가 뒤에 있는 후보만 남긴다', () => {
@@ -61,4 +62,15 @@ test('groupStopsByName 은 같은 이름을 한 항목으로 묶고 순서를 �
     { name: '경상국립대 정문', stopIds: ['a', 'c'] },
     { name: '중앙시장', stopIds: ['b'] },
   ]);
+});
+
+test('빨리 오는 버스가 있는 도착지를 먼저 보여 준다', () => {
+  const soon = (routeId: string, etaSeconds: number | null): CandidateRoute => ({
+    bus: { ...bus(routeId, `${routeId}1`), etaSeconds } as CandidateRoute['bus'],
+    stops: [stop(`${routeId}1`, 1, 'S1', '출발'), stop(`${routeId}2`, 2, `${routeId}-far`, `${routeId} 도착`), stop(`${routeId}3`, 3, `${routeId}-vfar`, `${routeId} 먼곳`)],
+  });
+  const ranked = reachableStops([soon('A', 900), soon('B', 120), soon('C', null)]);
+  // 1정거장(A-far 등)은 걸어갈 수 있어 뒤로, 2정거장은 버스 후보가 빨리 오는 순서(A 900초 vs B 120초 vs C 모름)
+  assert.deepEqual(ranked.filter(item => !item.walkable).map(item => item.name), ['B 먼곳', 'A 먼곳', 'C 먼곳']);
+  assert.equal(ranked.find(item => item.name === 'B 먼곳')?.soonestSeconds, 120);
 });

@@ -14,26 +14,44 @@ export interface ReachableStop {
   stopsAway: number;
   /** 이 정류장에 갈 수 있는 버스(노선·방향) 수 */
   routeCount: number;
+  /** 이 곳으로 가는 버스 중 가장 빨리 오는 도착 예정(초). 원천이 시간을 안 주면 null */
+  soonestSeconds: number | null;
+  /** 한 정거장 거리 = 걸어갈 수 있는 곳. 버스를 타지 않으므로 목록 뒤로 보낸다. */
+  walkable: boolean;
 }
 
 /** 탑승 정류장에서 실제로 갈 수 있는 정류장을 가까운 순서로 모은다(같은 거리는 이름 순). */
 export function reachableStops(candidates: CandidateRoute[]): ReachableStop[] {
-  const found = new Map<string, { name: string; stopsAway: number; routes: Set<string> }>();
+  const found = new Map<string, { name: string; stopsAway: number; routes: Set<string>; soonest: number | null }>();
   for (const { bus, stops } of candidates) {
     const boarding = stops.find(stop => stop.routeStopId === bus.boardingRouteStopId);
     if (!boarding) continue;
     for (const stop of stops) {
       const away = stop.sequence - boarding.sequence;
       if (away <= 0) continue;
-      const entry = found.get(stop.stopId) ?? { name: stop.name, stopsAway: away, routes: new Set<string>() };
+      const entry = found.get(stop.stopId) ?? { name: stop.name, stopsAway: away, routes: new Set<string>(), soonest: null };
       entry.stopsAway = Math.min(entry.stopsAway, away);
       entry.routes.add(bus.routeId);
+      if (bus.etaSeconds !== null && bus.etaSeconds !== undefined) {
+        entry.soonest = entry.soonest === null ? bus.etaSeconds : Math.min(entry.soonest, bus.etaSeconds);
+      }
       found.set(stop.stopId, entry);
     }
   }
   return [...found.entries()]
-    .map(([stopId, value]) => ({ stopId, name: value.name, stopsAway: value.stopsAway, routeCount: value.routes.size }))
-    .sort((a, b) => a.stopsAway - b.stopsAway || a.name.localeCompare(b.name, 'ko'));
+    .map(([stopId, value]) => ({
+      stopId,
+      name: value.name,
+      stopsAway: value.stopsAway,
+      routeCount: value.routes.size,
+      soonestSeconds: value.soonest,
+      walkable: value.stopsAway <= 1,
+    }))
+    // 걸어갈 수 있는 곳은 뒤로. 그다음은 지금 탈 수 있는 버스가 빨리 오는 순서, 연결이 많은 순.
+    .sort((a, b) => Number(a.walkable) - Number(b.walkable)
+      || (a.soonestSeconds ?? Number.MAX_SAFE_INTEGER) - (b.soonestSeconds ?? Number.MAX_SAFE_INTEGER)
+      || b.routeCount - a.routeCount
+      || a.name.localeCompare(b.name, 'ko'));
 }
 
 /** 탑승 정류장과 도착 정류장을 이어 주는 후보만 남긴다(도착지가 뒤에 있는 노선·방향). */

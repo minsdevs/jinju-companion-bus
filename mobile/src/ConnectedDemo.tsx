@@ -10,7 +10,7 @@ import { NotificationControls } from './NotificationControls';
 import { StopMap } from './StopMap';
 import { resolveRideOpen, type RideOpen } from './notificationData';
 import { rideProgress } from './ridePresentation';
-import { busesToDestination, groupStopsByName, reachableStops, type CandidateRoute, type StopGroup } from './routePlan';
+import { busesToDestination, groupStopsByName, reachableStops, type CandidateRoute, type ReachableStop, type StopGroup } from './routePlan';
 import { notificationPermission } from './rideNotifications';
 import { RideLive } from '../modules/ride-live';
 type S = components['schemas'];
@@ -100,7 +100,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [dest, setDest] = useState<{ stopId: string; name: string } | null>(null);
   const [matches, setMatches] = useState<{ bus: S['Arrival']; destinationRouteStopId: string }[] | null>(null);
   const [candidateRoutes, setCandidateRoutes] = useState<CandidateRoute[] | null>(null);
-  const [reachable, setReachable] = useState<{ stopId: string; name: string; stopsAway: number; routeCount: number }[] | null>(null);
+  const [reachable, setReachable] = useState<ReachableStop[] | null>(null);
   const [boardGroup, setBoardGroup] = useState<StopGroup | null>(null);
   const [destFilter, setDestFilter] = useState('');
   const [destLimit, setDestLimit] = useState(8);
@@ -407,7 +407,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                   : <Notice tone="info" title="도착 시간을 확인할 수 없어요" action={<Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, boardGroup ?? { name: arrivals.stop.name, stopIds: [arrivals.stop.stopId] }))} />}>지금은 도착 예정 시간을 제공하지 않아요. 버스는 목록에서 고를 수 있어요.</Notice>}
             {!developer && <>
               {!dest && <>
-                <SectionTitle caption="이 정류장에서 갈 수 있는 곳을 가까운 순서로 보여 드려요.">어디서 내리세요?</SectionTitle>
+                <SectionTitle caption="지금 탈 수 있는 버스가 빨리 오는 순서예요. 한 정거장 거리는 뒤로 보여 드려요.">어디서 내리세요?</SectionTitle>
                 {!reachable && <Skeleton height={56} radius={14} />}
                 {!!reachable?.length && <>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: tokens.color.surface, borderRadius: 16, paddingLeft: 14, paddingRight: 6, paddingVertical: 6, borderWidth: 1, borderColor: tokens.color.line }}>
@@ -417,7 +417,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                       value={destFilter} onChangeText={setDestFilter} returnKeyType="search" />
                     {!!destFilter && <IconButton icon="x" label="검색어 지우기" color={tokens.color.tertiary} onPress={() => setDestFilter('')} />}
                   </View>
-                  <T v="caption">갈 수 있는 곳 {reachable.length}곳 · 가까운 순서</T>
+                  <T v="caption">갈 수 있는 곳 {reachable.length}곳 · 지금 탈 수 있는 순서</T>
                 </>}
                 {!!shownDestinations.length && <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
                   {shownDestinations.map((item, index) => <View key={item.stopId}>
@@ -427,7 +427,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                       <Icon name="flag" size={20} color={tokens.color.routeFg} />
                       <View style={{ flex: 1 }}>
                         <T v="bodyStrong">{item.name}</T>
-                        <T v="caption">{item.stopsAway}정거장 · 버스 {item.routeCount}개</T>
+                        <T v="caption">{item.walkable ? '걸어갈 수 있어요' : item.soonestSeconds !== null ? `${Math.ceil(item.soonestSeconds / 60)}분 후 출발` : `${item.stopsAway}정거장`} · 노선 {item.routeCount}개</T>
                       </View>
                       <Icon name="chevron" size={18} color={tokens.color.tertiary} />
                     </Pressable>
