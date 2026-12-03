@@ -478,10 +478,8 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
           {developer && stops && <Text style={styles.muted}>정류장 데이터: {stops.sourceMode}</Text>}
 
           {!arrivals && !route && <>
-            {!developer && (stops?.items.length ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>어디서 타세요?</T>
-              : !stops ? <><T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>정류장 이름을 검색해 보세요</T>
-                <Button variant="tonal" icon="locate" label="현재 위치로 주변 정류장 보기" disabled={busy} onPress={() => { if (client) void run(async () => loadNearby(client)); }} />
-              </> : null)}
+            {!developer && (stops?.items.length ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>출발 정류장을 선택해주세요</T>
+              : !stops ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>출발 정류장을 선택해주세요</T> : null)}
             {!developer && !origin && <Button variant="tonal" icon="locate" label="현재 위치로 주변 정류장 보기" disabled={busy} onPress={() => { if (client) void run(async () => loadNearby(client)); }} />}
             {!developer && busy && !stops && <><Skeleton height={64} /><Skeleton height={64} /></>}
             {stops?.items.length === 0 && <Notice tone="warn" title="검색 결과가 없어요">다른 이름으로 검색해 보세요.</Notice>}
