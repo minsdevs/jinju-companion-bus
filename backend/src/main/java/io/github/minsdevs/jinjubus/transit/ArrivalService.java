@@ -96,8 +96,7 @@ public class ArrivalService {
 		// LIVE는 원천이 차량번호(vhno)만 주므로 차량 레코드를 확보해 앱에 번호를 전달한다(확정 판정은 그대로 UNCERTAIN).
 		if (mode == SourceMode.LIVE) {
 			raw.stream()
-				.filter(a -> a.vehicleNo() != null
-						&& (a.vehicleMatch() == null || a.vehicleMatch() == VehicleMatch.UNCERTAIN))
+				.filter(a -> a.vehicleNo() != null)
 				.map(SourceArrival::vehicleNo).distinct()
 				.filter(no -> !vehicles.containsKey(no))
 				.forEach(no -> vehicles.put(no, transit.ensureVehicle(mode, no)));

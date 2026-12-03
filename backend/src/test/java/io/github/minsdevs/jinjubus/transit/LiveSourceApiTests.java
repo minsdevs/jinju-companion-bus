@@ -167,7 +167,7 @@ class LiveSourceApiTests {
 		assertThat(body.at("/meta/observedAt").asString()).as("timestamp(응답일시)를 관측 시각으로 옮김")
 			.isEqualTo("2026-10-07T17:17:07+09:00");
 		assertThat(body.at("/meta/fetchedAt").isNull()).isFalse();
-		assertThat(texts(body.at("/meta/notices"))).containsExactly("VEHICLE_UNCERTAIN");
+		assertThat(texts(body.at("/meta/notices"))).as("vhno가 있으면 차량 미확인 알림이 없다").isEmpty();
 		// 원본 18행 중 seed에 있는 노선(120/0)만 남는다. 미지원 노선의 routeId를 만들지 않는다.
 		JsonNode arrivals = body.get("arrivals");
 		assertThat(arrivals).hasSize(1);
@@ -178,10 +178,10 @@ class LiveSourceApiTests {
 		assertThat(a.get("boardingRouteStopId").asString()).isEqualTo(s(occurrence(ROUTE_120, "2", 26)));
 		assertThat(a.get("etaSeconds").asInt()).as("resdlTime을 초로 옮김").isEqualTo(228);
 		assertThat(a.get("remainingStops").asInt()).isEqualTo(3);
-		// 원천 차량번호(vhno)는 차량 레코드로 확보해 내려간다. 확정 판정은 여전히 UNCERTAIN이다.
+		// 원천 차량번호(vhno)가 있으면 그 차량으로 확정한다(사용자 결정). 평점 요약도 함께 내려간다.
 		assertThat(a.at("/vehicle/vehicleNo").asString()).isEqualTo("5447");
-		assertThat(a.get("vehicleMatch").asString()).isEqualTo("UNCERTAIN");
-		assertThat(a.get("ratingSummary").isNull()).isTrue();
+		assertThat(a.get("vehicleMatch").asString()).isEqualTo("CONFIRMED");
+		assertThat(a.at("/ratingSummary/displayState").asString()).as("아직 평가가 없는 시험 DB").isEqualTo("NO_RATINGS");
 	}
 
 	@Test
@@ -214,24 +214,24 @@ class LiveSourceApiTests {
 	}
 
 	@Test
-	void sameVehicleNumberDoesNotConfirmOrChangeRatingTarget() throws Exception {
+	void sameVehicleNumberConfirmsEachRouteItAppearsOn() throws Exception {
 		long vehicle = vehicle("5447");
 		reply("35005", ok("min39-jinju-arrival-35005.json"));
 
 		JsonNode arrival = ok("/api/v1/stops/" + stop("35005") + "/arrivals", "StopArrivals").at("/arrivals/0");
 		assertThat(arrival.at("/vehicle/vehicleId").asString()).isEqualTo(s(vehicle));
-		assertThat(arrival.get("vehicleMatch").asString()).isEqualTo("UNCERTAIN");
-		assertThat(arrival.get("ratingSummary").isNull()).isTrue();
+		assertThat(arrival.get("vehicleMatch").asString()).as("vhno가 같으면 확정").isEqualTo("CONFIRMED");
+		assertThat(arrival.at("/ratingSummary/displayState").asString()).isEqualTo("NO_RATINGS");
 
 		String rideId = created(arrival.get("boardingRouteStopId").asString(), s(occurrence(ROUTE_120, "2", 30)),
 				s(vehicle));
-		assertThat(ok("/api/v1/rides/" + rideId, "Ride").get("vehicle").isNull())
-			.as("CONFIRMED 후보가 아니면 앱이 보낸 차량을 저장하지 않음").isTrue();
+		assertThat(ok("/api/v1/rides/" + rideId, "Ride").at("/vehicle/vehicleNo").asString())
+			.as("확정 후보면 앱이 보낸 차량을 저장함").isEqualTo("5447");
 		perform(post("/api/v1/rides/" + rideId + "/cancel"));
 	}
 
 	@Test
-	void recordedNearbyTwoCandidatesStayUnresolved() throws Exception {
+	void recordedNearbyTwoCandidatesEachConfirmByVehicleNumber() throws Exception {
 		// 진주남중학교 20013: 130/5422 뒤·132/5661 앞(MIN-48). 시험용으로 두 노선의 해당 정류장만 넣는다.
 		long namjung = id("""
 				INSERT INTO jinjubus.stop (source_mode, source_stop_id, name) VALUES ('LIVE', 'JINJU:stop:20013', '진주남중학교')
@@ -255,8 +255,8 @@ class LiveSourceApiTests {
 
 		assertThat(texts(arrivals, "routeNo")).containsExactlyInAnyOrder("130", "132");
 		for (JsonNode a : arrivals) {
-			assertThat(a.get("vehicleMatch").asString()).as("둘 다 남은 0이어도 확정하지 않음").isEqualTo("UNCERTAIN");
-			assertThat(a.get("ratingSummary").isNull()).isTrue();
+			assertThat(a.get("vehicleMatch").asString()).as("vhno가 있으면 확정").isEqualTo("CONFIRMED");
+			assertThat(a.get("ratingSummary").isNull()).isFalse();
 		}
 		JsonNode a130 = arrivals.get(texts(arrivals, "routeNo").indexOf("130"));
 		String rideId = created(a130.get("boardingRouteStopId").asString(),
@@ -264,7 +264,7 @@ class LiveSourceApiTests {
 						+ "WHERE r.source_route_id = 'JINJU:route:130:0' AND rs.stop_sequence = 2").query(Long.class).single()),
 				s(v5422));
 		JsonNode ride = ok("/api/v1/rides/" + rideId, "Ride");
-		assertThat(ride.get("vehicle").isNull()).isTrue();
+		assertThat(ride.at("/vehicle/vehicleNo").asString()).as("확정된 차량을 저장").isEqualTo("5422");
 		assertThat(ride.at("/route/routeNo").asString()).isEqualTo("130");
 		perform(post("/api/v1/rides/" + rideId + "/cancel"));
 	}

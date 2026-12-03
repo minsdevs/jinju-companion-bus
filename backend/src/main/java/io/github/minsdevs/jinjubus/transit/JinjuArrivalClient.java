@@ -155,8 +155,10 @@ class JinjuArrivalClient {
 		String routeNo = text(item, "routeNo");
 		String suptNo = text(item, "suptNo");
 		String routeId = routeNo == null || suptNo == null ? null : ROUTE_PREFIX + routeNo + ":" + suptNo;
+		// vhno(4자리 차량번호)가 있으면 그 차량으로 확정한다(사용자 결정). 번호가 없으면 미확인.
+		String vehicleNo = text(item, "vhno");
 		return new SourceArrival(routeId, null, null, count(item, "resdlTime"), count(item, "resdlBstaCnt"),
-				text(item, "vhno"), VehicleMatch.UNCERTAIN);
+				vehicleNo, vehicleNo == null ? VehicleMatch.UNCERTAIN : VehicleMatch.CONFIRMED);
 	}
 
 	/** 원천 timestamp(yyyyMMddHHmmss, KST)를 관측 시각 후보로 옮긴다. 형식이 다르면 null(UNKNOWN). */
