@@ -302,9 +302,9 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
               if (route) { if (later.some(item => item.routeStopId === stop.routeStopId)) { tap('select'); setDestination(stop.routeStopId); } else setError('타는 곳 다음 정류장부터 고를 수 있어요.'); }
               else void run(() => chooseServerStop(client, stop.stopId));
             }} />
-            <View style={{ position: 'absolute', top: 12, left: 16, right: 16 }}>{searchBar}</View>
+            {!arrivals && !route && <View style={{ position: 'absolute', top: 12, left: 16, right: 16 }}>{searchBar}</View>}
           </View>
-        : <View style={{ paddingHorizontal: 16, paddingTop: 16 }}>{searchBar}</View>)}
+        : !arrivals && !route ? <View style={{ paddingHorizontal: 16, paddingTop: 16 }}>{searchBar}</View> : null)}
       <View style={developer ? { gap: 12 } : [{ paddingHorizontal: 16, paddingTop: 20, paddingBottom: 8, gap: 16 }, !ride && showLookup && hasMap && { marginTop: -20, borderTopLeftRadius: 28, borderTopRightRadius: 28, backgroundColor: tokens.color.canvas }]}>
       {developer && <Notice>시연 데이터로 이용 흐름을 체험해요. 지도 배경은 실제 지도이며 정류장·버스 정보는 시연용이에요.</Notice>}
       {developer && Platform.OS === 'web' && <Text style={styles.muted}>웹 시험 토큰은 메모리에만 보관해요. 페이지를 새로 열면 새 설치로 연결돼요. 휴대폰은 보안 저장소를 사용해요.</Text>}
@@ -493,7 +493,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
           {draftSaved && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="check" size={16} color={tokens.color.tertiary} /><T v="caption" style={{ flex: 1 }}>작성 중인 내용은 자동으로 저장돼요</T></View>}
           {pendingRating && <Notice tone="warn" title="전송됐는지 확인하지 못했어요">같은 내용으로 다시 보내 주세요.</Notice>}
           {errorNotice}
-          <Button label={pendingRating ? '다시 보내기' : '평가 보내기'} haptic="success" disabled={busy} onPress={() => void run(async () => {
+          <Button label={pendingRating ? '다시 보내기' : '평가 보내기'} haptic="success" disabled={busy || (score === null && !pendingRating)} accessibilityHint={score === null && !pendingRating ? '먼저 별점을 골라 주세요' : undefined} onPress={() => void run(async () => {
             if (!score || (score < 5 && !codes.length)) throw new Error(score ? '아쉬운 점을 하나 이상 골라 주세요.' : '별점을 먼저 골라 주세요.');
             const other = score < 5 && codes.includes('OTHER') ? text.trim() : null;
             if (other !== null && (!other || [...other].length > 100 || /[\u0000-\u001f\u007f]/u.test(text))) throw new Error('100자 이내로 한 줄만 적어 주세요.');
@@ -503,7 +503,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             } finally { setPendingRating(!!await client.pendingRating(ride.rideId)); }
           })} />
           <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap' }}>
-            {!draftSaved && !pendingRating && <Button variant="text" size="md" label="다시 저장" disabled={busy} onPress={() => editRating({ score, reasonCodes: codes, otherText: text })} />}
+            {!draftSaved && !pendingRating && score !== null && <Button variant="text" size="md" label="임시 저장" disabled={busy} onPress={() => editRating({ score, reasonCodes: codes, otherText: text })} />}
             <Button variant="text" size="md" label="다음에 할게요" disabled={busy} onPress={() => { setRide(null); clearLookup('stops'); onTabChange?.('map'); if (query.trim()) void run(searchStops); }} />
           </View>
         </Card>}
@@ -516,7 +516,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             <T v="headline">{rating.score}점 · {ratingWords[rating.score]}</T>
             <T v="body" color={tokens.color.secondary} style={{ textAlign: 'center' }}>{exclusion}</T>
           </View>
-          <View style={{ alignSelf: 'stretch', marginTop: 8 }}><Button label="처음으로" icon="map" accessibilityHint="지도 탭으로 돌아가요" disabled={busy} onPress={resetRide} /></View>
+          <View style={{ alignSelf: 'stretch', marginTop: 8 }}><Button label="처음으로" icon="search" accessibilityHint="지도 탭으로 돌아가요" disabled={busy} onPress={resetRide} /></View>
         </Card>}
 
         {(developer || !!ride) && <View style={{ gap: 4 }}>
