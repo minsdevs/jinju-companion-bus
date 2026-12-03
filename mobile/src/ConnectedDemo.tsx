@@ -532,7 +532,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                   : <Notice tone="info" title="도착 시간을 확인할 수 없어요" action={<Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, boardGroup ?? { name: arrivals.stop.name, stopIds: [arrivals.stop.stopId] }))} />}>지금은 도착 예정 시간을 제공하지 않아요. 버스는 목록에서 고를 수 있어요.</Notice>}
             {!developer && <>
               {!dest && <>
-                <SectionTitle>어디서 내리세요?</SectionTitle>
+                <SectionTitle>도착 정류장을 선택해주세요</SectionTitle>
                 {!reachable && <Skeleton height={56} radius={14} />}
                 {!!reachable?.length && <>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: tokens.color.surface, borderRadius: 16, paddingLeft: 14, paddingRight: 6, paddingVertical: 6, borderWidth: 1, borderColor: tokens.color.line }}>
@@ -636,7 +636,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Icon name="pin" size={18} color={tokens.color.routeFg} /><T v="bodyStrong" style={{ flex: 1 }}>{boarding?.name ?? arrivals?.stop.name ?? '타는 곳'}에서 타요</T></View>
             </Card>
-            <SectionTitle>어디서 내리세요?</SectionTitle>
+            <SectionTitle>도착 정류장을 선택해주세요</SectionTitle>
             {(developer || tab !== 'map') && <StopMap initiallyVisible key={`${route.routeId}:${route.direction.code}`} stops={route.stops} selectedId={destination} onSelect={stop => {
               if (busy) return;
               if (later.some(item => item.routeStopId === stop.routeStopId)) setDestination(stop.routeStopId);
