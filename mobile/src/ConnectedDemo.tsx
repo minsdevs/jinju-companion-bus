@@ -226,9 +226,9 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
         const center = { lat: 35.1802, lng: 128.1076 };
         setMapCenter(center);
         setStops(await nearbyCached(api, center.lat, center.lng, 1000));
-        // 거리 표시는 내 위치 기준. 권한이 이미 허용된 경우에만 조용히 읽는다(팝업 없음).
-        const here = await currentPosition().catch(() => null);
-        if (here) setOrigin(here);
+        // 거리 표시는 내 위치 기준이라 위치가 필요하다. 앱을 열 때 한 번만 묻는다(거부하면 숨김).
+        const here = await readBoardLocation().catch(() => null);
+        if (here) setOrigin({ lat: here.location.lat, lng: here.location.lng });
       }
     } catch { /* 표시만 못 할 뿐 연결은 유지한다 */ }
   }
