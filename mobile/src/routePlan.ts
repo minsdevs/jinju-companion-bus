@@ -92,3 +92,9 @@ export function distanceMeters(from: { lat: number; lng: number }, to: { lat: nu
   const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(from.lat)) * Math.cos(rad(to.lat)) * Math.sin(dLng / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(a));
 }
+
+/** 사람이 읽는 거리: 1km 미만은 m, 그 이상은 소수 한 자리 km. */
+export function formatDistance(meters: number): string {
+  if (!Number.isFinite(meters) || meters < 0) return '';
+  return meters < 1000 ? `${Math.round(meters)}m` : `${(meters / 1000).toFixed(1)}km`;
+}

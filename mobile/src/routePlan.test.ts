@@ -82,3 +82,13 @@ test('distanceMeters 는 좌표 사이 거리를 m로 계산한다', async () =>
   assert.ok(Math.abs(distanceMeters(a, b) - 111) < 3, String(distanceMeters(a, b)));
   assert.equal(Math.round(distanceMeters(a, a)), 0);
 });
+
+test('formatDistance 는 1km부터 소수 한 자리 km로 표기한다', async () => {
+  const { formatDistance } = await import('./routePlan');
+  assert.equal(formatDistance(0), '0m');
+  assert.equal(formatDistance(550), '550m');
+  assert.equal(formatDistance(999), '999m');
+  assert.equal(formatDistance(1000), '1.0km');
+  assert.equal(formatDistance(3536), '3.5km');
+  assert.equal(formatDistance(10400), '10.4km');
+});

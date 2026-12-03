@@ -12,7 +12,7 @@ import { resolveRideOpen, type RideOpen } from './notificationData';
 import { readBoardLocation } from './deviceLocation';
 import { loadRecentStops, rememberStop, type RecentStop } from './recentStops';
 import { rideProgress } from './ridePresentation';
-import { busesToDestination, distanceMeters, groupStopsByName, reachableStops, type CandidateRoute, type ReachableStop, type StopGroup } from './routePlan';
+import { busesToDestination, distanceMeters, formatDistance, groupStopsByName, reachableStops, type CandidateRoute, type ReachableStop, type StopGroup } from './routePlan';
 import { notificationPermission } from './rideNotifications';
 import { RideLive } from '../modules/ride-live';
 type S = components['schemas'];
@@ -418,7 +418,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                   <Icon name="pin" size={22} color={tokens.color.routeFg} />
                   <View style={{ flex: 1 }}>
                     <T v="bodyStrong">{group.name}</T>
-                    {!!origin && !!stopLocations[group.name] && <T v="caption">{Math.round(distanceMeters(origin, stopLocations[group.name]!))}m</T>}
+                    {!!origin && !!stopLocations[group.name] && <T v="caption">{formatDistance(distanceMeters(origin, stopLocations[group.name]!))}</T>}
                   </View>
                   <Icon name="chevron" size={18} color={tokens.color.tertiary} />
                 </Pressable>
@@ -462,7 +462,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                       <Icon name="flag" size={20} color={tokens.color.routeFg} />
                       <View style={{ flex: 1 }}>
                         <T v="bodyStrong">{item.name}</T>
-                        {!!origin && !!item.location && <T v="caption">{Math.round(distanceMeters(origin, item.location))}m</T>}
+                        {!!origin && !!item.location && <T v="caption">{formatDistance(distanceMeters(origin, item.location))}</T>}
                       </View>
                       <Icon name="chevron" size={18} color={tokens.color.tertiary} />
                     </Pressable>
