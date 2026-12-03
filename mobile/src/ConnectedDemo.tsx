@@ -68,8 +68,6 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const lookupGeneration = useRef(0);
   // 방면 표시용 노선 조회. 화면 보조 정보라 실패해도 흐름을 막지 않는다.
   const routeCache = useRef(new Map<string, Promise<S['RouteStops']>>());
-  const [stopHeadings, setStopHeadings] = useState<Record<string, string>>({});
-  const [arrivalHeadings, setArrivalHeadings] = useState<Record<string, string>>({});
   const cachedRoute = useCallback((api: ServerClient, routeId: string, code: string) => {
     const key = `${api.origin}|${routeId}|${code}`;
     if (!routeCache.current.has(key)) routeCache.current.set(key, api.route(routeId, code).catch(error => { routeCache.current.delete(key); throw error; }));
@@ -171,29 +169,6 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     started.current = true; void run(connect);
   }, []);
 
-  // 같은 이름 정류장은 첫 도착 노선의 다음 정류장으로 방면을 구분한다(최대 6곳만 조회).
-  useEffect(() => {
-    if (developer || !client || !stops?.items.length) return;
-    let current = true;
-    const items = stops.items;
-    const duplicated = items.filter(stop => items.filter(other => other.name === stop.name).length > 1).slice(0, 6);
-    void Promise.all(duplicated.map(async stop => {
-      try {
-        const result = await client.arrivals(stop.stopId);
-        for (const bus of result.arrivals) { const heading = await headingOf(client, bus); if (heading) return [stop.stopId, heading] as [string, string]; }
-      } catch { /* 방면을 못 구하면 표시하지 않는다 */ }
-      return null;
-    })).then(pairs => { if (current) setStopHeadings(Object.fromEntries(pairs.filter((pair): pair is [string, string] => !!pair))); });
-    return () => { current = false; };
-  }, [stops, client, developer, headingOf]);
-  useEffect(() => {
-    if (developer || !client || !arrivals?.arrivals.length) return;
-    let current = true;
-    void Promise.all(arrivals.arrivals.map(async bus => {
-      try { const heading = await headingOf(client, bus); return heading ? [`${bus.routeId}:${bus.direction?.code}:${bus.boardingRouteStopId}`, heading] as [string, string] : null; } catch { return null; }
-    })).then(pairs => { if (current) setArrivalHeadings(Object.fromEntries(pairs.filter((pair): pair is [string, string] => !!pair))); });
-    return () => { current = false; };
-  }, [arrivals, client, developer, headingOf]);
   // 이용을 새로 선택·복구하면 하단 탭도 내 이동으로 맞춘다(이용 생성·취소는 하지 않음).
   useEffect(() => { if (!developer && ride?.rideId) onTabChange?.('ride'); }, [ride?.rideId]);
   // 탑승 중에는 서버 진행 정보를 주기적으로 다시 받아 화면과 상단 알림을 갱신한다(로딩 표시 없이 조용히).
@@ -269,8 +244,6 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const showLookup = developer || tab !== 'ride';
   const mapStops = route?.stops ?? stops?.items.map((stop, index) => ({ ...stop, routeStopId: stop.stopId, sequence: index + 1 })) ?? [];
   const names = arrivals ? candidateNames(arrivals.arrivals) : [];
-  const details = stops ? stopDetails(stops.items, stopHeadings) : [];
-  const selectedStopDetail = arrivals && stops ? details[stops.items.findIndex(stop => stop.stopId === arrivals.stop.stopId)] ?? '' : '';
   const candidateName = candidate && arrivals ? names[arrivals.arrivals.indexOf(candidate)] ?? candidate.routeNo : candidate?.routeNo ?? '';
   async function searchStops() {
     if (!client) return;
@@ -345,12 +318,11 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             {!developer && !!stops?.items.length && <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
               {stops.items.map((stop, index) => <View key={stop.stopId}>
                 {index > 0 && <View style={[styles.divider, { marginLeft: 52 }]} />}
-                <Pressable accessibilityRole="button" accessibilityLabel={[stop.name, details[index]].filter(Boolean).join(', ')} disabled={busy} onPress={() => { tap('select'); void run(async () => chooseServerStop(client, stop.stopId)); }}
+                <Pressable accessibilityRole="button" accessibilityLabel={stop.name} disabled={busy} onPress={() => { tap('select'); void run(async () => chooseServerStop(client, stop.stopId)); }}
                   style={({ pressed }) => [{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14 }, pressed && { backgroundColor: '#F2F7F5' }]}>
                   <Icon name="pin" size={22} color={tokens.color.routeFg} />
                   <View style={{ flex: 1 }}>
                     <T v="bodyStrong">{stop.name}</T>
-                    {!!details[index] && <T v="caption">{details[index]}</T>}
                   </View>
                   <Icon name="chevron" size={18} color={tokens.color.tertiary} />
                 </Pressable>
@@ -364,7 +336,6 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
               <View style={{ flex: 1 }}>
                 <T v="caption">타는 곳</T>
                 <T v="title" accessibilityRole="header">{arrivals.stop.name}</T>
-                {!!selectedStopDetail && <T v="caption">{selectedStopDetail}</T>}
               </View>
               <Button variant="text" size="md" label="변경" accessibilityLabel="정류장 바꾸기" disabled={busy} onPress={() => clearLookup('arrivals')} />
             </Card>}
@@ -383,7 +354,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
               const fresh = arrivals.meta.freshnessState === 'FRESH';
               const minutes = fresh && bus.etaSeconds !== null ? Math.ceil(bus.etaSeconds / 60) : null;
               const selectable = !!bus.direction && !!bus.boardingRouteStopId;
-              const meta = [arrivalHeadings[`${bus.routeId}:${bus.direction?.code}:${bus.boardingRouteStopId}`] ?? bus.direction?.label ?? (bus.direction ? null : '방면 정보 없음'), vehicleName(bus.vehicle?.vehicleNo) ?? '차량 정보 없음'].filter(Boolean).join(' · ');
+              const meta = vehicleName(bus.vehicle?.vehicleNo) ?? '차량 정보 없음';
               const key = `${bus.routeId}:${bus.direction?.code}:${bus.vehicle?.vehicleId ?? index}`;
               const choose = () => void run(async () => {
                 const generation = clearLookup('route');
