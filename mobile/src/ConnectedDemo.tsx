@@ -208,6 +208,8 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     await serverStore.set('server.lastOrigin', api.origin);
     handledOpen.current = ''; setClient(api); await updateRide(restored, api);
     // 앱을 열 때 위치 권한을 묻지 않는다. 주변 정류장은 사용자가 버튼을 눌렀을 때만 불러온다.
+    // 시작 화면에도 서버 모드(LIVE/DEMO)를 맞게 표시하려고 결과 없는 조회를 한 번만 한다.
+    try { onSourceMode?.((await api.stops('zzz')).sourceMode); } catch { /* 표시만 못 할 뿐 연결은 유지한다 */ }
   }
   const started = useRef(false);
   useEffect(() => {
