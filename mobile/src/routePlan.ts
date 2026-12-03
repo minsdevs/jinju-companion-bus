@@ -44,3 +44,20 @@ export function busesToDestination(candidates: CandidateRoute[], destinationStop
     return target ? [{ bus, destinationRouteStopId: target.routeStopId }] : [];
   });
 }
+
+export interface StopGroup {
+  name: string;
+  /** 같은 이름의 실제 정류장들(길 양쪽 등). 도착지를 고르면 이 중 갈 수 있는 쪽만 남는다. */
+  stopIds: string[];
+}
+
+/** 이름이 같은 정류장을 한 항목으로 묶는다(처음 나온 순서 유지). */
+export function groupStopsByName(stops: { stopId: string; name: string }[]): StopGroup[] {
+  const grouped = new Map<string, string[]>();
+  for (const stop of stops) {
+    const list = grouped.get(stop.name) ?? [];
+    list.push(stop.stopId);
+    grouped.set(stop.name, list);
+  }
+  return [...grouped.entries()].map(([name, stopIds]) => ({ name, stopIds }));
+}

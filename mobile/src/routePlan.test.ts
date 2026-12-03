@@ -49,3 +49,16 @@ test('reachableStops 는 탑승지가 없는 후보를 무시한다', () => {
   const broken: CandidateRoute[] = [{ bus: bus('C', '없음'), stops: [stop('C1', 1, 'S1', '출발')] }];
   assert.deepEqual(reachableStops(broken), []);
 });
+
+test('groupStopsByName 은 같은 이름을 한 항목으로 묶고 순서를 유지한다', async () => {
+  const { groupStopsByName } = await import('./routePlan');
+  const groups = groupStopsByName([
+    { stopId: 'a', name: '경상국립대 정문' },
+    { stopId: 'b', name: '중앙시장' },
+    { stopId: 'c', name: '경상국립대 정문' },
+  ]);
+  assert.deepEqual(groups, [
+    { name: '경상국립대 정문', stopIds: ['a', 'c'] },
+    { name: '중앙시장', stopIds: ['b'] },
+  ]);
+});

@@ -10,7 +10,7 @@ import { NotificationControls } from './NotificationControls';
 import { StopMap } from './StopMap';
 import { resolveRideOpen, type RideOpen } from './notificationData';
 import { rideProgress } from './ridePresentation';
-import { busesToDestination, reachableStops, type CandidateRoute } from './routePlan';
+import { busesToDestination, groupStopsByName, reachableStops, type CandidateRoute, type StopGroup } from './routePlan';
 import { notificationPermission } from './rideNotifications';
 import { RideLive } from '../modules/ride-live';
 type S = components['schemas'];
@@ -83,7 +83,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     if (scope === 'stops') setStops(null);
     if (scope !== 'route') setArrivals(null);
     setCandidate(null); setRoute(null); setDestination(null);
-    setDest(null); setMatches(null); setReachable(null); setCandidateRoutes(null);
+    setDest(null); setMatches(null); setReachable(null); setCandidateRoutes(null); setBoardGroup(null);
     return generation;
   }, []);
   useEffect(() => {
@@ -100,6 +100,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [matches, setMatches] = useState<{ bus: S['Arrival']; destinationRouteStopId: string }[] | null>(null);
   const [candidateRoutes, setCandidateRoutes] = useState<CandidateRoute[] | null>(null);
   const [reachable, setReachable] = useState<{ stopId: string; name: string; stopsAway: number; routeCount: number }[] | null>(null);
+  const [boardGroup, setBoardGroup] = useState<StopGroup | null>(null);
   useEffect(() => {
     const mode = arrivals?.meta.sourceMode ?? stops?.sourceMode ?? ride?.sourceMode;
     if (mode) onSourceMode?.(mode);
@@ -143,10 +144,21 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     }
     if (next && ['SELECTED', 'RIDING'].includes(next.status)) setRideRoute(await api.route(next.route.routeId, next.route.direction.code));
   }
-  async function chooseServerStop(api: ServerClient, stopId: string) {
+  /** 이름이 같은 정류장이 여럿이면 모두 조회해 후보를 합친다. 실제 탑승 정류장은 버스마다의 boardingRouteStopId로 정해진다. */
+  async function chooseStopGroup(api: ServerClient, group: StopGroup) {
     const generation = clearLookup();
-    const result = await lookupResponse(api.arrivals(stopId));
-    if (generation === lookupGeneration.current) setArrivals(result);
+    setBoardGroup(group);
+    const results = await Promise.all(group.stopIds.map(stopId => lookupResponse(api.arrivals(stopId))));
+    if (generation !== lookupGeneration.current) return;
+    const merged: S['Arrival'][] = [];
+    const seen = new Set<string>();
+    for (const result of results) for (const bus of result.arrivals) {
+      // 같은 노선·방향이라도 차량·도착 예정이 다르면 다른 후보이므로 함께 남긴다.
+      const key = [bus.routeId, bus.direction?.code ?? '', bus.boardingRouteStopId ?? '', bus.vehicle?.vehicleId ?? '', bus.etaSeconds ?? '', bus.remainingStops ?? ''].join('|');
+      if (seen.has(key)) continue;
+      seen.add(key); merged.push(bus);
+    }
+    setArrivals({ ...results[0], stop: { ...results[0].stop, name: group.name }, arrivals: merged });
   }
   useEffect(() => {
     if (!notificationOpen || busy || lock.current || handledOpen.current===notificationOpen.requestId) return;
@@ -266,8 +278,11 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const active = ride?.status === 'SELECTED' || ride?.status === 'RIDING';
   const showLookup = developer || tab !== 'ride';
   const mapStops = route?.stops ?? stops?.items.map((stop, index) => ({ ...stop, routeStopId: stop.stopId, sequence: index + 1 })) ?? [];
-  const names = arrivals ? candidateNames(arrivals.arrivals) : [];
+  const stopGroups = stops ? groupStopsByName(stops.items) : [];
+  const groupOf = (name: string) => stopGroups.find(group => group.name === name) ?? { name, stopIds: stops?.items.filter(item => item.name === name).map(item => item.stopId) ?? [] };
   const busList = arrivals ? (dest ? (matches ?? []).map(match => ({ bus: match.bus, match })) : arrivals.arrivals.map(bus => ({ bus, match: null as { bus: S['Arrival']; destinationRouteStopId: string } | null }))) : [];
+  // 이름은 화면에 실제로 보이는 후보 기준으로 붙인다(도착지 필터 뒤에도 '먼저 오는/다음'이 맞도록).
+  const names = candidateNames(busList.map(item => item.bus));
   const candidateName = candidate && arrivals ? names[arrivals.arrivals.indexOf(candidate)] ?? candidate.routeNo : candidate?.routeNo ?? '';
   /** 도착지 목록: 이 정류장에 오는 노선들이 실제로 지나가는 뒤쪽 정류장을 모아 가까운 순으로 보여 준다. */
   function chooseDestination(stopId: string, name: string) {
@@ -310,13 +325,13 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     {developer && <Text accessibilityRole="header" style={styles.body}>앱·서버 연결 시험</Text>}
     {developer && <Button secondary label={open ? '서버 시험 접기' : '서버 연결 시험 열기'} onPress={() => setOpen(!open)} />}
     {open && <>
-      {developer && client && !ride && !!stops?.items.length && !arrivals && !route && <StopMap initiallyVisible showSequence={false} stops={mapStops} onSelect={stop => { if (!busy) void run(() => chooseServerStop(client, stop.stopId)); }} />}
+      {developer && client && !ride && !!stops?.items.length && !arrivals && !route && <StopMap initiallyVisible showSequence={false} stops={mapStops} onSelect={stop => { if (!busy) void run(async () => chooseStopGroup(client, groupOf(stop.name))); }} />}
       {!developer && !ride && showLookup && (hasMap
         ? <View style={{ paddingBottom: 20, backgroundColor: '#E9EEEC' }}>
             <StopMap initiallyVisible compact compactRatio={arrivals || route ? .24 : .32} showSequence={false} stops={mapStops} selectedId={destination} onSelect={stop => {
               if (busy || !client) return;
               if (route) { if (later.some(item => item.routeStopId === stop.routeStopId)) { tap('select'); setDestination(stop.routeStopId); } else setError('타는 곳 다음 정류장부터 고를 수 있어요.'); }
-              else void run(() => chooseServerStop(client, stop.stopId));
+              else void run(async () => chooseStopGroup(client, groupOf(stop.name)));
             }} />
             {!arrivals && !route && <View style={{ position: 'absolute', top: 12, left: 16, right: 16 }}>{searchBar}</View>}
           </View>
@@ -350,17 +365,16 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
               : !stops ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>정류장 이름을 검색해 보세요</T> : null)}
             {!developer && busy && !stops && <><Skeleton height={64} /><Skeleton height={64} /></>}
             {stops?.items.length === 0 && <Notice tone="warn" title="검색 결과가 없어요">다른 이름으로 검색해 보세요.</Notice>}
-            {stops?.items.map((stop, index) => developer
-              ? <Button key={stop.stopId} secondary label={`${stop.name} · 정류장 ${stop.stopId}`} disabled={busy} onPress={() => void run(async () => chooseServerStop(client, stop.stopId))} />
-              : null)}
-            {!developer && !!stops?.items.length && <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
-              {stops.items.map((stop, index) => <View key={stop.stopId}>
+            {developer && stopGroups.map(group => <Button key={group.name} secondary label={`${group.name} · 정류장 ${group.stopIds.join(',')}`} disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, group))} />)}
+            {!developer && !!stopGroups.length && <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
+              {stopGroups.map((group, index) => <View key={group.name}>
                 {index > 0 && <View style={[styles.divider, { marginLeft: 52 }]} />}
-                <Pressable accessibilityRole="button" accessibilityLabel={stop.name} disabled={busy} onPress={() => { tap('select'); void run(async () => chooseServerStop(client, stop.stopId)); }}
+                <Pressable accessibilityRole="button" accessibilityLabel={group.name} disabled={busy} onPress={() => { tap('select'); void run(async () => chooseStopGroup(client, group)); }}
                   style={({ pressed }) => [{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14 }, pressed && { backgroundColor: '#F2F7F5' }]}>
                   <Icon name="pin" size={22} color={tokens.color.routeFg} />
                   <View style={{ flex: 1 }}>
-                    <T v="bodyStrong">{stop.name}</T>
+                    <T v="bodyStrong">{group.name}</T>
+                    {group.stopIds.length > 1 && <T v="caption">정류장 {group.stopIds.length}곳 · 도착지를 고르면 갈 곳이 정해져요</T>}
                   </View>
                   <Icon name="chevron" size={18} color={tokens.color.tertiary} />
                 </Pressable>
@@ -381,8 +395,8 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
               : arrivals.meta.freshnessState === 'FRESH'
                 ? null
                 : arrivals.meta.freshnessState === 'STALE'
-                  ? <Notice tone="warn" title="도착 정보를 다시 불러와 주세요" action={<Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseServerStop(client, arrivals.stop.stopId))} />}>정보가 오래돼서 도착 시간을 숨겼어요.</Notice>
-                  : <Notice tone="info" title="도착 시간을 확인할 수 없어요" action={<Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseServerStop(client, arrivals.stop.stopId))} />}>지금은 도착 예정 시간을 제공하지 않아요. 버스는 목록에서 고를 수 있어요.</Notice>}
+                  ? <Notice tone="warn" title="도착 정보를 다시 불러와 주세요" action={<Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, boardGroup ?? { name: arrivals.stop.name, stopIds: [arrivals.stop.stopId] }))} />}>정보가 오래돼서 도착 시간을 숨겼어요.</Notice>
+                  : <Notice tone="info" title="도착 시간을 확인할 수 없어요" action={<Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, boardGroup ?? { name: arrivals.stop.name, stopIds: [arrivals.stop.stopId] }))} />}>지금은 도착 예정 시간을 제공하지 않아요. 버스는 목록에서 고를 수 있어요.</Notice>}
             {!developer && <>
               <SectionTitle caption="이 정류장에서 갈 수 있는 곳을 가까운 순서로 보여 드려요.">어디서 내리세요?</SectionTitle>
               {!dest && <>
@@ -411,14 +425,14 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             </>}
             {!developer && busy && <Skeleton height={140} radius={20} />}
             {!arrivals.arrivals.length && <Card><EmptyState icon="bus" title="곧 오는 버스가 없어요" body="잠시 후 다시 확인해 보세요.">
-              {!developer && <Button variant="tonal" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseServerStop(client, arrivals.stop.stopId))} />}
+              {!developer && <Button variant="tonal" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, boardGroup ?? { name: arrivals.stop.name, stopIds: [arrivals.stop.stopId] }))} />}
             </EmptyState></Card>}
             {!developer && busList.length > 0 && <SectionTitle caption={dest ? '내릴 곳까지 가는 버스만 보여 드려요.' : '내릴 곳을 고르면 갈 수 있는 버스만 남겨요.'}>{dest ? '이 버스로 갈 수 있어요' : '이 정류장에 오는 버스'}</SectionTitle>}
             {!developer && !!dest && !!matches && matches.length === 0 && <Card><EmptyState icon="bus" title="이 정류장에서 갈 수 있는 버스가 없어요" body="내릴 정류장을 바꾸거나 다른 정류장에서 타 보세요.">
               <Button variant="tonal" icon="refresh" label="도착지 바꾸기" disabled={busy} onPress={() => { setDest(null); setMatches(null); }} />
             </EmptyState></Card>}
             {busList.map(({ bus, match }, index) => {
-              const name = names[arrivals ? arrivals.arrivals.indexOf(bus) : -1] ?? bus.routeNo;
+              const name = names[index] ?? bus.routeNo;
               const fresh = arrivals.meta.freshnessState === 'FRESH';
               const minutes = fresh && bus.etaSeconds !== null ? Math.ceil(bus.etaSeconds / 60) : null;
               const selectable = !!match && !busy;
