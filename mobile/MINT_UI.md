@@ -24,8 +24,11 @@
 - **예외 통과:** 검색 결과 없음(안내 카드 1개, 제목 중복 없음), 도착 시간 확인 불가(오래된 정보 경고 + `새로고침 필요`, 빈 별 대신 `평점 정보 없음`).
 - **큰 글자 2.0:** 홈·도착 목록·목적지·탑승 전·탑승 중·평가 화면을 직접 확인. 긴 정류장 이름은 줄바꿈, 칩은 세로로 쌓이고, **점수 버튼은 3+2로 줄바꿈**되며 잘림·겹침이 없었다. 확인 후 1.0으로 되돌렸다.
 - **360dp:** `wm size 720×1600`·`density 320`으로 360dp를 만들어 별 5개가 한 줄에 들어가고 하단 탭 3개가 모두 보이는 것을 확인했다. 확인 후 원래 값으로 되돌렸다.
-- 캡처: [도착 목록](evidence/android-arrivals.png), [별점 전 비활성](evidence/android-rating.png), [완료·저장 점수](evidence/android-done.png), [검색 결과 없음](evidence/android-empty-search.png), [도착 시간 확인 불가](evidence/android-unknown-eta.png), [2.0 도착 목록](evidence/android-large-arrivals.png), [2.0 점수 버튼 3+2](evidence/android-large-rating.png), [360dp](evidence/android-360dp.png).
-- **미검증:** 위치 권한 거부 경로(권한을 되돌려 새 이용을 만들어야 해서 이번에는 누르지 않았다), 연결 실패 경로, TalkBack 실제 낭독, 실기기(iPhone·Android 실단말), 실제 지도 배경(Client ID 없음). 개발 빌드의 우측 상단 회색 톱니(expo-dev-client)는 Release에 없으며 알림 아이콘과 겹쳐 보인다.
+- **위치 권한 거부:** 탑승 전 화면에서 `위치로 확인하고 탑승` → 시스템 권한에서 `DON'T ALLOW` → 위치 블록 아래에 `위치 권한이 꺼져 있어요. '버스에 탔어요'로 계속할 수 있어요.`가 보이고 수동 탑승 버튼은 그대로 쓸 수 있었다. 이때 `최신 상태를 불러오지 못했어요` 경고가 함께 뜨는 기존 동작(문서화된 P2)도 재현됐지만 흐름을 막지 않는다. [캡처](evidence/android-location-denied.png)
+- **연결 실패:** 백엔드를 끄고 `새로고침` → `인터넷 연결을 확인하고 다시 시도해 주세요.` 오류 안내(빨강)가 성공 안내와 다른 모양으로 표시됐다. [캡처](evidence/android-offline-error.png) 서버를 다시 켜고 같은 버튼을 누르면 **401**이라 `연결이 끊겼어요. 앱을 다시 열어 주세요.`로 남는다. `bootTestRun`의 임시 DB가 사라져 저장된 설치 토큰이 무효가 되기 때문이며(기존 문서화 동작), 인증·저장 규칙은 바꾸지 않았다. 데모 재개는 앱 데이터 삭제(새 설치)로 확인했다.
+- **지도 배경:** Client ID가 없어 Naver SDK가 `Authorization failed: [800] Client is unspecified` 토스트를 띄우고 격자 배경으로 표시된다(기존 한계, 이번 변경과 무관). [캡처](evidence/android-map-auth.png)
+- 캡처: [도착 목록](evidence/android-arrivals.png), [별점 전 비활성](evidence/android-rating.png), [완료·저장 점수](evidence/android-done.png), [검색 결과 없음](evidence/android-empty-search.png), [도착 시간 확인 불가](evidence/android-unknown-eta.png), [2.0 도착 목록](evidence/android-large-arrivals.png), [2.0 점수 버튼 3+2](evidence/android-large-rating.png), [360dp](evidence/android-360dp.png), [위치 거부](evidence/android-location-denied.png), [연결 실패](evidence/android-offline-error.png), [지도 인증 실패](evidence/android-map-auth.png).
+- **미검증:** TalkBack 실제 낭독, 실기기(iPhone·Android 실단말), 실제 지도 배경(Client ID 없음). 개발 빌드의 우측 상단 회색 톱니(expo-dev-client)는 Release에 없으며 알림 아이콘과 겹쳐 보인다.
 
 # UI 이어서 정리 · 2026-12-03
 
