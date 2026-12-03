@@ -111,6 +111,8 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [recentStops, setRecentStops] = useState<RecentStop[]>([]);
   const [origin, setOrigin] = useState<{ lat: number; lng: number } | null>(null);
   const [gps, setGps] = useState<{ lat: number; lng: number } | null>(null);
+  const [mapFocus, setMapFocus] = useState<{ lat: number; lng: number; zoom?: number } | null>(null);
+  const viewportTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [destFilter, setDestFilter] = useState('');
   const [destLimit, setDestLimit] = useState(8);
   const [busLimit, setBusLimit] = useState(8);
@@ -212,9 +214,15 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     const restored = await api.connect();
     await serverStore.set('server.lastOrigin', api.origin);
     handledOpen.current = ''; setClient(api); await updateRide(restored, api);
-    // 앱을 열 때 위치 권한을 묻지 않는다. 주변 정류장은 사용자가 버튼을 눌렀을 때만 불러온다.
-    // 시작 화면에도 서버 모드(LIVE/DEMO)를 맞게 표시하려고 결과 없는 조회를 한 번만 한다.
-    try { onSourceMode?.((await api.stops('zzz')).sourceMode); } catch { /* 표시만 못 할 뿐 연결은 유지한다 */ }
+    // 앱을 열 때 위치 권한을 묻지 않는다. 화면에 보이는 지도(진주 중심)의 주변 정류장을 바로 채운다.
+    try {
+      onSourceMode?.((await api.stops('zzz')).sourceMode);
+      if (!restored && Platform.OS !== 'web') {
+        const center = { lat: 35.1802, lng: 128.1076 };
+        setOrigin(center);
+        setStops(await api.nearby(center.lat, center.lng, 1000));
+      }
+    } catch { /* 표시만 못 할 뿐 연결은 유지한다 */ }
   }
   const started = useRef(false);
   useEffect(() => {
@@ -336,11 +344,24 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     });
   }
 
+  /** 지도를 옮겨 멈추면 그 중심의 주변 정류장을 다시 불러온다(디바운스). */
+  function handleViewport(center: { lat: number; lng: number }) {
+    if (developer || busy || !client || arrivals || route) return;
+    if (viewportTimer.current) clearTimeout(viewportTimer.current);
+    viewportTimer.current = setTimeout(() => {
+      void run(async () => {
+        setOrigin(center);
+        setStops(await client.nearby(center.lat, center.lng, 1000));
+      });
+    }, 500);
+  }
+
   /** 위치를 한 번만 써서 주변 정류장을 불러온다(실패하면 검색 안내). */
   async function loadNearby(api: ServerClient) {
     const here = await readBoardLocation().catch(() => null);
     if (!here) { setError('위치를 사용할 수 없어요. 정류장 이름으로 검색해 주세요.'); return; }
     setOrigin({ lat: here.location.lat, lng: here.location.lng });
+    setMapFocus({ lat: here.location.lat, lng: here.location.lng, zoom: 14 });
     setStops(await api.nearby(here.location.lat, here.location.lng, 800));
   }
 
@@ -374,7 +395,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
       {developer && client && !ride && !!stops?.items.length && !arrivals && !route && <StopMap initiallyVisible showSequence={false} stops={mapStops} onSelect={stop => { if (!busy) void run(async () => chooseStopGroup(client, groupOf(stop.name))); }} />}
       {!developer && !ride && showLookup && (hasMap
         ? <View style={{ paddingBottom: 20, backgroundColor: '#E9EEEC' }}>
-            <StopMap initiallyVisible compact compactRatio={arrivals || route ? .24 : .32} showSequence={false} stops={mapStops} selectedId={destination} onSelect={stop => {
+            <StopMap initiallyVisible compact compactRatio={arrivals || route ? .24 : .32} showSequence={false} stops={mapStops} selectedId={destination} onViewportChange={handleViewport} focus={mapFocus} onSelect={stop => {
               if (busy || !client) return;
               if (route) { if (later.some(item => item.routeStopId === stop.routeStopId)) { tap('select'); setDestination(stop.routeStopId); } else setError('타는 곳 다음 정류장부터 고를 수 있어요.'); }
               else void run(async () => chooseStopGroup(client, groupOf(stop.name)));
