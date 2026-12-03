@@ -10,10 +10,10 @@ type S = components['schemas'];
 const INITIAL_LOCATION_NOTE = '';
 /** 서버 판정 기준(jinjubus.gps.evidence-max-distance-m)과 같은 값으로 먼저 거절한다. */
 const GPS_MAX_DISTANCE_M = 100;
-export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedAt, run, onRide, developer = false, gps = null, onRefresh }: { developer?: boolean;
+export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedAt, run, onRide, developer = false, onRefresh }: { developer?: boolean;
   api: ServerClient; ride: S['Ride']; route: S['RouteStops'] | null; busy: boolean; confirmedAt: string | null; lastReceivedAt: string | null;
   run: (action: () => Promise<void>) => Promise<void>; onRide: (ride: S['Ride']) => Promise<void>;
-  gps?: { lat: number; lng: number } | null; onRefresh?: () => void;
+  onRefresh?: () => void;
 }) {
   const { height: windowHeight } = useWindowDimensions();
   // 운행 경로는 기기 높이에 맞춰 제한하고 그 안에서 스크롤한다.
@@ -25,9 +25,6 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
   const [selected, setSelected] = useState<string | null>(null);
   const [locationNote, setLocationNote] = useState(INITIAL_LOCATION_NOTE);
   const progress = rideProgress(ride, route, !!confirmedAt);
-  // 서버 진행 정보가 없으면 내 위치에서 가장 가까운 앞 정류장으로 보정한다(추정).
-  const gpsAhead = progress.remaining === null && gps && route
-    ? nearestAhead(route.stops, gps, ride.destination.routeStopId) : null;
   const options = destinationOptions(ride, route);
   const active = ride.status === 'SELECTED' || ride.status === 'RIDING';
   const statusLabel = { SELECTED: '탑승 전', RIDING: '타고 가는 중', COMPLETED: '하차 완료', CANCELLED: '취소됨', EXPIRED: '시간 만료' }[ride.status];
@@ -54,8 +51,8 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
     {ride.status === 'RIDING' && <>
       <View style={{ padding: 16, borderRadius: 18, backgroundColor: tokens.color.sky, gap: 4 }}>
         <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 14, lineHeight: 20, color: tokens.color.skyText }}>{progress.remaining === 0 ? '이번 정류장' : '다음 정류장'}</Text>
-        <Text maxFontSizeMultiplier={2.2} style={{ fontFamily: font.extrabold, fontSize: 24, lineHeight: 32, letterSpacing: -0.5, color: tokens.color.ink }}>{progress.remaining === 0 ? ride.destination.name : progress.next?.name ?? gpsAhead?.next.name ?? '확인 중'}</Text>
-        {(progress.remaining ?? gpsAhead?.remaining) !== null && (progress.remaining ?? gpsAhead?.remaining) !== undefined && <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 15, lineHeight: 22, color: tokens.color.skyText }}>{(progress.remaining ?? gpsAhead?.remaining) === 0 ? '이번 정류장에서 내려요' : `내릴 곳까지 ${progress.remaining ?? gpsAhead?.remaining}정거장${progress.remaining === null ? ' · 내 위치 기준' : ''}`}</Text>}
+        <Text maxFontSizeMultiplier={2.2} style={{ fontFamily: font.extrabold, fontSize: 24, lineHeight: 32, letterSpacing: -0.5, color: tokens.color.ink }}>{progress.remaining === 0 ? ride.destination.name : progress.next?.name ?? '확인 중'}</Text>
+        {progress.remaining !== null && <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 15, lineHeight: 22, color: tokens.color.skyText }}>{progress.remaining === 0 ? '이번 정류장에서 내려요' : `내릴 곳까지 ${progress.remaining}정거장`}</Text>}
       </View>
       {onRefresh && <Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={onRefresh} />}
       {developer && <Text style={styles.muted}>마지막 서버 확인(기기 수신시각): {lastReceivedAt ?? '미확인'}{ride.progress ? ` · 원천 관측시각: ${ride.progress.meta.observedAt ?? '미확인'} · 원천 수신시각: ${ride.progress.meta.fetchedAt}` : ''}</Text>}
@@ -154,18 +151,3 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
   </>;
 }
 
-/** 내 위치에서 가장 가까운 정류장을 찾아 목적지까지 남은 정거장을 추정한다(화면 보정용). */
-function nearestAhead(stops: S['RouteStops']['stops'], gps: { lat: number; lng: number }, destinationRouteStopId: string) {
-  const located = stops.filter(stop => !!stop.location);
-  if (!located.length) return null;
-  const distance = (a: { lat: number; lng: number }) => {
-    const R = 6371000, rad = (v: number) => v * Math.PI / 180;
-    const dLat = rad(a.lat - gps.lat), dLng = rad(a.lng - gps.lng);
-    const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(gps.lat)) * Math.cos(rad(a.lat)) * Math.sin(dLng / 2) ** 2;
-    return 2 * R * Math.asin(Math.sqrt(h));
-  };
-  const nearest = located.reduce((best, stop) => distance(stop.location!) < distance(best.location!) ? stop : best, located[0]);
-  const destination = stops.find(stop => stop.routeStopId === destinationRouteStopId);
-  if (!destination || nearest.sequence >= destination.sequence) return null;
-  return { next: nearest, remaining: destination.sequence - nearest.sequence };
-}
