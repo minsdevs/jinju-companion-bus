@@ -201,11 +201,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     const restored = await api.connect();
     await serverStore.set('server.lastOrigin', api.origin);
     handledOpen.current = ''; setClient(api); await updateRide(restored, api);
-    if (!restored) {
-      // 위치를 쓸 수 있으면 주변 정류장을, 아니면 검색 안내를 보여 준다(고정 검색어로 채우지 않는다).
-      const here = await readBoardLocation().catch(() => null);
-      if (here) setStops(await api.nearby(here.location.lat, here.location.lng, 800));
-    }
+    // 앱을 열 때 위치 권한을 묻지 않는다. 주변 정류장은 사용자가 버튼을 눌렀을 때만 불러온다.
   }
   const started = useRef(false);
   useEffect(() => {
