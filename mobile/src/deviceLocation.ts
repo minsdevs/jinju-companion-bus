@@ -1,3 +1,22 @@
 import type { BoardLocation } from './locationEvidence';
-// Browser verification must not silently collect the Mac's location.
-export async function readBoardLocation(): Promise<{ location: BoardLocation; observedAt: string } | null> { return null; }
+import { oneLocation } from './locationEvidence';
+
+// 웹은 사용자가 "현재 위치로 주변 정류장 보기"를 눌렀을 때만 위치를 묻는다.
+// 자동 검증·시작 시 수집은 하지 않는다.
+export async function readBoardLocation(): Promise<{ location: BoardLocation; observedAt: string } | null> {
+  if (typeof navigator === 'undefined' || !navigator.geolocation) return null;
+  return oneLocation({
+    permission: async () => true, // 브라우저가 getCurrentPosition에서 권한을 묻는다
+    position: async () => {
+      const sample = await new Promise<GeolocationPosition>((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
+      });
+      return {
+        latitude: sample.coords.latitude,
+        longitude: sample.coords.longitude,
+        accuracy: sample.coords.accuracy ?? null,
+        timestamp: sample.timestamp,
+      };
+    },
+  });
+}
