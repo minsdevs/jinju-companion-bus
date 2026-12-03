@@ -156,7 +156,9 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   }
   async function updateRide(next: S['Ride'] | null, api: ServerClient) {
     draftVersion.current++;
-    setRide(next); setConfirmedAt(new Date().toISOString()); setLastReceivedAt(new Date().toISOString()); setRideRoute(null); setRating(null); setScore(null); setCodes([]); setText('');
+    setRide(next); setConfirmedAt(new Date().toISOString()); setLastReceivedAt(new Date().toISOString()); setRating(null); setScore(null); setCodes([]); setText('');
+    // 경로는 지우지 않는다. 지우면 새로고침 때 '노선 정보를 불러오지 못했어요'와 '확인 중'이 잠깐 깜빡인다.
+    if (!next || !['SELECTED', 'RIDING'].includes(next.status)) setRideRoute(null);
     setPendingRating(false); setDraftSaved(false);
     if (next?.status === 'COMPLETED' && !next.rating.submitted) {
       const draft = await api.ratingDraft(next.rideId);
@@ -164,7 +166,10 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
       if (draft) { setScore(draft.score); setCodes(draft.reasonCodes); setText(draft.otherText); setDraftSaved(true); }
       setReasons((await api.reasons()).items);
     }
-    if (next && ['SELECTED', 'RIDING'].includes(next.status)) setRideRoute(await api.route(next.route.routeId, next.route.direction.code));
+    if (next && ['SELECTED', 'RIDING'].includes(next.status)) {
+      const nextRoute = await api.route(next.route.routeId, next.route.direction.code);
+      if (nextRoute.routeId === next.route.routeId) setRideRoute(nextRoute);
+    }
   }
   /** 이름이 같은 정류장이 여럿이면 모두 조회해 후보를 합친다. 실제 탑승 정류장은 버스마다의 boardingRouteStopId로 정해진다. */
   async function chooseStopGroup(api: ServerClient, group: StopGroup) {
