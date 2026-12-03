@@ -87,11 +87,11 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
         <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
           <Icon name="locate" size={22} color={tokens.color.primary} />
           <View style={{ flex: 1, gap: 2 }}>
-            <T v="label">위치로 탑승 확인하기</T>
-            <T v="caption">지금 위치를 한 번만 보내 탑승을 확인해요. 위치는 저장하지 않아요.</T>
+            <T v="label">위치와 함께 탑승하기</T>
+            <T v="caption">지금 위치를 한 번만 보내 탑승을 함께 기록해요. 위치는 저장하지 않아요.</T>
           </View>
         </View>
-        <Button variant="secondary" size="md" label="위치로 확인하고 탑승" disabled={busy} onPress={() => void run(async () => {
+        <Button variant="secondary" size="md" label="위치와 함께 탑승" disabled={busy} onPress={() => void run(async () => {
           setLocationNote('위치를 확인하고 있어요…');
           let sample: Awaited<ReturnType<typeof readBoardLocation>>;
           try {
@@ -113,6 +113,7 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
       </View>}
     </>}
     {ride.status === 'RIDING' && !!locationNote && <T v="caption" accessibilityLiveRegion="polite">{locationNote}</T>}
+    {ride.status === 'RIDING' && ride.verification.gpsEvidence === 'CONTRADICTS' && <Notice tone="warn" title="위치가 탑승 정류장과 멀어요">차량 확인이 취소되어 이번 평가는 공개 평점에 반영되지 않아요.</Notice>}
     {active && <View style={{ gap: 8 }}>
       <View style={styles.divider} />
       <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
