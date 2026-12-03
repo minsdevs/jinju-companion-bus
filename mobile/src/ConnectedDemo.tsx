@@ -9,6 +9,7 @@ import { RideJourney } from './RideJourney';
 import { NotificationControls } from './NotificationControls';
 import { StopMap } from './StopMap';
 import { resolveRideOpen, type RideOpen } from './notificationData';
+import { readBoardLocation } from './deviceLocation';
 import { rideProgress } from './ridePresentation';
 import { busesToDestination, groupStopsByName, reachableStops, type CandidateRoute, type ReachableStop, type StopGroup } from './routePlan';
 import { notificationPermission } from './rideNotifications';
@@ -57,7 +58,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     return () => { current=false; };
   }, []);
   const [error, setError] = useState('');
-  const [query, setQuery] = useState('경상국립대');
+  const [query, setQuery] = useState('');
   const [stops, setStops] = useState<S['StopList'] | null>(null);
   const [arrivals, setArrivals] = useState<S['StopArrivals'] | null>(null);
   const [candidate, setCandidate] = useState<S['Arrival'] | null>(null);
@@ -200,7 +201,11 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     const restored = await api.connect();
     await serverStore.set('server.lastOrigin', api.origin);
     handledOpen.current = ''; setClient(api); await updateRide(restored, api);
-    if (!restored) setStops(await api.stops('경상국립대'));
+    if (!restored) {
+      // 위치를 쓸 수 있으면 주변 정류장을, 아니면 검색 안내를 보여 준다(고정 검색어로 채우지 않는다).
+      const here = await readBoardLocation().catch(() => null);
+      if (here) setStops(await api.nearby(here.location.lat, here.location.lng, 800));
+    }
   }
   const started = useRef(false);
   useEffect(() => {
@@ -306,6 +311,13 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     });
   }
 
+  /** 위치를 한 번만 써서 주변 정류장을 불러온다(실패하면 검색 안내). */
+  async function loadNearby(api: ServerClient) {
+    const here = await readBoardLocation().catch(() => null);
+    if (!here) { setError('위치를 사용할 수 없어요. 정류장 이름으로 검색해 주세요.'); return; }
+    setStops(await api.nearby(here.location.lat, here.location.lng, 800));
+  }
+
   async function searchStops() {
     if (!client) return;
     const generation = clearLookup('stops');
@@ -370,7 +382,8 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
 
           {!arrivals && !route && <>
             {!developer && (stops?.items.length ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>어디서 타세요?</T>
-              : !stops ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>정류장 이름을 검색해 보세요</T> : null)}
+              : !stops ? <><T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>정류장 이름을 검색해 보세요</T>
+                <Button variant="tonal" icon="locate" label="현재 위치로 주변 정류장 보기" disabled={busy} onPress={() => { if (client) void run(async () => loadNearby(client)); }} /></> : null)}
             {!developer && busy && !stops && <><Skeleton height={64} /><Skeleton height={64} /></>}
             {stops?.items.length === 0 && <Notice tone="warn" title="검색 결과가 없어요">다른 이름으로 검색해 보세요.</Notice>}
             {developer && stopGroups.map(group => <Button key={group.name} secondary label={`${group.name} · 정류장 ${group.stopIds.join(',')}`} disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, group))} />)}

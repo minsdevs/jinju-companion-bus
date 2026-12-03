@@ -99,6 +99,7 @@ export class ServerClient {
     }
   }
   stops(query: string) { return this.request<S['StopList']>(`/stops?query=${encodeURIComponent(query.trim())}`); }
+  nearby(latitude: number, longitude: number, radiusM = 800) { return this.request<S['StopList']>(`/stops/nearby?lat=${latitude}&lng=${longitude}&radiusM=${radiusM}`); }
   arrivals(id: string) { return this.request<S['StopArrivals']>(`/stops/${encodeURIComponent(id)}/arrivals`); }
   route(id: string, direction: string) { return this.request<S['RouteStops']>(`/routes/${encodeURIComponent(id)}/stops?direction=${encodeURIComponent(direction)}`); }
   reasons() { return this.request<{ items: S['RatingReason'][] }>('/rating-reasons'); }
