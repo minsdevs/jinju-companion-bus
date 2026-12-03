@@ -38,7 +38,12 @@ export function headingFrom(route: S['RouteStops'], boardingRouteStopId: string 
   const next = route.stops.find(stop => stop.sequence === boarding.sequence + 1);
   return next ? `${next.name} 방면` : '종점';
 }
-export const vehicleName = (vehicleNo?: string | null) => vehicleNo?.replace(/^DEMO-V(\d+)$/, '$1호차') ?? null;
+export const vehicleName = (vehicleNo?: string | null) => {
+  if (!vehicleNo) return null;
+  if (/^DEMO-V\d+$/.test(vehicleNo)) return vehicleNo.replace(/^DEMO-V(\d+)$/, '$1호차');
+  // LIVE 원천의 vhno는 4자리 차량번호다(전체 번호판 아님).
+  return /^\d{3,4}$/.test(vehicleNo) ? `차량 ${vehicleNo}` : vehicleNo;
+};
 async function lookupResponse<T>(request: Promise<T>): Promise<T> {
   try { return await request; }
   catch (error) { if (error instanceof ServerError) throw error; throw new Error('정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'); }
