@@ -4,7 +4,8 @@
     "slug": "jinju-companion-bus-demo",
     "version": "0.0.1",
     "web": {
-      "bundler": "metro"
+      "bundler": "metro",
+      "favicon": "./assets/images/favicon.png"
     },
     "ios": {
       "bundleIdentifier": "com.minsdevs.jinjucompanionbus.demo"
@@ -17,7 +18,9 @@
             "enableSceneSupport": true
           },
           "android": {
-            "extraMavenRepos": ["https://repository.map.naver.com/archive/maven"]
+            "extraMavenRepos": [
+              "https://repository.map.naver.com/archive/maven"
+            ]
           }
         }
       ],
@@ -30,10 +33,36 @@
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": false
         }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/Pretendard-Regular.otf",
+            "./assets/fonts/Pretendard-SemiBold.otf",
+            "./assets/fonts/Pretendard-Bold.otf",
+            "./assets/fonts/Pretendard-ExtraBold.otf"
+          ]
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 140,
+          "resizeMode": "contain",
+          "backgroundColor": "#EAF5F0"
+        }
       ]
     ],
     "android": {
-      "package": "com.minsdevs.jinjucompanionbus.demo"
-    }
+      "package": "com.minsdevs.jinjucompanionbus.demo",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "monochromeImage": "./assets/images/adaptive-icon-monochrome.png",
+        "backgroundColor": "#D7EFE4"
+      }
+    },
+    "icon": "./assets/images/icon.png"
   }
 }

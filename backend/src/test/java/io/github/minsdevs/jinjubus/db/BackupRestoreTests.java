@@ -180,7 +180,7 @@ class BackupRestoreTests {
 		return ride;
 	}
 
-	/** 시연100 방향 0: 시연 대학 앞(순서 1) → 시연 역(순서 3). */
+	/** 100 방향 0: 경상국립대 정문(순서 1) → 진주역(순서 3). */
 	private String createRide(String token, String key) throws Exception {
 		long boarding = routeStop(1);
 		long destination = routeStop(3);

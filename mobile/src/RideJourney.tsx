@@ -4,8 +4,9 @@ import type { components } from './api.generated';
 import type { ServerClient } from './serverClient';
 import { readBoardLocation } from './deviceLocation';
 import { destinationOptions, rideProgress } from './ridePresentation';
-import { Button, Notice, styles } from './ui';
+import { Button, Chip, font, Icon, ListRow, Notice, RouteBadge, styles, T, tokens } from './ui';
 type S = components['schemas'];
+const INITIAL_LOCATION_NOTE = '';
 export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedAt, run, onRide, developer = false }: { developer?: boolean;
   api: ServerClient; ride: S['Ride']; route: S['RouteStops'] | null; busy: boolean; confirmedAt: string | null; lastReceivedAt: string | null;
   run: (action: () => Promise<void>) => Promise<void>; onRide: (ride: S['Ride']) => Promise<void>;
@@ -15,74 +16,117 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
   const [menu, setMenu] = useState(false);
   const [editing, setEditing] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
-  const [locationNote, setLocationNote] = useState('이번 화면에서는 위치를 요청하지 않았어요. 위치 없이 수동 탑승할 수 있어요.');
+  const [locationNote, setLocationNote] = useState(INITIAL_LOCATION_NOTE);
   const progress = rideProgress(ride, route, !!confirmedAt);
   const options = destinationOptions(ride, route);
   const active = ride.status === 'SELECTED' || ride.status === 'RIDING';
+  const statusLabel = { SELECTED: '탑승 전', RIDING: '타고 가는 중', COMPLETED: '하차 완료', CANCELLED: '취소됨', EXPIRED: '시간 만료' }[ride.status];
+  const vehicle = ride.vehicle?.vehicleNo?.replace(/^DEMO-V(\d+)$/, '$1호차') ?? '차량 정보 없음';
+  const node = (kind: 'start' | 'end') => <View style={{ width: 28, alignItems: 'center', paddingTop: 2 }}>
+    {kind === 'start'
+      ? <View style={{ width: 16, height: 16, borderRadius: 8, borderWidth: 3, borderColor: tokens.color.accent, backgroundColor: '#FFFFFF', marginTop: 4 }} />
+      : <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: tokens.color.routeBg, alignItems: 'center', justifyContent: 'center' }}><Icon name="flag" size={16} color={tokens.color.routeFg} filled strokeWidth={2.2} /></View>}
+  </View>;
+  const boardManually = () => void run(async () => onRide(await api.board(ride.rideId)));
   return <>
-    <Text style={styles.muted}>{developer ? `이용 상태: ${ride.status} · ${ride.sourceMode}` : ({ SELECTED: '탑승 전 확인', RIDING: '탑승 중', COMPLETED: '하차 완료', CANCELLED: '이용 취소', EXPIRED: '선택 만료' }[ride.status])}</Text>
-    <Text accessibilityRole="header" style={styles.title}>목적지 · {ride.destination.name}</Text>
-    <Text style={styles.body}>{ride.route.routeNo}번 · {ride.boarding.name} → {ride.destination.name}</Text>
-    <Text style={styles.body}>선택 차량: {ride.vehicle?.vehicleNo?.replace(/^DEMO-V(\d+)$/, '시연 차량 $1') ?? '확인할 수 없어요'} · {ride.verification.result === 'CONFIRMED' ? '차량 확인됨' : '차량 확인이 불확실해요'}</Text>
-    <Text style={styles.muted}>기기 위치는 차량 식별이나 평가 대상을 바꾸지 않아요.</Text>
-    {!confirmedAt && <Notice>현재 이용 상태를 확인하지 못했어요. 기존 이용은 유지하며 진행 수치를 숨겼어요. 연결 후 ‘이용 상태 다시 확인’을 눌러주세요.</Notice>}
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+      <RouteBadge routeNo={ride.route.routeNo} size="lg" />
+      <View accessible accessibilityLabel={`상태 ${statusLabel}`} style={{ marginLeft: 'auto' }}><Chip label={statusLabel} tone={ride.status === 'RIDING' ? 'sky' : ride.status === 'SELECTED' ? 'lilac' : ride.status === 'COMPLETED' ? 'tint' : 'neutral'} icon={ride.status === 'COMPLETED' ? 'check' : ride.status === 'RIDING' ? 'bus' : undefined} /></View>
+      {developer && <Text style={styles.muted}>이용 상태: {ride.status} · {ride.sourceMode}</Text>}
+    </View>
+    <View accessible accessibilityLabel={`${ride.boarding.name}에서 타고 ${ride.destination.name}에서 내려요`}>
+      <View style={{ flexDirection: 'row', gap: 10 }}>{node('start')}<View style={{ flex: 1, paddingBottom: 10 }}><T v="caption">타는 곳</T><T v="bodyStrong">{ride.boarding.name}</T></View></View>
+      <View style={{ position: 'absolute', left: 12.5, top: 24, bottom: 30, width: 3, borderRadius: 2, backgroundColor: tokens.color.tint }} />
+      <View style={{ flexDirection: 'row', gap: 10 }}>{node('end')}<View style={{ flex: 1 }}><T v="caption">내리는 곳</T><T v="display" accessibilityRole="header">{ride.destination.name}</T></View></View>
+    </View>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="bus" size={16} color={tokens.color.tertiary} /><T v="caption" style={{ flex: 1 }}>{vehicle}{ride.verification.result === 'CONFIRMED' ? ' · 차량 확인됨' : ''}</T></View>
+    {!confirmedAt && active && <Notice tone="warn" title="최신 상태를 불러오지 못했어요">아래 ‘새로고침’을 눌러 주세요.</Notice>}
     {ride.status === 'RIDING' && <>
-      <Text style={styles.title}>{progress.remaining === null ? '남은 정류장 확인 불가' : `확인 당시 남은 정류장 ${progress.remaining}개`}</Text>
-      <Text style={styles.body}>현재: {progress.current?.name ?? '확인 불가'} · 다음: {progress.next?.name ?? '확인 불가'}</Text>
+      <View style={{ padding: 16, borderRadius: 18, backgroundColor: tokens.color.sky, gap: 4 }}>
+        <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 14, lineHeight: 20, color: tokens.color.skyText }}>{progress.remaining === 0 ? '이번 정류장' : '다음 정류장'}</Text>
+        <Text maxFontSizeMultiplier={2.2} style={{ fontFamily: font.extrabold, fontSize: 24, lineHeight: 32, letterSpacing: -0.5, color: tokens.color.ink }}>{progress.remaining === 0 ? ride.destination.name : progress.next?.name ?? '확인 중'}</Text>
+        {progress.remaining !== null && <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 15, lineHeight: 22, color: tokens.color.skyText }}>{progress.remaining === 0 ? '이번 정류장에서 내려요' : `내릴 곳까지 ${progress.remaining}정거장`}</Text>}
+      </View>
       {developer && <Text style={styles.muted}>마지막 서버 확인(기기 수신시각): {lastReceivedAt ?? '미확인'}{ride.progress ? ` · 원천 관측시각: ${ride.progress.meta.observedAt ?? '미확인'} · 원천 수신시각: ${ride.progress.meta.fetchedAt}` : ''}</Text>}
-      {progress.passed && <Notice>서버 응답에서 목적지를 지난 것으로 보여요. 자동 종료하지 않아요. 직접 하차하거나 목적지를 다시 선택해주세요.</Notice>}
-      {!route && <Notice>노선 목록을 불러오지 못했어요. 기존 목적지와 수동 하차는 유지돼요.</Notice>}
-      {progress.stops.length > 0 && <View style={{ gap: 8 }}>
-        <Text style={styles.body}>노선 진행 목록 · 위치가 아닌 정류장 순서예요</Text>
-        {progress.stops.map(stop => <Text key={stop.routeStopId} style={styles.muted}>{stop.sequence}번째 · {stop.name}{stop.routeStopId === ride.destination.routeStopId ? ' · 목적지' : ''}{stop.routeStopId === progress.current?.routeStopId ? ' · 현재(서버 응답)' : ''}</Text>)}
+      {progress.passed && <Notice tone="warn" title="내릴 곳을 지난 것 같아요">내렸다면 ‘내렸어요’를 눌러 주세요.</Notice>}
+      {!route && <Notice tone="warn" title="노선 정보를 불러오지 못했어요">하차 버튼은 그대로 쓸 수 있어요.</Notice>}
+      <Button label="내렸어요" icon="check" haptic="success" disabled={busy} onPress={() => void run(async () => onRide(await api.complete(ride.rideId)))} />
+      {progress.stops.length > 0 && <View style={{ gap: 0 }}>
+        <T v="label" color={tokens.color.secondary} style={{ marginBottom: 8 }}>운행 경로</T>
+        {progress.stops.map((stop, index) => {
+          const isDestination = stop.routeStopId === ride.destination.routeStopId;
+          const isCurrent = stop.routeStopId === progress.current?.routeStopId;
+          const passed = !!progress.current && stop.sequence < progress.current.sequence;
+          const last = index === progress.stops.length - 1;
+          return <View key={stop.routeStopId} style={{ flexDirection: 'row', gap: 12, minHeight: 40 }}>
+            <View style={{ width: 20, alignItems: 'center' }}>
+              <View style={{ width: isCurrent || isDestination ? 16 : 12, height: isCurrent || isDestination ? 16 : 12, borderRadius: 8, marginTop: isCurrent || isDestination ? 3 : 5, backgroundColor: isDestination ? tokens.color.accent : isCurrent ? '#FFFFFF' : passed ? tokens.color.starOff : '#FFFFFF', borderWidth: isCurrent ? 4 : 2, borderColor: isCurrent ? tokens.color.skyText : isDestination ? tokens.color.accent : tokens.color.border }} />
+              {!last && <View style={{ flex: 1, width: 2, backgroundColor: passed ? tokens.color.border : tokens.color.line, marginVertical: 2 }} />}
+            </View>
+            <T v={isCurrent || isDestination ? 'bodyStrong' : 'body'} color={isCurrent ? tokens.color.skyText : isDestination ? tokens.color.routeFg : passed ? tokens.color.tertiary : tokens.color.ink} style={{ flex: 1, paddingBottom: 12 }}>
+              {stop.name}{isDestination ? ' · 내리는 곳' : ''}{isCurrent ? ' · 지금' : ''}
+            </T>
+          </View>;
+        })}
       </View>}
     </>}
     {ride.status === 'SELECTED' && <>
-      {ride.vehicle === null && <Notice>차량이 확인되지 않았어요. 수동 탑승해도 차량을 확정하거나 공개 평가 자격을 만들지 않아요.</Notice>}
-      <Button label="위치 없이 탑승했어요" disabled={busy} onPress={() => void run(async () => onRide(await api.board(ride.rideId)))} />
-      <Text style={styles.muted}>선택 사항: 위치를 포함하면 좌표·정확도를 연결된 서비스에 한 번 전송해요. 원시 좌표를 앱에 보관하거나 화면·로그에 표시하지 않아요. 위치 거부·실패 시 위 수동 버튼을 이용해주세요.</Text>
-      {Platform.OS !== 'web' && <Button secondary label="위치를 한 번 확인하고 탑승" disabled={busy} onPress={() => void run(async () => {
-        setLocationNote('위치 권한과 일회성 위치를 확인하고 있어요.');
-        let sample: Awaited<ReturnType<typeof readBoardLocation>>;
-        try {
-          sample = await readBoardLocation();
-        } catch {
+      {ride.vehicle === null && <Notice title="차량 정보가 없어요">탑승은 할 수 있지만 평점에는 반영되지 않아요.</Notice>}
+      <Button label="버스에 탔어요" icon="bus" haptic="success" disabled={busy} onPress={boardManually} />
+      {Platform.OS !== 'web' && <View style={{ gap: 10, padding: 14, borderRadius: 16, backgroundColor: tokens.color.canvas }}>
+        <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+          <Icon name="locate" size={22} color={tokens.color.primary} />
+          <View style={{ flex: 1, gap: 2 }}>
+            <T v="label">위치로 탑승 확인하기</T>
+            <T v="caption">지금 위치를 한 번만 보내 탑승을 확인해요. 위치는 저장하지 않아요.</T>
+          </View>
+        </View>
+        <Button variant="secondary" size="md" label="위치로 확인하고 탑승" disabled={busy} onPress={() => void run(async () => {
+          setLocationNote('위치를 확인하고 있어요…');
+          let sample: Awaited<ReturnType<typeof readBoardLocation>>;
+          try {
+            sample = await readBoardLocation();
+          } catch {
+            if (!mounted.current) return;
+            setLocationNote('');
+            throw new Error('위치를 확인하지 못했어요. ‘버스에 탔어요’로 계속할 수 있어요.');
+          }
           if (!mounted.current) return;
-          setLocationNote('기기 위치를 측정하지 못했어요. 서버 탑승 요청은 보내지 않았어요. 위치 없이 수동 탑승할 수 있어요.');
-          throw new Error('기기 위치 측정에 실패했어요. 위치 없이 수동 탑승하거나 위치 설정을 확인해주세요');
-        }
-        if (!mounted.current) return;
-        if (!sample) { setLocationNote('위치 권한이 거부됐어요. 위치 없이 수동 탑승할 수 있어요.'); return; }
-        setLocationNote('기기 위치를 한 번 확인했어요. 기기 추정 위치이며 차량 확인을 보장하지 않아요.');
-        let boarded: S['Ride'];
-        try { boarded = await api.board(ride.rideId, sample.location); }
-        catch { throw new Error('기기 위치는 측정했지만 서버 탑승 응답을 확인하지 못했어요. 위치 측정만으로 탑승·차량 확인이 완료되지 않아요. 연결 후 이용 상태를 복구해주세요.'); }
-        await onRide(boarded);
-      })} />}
+          if (!sample) { setLocationNote('위치 권한이 꺼져 있어요. ‘버스에 탔어요’로 계속할 수 있어요.'); return; }
+          setLocationNote('위치를 확인했어요.');
+          let boarded: S['Ride'];
+          try { boarded = await api.board(ride.rideId, sample.location); }
+          catch { throw new Error('탑승을 확인하지 못했어요. 새로고침 후 다시 시도해 주세요.'); }
+          await onRide(boarded);
+        })} />
+        {!!locationNote && <T v="caption" accessibilityLiveRegion="polite">{locationNote}</T>}
+      </View>}
     </>}
-    {active && <Notice>{locationNote}</Notice>}
-    {active && <>
-      <Button secondary label={editing ? '목적지 변경 닫기' : '목적지 변경'} disabled={busy} onPress={() => { setEditing(!editing); setSelected(null); }} />
-      {editing && <>
-        <Notice>같은 노선·방향에서 탑승 정류장 이후만 선택해요. 서버 저장 성공 전까지 기존 목적지를 유지해요.</Notice>
-        {!options.length && <Text style={styles.body}>목적지 목록을 확인할 수 없어요. 이용 상태를 복구해주세요.</Text>}
-        {options.map(stop => <Button key={stop.routeStopId} secondary label={`새 목적지 ${stop.name} · ${stop.sequence}번째`} selected={selected === stop.routeStopId} disabled={busy} onPress={() => setSelected(stop.routeStopId)} />)}
-        <Button label="목적지 변경하기" disabled={busy || !selected} onPress={() => void run(async () => {
-          if (!options.some(stop => stop.routeStopId === selected)) throw new Error('목적지를 다시 선택해주세요');
+    {ride.status === 'RIDING' && !!locationNote && <T v="caption" accessibilityLiveRegion="polite">{locationNote}</T>}
+    {active && <View style={{ gap: 8 }}>
+      <View style={styles.divider} />
+      <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+        <View style={{ flexGrow: 1, flexBasis: 140 }}><Button variant="tonal" size="md" icon="flag" label={editing ? '닫기' : '내릴 곳 변경'} disabled={busy} onPress={() => { setEditing(!editing); setMenu(false); setSelected(null); }} /></View>
+        <View style={{ flexGrow: 1, flexBasis: 140 }}><Button variant="tonal" size="md" icon="x" label={menu ? '닫기' : '이용 종료'} accessibilityLabel={menu ? '이용 종료 메뉴 닫기' : '이용 종료'} disabled={busy} onPress={() => { setMenu(!menu); setEditing(false); }} /></View>
+      </View>
+      {editing && <View style={{ gap: 8, paddingTop: 4 }}>
+        <T v="caption">타는 곳 다음 정류장부터 고를 수 있어요.</T>
+        {!options.length && <Notice tone="warn" title="정류장 목록을 불러오지 못했어요">새로고침 후 다시 시도해 주세요.</Notice>}
+        {options.map(stop => developer
+          ? <Button key={stop.routeStopId} secondary label={`새 목적지 ${stop.name} · ${stop.sequence}번째`} selected={selected === stop.routeStopId} disabled={busy} onPress={() => setSelected(stop.routeStopId)} />
+          : <ListRow key={stop.routeStopId} title={stop.name} detail={`${stop.sequence - ride.boarding.sequence}정거장${stop.routeStopId === ride.destination.routeStopId ? ' · 현재 선택' : ''}`} selected={selected === stop.routeStopId} disabled={busy} onPress={() => setSelected(stop.routeStopId)} />)}
+        <Button label="이곳으로 변경" disabled={busy || !selected} onPress={() => void run(async () => {
+          if (!options.some(stop => stop.routeStopId === selected)) throw new Error('내릴 곳을 다시 골라 주세요.');
           await onRide(await api.changeDestination(ride.rideId, selected!)); setEditing(false); setSelected(null);
         })} />
-      </>}
-    </>}
-    {ride.status === 'RIDING' && <Button label="하차했어요" disabled={busy} onPress={() => void run(async () => onRide(await api.complete(ride.rideId)))} />}
-    {active && <>
-      <Button secondary label={menu ? '이용 종료 메뉴 닫기' : '다른 이용 종료 방법'} disabled={busy} onPress={() => setMenu(!menu)} />
-      {menu && <>
-        <Notice>잘못 고른 이용 취소는 평가 없이 끝나요. 실제로 탔다가 중간에 내렸다면 중간 하차를 선택해주세요.</Notice>
-        {ride.status === 'RIDING' && <Button secondary label="실제 탑승 후 중간 하차 · 평가로 이동" disabled={busy} onPress={() => void run(async () => onRide(await api.complete(ride.rideId)))} />}
-        <Button secondary label="잘못 선택한 이용 취소 · 평가 없음" disabled={busy} onPress={() => void run(async () => onRide(await api.cancel(ride.rideId)))} />
-      </>}
-    </>}
-    {ride.status === 'EXPIRED' && <Notice>선택한 이용이 만료됐어요. 다른 이용 조회에서 다시 선택해주세요.</Notice>}
-    {ride.status === 'CANCELLED' && <Notice>잘못 선택한 이용을 취소했어요. 이 이용은 평가할 수 없어요.</Notice>}
+      </View>}
+      {menu && <View style={{ gap: 8, paddingTop: 4 }}>
+        <T v="caption">타고 가다 먼저 내렸다면 ‘중간에 내렸어요’를, 버스를 잘못 골랐다면 ‘이용 취소’를 눌러 주세요.</T>
+        {ride.status === 'RIDING' && <Button secondary label="중간에 내렸어요" disabled={busy} onPress={() => void run(async () => onRide(await api.complete(ride.rideId)))} />}
+        <Button variant="danger" haptic="warn" label="이용 취소" disabled={busy} onPress={() => void run(async () => onRide(await api.cancel(ride.rideId)))} />
+      </View>}
+    </View>}
+    {ride.status === 'EXPIRED' && <Notice tone="warn" title="선택 시간이 지났어요">처음부터 다시 골라 주세요.</Notice>}
+    {ride.status === 'CANCELLED' && <Notice title="이용을 취소했어요">취소한 이동은 평가하지 않아요.</Notice>}
   </>;
 }

@@ -12,7 +12,7 @@ function allowed(status: Notifications.NotificationPermissionsStatus) {
   return Platform.OS === 'ios' ? [Notifications.IosAuthorizationStatus.AUTHORIZED,Notifications.IosAuthorizationStatus.PROVISIONAL,Notifications.IosAuthorizationStatus.EPHEMERAL].includes(status.ios?.status ?? Notifications.IosAuthorizationStatus.NOT_DETERMINED) : status.granted;
 }
 export async function notificationPermission(request = false) {
-  if (request && Platform.OS === 'android') await Notifications.setNotificationChannelAsync('demo-ride-test',{name:'시연용 이용 안내',importance:Notifications.AndroidImportance.DEFAULT});
+  if (request && Platform.OS === 'android') await Notifications.setNotificationChannelAsync('demo-ride-test',{name:'하차 안내',importance:Notifications.AndroidImportance.DEFAULT});
   const status = request ? await Notifications.requestPermissionsAsync({ios:{allowAlert:true,allowBadge:false,allowSound:false}}) : await Notifications.getPermissionsAsync();
   return allowed(status) ? 'granted' as const : status.status === 'denied' ? 'denied' as const : 'not-requested' as const;
 }
@@ -20,9 +20,9 @@ const trials = new LocalRideTrials({
   pending: async () => (await Notifications.getAllScheduledNotificationsAsync()).map(item=>({identifier:item.identifier,data:item.content.data})),
   cancel: identifier => Notifications.cancelScheduledNotificationAsync(identifier),
   schedule: async rideId => {
-    if (await notificationPermission() !== 'granted') throw new Error('알림 권한을 먼저 허용해주세요. 수동 이용은 계속할 수 있어요');
+    if (await notificationPermission() !== 'granted') throw new Error('알림을 먼저 켜 주세요.');
     await Notifications.scheduleNotificationAsync({
-      content:{title:'시연 알림 · 이용 안내',body:'실제 하차 알림이 아니에요. 눌러서 현재 이용을 확인해요.',data:{type:'DEMO_RIDE_OPEN',rideId}},
+      content:{title:'곧 내릴 정류장이에요',body:'눌러서 지금 이동을 확인해 보세요.',data:{type:'DEMO_RIDE_OPEN',rideId}},
       trigger:{type:Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,seconds:5,repeats:false,...(Platform.OS === 'android' ? {channelId:'demo-ride-test'} : {})},
     });
   },
