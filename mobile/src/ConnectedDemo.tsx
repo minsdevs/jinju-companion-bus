@@ -10,6 +10,7 @@ import { NotificationControls } from './NotificationControls';
 import { StopMap } from './StopMap';
 import { resolveRideOpen, type RideOpen } from './notificationData';
 import { readBoardLocation } from './deviceLocation';
+import { loadRecentStops, rememberStop, type RecentStop } from './recentStops';
 import { rideProgress } from './ridePresentation';
 import { busesToDestination, groupStopsByName, reachableStops, type CandidateRoute, type ReachableStop, type StopGroup } from './routePlan';
 import { notificationPermission } from './rideNotifications';
@@ -103,6 +104,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [candidateRoutes, setCandidateRoutes] = useState<CandidateRoute[] | null>(null);
   const [reachable, setReachable] = useState<ReachableStop[] | null>(null);
   const [boardGroup, setBoardGroup] = useState<StopGroup | null>(null);
+  const [recentStops, setRecentStops] = useState<RecentStop[]>([]);
   const [destFilter, setDestFilter] = useState('');
   const [destLimit, setDestLimit] = useState(8);
   const [busLimit, setBusLimit] = useState(8);
@@ -110,6 +112,8 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     const mode = arrivals?.meta.sourceMode ?? stops?.sourceMode ?? ride?.sourceMode;
     if (mode) onSourceMode?.(mode);
   }, [arrivals, stops, ride, onSourceMode]);
+
+  useEffect(() => { void loadRecentStops().then(setRecentStops); }, []);
 
   // 출발 정류장에 오는 노선·방향의 뒤쪽 정류장을 모아 "갈 수 있는 곳" 목록을 만든다.
   useEffect(() => {
@@ -153,6 +157,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   async function chooseStopGroup(api: ServerClient, group: StopGroup) {
     const generation = clearLookup();
     setBoardGroup(group);
+    void rememberStop(group).then(setRecentStops);
     const results = await Promise.all(group.stopIds.map(stopId => lookupResponse(api.arrivals(stopId))));
     if (generation !== lookupGeneration.current) return;
     const merged: S['Arrival'][] = [];
@@ -379,7 +384,22 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
           {!arrivals && !route && <>
             {!developer && (stops?.items.length ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>어디서 타세요?</T>
               : !stops ? <><T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>정류장 이름을 검색해 보세요</T>
-                <Button variant="tonal" icon="locate" label="현재 위치로 주변 정류장 보기" disabled={busy} onPress={() => { if (client) void run(async () => loadNearby(client)); }} /></> : null)}
+                <Button variant="tonal" icon="locate" label="현재 위치로 주변 정류장 보기" disabled={busy} onPress={() => { if (client) void run(async () => loadNearby(client)); }} />
+                {!!recentStops.length && <>
+                  <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4, marginTop: 8 }}>최근 본 정류장</T>
+                  <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
+                    {recentStops.map((item, index) => <View key={item.name}>
+                      {index > 0 && <View style={[styles.divider, { marginLeft: 52 }]} />}
+                      <Pressable accessibilityRole="button" accessibilityLabel={`최근 본 정류장 ${item.name}`} disabled={busy} onPress={() => { tap('select'); void run(async () => chooseStopGroup(client!, item)); }}
+                        style={({ pressed }) => [{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14 }, pressed && { backgroundColor: '#F2F7F5' }]}>
+                        <Icon name="clock" size={20} color={tokens.color.routeFg} />
+                        <View style={{ flex: 1 }}><T v="bodyStrong">{item.name}</T></View>
+                        <Icon name="chevron" size={18} color={tokens.color.tertiary} />
+                      </Pressable>
+                    </View>)}
+                  </Card>
+                </>}
+              </> : null)}
             {!developer && busy && !stops && <><Skeleton height={64} /><Skeleton height={64} /></>}
             {stops?.items.length === 0 && <Notice tone="warn" title="검색 결과가 없어요">다른 이름으로 검색해 보세요.</Notice>}
             {developer && stopGroups.map(group => <Button key={group.name} secondary label={`${group.name} · 정류장 ${group.stopIds.join(',')}`} disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, group))} />)}
