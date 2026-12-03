@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Keyboard, Platform, Pressable, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, AppState, Keyboard, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import type { components } from './api.generated';
 import { ServerClient, ServerError, type RatingDraft } from './serverClient';
@@ -46,7 +46,7 @@ async function lookupResponse<T>(request: Promise<T>): Promise<T> {
 
 export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, developer = false, tab = 'map', onTabChange, onSourceMode }: { tab?: 'map' | 'ride'; onTabChange?: (tab: 'map' | 'ride') => void; developer?: boolean; notificationOpen?: RideOpen | null; onNotificationHandled?: (requestId: string) => void; onSourceMode?: (mode: string) => void }) {
   const [open, setOpen] = useState(!developer);
-  const { fontScale } = useWindowDimensions();
+  const { fontScale, height: windowHeight } = useWindowDimensions();
   const [address, setAddress] = useState<string>(process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === 'web' ? 'http://127.0.0.1:8080' : ''));
   const [client, setClient] = useState<ServerClient | null>(null);
   const [busy, setBusy] = useState(false);
@@ -289,6 +289,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const active = ride?.status === 'SELECTED' || ride?.status === 'RIDING';
   const showLookup = developer || tab !== 'ride';
   const mapStops = route?.stops ?? stops?.items.map((stop, index) => ({ ...stop, routeStopId: stop.stopId, sequence: index + 1 })) ?? [];
+  const listMax = Math.max(160, Math.min(240, windowHeight * 0.3));
   const stopGroups = stops ? groupStopsByName(stops.items) : [];
   // 이름이 같은 정류장이 여럿이면 처음 좌표를 거리 표시에 쓴다.
   const stopLocations: Record<string, { lat: number; lng: number } | undefined> = {};
@@ -399,40 +400,41 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             {!developer && (stops?.items.length ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>어디서 타세요?</T>
               : !stops ? <><T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>정류장 이름을 검색해 보세요</T>
                 <Button variant="tonal" icon="locate" label="현재 위치로 주변 정류장 보기" disabled={busy} onPress={() => { if (client) void run(async () => loadNearby(client)); }} />
-                {!!recentStops.length && <>
-                  <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4, marginTop: 8 }}>최근 본 정류장</T>
-                  <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
-                    {recentStops.map((item, index) => <View key={item.name}>
-                      {index > 0 && <View style={[styles.divider, { marginLeft: 52 }]} />}
-                      <Pressable accessibilityRole="button" accessibilityLabel={`최근 본 정류장 ${item.name}`} disabled={busy} onPress={() => { tap('select'); void run(async () => chooseStopGroup(client!, item)); }}
-                        style={({ pressed }) => [{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14 }, pressed && { backgroundColor: '#F2F7F5' }]}>
-                        <Icon name="clock" size={20} color={tokens.color.routeFg} />
-                        <View style={{ flex: 1 }}><T v="bodyStrong">{item.name}</T></View>
-                        <Icon name="chevron" size={18} color={tokens.color.tertiary} />
-                      </Pressable>
-                    </View>)}
-                  </Card>
-                </>}
               </> : null)}
             {!developer && busy && !stops && <><Skeleton height={64} /><Skeleton height={64} /></>}
             {stops?.items.length === 0 && <Notice tone="warn" title="검색 결과가 없어요">다른 이름으로 검색해 보세요.</Notice>}
             {developer && stopGroups.map(group => <Button key={group.name} secondary label={`${group.name} · 정류장 ${group.stopIds.join(',')}`} disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, group))} />)}
             {!developer && !!stopGroups.length && <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
-              {stopGroups.map((group, index) => <View key={group.name}>
-                {index > 0 && <View style={[styles.divider, { marginLeft: 52 }]} />}
-                <Pressable accessibilityRole="button" accessibilityLabel={group.name} disabled={busy} onPress={() => { tap('select'); void run(async () => chooseStopGroup(client, group)); }}
-                  style={({ pressed }) => [{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14 }, pressed && { backgroundColor: '#F2F7F5' }]}>
-                  <Icon name="pin" size={22} color={tokens.color.routeFg} />
-                  <View style={{ flex: 1 }}>
-                    <T v="bodyStrong">{group.name}</T>
-                    {!!origin && !!stopLocations[group.name] && <T v="caption">{formatDistance(distanceMeters(origin, stopLocations[group.name]!))}</T>}
-                  </View>
-                  <Icon name="chevron" size={18} color={tokens.color.tertiary} />
-                </Pressable>
-              </View>)}
+              <ScrollView nestedScrollEnabled style={{ maxHeight: listMax }} contentContainerStyle={{ gap: 0 }} showsVerticalScrollIndicator>
+                {stopGroups.map((group, index) => <View key={group.name}>
+                  {index > 0 && <View style={[styles.divider, { marginLeft: 52 }]} />}
+                  <Pressable accessibilityRole="button" accessibilityLabel={group.name} disabled={busy} onPress={() => { tap('select'); void run(async () => chooseStopGroup(client, group)); }}
+                    style={({ pressed }) => [{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14 }, pressed && { backgroundColor: '#F2F7F5' }]}>
+                    <Icon name="pin" size={22} color={tokens.color.routeFg} />
+                    <View style={{ flex: 1 }}>
+                      <T v="bodyStrong">{group.name}</T>
+                      {!!origin && !!stopLocations[group.name] && <T v="caption">{formatDistance(distanceMeters(origin, stopLocations[group.name]!))}</T>}
+                    </View>
+                    <Icon name="chevron" size={18} color={tokens.color.tertiary} />
+                  </Pressable>
+                </View>)}
+              </ScrollView>
             </Card>}
+            {!developer && !!recentStops.length && <>
+              <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>최근 본 정류장</T>
+              <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
+                {recentStops.map((item, index) => <View key={item.name}>
+                  {index > 0 && <View style={[styles.divider, { marginLeft: 52 }]} />}
+                  <Pressable accessibilityRole="button" accessibilityLabel={`최근 본 정류장 ${item.name}`} disabled={busy} onPress={() => { tap('select'); void run(async () => chooseStopGroup(client!, item)); }}
+                    style={({ pressed }) => [{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14 }, pressed && { backgroundColor: '#F2F7F5' }]}>
+                    <Icon name="clock" size={20} color={tokens.color.routeFg} />
+                    <View style={{ flex: 1 }}><T v="bodyStrong">{item.name}</T></View>
+                    <Icon name="chevron" size={18} color={tokens.color.tertiary} />
+                  </Pressable>
+                </View>)}
+              </Card>
+            </>}
           </>}
-
           {arrivals && !route && <>
             {!developer && <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 }}>
               <View style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: tokens.color.routeBg, alignItems: 'center', justifyContent: 'center' }}><Icon name="pin" size={24} color={tokens.color.routeFg} filled /></View>
@@ -462,6 +464,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                   </View>
                 </>}
                 {!!shownDestinations.length && <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
+                  <ScrollView nestedScrollEnabled style={{ maxHeight: listMax }} contentContainerStyle={{ gap: 0 }} showsVerticalScrollIndicator>
                   {shownDestinations.map((item, index) => <View key={item.stopId}>
                     {index > 0 && <View style={[styles.divider, { marginLeft: 52 }]} />}
                     <Pressable accessibilityRole="button" accessibilityLabel={`${item.name}, ${item.stopsAway}정거장, 버스 ${item.routeCount}개`} disabled={busy} onPress={() => { tap('select'); chooseDestination(item.stopId, item.name); }}
@@ -474,6 +477,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                       <Icon name="chevron" size={18} color={tokens.color.tertiary} />
                     </Pressable>
                   </View>)}
+                  </ScrollView>
                 </Card>}
                 {!!destMatches.length && destMatches.length > destLimit && <Button variant="tonal" size="md" label={`도착지 더 보기 (${destMatches.length - destLimit}곳)`} disabled={busy} onPress={() => setDestLimit(value => value + 20)} />}
                 {!!reachable?.length && !destMatches.length && <Notice tone="warn" title="검색 결과가 없어요">다른 이름으로 검색해 보세요.</Notice>}
