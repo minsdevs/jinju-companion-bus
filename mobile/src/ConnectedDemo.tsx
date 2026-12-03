@@ -112,6 +112,8 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [origin, setOrigin] = useState<{ lat: number; lng: number } | null>(null);
   const [gps, setGps] = useState<{ lat: number; lng: number } | null>(null);
   const [mapFocus, setMapFocus] = useState<{ lat: number; lng: number; zoom?: number } | null>(null);
+  // 목록을 불러오는 기준(지도 중심). 거리 표시 기준은 origin(내 위치)이다.
+  const [mapCenter, setMapCenter] = useState<{ lat: number; lng: number }>({ lat: 35.1802, lng: 128.1076 });
   const viewportTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [destFilter, setDestFilter] = useState('');
   const [destLimit, setDestLimit] = useState(8);
@@ -219,8 +221,11 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
       onSourceMode?.((await api.stops('zzz')).sourceMode);
       if (!restored && Platform.OS !== 'web') {
         const center = { lat: 35.1802, lng: 128.1076 };
-        setOrigin(center);
+        setMapCenter(center);
         setStops(await api.nearby(center.lat, center.lng, 1000));
+        // 거리 표시는 내 위치 기준. 권한이 이미 허용된 경우에만 조용히 읽는다(팝업 없음).
+        const here = await currentPosition().catch(() => null);
+        if (here) setOrigin(here);
       }
     } catch { /* 표시만 못 할 뿐 연결은 유지한다 */ }
   }
@@ -350,7 +355,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     if (viewportTimer.current) clearTimeout(viewportTimer.current);
     viewportTimer.current = setTimeout(() => {
       void run(async () => {
-        setOrigin(center);
+        setMapCenter(center);
         setStops(await client.nearby(center.lat, center.lng, 1000));
       });
     }, 500);
