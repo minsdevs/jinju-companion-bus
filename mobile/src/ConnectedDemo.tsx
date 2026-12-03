@@ -155,7 +155,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   }
   async function updateRide(next: S['Ride'] | null, api: ServerClient) {
     draftVersion.current++;
-    setRide(next); setConfirmedAt(new Date().toISOString()); setLastReceivedAt(new Date().toISOString()); setRating(null); setScore(null); setCodes([]); setText('');
+    setRide(sticky(next)); setConfirmedAt(new Date().toISOString()); setLastReceivedAt(new Date().toISOString()); setRating(null); setScore(null); setCodes([]); setText('');
     // 경로는 지우지 않는다. 지우면 새로고침 때 '노선 정보를 불러오지 못했어요'와 '확인 중'이 잠깐 깜빡인다.
     if (!next || !['SELECTED', 'RIDING'].includes(next.status)) setRideRoute(null);
     setPendingRating(false); setDraftSaved(false);
@@ -248,6 +248,15 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   // 탑승 중에는 서버 진행 정보를 주기적으로 다시 받아 화면과 상단 알림을 갱신한다(로딩 표시 없이 조용히).
   const rideRef = useRef(ride);
   rideRef.current = ride;
+  // 원천이 잠깐 비는 응답이 와도 마지막 정상 진행을 유지해 '확인 중'이 깜빡이지 않게 한다.
+  const lastProgress = useRef<{ at: number; value: NonNullable<S['Ride']['progress']> } | null>(null);
+  function sticky(next: S['Ride'] | null): S['Ride'] | null {
+    if (!next || next.status !== 'RIDING') return next;
+    const has = !!next.progress && Number.isInteger(next.progress.currentSequence);
+    if (has) { lastProgress.current = { at: Date.now(), value: next.progress! }; return next; }
+    const kept = lastProgress.current;
+    return kept && Date.now() - kept.at < 45_000 ? { ...next, progress: kept.value } : next;
+  }
   useEffect(() => {
     if (developer || !client || ride?.status !== 'RIDING') return;
     const rideId = ride.rideId;
@@ -257,7 +266,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
         if (!next || next.rideId !== rideId || rideRef.current?.rideId !== rideId) return;
         if (next.status !== 'RIDING') { void updateRide(next, client); return; }
         const now = new Date().toISOString();
-        setRide(next); setConfirmedAt(now); setLastReceivedAt(now);
+        setRide(sticky(next)); setConfirmedAt(now); setLastReceivedAt(now);
       }).catch(() => { /* 다음 주기에 다시 시도한다 */ });
     };
     // Android 네이티브 신호는 앱이 뒤에 있어도 온다. 없으면 일반 타이머를 쓴다.

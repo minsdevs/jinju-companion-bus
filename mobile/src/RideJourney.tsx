@@ -25,6 +25,12 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
   const [selected, setSelected] = useState<string | null>(null);
   const [locationNote, setLocationNote] = useState(INITIAL_LOCATION_NOTE);
   const progress = rideProgress(ride, route, !!confirmedAt);
+  // 진행 정보가 없을 때 이유를 보여 준다.
+  const progressReason = progress.remaining !== null ? null
+    : !ride.vehicle ? '차량 정보가 없어 위치를 계산할 수 없어요'
+    : ride.progress && ride.progress.meta.freshnessState !== 'FRESH' ? '차량 위치 정보가 오래됐어요'
+    : '차량 위치를 아직 받지 못했어요';
+
   const options = destinationOptions(ride, route);
   const active = ride.status === 'SELECTED' || ride.status === 'RIDING';
   const statusLabel = { SELECTED: '탑승 전', RIDING: '타고 가는 중', COMPLETED: '하차 완료', CANCELLED: '취소됨', EXPIRED: '시간 만료' }[ride.status];
@@ -52,7 +58,9 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
       <View style={{ padding: 16, borderRadius: 18, backgroundColor: tokens.color.sky, gap: 4 }}>
         <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 14, lineHeight: 20, color: tokens.color.skyText }}>{progress.remaining === 0 ? '이번 정류장' : '다음 정류장'}</Text>
         <Text maxFontSizeMultiplier={2.2} style={{ fontFamily: font.extrabold, fontSize: 24, lineHeight: 32, letterSpacing: -0.5, color: tokens.color.ink }}>{progress.remaining === 0 ? ride.destination.name : progress.next?.name ?? '확인 중'}</Text>
-        {progress.remaining !== null && <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 15, lineHeight: 22, color: tokens.color.skyText }}>{progress.remaining === 0 ? '이번 정류장에서 내려요' : `내릴 곳까지 ${progress.remaining}정거장`}</Text>}
+        {progress.remaining !== null
+          ? <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 15, lineHeight: 22, color: tokens.color.skyText }}>{progress.remaining === 0 ? '이번 정류장에서 내려요' : `내릴 곳까지 ${progress.remaining}정거장`}</Text>
+          : <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.regular, fontSize: 13, lineHeight: 20, color: tokens.color.skyText }}>{progressReason}</Text>}
       </View>
       {onRefresh && <Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={onRefresh} />}
       {developer && <Text style={styles.muted}>마지막 서버 확인(기기 수신시각): {lastReceivedAt ?? '미확인'}{ride.progress ? ` · 원천 관측시각: ${ride.progress.meta.observedAt ?? '미확인'} · 원천 수신시각: ${ride.progress.meta.fetchedAt}` : ''}</Text>}
