@@ -398,8 +398,8 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                   ? <Notice tone="warn" title="도착 정보를 다시 불러와 주세요" action={<Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, boardGroup ?? { name: arrivals.stop.name, stopIds: [arrivals.stop.stopId] }))} />}>정보가 오래돼서 도착 시간을 숨겼어요.</Notice>
                   : <Notice tone="info" title="도착 시간을 확인할 수 없어요" action={<Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, boardGroup ?? { name: arrivals.stop.name, stopIds: [arrivals.stop.stopId] }))} />}>지금은 도착 예정 시간을 제공하지 않아요. 버스는 목록에서 고를 수 있어요.</Notice>}
             {!developer && <>
-              <SectionTitle caption="이 정류장에서 갈 수 있는 곳을 가까운 순서로 보여 드려요.">어디서 내리세요?</SectionTitle>
               {!dest && <>
+                <SectionTitle caption="이 정류장에서 갈 수 있는 곳을 가까운 순서로 보여 드려요.">어디서 내리세요?</SectionTitle>
                 {!reachable && <Skeleton height={56} radius={14} />}
                 {!!reachable?.length && <Card flat style={{ paddingVertical: 4, paddingHorizontal: 4, gap: 0 }}>
                   {reachable.map((item, index) => <View key={item.stopId}>
@@ -427,11 +427,11 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             {!arrivals.arrivals.length && <Card><EmptyState icon="bus" title="곧 오는 버스가 없어요" body="잠시 후 다시 확인해 보세요.">
               {!developer && <Button variant="tonal" icon="refresh" label="새로고침" disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, boardGroup ?? { name: arrivals.stop.name, stopIds: [arrivals.stop.stopId] }))} />}
             </EmptyState></Card>}
-            {!developer && busList.length > 0 && <SectionTitle caption={dest ? '내릴 곳까지 가는 버스만 보여 드려요.' : '내릴 곳을 고르면 갈 수 있는 버스만 남겨요.'}>{dest ? '이 버스로 갈 수 있어요' : '이 정류장에 오는 버스'}</SectionTitle>}
+            {!developer && !!dest && busList.length > 0 && <SectionTitle caption="내릴 곳까지 가는 버스만 보여 드려요.">이 버스로 갈 수 있어요</SectionTitle>}
             {!developer && !!dest && !!matches && matches.length === 0 && <Card><EmptyState icon="bus" title="이 정류장에서 갈 수 있는 버스가 없어요" body="내릴 정류장을 바꾸거나 다른 정류장에서 타 보세요.">
               <Button variant="tonal" icon="refresh" label="도착지 바꾸기" disabled={busy} onPress={() => { setDest(null); setMatches(null); }} />
             </EmptyState></Card>}
-            {busList.map(({ bus, match }, index) => {
+            {!!dest && busList.map(({ bus, match }, index) => {
               const name = names[index] ?? bus.routeNo;
               const fresh = arrivals.meta.freshnessState === 'FRESH';
               const minutes = fresh && bus.etaSeconds !== null ? Math.ceil(bus.etaSeconds / 60) : null;
