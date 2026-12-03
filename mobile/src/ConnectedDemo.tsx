@@ -340,7 +340,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   }
   const errorNotice = !!error && <Notice tone="error">{error}</Notice>;
   const exclusion = rating ? (rating.publicEligible ? '다른 사람들이 보는 평점에 반영돼요.' : '이번 평가는 공개 평점에는 반영되지 않아요.') : '';
-  const hasMap = Platform.OS !== 'web' && tab === 'map' && mapStops.length > 0;
+  const hasMap = Platform.OS !== 'web' && tab === 'map';
   const submitSearch = () => { Keyboard.dismiss(); void run(searchStops); };
   const searchBar = <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FFFFFF', borderRadius: 16, paddingLeft: 14, paddingRight: 6, paddingVertical: 6, borderWidth: 1, borderColor: tokens.color.line }, elevation.floating]}>
     <Icon name="search" size={22} color={tokens.color.tertiary} />
@@ -363,7 +363,14 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             }} />
             {!arrivals && !route && <View style={{ position: 'absolute', top: 12, left: 16, right: 16 }}>{searchBar}</View>}
           </View>
-        : !arrivals && !route ? <View style={{ paddingHorizontal: 16, paddingTop: 16 }}>{searchBar}</View> : null)}
+        : !arrivals && !route ? <View style={{ paddingHorizontal: 16, paddingTop: 16, gap: 12 }}>
+            {searchBar}
+            <Card flat style={{ alignItems: 'center', gap: 6, paddingVertical: 22 }}>
+              <Icon name="map" size={28} color={tokens.color.routeFg} />
+              <T v="bodyStrong">지도는 앱에서 볼 수 있어요</T>
+              <T v="caption" style={{ textAlign: 'center' }}>웹에서는 정류장 목록과 거리로 자리를 찾아보세요.</T>
+            </Card>
+          </View> : null)}
       <View style={developer ? { gap: 12 } : [{ paddingHorizontal: 16, paddingTop: 20, paddingBottom: 8, gap: 16 }, !ride && showLookup && hasMap && { marginTop: -20, borderTopLeftRadius: 28, borderTopRightRadius: 28, backgroundColor: tokens.color.canvas }]}>
       {developer && <Notice>시연 데이터로 이용 흐름을 체험해요. 지도 배경은 실제 지도이며 정류장·버스 정보는 시연용이에요.</Notice>}
       {developer && Platform.OS === 'web' && <Text style={styles.muted}>웹 시험 토큰은 메모리에만 보관해요. 페이지를 새로 열면 새 설치로 연결돼요. 휴대폰은 보안 저장소를 사용해요.</Text>}

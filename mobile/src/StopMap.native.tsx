@@ -17,8 +17,9 @@ function NativeMap({ stops, selectedId, showSequence = true, compact = false, co
   const [waiting, setWaiting] = useState(false);
   useEffect(() => { const timer = setTimeout(() => setWaiting(true), 10000); return () => clearTimeout(timer); }, []);
   const located = stops.filter((stop): stop is RouteStop & { location: { lat: number; lng: number } } => !!stop.location && Number.isFinite(stop.location.lat) && Number.isFinite(stop.location.lng));
-  const center = located.find(stop => stop.routeStopId === selectedId) ?? located[0];
-  if (!center) return <Notice>지도에 표시할 위치가 없어요. 아래 목록에서 골라 주세요.</Notice>;
+  // 정류장이 아직 없어도 지도는 진주 중심으로 띄운다(검색·주변 결과가 오면 마커가 붙는다).
+  const center = located.find(stop => stop.routeStopId === selectedId) ?? located[0]
+    ?? { routeStopId: 'jinju', location: { lat: 35.1802, lng: 128.1076 } };
   return <>
     <View style={{ height: compact ? Math.max(170, Math.min(340, height * compactRatio)) : 260, marginBottom: 0, borderRadius: compact ? 0 : 16, overflow: 'hidden' }}>
       <NaverMapView key={center.routeStopId} style={{ flex: 1 }} initialCamera={{ latitude: center.location.lat, longitude: center.location.lng, zoom: 13 }} isShowLocationButton={false} onInitialized={() => setReady(true)}>
