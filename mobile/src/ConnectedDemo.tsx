@@ -255,7 +255,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     const has = !!next.progress && Number.isInteger(next.progress.currentSequence);
     if (has) { lastProgress.current = { at: Date.now(), value: next.progress! }; return next; }
     const kept = lastProgress.current;
-    return kept && Date.now() - kept.at < 45_000 ? { ...next, progress: kept.value } : next;
+    return kept && Date.now() - kept.at < 30_000 ? { ...next, progress: kept.value } : next;
   }
   useEffect(() => {
     if (developer || !client || ride?.status !== 'RIDING') return;
