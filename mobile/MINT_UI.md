@@ -30,6 +30,20 @@
 - 캡처: [도착 목록](evidence/android-arrivals.png), [별점 전 비활성](evidence/android-rating.png), [완료·저장 점수](evidence/android-done.png), [검색 결과 없음](evidence/android-empty-search.png), [도착 시간 확인 불가](evidence/android-unknown-eta.png), [2.0 도착 목록](evidence/android-large-arrivals.png), [2.0 점수 버튼 3+2](evidence/android-large-rating.png), [360dp](evidence/android-360dp.png), [위치 거부](evidence/android-location-denied.png), [연결 실패](evidence/android-offline-error.png), [지도 인증 실패](evidence/android-map-auth.png).
 - **미검증:** TalkBack 실제 낭독, 실기기(iPhone·Android 실단말), 실제 지도 배경(Client ID 없음). 개발 빌드의 우측 상단 회색 톱니(expo-dev-client)는 Release에 없으며 알림 아이콘과 겹쳐 보인다.
 
+### 출발지·도착지 우선 흐름 (같은 날, 사용자 요청)
+
+경로 서비스처럼 **출발지를 먼저 고르고, 갈 수 있는 도착지를 보고, 그 다음 버스를 고르는** 순서로 바꿨다. 기존에는 버스를 먼저 고른 뒤 목적지를 골라서, 같은 노선의 반대 방향 버스를 구분할 수 없었다.
+
+1. 정류장 선택 → `타는 곳` 카드
+2. `어디서 내리세요?` — **이 정류장에 오는 노선들이 실제로 지나가는 뒤쪽 정류장**을 모아 보여 준다. 정렬은 `남은 정거장 수 → 이름(가나다)`. 각 항목에 `1정거장 · 버스 2개`처럼 거리와 노선 수를 붙인다.
+3. 도착지 선택 → `이 버스로 갈 수 있어요` — 도착지가 뒤에 있는 노선·방향만 남긴다(방면 자동 계산). 없으면 `이 정류장에서 갈 수 있는 버스가 없어요`와 `도착지 바꾸기`.
+4. 버스 탭 → 목적지가 이미 정해진 채로 `탑승 전` 화면으로 바로 이동(기존 목적지 선택 화면 생략).
+
+- 계산 로직은 [src/routePlan.ts](../mobile/src/routePlan.ts)의 `reachableStops`·`busesToDestination`으로 분리하고 [단위 테스트 4개](../mobile/src/routePlan.test.ts)를 붙였다. 후보 버스마다 노선 정류장을 한 번씩 조회한다(3~5회).
+- 검증: API35 에뮬레이터(DEMO)에서 출발지 → 도착지 목록(중앙시장 1정거장·버스 1개 / 진주역 1정거장·버스 2개) → 중앙시장 선택 시 **100번만 남음(200번은 진주역 방면이라 제외)** → 탭 → `탑승 전` 화면까지 확인. `tsc --noEmit` 통과, `tsx --test src/*.test.ts` **45/45**, `node --test scripts/test-web-path.test.mjs` **6/6**.
+- 캡처: [도착지 목록](evidence/flow-destinations.png) · [조건에 맞는 버스](evidence/flow-matched-buses.png) · [탑승 전](evidence/flow-ride-ready.png)
+- 한계: 도착지 목록은 **지금 도착 예정인 버스 기준**이라 그 시각에 오는 노선만 반영한다. 후보가 없으면 안내만 보여 준다. 자유 검색(이름으로 도착지 찾기)은 없앴다.
+
 ### LIVE(실제 원천) 표시 정리 (같은 날)
 
 실제 진주 원천으로 켜 보니 화면이 사실과 다르게 안내하고 있었다. 서버·API 계약은 바꾸지 않고 앱 표시만 고쳤다.
