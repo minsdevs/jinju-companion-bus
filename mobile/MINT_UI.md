@@ -30,6 +30,13 @@
 - 캡처: [도착 목록](evidence/android-arrivals.png), [별점 전 비활성](evidence/android-rating.png), [완료·저장 점수](evidence/android-done.png), [검색 결과 없음](evidence/android-empty-search.png), [도착 시간 확인 불가](evidence/android-unknown-eta.png), [2.0 도착 목록](evidence/android-large-arrivals.png), [2.0 점수 버튼 3+2](evidence/android-large-rating.png), [360dp](evidence/android-360dp.png), [위치 거부](evidence/android-location-denied.png), [연결 실패](evidence/android-offline-error.png), [지도 인증 실패](evidence/android-map-auth.png).
 - **미검증:** TalkBack 실제 낭독, 실기기(iPhone·Android 실단말), 실제 지도 배경(Client ID 없음). 개발 빌드의 우측 상단 회색 톱니(expo-dev-client)는 Release에 없으며 알림 아이콘과 겹쳐 보인다.
 
+### 추가 정리와 360dp·사유 입력 검증 (같은 날)
+
+- **노선 번호 ↔ 도착 시간 위계:** 도착 카드의 노선 배지를 `lg`(20)로 키우고 도착 시간을 30→26으로 줄여 두 정보가 같은 무게로 읽히게 했다(스펙 2: 같은 시각적 위계). 320·360·390dp에서 칩이 잘리지 않는 것을 확인했다. [360dp 도착 목록](evidence/android-360-arrivals.png)
+- **360dp 액션 버튼:** `내릴 곳 변경`이 아이콘 때문에 두 줄로 깨져 아이콘을 뺐다(취소 버튼의 ×는 유지). 두 버튼 모두 한 줄로 정렬된다. [탑승 전 360dp](evidence/android-360-actions.png)
+- **사유 입력 오류 정리:** 별점·사유를 바꿔도 `아쉬운 점을 하나 이상 골라 주세요.` 오류가 남아 있던 것을, 입력을 바꾸면 즉시 지우도록 했다. [오류](evidence/android-reason-required.png) → [기타 선택 후 사라짐](evidence/android-error-cleared.png)
+- **검증(360dp, API35 에뮬레이터):** 홈에서 검색창과 정류장 2개가 스크롤 없이 보이고, 목적지 선택은 색+체크+`선택됨`으로 표시된다. 3점 선택 → 사유 목록 → 기타 선택 → 키보드를 열어도 입력칸이 가려지지 않고 → 3점·기타로 제출 → 완료 화면에 `저장한 점수`·3점·공개 제외 안내가 함께 보인다. [키보드](evidence/android-keyboard.png) · [3점 완료](evidence/android-done-3star.png)
+
 # UI 이어서 정리 · 2026-12-03
 
 현준/mobile 요청("MIN-77·MINT_UI를 그대로 이어서 개선"), Claude Code AI 실행. 브랜치 `mobile/ui-improvement`(기준 `origin/main` `54fcfa8`, MIN-77 병합 이후). 연결 Linear 이슈는 확인하지 못했다(도구 없음). 화면 전이·API·인증·저장·위치·알림·탑승/하차/평가 규칙은 바꾸지 않았고, 표시와 활성 상태만 손봤다.

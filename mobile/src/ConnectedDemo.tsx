@@ -145,6 +145,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   },[notificationOpen,client,busy,onNotificationHandled]);
   function editRating(draft: RatingDraft) {
     if (!client || !ride || lock.current || pendingRating) return;
+    setError('');
     const version = ++draftVersion.current;
     setScore(draft.score); setCodes(draft.reasonCodes); setText(draft.otherText); setDraftSaved(false);
     void client.saveRatingDraft(ride.rideId, draft).then(() => { if (version === draftVersion.current) setDraftSaved(true); }).catch(() => {
@@ -402,7 +403,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
                   <View style={{ flex: 1, minWidth: 140, gap: 8 }}>
                     <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-                      <RouteBadge routeNo={bus.routeNo} />
+                      <RouteBadge routeNo={bus.routeNo} size="lg" />
                       {!!tag && <Chip label={tag} tone="neutral" />}
                       {minutes !== null && minutes <= 3 && <Chip label="곧 도착" icon="clock" tone="peach" />}
                     </View>
@@ -411,7 +412,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                   <View style={{ alignItems: 'flex-end', marginLeft: 'auto' }}>
                     <T v="caption">도착 예정</T>
                     {minutes !== null
-                      ? <Text maxFontSizeMultiplier={2.2} style={[type.number, { fontSize: 30, lineHeight: 36, color: tokens.color.ink }]}>{minutes}<Text style={{ fontFamily: font.bold, fontSize: 17 }}>분</Text></Text>
+                      ? <Text maxFontSizeMultiplier={2.2} style={[type.number, { fontSize: 26, lineHeight: 32, color: tokens.color.ink }]}>{minutes}<Text style={{ fontFamily: font.bold, fontSize: 17 }}>분</Text></Text>
                       : <T v="label" color={tokens.color.warn} style={{ marginTop: 6 }}>{fresh ? '정보 없음' : '새로고침 필요'}</T>}
                   </View>
                 </View>

@@ -106,7 +106,7 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
     {active && <View style={{ gap: 8 }}>
       <View style={styles.divider} />
       <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-        <View style={{ flexGrow: 1, flexBasis: 140 }}><Button variant="tonal" size="md" icon="flag" label={editing ? '닫기' : '내릴 곳 변경'} disabled={busy} onPress={() => { setEditing(!editing); setMenu(false); setSelected(null); }} /></View>
+        <View style={{ flexGrow: 1, flexBasis: 140 }}><Button variant="tonal" size="md" label={editing ? '닫기' : '내릴 곳 변경'} disabled={busy} onPress={() => { setEditing(!editing); setMenu(false); setSelected(null); }} /></View>
         <View style={{ flexGrow: 1, flexBasis: 140 }}><Button variant="tonal" size="md" icon="x" label={menu ? '닫기' : '이용 종료'} accessibilityLabel={menu ? '이용 종료 메뉴 닫기' : '이용 종료'} disabled={busy} onPress={() => { setMenu(!menu); setEditing(false); }} /></View>
       </View>
       {editing && <View style={{ gap: 8, paddingTop: 4 }}>
