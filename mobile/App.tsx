@@ -29,7 +29,8 @@ function Shell() {
   const [tab, setTab] = useState<Tab>('map');
   const selectTab = (next: Tab) => { setTab(next); scroll.current?.scrollTo({ y: 0, animated: true }); };
   const [development, setDevelopment] = useState(false);
-  const [sourceMode, setSourceMode] = useState<string>('DEMO');
+  // 서버 데이터 종류는 첫 응답에서 알 수 있다. 모르는 동안에는 칩을 숨긴다(DEMO로 단정하지 않음).
+  const [sourceMode, setSourceMode] = useState<string>('');
   const [notificationOpen, setNotificationOpen] = useState<RideOpen | null>(null);
   const acknowledge = useCallback((id: string) => setNotificationOpen(current => current?.requestId === id ? null : current), []);
   useEffect(() => subscribeRideOpens(event => { setDevelopment(false); selectTab('ride'); setNotificationOpen(event); }), []);
@@ -59,7 +60,7 @@ function Shell() {
         <BrandMark size={34} />
         <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
           <Text accessibilityRole="header" maxFontSizeMultiplier={1.4} style={{ fontFamily: font.extrabold, fontSize: 20, lineHeight: 26, letterSpacing: -0.5, color: tokens.color.ink }}>진주동행버스</Text>
-          <Chip label={sourceMode === 'LIVE' ? 'LIVE' : 'DEMO'} tone={sourceMode === 'LIVE' ? 'sky' : 'neutral'} />
+          {!!sourceMode && <Chip label={sourceMode === 'LIVE' ? 'LIVE' : 'DEMO'} tone={sourceMode === 'LIVE' ? 'sky' : 'neutral'} />}
         </View>
         <IconButton icon="bell" label="내 이동 열기" onPress={() => selectTab('ride')} />
       </View>
