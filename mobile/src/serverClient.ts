@@ -65,6 +65,12 @@ export class ServerClient {
   async hasSavedInstallation() { return !!await this.store.get(this.key('token')); }
   /** 기기에 남은 마지막 이용 id를 지운다(끝난 이용을 다시 열지 않게). */
   async forgetRide() { await this.store.remove(this.key('ride')); }
+  /** 끝난 이용의 평가 초안·미전송 평가·이용 id를 모두 버린다('다음에 할게요' 선택). */
+  async discardFinishedRide(id: string) {
+    await this.clearRatingDraft(id);
+    await this.store.remove(this.key(`rating.${id}`));
+    await this.forgetRide();
+  }
   setPushToken(body: S['PushTokenRequest']) { return this.request<void>('/installations/me/push-token', 'PUT', body); }
   removePushToken() { return this.request<void>('/installations/me/push-token', 'DELETE'); }
   async connect() {

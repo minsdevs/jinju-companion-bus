@@ -762,7 +762,13 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
           })} />
           <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap' }}>
             {!draftSaved && !pendingRating && score !== null && <Button variant="text" size="md" label="임시 저장" disabled={busy} onPress={() => editRating({ score, reasonCodes: codes, otherText: text })} />}
-            <Button variant="text" size="md" label="다음에 할게요" disabled={busy} onPress={() => { setRide(null); clearLookup('stops'); onTabChange?.('map'); if (query.trim()) void run(searchStops); }} />
+            <Button variant="text" size="md" label="다음에 할게요" disabled={busy} onPress={() => {
+              // 처음으로와 같은 상태로 만든다: 평가 초안·미전송 평가·이용 id를 모두 버린다.
+              if (ride) void client?.discardFinishedRide(ride.rideId);
+              setRide(null); setScore(null); setCodes([]); setText(''); setDraftSaved(false); setPendingRating(false);
+              clearLookup('stops'); onTabChange?.('map');
+              if (query.trim()) void run(searchStops);
+            }} />
           </View>
         </Card>}
 
