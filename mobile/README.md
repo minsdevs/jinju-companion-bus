@@ -1,101 +1,93 @@
-# 모바일 DEMO 화면 실행
+# Mobile
 
-**2026-11-17 현재 전달본:** 민트 APK(소스33496ad)와 새80.20초 시연 영상의 Linear 전달·재다운로드8/8 해시·ZIP 복원/CRC·APK 일치를 확인했습니다. [현재 MIN-71 전달본·설치/사용법·알려진 우회](MIN71_HANDOFF.md)을 따르세요. 최종 발표 PDF/PPT 대조만 자료 미준비로 남아 있습니다.
+진주동행버스 앱입니다. React Native와 Expo로 만들었고 Android·iPhone·웹에서 실행합니다. 담당은 배희원입니다.
 
-**2026-11-14 디자인 변경:** 희원 요청의 민트 스탠다드 디자인을 기존 사용자 흐름에 적용했습니다. 지도·검색·하단 카드와 지도/버스/내 이동 탭을 사용합니다. 새 UI 확인은 [민트 적용 기록](MINT_UI.md)을 따릅니다. 아래 11/13 APK·영상은 변경 전 화면의 전달 이력입니다.
+<p>
+  <img src="evidence/showcase-1-map.jpg" width="19%" alt="지도">
+  <img src="evidence/showcase-3-buses.jpg" width="19%" alt="버스 비교">
+  <img src="evidence/showcase-4-riding.jpg" width="19%" alt="탑승 중">
+  <img src="evidence/showcase-5-live-pill.jpg" width="19%" alt="상단 표시">
+  <img src="evidence/showcase-7-done.jpg" width="19%" alt="평가 완료">
+</p>
 
-**2026-11-13 시연 전달:** 사용자용 코드 PR69(main `f2abc20`)의 소스 `08180e5`로 JS 내장 Android Release를 빌드·새 가상 기기 전체 흐름·2배 글자·실제 지도·83.75초 영상을 확인했습니다. APK/영상·분할 파일 복원·기여·제한은 [MIN-71 인계](MIN71_HANDOFF.md)를 따릅니다. 최종 발표 PDF/PPT 대조는 자료 미준비로 남아 있습니다.
+## 기능
 
-**2026-11-09 사용자 화면 정리:** 기본 화면은 기존 HTTP DEMO의 지도→정류장·버스 비교→목적지→탑승→하차→평가로 연결합니다. 서버 주소는 `EXPO_PUBLIC_API_URL`, 시험 화면은 `EXPO_PUBLIC_DEVELOPMENT_TOOLS=1` 개발 빌드에서만 표시합니다. [현재 실행·시연·검증·제약](USER_DEMO.md)을 먼저 읽으세요. 아래 10월 기록은 당시 시험 화면의 이력입니다. 실차·원격 푸시 성공으로 해석하지 않습니다.
+- 진주 지도와 주변 정류장, 내 위치 기준 거리 표시
+- 출발 정류장 → 도착 정류장 → 버스 순서의 경로 찾기
+- 버스 카드: 차량 번호, 도착 예정, 이동 정류장 수, 차량 평점
+- `위치와 함께 탑승`, 탑승 중 다음 정류장·남은 정거장(5초마다 갱신)
+- Android 탑승 중 상단 표시(진행 알림·상단 알약·1정거장 전 알림)
+- 하차 후 별점과 사유 평가, 연결이 끊겨도 입력을 지키고 다시 보내기
+- 앱을 다시 열면 진행 중 이용 복구
 
-**2026-10-27 QA/시연 갱신:** Windows 시험 호스트 수정·입력 키보드 닫기·익명 설치 격리·iPhone Release 서명 갱신은 [MIN-67 결과](QA_CHECKS.md), 발표용 빌드/영상과 남은 인계는 [MIN-74](MIN74_HANDOFF.md)를 따른다. iPhone 내장 번들 빌드와 Metro가 필요한 Android debug APK를 구분한다.
+화면별 흐름은 [SCREEN_FLOW.md](SCREEN_FLOW.md), 시연 순서는 [USER_DEMO.md](USER_DEMO.md)에 있습니다.
 
-**2026-10-24 현재 안내:** 아래 날짜별 기록은 당시 결과다. NAVER 실제 지도는 로컬 iOS·Android 개발 빌드에 연결했다. 설정·무료량·실패 경로는 [지도 안내](MAPS_SETUP.md), Android 가상 기기 실행은 [검증 기록](ANDROID_CHECKS.md), 선택 기능 제외는 [고정 기록](OPTIONAL_FEATURES.md)을 따른다. 기존 100번 Mock, 정적 110/120번 자료, 실제 HTTP DEMO 서버 패널을 구분한다. LIVE 운행·원격 푸시·실차 관찰은 완료로 주장하지 않는다.
+## 기술
 
-실제 Spring DEMO 서버에 연결하는 시험은 [MIN-55 실행·검증·제약](SERVER_SETUP.md)을 따른다. 기존 화면 Mock과 실제 HTTP 응답/실시간 운행을 구분한다.
+| 항목 | 버전·라이브러리 |
+| --- | --- |
+| 런타임 | Expo 57, React Native 0.86, React 19.2, TypeScript 5.9 |
+| 지도 | `@mj-studio/react-native-naver-map` 2.9.1(NAVER Maps) |
+| 위치·알림 | `expo-location`, `expo-notifications` |
+| 저장 | `expo-secure-store`(설치 토큰·진행 중 이용) |
+| 화면 | Pretendard 글꼴, `react-native-svg` 아이콘, 공통 디자인 컴포넌트(`src/ui.tsx`) |
+| Android 모듈 | `modules/ride-live`(Kotlin): 탑승 중 진행 알림과 상단 표시 |
+| API 타입 | `contracts/openapi.yaml`에서 생성한 `src/api.generated.ts` |
 
-희원 / mobile / MIN-41 · 2026-10-08
+## 실행
 
-지도 홈부터 평가까지 RN/Expo 화면을 임시 데이터로 확인한다. 화면 위의 DEMO 표시와 시험 상태 버튼으로 정상·0/4/5건·로딩·빈값·API 실패·오프라인·차량 불확실·오래된 정보를 전환한다. 서버 요청, 실제 지도, 위치 조회, 기기 알림은 연결하지 않았다.
+Node 24와 pnpm 11을 씁니다. 서버는 [backend](../backend/README.md)에서 먼저 켭니다.
 
-## 설치와 실행
-
-Node 24와 pnpm 11을 사용한다. 이 PC에서 확인한 버전은 Node 24.19.0, pnpm 11.19.0, Expo 57.0.27, React 19.2.3, RN 0.86.3, TypeScript 5.9.3이다. [Expo 공식 최소 TypeScript 템플릿](https://docs.expo.dev/more/create-expo/)의 호환 의존성을 기준으로 했다. 기기 서명·네이티브 설정·개발 빌드는 MIN-42에서 확인한다.
-
-```sh
+```bash
 cd mobile
 pnpm install --frozen-lockfile
-pnpm web
+EXPO_PUBLIC_API_URL=http://localhost:8080 pnpm web        # 웹
+EXPO_PUBLIC_API_URL=http://10.0.2.2:8080 pnpm start --dev-client   # Android 에뮬레이터
 ```
 
-현재 PC에는 node/npm이 PATH에 없으므로 Codex 번들 런타임으로 실행했다. 새 터미널에서도 같은 환경을 쓰려면 다음을 먼저 실행한다. 개인 PC의 경로이며 다른 PC에서는 본인의 Node/pnpm 설치를 사용한다.
+| 환경 | 서버 주소 |
+| --- | --- |
+| Android 에뮬레이터 | `http://10.0.2.2:8080` |
+| 실제 휴대폰 | 서버 PC의 같은 Wi-Fi 주소 또는 HTTPS 주소 |
+| 웹 | `http://localhost:8080` |
 
-```sh
-export PATH="/Users/baehuiwon/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:/Users/baehuiwon/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:$PATH"
-```
+지도 설정은 [MAPS_SETUP.md](MAPS_SETUP.md), iPhone 빌드는 [DEVICE_SETUP.md](DEVICE_SETUP.md)에 있습니다.
 
-브라우저에서 내 위치/알림 권한 안내를 눌러도 OS 권한을 요청하지 않는다. 설명 화면에서 허용·거부 시험을 고르는 Mock이다. 실행 중 입력은 메모리에만 보존되며 앱 종료·페이지 새로고침 후 복구는 MIN-50/54에서 구현한다.
+## 검사
 
-## 눌러볼 순서
-
-1. 정류장 변경 → 빈 목록: 정류장 이름과 “현재 도착 정보가 없어요”·새로고침·정류장 변경을 확인한다. 방향 메뉴는 없어야 한다. 새로고침 → 이 방향 버스 보기. 0/4/5건을 바꿔 평균 공개와 회색 별을 비교한다.
-2. 후보 선택 → 목적지. 탑승 위치인 14번째를 선택해 오류를 확인하고 15번째 또는 같은 이름의 이후 43번째를 선택한다. 직접 찾기는 이름 검색을 지원하며 실제 지도 선택은 후속 구현이다.
-3. 목적지 확인 → 탑승했어요. 목적지 변경 후 뒤로 가면 원래 목적지를 유지한다. 시스템 뒤로는 탑승을 종료하지 않는다.
-4. 알림 권한 안내 → 거부 시험 → 권한 요청 시험. 수동 확인 안내를 확인한다.
-5. 하차했어요 → 하차 완료. 중간 하차도 COMPLETED로 평가에 진입한다. 잘못 탄 버스 취소는 CANCELLED로 구분한다.
-6. 3점을 고르고 제출해 사유 누락을 확인한다. 기타를 선택해 짧은 글 입력 후 오프라인 상태에서 제출한다. 입력이 유지되면 연결 복구 후 재시도 준비 → 평가 제출로 DEMO 결과를 확인한다.
-7. 평가 건너뛰기는 홈으로 이동하며 같은 실행 중 평가 이어쓰기가 가능하다. 새 버스를 선택하면 이전 평가 입력을 새 이용에 가져오지 않는다.
-
-시안 기준은 [MIN-38 화면 흐름](SCREEN_FLOW.md)이다. 최종 v1과 문서 이동·오류 복구를 개별 대조했고 PR #9로 main에 반영했다. 다른 팀원의 흐름 확인은 완료 조건이 아니다.
-
-## 계약과 검사
-
-`src/api.generated.ts`는 저장소 contracts/openapi.yaml 1.0.0에서 생성했다. 노선·정류장·사유는 계약 예시를 사용하고 sourceMode는 DEMO다. 0/4/5건·방향 미확인·탑승 위치 미확인은 시험 변형이다. 관측 시각은 원칙적으로 null이며 오래된 정보 시험만 명시적인 시연 시각을 사용한다. 차량 확인·점수·시각은 실제 지원 근거가 아니다.
-
-```sh
-pnpm run contract:generate
+```bash
+pnpm run contract:generate   # API 타입 다시 만들기
 pnpm run typecheck
-pnpm test
+pnpm test                    # 50개
 pnpm run export:web
-pnpm peers check
 ```
 
-계약 변경 시 생성 파일을 다시 만들고 fixtures·타입·실제 화면을 확인한다. 계약 원본은 backend 소유이며 MIN-40에서 mobile 필수 호환 수정 승인을 받아 함께 반영했다. LIVE typed HTTP client·설치 토큰 보안 저장은 아직 없으며 실제 서버 연결로 오인하지 않는다.
+`scripts/verify-server.ts`, `verify-ride.ts`, `verify-notifications.ts`는 실제 서버에 앱의 서버 연결 코드(`src/serverClient.ts`)로 선택·복구·탑승·하차·평가·알림 토큰 흐름을 돌려 봅니다.
 
-## 실제 확인과 남은 검증
+## 구조
 
-- 2026-10-10 계약 v1 검증: typecheck·테스트 13개·웹 export 통과. null 방향·탑승 위치·다른 노선/방향 후보 거부, 선택한 occurrence 기준 목적지 순서, 취소/하차·입력 검증·재시도를 확인했다. 예시 복사·문구 고정·권한 Mock 자체를 비교하는 테스트는 제거했다.
-- Chrome 320px 실제 화면에서 미확인 방향/탑승 위치의 메뉴와 선택 차단, 정상 탑승·하차·평가, 잘못된 목적지, 오프라인 입력 보존/DEMO 재시도를 확인했다. 페이지 오류 0건. 기존 PR #10의 12단계 흐름 대조는 웹 DEMO 범위다.
-- 화면 캡처: [평가 4건](evidence/four-ratings-320.jpg), [알림 거부](evidence/permission-denied-320.jpg), [평가 입력 보존](evidence/offline-rating-320.jpg), [DEMO 평가 결과](evidence/completed-320.jpg). 캡처는 스크롤 위치의 화면이며 전체 사용 흐름의 완료 증거를 대신하지 않는다.
-- 2026-10-14 큰 글자 확인: 희원이 iPhone 17 / iOS 27.0.1에서 손쉬운 사용의 더 큰 텍스트를 최대 크기로 설정했다. 글자 확대를 확인하고 정류장 선택 → 후보·목적지 선택 → 탑승 → 하차 → 평가 완료까지 실제 조작했으며, 각 화면의 핵심 문구·버튼·입력 글자가 잘림·겹침 없이 보인다고 확인했다. 최초 잘림 보고는 같은 설정으로 재시도했을 때 재현되지 않았다. 원인 해결을 주장하거나 확인되지 않은 스타일 수정을 하지 않았다.
-- 실행 주체: 실기기 화면·최대 글자·완료 흐름 확인은 희원, 개발 서버 재시작·기기 실행 요청·iOS 번들 수신 로그·기존 테스트 13개 및 typecheck 확인은 요청받은 Codex AI다. 기준 코드 main 67a80c8, 앱 0.0.1 / Expo 57.0.27 / RN 0.86.3. 새 실기기 캡처는 수집하지 않았으며 사용자 확인 진술과 실행 로그를 근거로 구분한다.
-- 미검증: Android 설치·큰 글자, iOS 모든 화면/상태 조합·화면 안전 영역 전체 검사, 실제 권한·GPS·지도·알림, 서버 통신, 앱 재실행 입력 복구. 이번 결과는 iPhone의 확인한 Mock 흐름 범위이며 전체 OS 지원 완료를 뜻하지 않는다.
-- 제약: 시험 노선/방향은 한 묶음. 방향과 탑승 occurrence가 확인된 후보만 메뉴/선택을 제공한다. 미확인 또는 빈 목록은 정류장 유지·새로고침·정류장 변경으로 복구한다. 선택 이후 목적지는 선택한 탑승 occurrence를 기준으로 검사한다. 사유는 v1에서 OTHER만 유지하며 추가 목록과 상세 사유 집계는 MIN-53/54에서 다룬다.
+| 경로 | 내용 |
+| --- | --- |
+| `App.tsx` | 앱 셸, 탭, 서버 모드 표시 |
+| `src/ConnectedDemo.tsx` | 지도·경로 찾기·탑승·평가 화면 |
+| `src/RideJourney.tsx` | 탑승 중 화면과 진행 표시 |
+| `src/routePlan.ts` | 갈 수 있는 도착지와 버스 계산 |
+| `src/serverClient.ts` | 서버 API 호출, 토큰·재시도 |
+| `src/StopMap*.tsx`, `src/deviceLocation*.ts` | 지도와 위치 |
+| `src/ui.tsx` | 디자인 토큰과 공통 컴포넌트 |
+| `modules/ride-live/` | Android 탑승 상태 모듈 |
+| `evidence/` | 화면 캡처와 빌드 기록 |
 
-MIN-41의 코드·웹 DEMO 검사와 PR #10/#12 main 반영 및 위 iPhone 큰 글자 검증을 확인했다. 다른 팀원의 확인·승인은 요구하지 않는다. MIN-42의 기기 설치·서명 결과는 별도 기록하고, MIN-46/50/51/54는 지도·복구·알림·평가 보존을 이어간다. Actions·자동 CI·유료 빌드는 추가하지 않았다.
+## 기록
 
-2026-10-10 MIN-40 답변 반영 검증: 테스트 14개·typecheck·웹 export 통과. 브라우저에서 빈 도착 목록의 정류장 유지·방향 메뉴 없음·재시도 버튼을 확인했다. [빈 도착 목록 화면](evidence/empty-arrivals.png).
-
-MIN-42 iPhone 개발 빌드 준비·확인 결과는 [DEVICE_SETUP.md](DEVICE_SETUP.md)를 따른다.
-재현: 정류장 변경에서 방향 미확인·탑승 위치 미확인을 선택하면 메뉴가 없어야 한다. 정상→이 방향 버스 보기 후 같은 시험 상태로 바꾸면 후보 선택 버튼이 비활성화되어야 한다. 평가 상세 열기는 탑승 선택을 바꾸지 않는다. 기존 빈 도착 목록 증거는 [화면](evidence/empty-arrivals.png)을 참고한다.
-
-## MIN-46 정적 목적지 준비 · 진행 중
-
-2026-10-14 희원/mobile 요청으로 Codex AI가 구현·검사했다. 홈의 “정적 노선으로 목적지 고르기”에서 MIN-44의 110/120번 양방향 목록을 시험한다. 기존 100번 Mock 탑승 상태와 분리하며 실제 차량·도착·탑승 API로 연결하지 않는다.
-
-`src/min44-destinations.json`은 `data/fixtures/min44-destinations.json`의 byte 동일 스냅샷이다. Metro 앱 루트 안에서 묶기 위한 복사본이며 수정 원본은 Data 영역이다. 갱신은 인계 파일을 다시 복사하고 아래 시험을 실행한다. 파일의 fixture ID는 실제 서버 ID로 보내지 않는다. 방향 이름 null은 그대로 표시하며 코드 1/2를 임의로 상행/하행으로 해석하지 않는다.
-
-확인 순서: 열기 → 120번 방향 코드 1 → 시청 검색 → 진주시청(정류장 35006, 20번째) 선택 → 직접 찾기에서 시청 검색 → 반대 방향 35005 선택 시 차단 → 이후 목록의 21번째 진주기계공업고등학교 선택 → 정적 목적지 확인. 직접 찾기에서 “기계”로 검색해 같은 이후 정류장을 선택해도 확정된다. 종점 탑승이면 이후 목록이 비고, 다른 탑승 정류장/노선으로 다시 선택할 수 있다.
-
-실제 결과: 테스트 16개·typecheck·웹 export 통과. 320×740 Codex 브라우저에서 빈 검색 결과, 동명 반대 방향 표시·차단, 목록/직접 검색 목적지 확정을 Codex AI가 실제 조작했다. [목적지 확인 캡처](evidence/min46-destination-320.jpg)는 스크롤 하단의 화면이다. 네 방향의 이전/같은 정류장 차단·종점 이후 빈 목록·합성 재방문 occurrence는 자동 시험으로 확인했다. 버튼 최대 너비를 제한해 긴 정류장 문구가 줄바꿈되도록 했다. React 점검: 안정적인 route/occurrence 키, 이벤트 내 선택 초기화, 별도 컴포넌트, 명시적 입력 라벨, fixture 모드 검사 적용.
-
-남은 조건: 지도 SDK/키가 미정(사용자도 준비 여부 미확인), 실제 지도 선택·위치 허용/거부·지도 키 오류 검증 미실행. 민석 결정 후 해당 SDK 조건으로 구현·시험해야 한다. MIN-45 서버 조회는 DEMO 인계이며 MIN-44 실제 DB 적용과 서버 ID·staging/실요청 연결 검증은 별도다. 이번 추가 목록은 차량 비교/탑승 API와 연결하지 않았다. 실제 지도·서버/비교 통합·새 목록의 큰 글자/실기기 검증 전 MIN-46 전체 Done으로 표시하지 않는다.
-
-
-### MIN-46 정적 목적지 통합 재검증 · 2026-10-19
-
-최신 main `9e72426`을 병합하고 홈의 정적 목적지/서버 연결 패널을 모두 보존했다. Codex AI가 테스트21개·typecheck·웹 export·MIN-44 fixture byte 일치·diff 검사를 통과했고, 브라우저에서 두 패널과 정적 노선/검색 표시를 재확인했다. 10/14의 목록·직접 검색·반대편 차단/320px 캡처 근거는 유지한다. Native·최대 글자 추가 검증은 미실행이다.
-
-NAVER Maps 방향은 10/14 Linear 결정으로 정해졌으나 계정·Client ID·실제 남은 무료량·상한/초과 차단·SDK 호환 확인은 남았다. 이번 정적 목적지 코드는 별도 DEMO이며 서버 Ride ID로 전송하지 않는다. 실제 지도·위치 권한·지도 키 오류·LIVE 검증과 MIN-46 전체 완료는 여전히 미완료다.
-
-10/19 추가 실기기 관찰: 희원이 iPhone17/iOS27.0.1의 최대 손쉬운 사용 글자 크기에서 120번 방향1·진주시청35006 탑승 → 진주기계공업고등학교 목적지를 이후 목록과 ‘기계’ 직접 검색 두 방법으로 확인했고 잘림/겹침이 없었다. 위 Native·큰 글자 미실행 기록 중 이 정적 경로는 추가 확인으로 갱신한다. 실제 지도·키 오류·전체 OS/상태 검증은 남아 있다. [MIN-58 조회 복구·관찰 기록](USABILITY_CHECKS.md).
+| 문서 | 내용 |
+| --- | --- |
+| [MINT_UI.md](MINT_UI.md) | UI 변경 기록(민트 UI → 파스텔 UI → 경로 찾기 흐름) |
+| [SERVER_SETUP.md](SERVER_SETUP.md) | 앱·서버 연결, 토큰, 입력 보존, 탑승 복구, 로컬 알림 |
+| [ANDROID_CHECKS.md](ANDROID_CHECKS.md) | Android 빌드와 전체 흐름 검사 |
+| [DEVICE_CHECKS.md](DEVICE_CHECKS.md) | iPhone 실기기 알림·권한·복구 검사 |
+| [QA_CHECKS.md](QA_CHECKS.md) | 통합 QA에서 고친 문제 |
+| [USABILITY_CHECKS.md](USABILITY_CHECKS.md) | 조회 실패 복구 개선 |
+| [OPTIONAL_FEATURES.md](OPTIONAL_FEATURES.md) | 선택 기능 현황(상단 표시·NFC·원격 푸시) |
+| [MIN74_HANDOFF.md](MIN74_HANDOFF.md) | 중간발표 준비 |
+| [MIN71_HANDOFF.md](MIN71_HANDOFF.md) | 시연 영상·APK 전달 |

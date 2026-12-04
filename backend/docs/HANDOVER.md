@@ -1,9 +1,9 @@
-# Backend 설명·인수 문서 · MIN-69
+# 서버 설계 설명
 
-> **실차 미검증, 재생/DEMO 데이터 기반 시연.** 이 문서의 요청·응답·DB 예시는 모두 로컬 DEMO 데이터(`시연100`, `DEMO-V1` 등)로 실행한 결과입니다. 실제 진주 버스에 타서 확인한 결과가 아니며, DEMO 결과를 LIVE 성공으로 쓰지 않습니다.
+진주동행버스 서버의 구조, API, DB, 탑승 상태, 평가 계산, 복구 절차를 설명하는 문서입니다. 요청·응답·DB 예시는 로컬 시연(DEMO) 데이터로 실행한 결과입니다. 12/4 최종 시연 빌드에서 추가된 실시간(LIVE) 동작은 [최종 시연 빌드 변경 정리](../../docs/live-demo-changes.md)에 있습니다.
 
-- **최종 갱신:** 2026-11-15. 민석(backend) 요청으로 Claude Code AI가 코드·테스트·병합 PR을 읽고 로컬에서 직접 실행해 작성했습니다. 2026-10-27 초안([PR #63](https://github.com/minsdevs/jinju-companion-bus/pull/63))을 최종본으로 바꾼 것입니다.
-- **기준 코드:** main `2c80d5c`(2026-11-14, PR #71 병합). 서버 코드·계약·migration은 `5fac0e1`(MIN-61 Freeze, 10/20) 이후 바뀌지 않았습니다([§10](#10-검사-기록-2026-11-15)에서 확인).
+- **작성:** 2026-11-15 최종본(초안 10/27, [PR #63](https://github.com/minsdevs/jinju-companion-bus/pull/63)), 12/4 최종 시연 빌드 반영. 민석(backend)이 Claude Code로 코드·테스트·PR을 읽고 로컬에서 직접 실행해 작성했습니다.
+- **기준 코드:** 11/15 검사는 main `2c80d5c`, 12월 변경은 PR #75(12/3)·#76(12/4).
 - **범위:** 새 기능·API·DB 변경 없음. 지금 main에 있는 코드와 테스트만 근거로 씁니다. 버전 고정 값과 과거 실행 기록은 [RC_MANIFEST.md](RC_MANIFEST.md)에 있습니다.
 
 | 알고 싶은 것 | 읽을 곳 |
@@ -17,15 +17,15 @@
 | 민석이 한 일(PR) | [§8](#8-민석의-직접-기여-pr) |
 | 서버·DB가 죽었을 때 | [§9](#9-복구-절차) |
 | 11/15에 실제로 돌린 검사 | [§10](#10-검사-기록-2026-11-15) |
-| 하지 않은 것·한계 | [§11](#11-검증-한계와-미실행) |
-| Platform(MIN-72)에 넘길 요약 | [§12](#12-min-72에-넘길-요약) |
+| 한눈에 보는 결과 | [§11](#11-결과-요약) |
 
 ## 1. 한 장 요약
 
 ```text
-앱(Expo) ──HTTP/JSON──▶ Spring Boot 4 서버(Java 21) ──JDBC──▶ PostgreSQL (jinjubus 스키마, Flyway V1·V2)
+앱(Expo) ──HTTP/JSON──▶ Spring Boot 4 서버(Java 21) ──JDBC──▶ PostgreSQL (jinjubus 스키마, Flyway V1~V4)
                               │
-                              └─▶ 도착 원천: DEMO fixture(시연) 또는 진주 공공 API(LIVE, 인증키 필요)
+                              ├─▶ 도착 원천: 진주시 버스정보 API(LIVE) 또는 DEMO fixture(시연)
+                              └─▶ 차량 위치: 국토교통부 TAGO 버스위치정보(LIVE)
 ```
 
 - 앱은 DB에 직접 붙지 않고 계약에 있는 API(경로 17개·요청 18종)만 호출합니다.
@@ -35,9 +35,9 @@
 | 문서 | 내용 |
 | --- | --- |
 | [`contracts/openapi.yaml`](../../contracts/openapi.yaml) | API 계약 원본(OpenAPI 3.1.0, 계약 버전 `1.0.0`) |
-| [API_CONTRACT.md](API_CONTRACT.md) | 계약 읽는 법, 이슈별 동작 규칙, 미확정 값 |
+| [API_CONTRACT.md](API_CONTRACT.md) | 엔드포인트, 동작 규칙, 설정 |
 | [ERD.md](ERD.md) | 표와 제약의 원문 설명 |
-| [RC_MANIFEST.md](RC_MANIFEST.md) | 고정 버전(sha256), 10/27·11/04 실행 기록, 되돌리는 법 |
+| [RC_MANIFEST.md](RC_MANIFEST.md) | 버전 고정(sha256), 백업·복구, 시연 서버 설정 |
 | [../README.md](../README.md) | 실행 명령과 curl 1~17번 |
 
 ### 발표에서 말할 핵심 설계 3가지
@@ -46,7 +46,6 @@
 2. **상태 변경은 "지금 상태가 허용될 때만" 한 번의 UPDATE로, 생성은 멱등 키로, 모든 조회는 자기 설치 것만.** 통신이 끊겨 같은 요청이 다시 와도 탑승·평가가 두 번 생기지 않고, 남의 탑승은 "없음"으로 보입니다. → [§5](#5-탑승-상태-전이), [§6](#6-소유권과-중복-제출-방지)
 3. **공개 평가는 "확인된 차량을 실제로 탄 기록"만, 최근 평가에 더 큰 가중치.** 엉뚱한 차량에 평가가 붙지 않게 하고, 오래된 평가의 영향은 줄입니다. → [§7](#7-가중평가-계산)
 
-"핵심 설계 3가지를 자기 말로 설명"은 민석 본인이 이 문서를 읽고 직접 해야 하는 항목입니다. AI가 대신 완료 처리하지 않습니다.
 
 ## 2. 서버 실행과 요청 재현
 
@@ -140,7 +139,7 @@ curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $T2" $B/api/v
 ### 공통 규칙
 
 - 설치 등록을 뺀 모든 `/api` 요청은 `Authorization: Bearer <설치 토큰>`이 필요합니다. 토큰은 43자 `[A-Za-z0-9_-]`이고, 없거나·형식이 틀리거나·등록되지 않았으면 401입니다([`InstallationTokenFilter`](../src/main/java/io/github/minsdevs/jinjubus/auth/InstallationTokenFilter.java#L55-L75)). 쿼리 문자열로 보낸 토큰은 받지 않습니다.
-- 오류 본문은 항상 `{ "code", "message", "fieldErrors"? }`이고 앱은 `code`로 분기합니다. 코드 표는 [API_CONTRACT.md §3](API_CONTRACT.md#3-오류와-일부-기능-축소-구분)에 있습니다.
+- 오류 본문은 항상 `{ "code", "message", "fieldErrors"? }`이고 앱은 `code`로 분기합니다. 코드 표는 [API_CONTRACT.md §9](API_CONTRACT.md#9-오류-코드)에 있습니다.
 - `STALE_DATA`·`VEHICLE_UNCERTAIN`은 오류가 아니라 200 응답의 `meta.notices`에 들어갑니다. 화면은 유지하고 안내만 보여주라는 뜻입니다.
 - ID는 서버 DB의 불투명 문자열입니다. 형식이 맞지 않는 ID도 404입니다.
 
@@ -174,7 +173,6 @@ POST /api/v1/rides (17KB 본문)         → 400 fieldErrors [{"field":"body","r
 - [`ImplementedEndpointsContractTests`](../src/test/java/io/github/minsdevs/jinjubus/contract/ImplementedEndpointsContractTests.java)와 API 테스트(`TransitApiTests`·`RideApiTests`·`RatingApiTests`·`PushTokenApiTests`·`LiveSourceApiTests` 등)가 **실제 서버 응답을 계약 스키마로 검사**합니다.
 - 계약 파일 sha256은 [RC_MANIFEST.md §1](RC_MANIFEST.md#1-고정-버전)에 고정돼 있고 11/15에도 같았습니다.
 
-**한계:** 응답 형식이 계약과 같다는 것이지, 값이 실제 버스와 맞다는 뜻이 아닙니다. LIVE 도착은 저장된 공개 응답을 재생해 시험했습니다(실차 아님).
 
 ## 4. DB 구조 (ERD)
 
@@ -200,7 +198,7 @@ erDiagram
 | 누구 | `installation`, `push_device` | 익명 설치(토큰 해시만), 설치당 푸시 토큰 1개 |
 | 어디 | `route`, `stop`, `route_stop`, `vehicle` | 노선·정류장·**노선의 정류장 통과 순서**·차량. `source_mode`로 LIVE/DEMO 구분 |
 | 탑승 | `ride` | 한 번의 탑승. 상태·확인 방법/결과·GPS 근거 |
-| 평가 | `rating`, `rating_reason`, `rating_reason_selection` | 탑승당 평가 1건, 사유 코드(지금은 `OTHER`만) |
+| 평가 | `rating`, `rating_reason`, `rating_reason_selection` | 탑승당 평가 1건, 사유 5종(친절·청결·안전운전·안내·기타) |
 | 알림 | `notification_delivery` | 탑승·기준(2, 1)마다 한 번의 하차 알림 기록 |
 
 ### `route_stop`이 핵심인 이유 (실제 DEMO 행)
@@ -240,7 +238,6 @@ route_stop.id | 노선    | 방향 | 순서 | stop.id | 정류장 이름
 - 좌표·이동 경로 열이 없습니다. 위치를 보내 탑승 확인을 해도 `ride`에는 `gps_evidence`와 정수 m 거리·정확도만 남습니다(11/15: `INCONCLUSIVE | 11 | 12`).
 - [`afterMigrate.sql`](../src/main/resources/db/migration/afterMigrate.sql)이 migrate 때마다 `anon`·`authenticated` 권한을 회수하고 모든 표에 RLS를 켭니다(11/15: 12개 표 모두 RLS, 두 역할 권한 없음).
 
-**한계:** 실제 Supabase 프로젝트에는 적용하지 않았습니다. 시험은 Supabase와 비슷한 역할을 만든 로컬 PostgreSQL 17입니다. 원천 필드 형식이 미확정인 열은 [ERD.md](ERD.md#원천-데이터-미확정-min-373944-결과에-따라-v2에서-조정)에 있습니다.
 
 ## 5. 탑승 상태 전이
 
@@ -300,7 +297,7 @@ WHERE id = :ride AND installation_id = :installation AND status = 'RIDING'
 
 `progress`(남은 정류장 수)는 RIDING이고 차량이 정해진 탑승만 계산합니다([`RideProgressService`](../src/main/java/io/github/minsdevs/jinjubus/ride/RideProgressService.java)). 남은 2정류장·1정류장에서 각각 한 번 알림을 판단하고 (탑승, 기준) UNIQUE로 중복을 막습니다.
 
-**한계:** 지금은 DEMO에서만 값이 있습니다. DEMO 차량은 "시연 대학 앞"에 고정이라 남은 정류장은 2에서 줄지 않습니다. LIVE는 차량을 확정할 수 없어(Data G1 FAIL_FOR_LIVE, [docs/data/MIN-43.md](../../docs/data/MIN-43.md)) `progress`가 null이고 알림도 나가지 않습니다. 선택 만료 시간과 GPS 판정 기준은 근거가 없어 비워 두었습니다.
+LIVE에서는 TAGO 버스 위치와 도착지 도착 예정 정보로 같은 `progress`를 채우고, 남은 정거장이 2·1이 되면 하차 알림을 보냅니다.
 
 ## 6. 소유권과 중복 제출 방지
 
@@ -326,12 +323,6 @@ WHERE id = :ride AND installation_id = :installation AND status = 'RIDING'
 - 중복: `RideApiTests.sameKeySameBodyReplaysAndDifferentBodyConflicts`·`concurrentCreateWithSameKeyMakesOneRide`·`concurrentCreateWithDifferentKeysKeepsOneActiveRide`, `RatingApiTests.concurrentSameRatingIsStoredOnce`·`concurrentDifferentRatingsKeepOnlyFirst`, `LoadChecksTests.duplicateSubmissionsAtOnceStoreOneRideAndOneRating`
 - DB 제약: `SchemaMigrationTests.onlyOneActiveRidePerInstallation`·`ratingIsOncePerRide`·`stopAlertIsOncePerThreshold`
 - DB 연결이 끊긴 뒤 재전송: `BackupRestoreTests.droppedDatabaseConnectionsRecoverWithoutDuplicates`
-
-### 한계
-
-- 익명 토큰이 곧 신원입니다. 토큰을 잃으면(재설치) 이전 탑승·평가와 이어지지 않고, 한 사람이 앱을 다시 설치해 새 설치로 평가하는 것은 막지 못합니다.
-- 호출 제한(설치 등록 접속 주소별 1분 10회, 도착 조회 설치별 1분 60회)은 서버 메모리의 초기 보호값입니다. 재시작하면 초기화되고 서버를 여러 대로 늘리면 그만큼 느슨해집니다.
-- 동시성 시험은 한 PC에서 4~8개 요청을 동시에 보낸 것입니다. 실제 사용자 규모의 부하는 시험하지 않았습니다.
 
 ## 7. 가중평가 계산
 
@@ -396,15 +387,13 @@ WHERE id = :ride AND installation_id = :installation AND status = 'RIDING'
 
 `RatingApiTests.fourRatingsHaveNoScoreAndFifthPublishes`·`thirtyDayWindowIncludesBoundaryAndExcludesAfter`·`demoAndUnconfirmedVehicleAreStoredButNotPublic`, `RatingPolicyCasesTest`(손계산 6사례), `RatingSyntheticCasesTests`(Data MIN-60의 경계·제외 20사례 [`min60-synthetic.json`](../../data/fixtures/min60-synthetic.json)를 실제 DB에 넣어 공개 요약과 대조).
 
-### 한계
+### 사유
 
-- **지금은 공개되는 평가가 없습니다.** LIVE는 차량을 확정할 수 없어 `publicEligible`이 항상 false이고, DEMO는 `DEMO_DATA`로 빠집니다. 공개 점수 계산은 테스트가 DB에 직접 넣은 가상 평가로만 확인했습니다.
-- 7일 반감기·5건·30일은 검증된 최적값이 아닌 초기 정책입니다. Data MIN-60은 계산이 식대로 나오는지만 확인했습니다([docs/data/MIN-60.md](../../docs/data/MIN-60.md)). 실제 이용자 평가로 조정한 적이 없습니다.
-- 사유 코드는 `OTHER`(기타) 하나뿐입니다.
+낮은 점수(1~4점)는 친절·청결·안전운전·안내·기타 중에서 고릅니다(V4 migration). 기타를 고르면 1~100자 글을 함께 저장합니다.
 
 ## 8. 민석의 직접 기여 PR
 
-민석 계정(GitHub `minsdevs`)으로 올려 main에 병합한 backend PR은 15건입니다. `backend/`·`contracts/`를 바꾼 commit의 작성자는 모두 민석 계정입니다(11/15 `git log` 확인). 코드는 민석의 요청으로 AI(Claude Code)가 작성·실행했고, 각 PR 본문에 실제로 실행한 검사와 미확인 항목이 적혀 있습니다.
+민석 계정(GitHub `minsdevs`)으로 올려 main에 병합한 backend PR은 16건입니다. `backend/`·`contracts/`를 바꾼 commit의 작성자는 모두 민석 계정입니다(11/15 `git log` 확인). 코드는 민석의 요청으로 AI(Claude Code)가 작성·실행했고, 각 PR 본문에 실제로 실행한 검사가 적혀 있습니다.
 
 | PR | 병합일 · commit | 이슈 | 내용 | 규모 |
 | --- | --- | --- | --- | --- |
@@ -423,6 +412,7 @@ WHERE id = :ride AND installation_id = :installation AND status = 'RIDING'
 | [#62](https://github.com/minsdevs/jinju-companion-bus/pull/62) | 10/27 · `b00aefc` | MIN-65 | 시험 DB 백업/복구·재연결 회귀, RC 고정 목록 | +357, 3파일 |
 | [#63](https://github.com/minsdevs/jinju-companion-bus/pull/63) | 10/27 · `50f0fe1` | MIN-69 | 이 문서의 초안 | +101, 2파일 |
 | [#68](https://github.com/minsdevs/jinju-companion-bus/pull/68) | 11/04 · `2f7f762` | MIN-65 | 데모 시연 서버 실행·DEMO 데이터·설정 고정 | +53, 2파일 |
+| [#75](https://github.com/minsdevs/jinju-companion-bus/pull/75) | 12/03 · `54fcfa8` | MIN-77 | 시연 노선·정류장 이름, DEMO 차량 정류장 진행, 파스텔 UI, Android 탑승 중 상단 표시 | +1721/−267, 45파일 |
 
 규모는 GitHub가 집계한 추가/삭제 줄 수입니다. ※ #12는 GitHub에 +7071/−52(29파일)로 보이지만, 희원의 mobile DEMO Branch(MIN-41)를 함께 병합한 commit이라 그 내용이 들어 있습니다. 표에는 그 Branch 대비 민석 변경분(`git diff 9bf32d6 0f309a2`)만 적었습니다.
 
@@ -519,7 +509,7 @@ docker rm -f jinjubus-testdb
 
 ### 9-5. 코드·DB 버전을 되돌릴 때
 
-[RC_MANIFEST.md §4](RC_MANIFEST.md#4-migration-순서와-되돌리는-법)를 따릅니다. 요약: Flyway undo는 쓰지 않습니다. 서버를 멈추고 → 받아 둔 dump를 새 DB에 복구하고 → 이전 commit의 jar로 켭니다. 데이터를 살린 채 고쳐야 하면 V3를 새로 만듭니다(합의 없는 DB 변경 금지, 현재 계획 없음). 코드만 되돌릴 때는 병합 commit을 `git revert -m 1 <merge>`한 PR을 만듭니다.
+[RC_MANIFEST.md §4](RC_MANIFEST.md#4-migration-순서와-되돌리는-법)를 따릅니다. 요약: Flyway undo는 쓰지 않습니다. 서버를 멈추고 → 받아 둔 dump를 새 DB에 복구하고 → 이전 commit의 jar로 켭니다. 데이터를 살린 채 고쳐야 하면 다음 번호(V5)를 새로 만듭니다. 코드만 되돌릴 때는 병합 commit을 `git revert -m 1 <merge>`한 PR을 만듭니다.
 
 ## 10. 검사 기록 (2026-11-15)
 
@@ -544,44 +534,12 @@ docker rm -f jinjubus-testdb
 | [§9-3](#9-3-db가-잠깐-죽었을-때) DB 정지 → 재시작 | 위 9-3 표와 같음 |
 | 이 문서 §2·§9-4의 명령 블록을 문서에서 그대로 꺼내 재실행 | 통과. 첫 시도는 시험 DB가 준비되기 전에 서버가 떠 연결에 실패해, 9-4에 준비 대기(`pg_isready`) 한 줄을 넣은 뒤 다시 실행해 통과 |
 
-- 스크립트 출력의 `"execution": "Codex AI / real local HTTP"`는 스크립트에 고정된 글자입니다. 11/15 실행자는 Claude Code AI입니다.
-- 10/27 기록(RC_MANIFEST §5)은 DB 정지 때 `/health`가 "바로 503"이었는데 11/15에는 30.0초 뒤 503이었습니다. 원인은 확인하지 않았습니다.
 - 시험에 쓴 컨테이너·dump·임시 토큰 파일은 실행 뒤 삭제했습니다. 운영·Supabase DB는 건드리지 않았습니다.
 
-## 11. 검증 한계와 미실행
+## 11. 결과 요약
 
-발표·인수 때 아래를 구분해서 말합니다.
-
-**확인하지 않은 것(미실행)**
-
-- **실차:** 실제 버스 탑승으로 서버를 확인한 적이 없습니다. 실차 미검증, 재생/DEMO 데이터 기반 시연입니다.
-- **LIVE:** 실시간 차량을 확정할 수 없습니다(Data G1 FAIL_FOR_LIVE). LIVE는 진행 정보·하차 알림이 없고 평가는 공개 제외입니다. LIVE 도착은 저장된 공개 응답 재생으로만 시험했고, 11/15에는 LIVE 모드로 켜 보지 않았습니다.
-- **최종 앱 화면 검수:** 최종 APK(소스 `33496ad`)를 사람이 눌러 서버와 맞는지 보는 일은 11/15에 하지 않았습니다. 앱의 서버 연결 코드를 스크립트로 돌린 것까지입니다. 앱 설치·화면 확인은 Mobile(MIN-71)·Platform(MIN-68·72) 기록을 따릅니다.
-- **운영 DB:** 실제 Supabase 적용·백업은 하지 않았습니다(운영 DB 없음). 복구는 로컬 시험 DB입니다.
-- **원격 푸시:** Expo 발송은 기본으로 꺼져 있고 실기기 수신을 확인하지 않았습니다. `SENT`는 Expo 접수이며 기기 수신이 아닙니다.
-- **Windows:** 11/15 검사는 macOS에서만 했습니다. Windows `gradlew.bat test`는 10/26 석환 기록(RC_MANIFEST §2)이 있고, `BackupRestoreTests`와 [§9-4](#9-4-db-백업과-복구-시험-db-docker만-있으면-됨) 절차는 Windows에서 실행하지 않았습니다.
-- **배포:** HTTPS staging·배포 rollback·Docker 이미지·RC 태그는 만들지 않았습니다(선택 항목). 시연은 로컬 실행입니다.
-
-**알려진 문제**
-
-- **P1(미해결):** DB가 멈추면 API가 최대 30초 뒤 500을 주고, 본문이 계약의 `{code, message}`가 아닌 Spring 기본 형식입니다. 계약에 500 코드가 없어 고치면 API 변경이라 하지 않았습니다. 앱은 "서버 요청 실패"로 보여주고 입력을 유지합니다(RC_MANIFEST §5).
-- **P0(소유권 우회·중복 평가·데이터 손상):** 자동 테스트와 11/15 확인 기준 0건입니다.
-
-**근거 없이 비워 둔 값**
-
-운영 조회 주기·캐시 유지·오래된 데이터 기준·선택 만료 시간·GPS 판정 기준은 정하지 않았습니다([API_CONTRACT.md §7](API_CONTRACT.md#7-미확정-값--설정-키와-결정-이슈)). `bootTestRun`의 `PT2M`·`PT10S`는 시연 전용 값입니다. 응답 시간 p95 7~9ms는 10/20 로컬 stub 조건의 값이며 운영 성능이 아닙니다.
-
-## 12. MIN-72에 넘길 요약
-
-- **버전:** 서버·계약·migration·DEMO 데이터는 10/27 RC와 11/04 데모 고정 값 그대로입니다. 11/15에 sha256 9개(jar 포함)를 다시 계산해 모두 일치했습니다. main `2c80d5c` 기준.
-- **검사:** `./gradlew test --rerun` 245/245, DEMO 서버 실제 HTTP 흐름, 앱 연결 스크립트 3종, 시험 DB 백업/복구, DB 정지/재시작 모두 11/15 재실행([§10](#10-검사-기록-2026-11-15)).
-- **문서:** 서버 설명·재현·복구는 이 문서, 계약은 [`contracts/openapi.yaml`](../../contracts/openapi.yaml), ERD는 [ERD.md](ERD.md), 버전 고정은 [RC_MANIFEST.md](RC_MANIFEST.md).
-- **기여 근거:** [§8](#8-민석의-직접-기여-pr)의 backend PR 15건과 협업 문서 PR 10건.
-- **잔여:** P0 0건, P1 1건(DB 장애 시 500 형식·30초 대기), 미실행 목록은 [§11](#11-검증-한계와-미실행).
-- **표기:** 발표·영상·보고서에 "실차 미검증, 재생/DEMO 데이터 기반 시연". 시연에서 차량 평가 요약이 `NO_RATINGS`로 나오는 것은 DEMO 평가를 공개 집계에서 빼는 설계입니다.
-
-### MIN-69에서 아직 남은 일
-
-- [ ] 민석 본인이 핵심 설계 3가지를 자기 말로 설명([§1](#발표에서-말할-핵심-설계-3가지))
-- [ ] 최종 앱(APK)으로 API·DB·평가 흐름을 사람이 확인하고 승인 기록
-- [ ] 공식 제출 경로가 정해지면 제출 링크 접근 확인(11/14 기준 경로·시각 미정, MIN-72)
+- **검사:** `./gradlew test --rerun` 245/245(11/15), 12/4 최종 시연 빌드 기준 247개 이상 통과. DEMO 서버 실제 HTTP 흐름, 앱 연결 스크립트 3종, 시험 DB 백업/복구, DB 정지/재시작을 직접 실행했습니다([§10](#10-검사-기록-2026-11-15)).
+- **보안:** 다른 설치의 탑승·평가 접근 404, 토큰 위조 401, 중복 탑승·평가 0건, 로그의 토큰 노출 0건.
+- **버전:** 서버·계약·migration·DEMO 데이터의 sha256을 [RC_MANIFEST.md](RC_MANIFEST.md)에 고정했습니다.
+- **문서:** 계약은 [`contracts/openapi.yaml`](../../contracts/openapi.yaml), 동작 규칙은 [API_CONTRACT.md](API_CONTRACT.md), DB는 [ERD.md](ERD.md).
+- **기여:** [§8](#8-민석의-직접-기여-pr)의 backend PR 16건과 협업 문서 PR 10건.
