@@ -14,7 +14,11 @@ export function readBoardLocation() {
 export async function currentPosition(): Promise<{ lat: number; lng: number } | null> {
   try {
     if (!(await Location.getForegroundPermissionsAsync()).granted) return null;
-    const sample = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-    return { lat: sample.coords.latitude, lng: sample.coords.longitude };
+    // 실내에서는 fix가 늦다. 시작 화면이 기다리지 않도록 3초에서 포기한다.
+    const sample = await Promise.race([
+      Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }),
+      new Promise<null>(resolve => setTimeout(() => resolve(null), 3000)),
+    ]);
+    return sample ? { lat: sample.coords.latitude, lng: sample.coords.longitude } : null;
   } catch { return null; }
 }

@@ -123,6 +123,8 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [mapFocus, setMapFocus] = useState<{ lat: number; lng: number; zoom?: number; seq?: number } | null>(null);
   // 목록을 불러오는 기준(지도 중심). 거리 표시 기준은 origin(내 위치)이다.
   const [mapCenter, setMapCenter] = useState<{ lat: number; lng: number }>({ lat: 35.1802, lng: 128.1076 });
+  const [locating, setLocating] = useState(false);
+  const locatingRef = useRef(false);
   const viewportTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // 지도 이동 시 같은 구역을 반복 조회하지 않도록 좌표를 반올림해 캐시한다(반경 1km, 60초).
   const nearbyCache = useRef(new Map<string, { at: number; data: Awaited<ReturnType<ServerClient['nearby']>>; lat: number; lng: number }>());
@@ -415,7 +417,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
 
   /** 지도를 옮겨 멈추면 그 중심의 주변 정류장을 다시 불러온다(디바운스). */
   function handleViewport(center: { lat: number; lng: number }) {
-    if (developer || busy || !client || arrivals || route) return;
+    if (developer || !client || arrivals || route) return;
     // 이미 불러온 중심에서 150m 안쪽이면 요청하지 않는다(작은 흔들림 무시).
     if (lastNearby.current && distanceMeters(lastNearby.current, center) < 150) { setMapCenter(center); return; }
     if (viewportTimer.current) clearTimeout(viewportTimer.current);
@@ -428,13 +430,19 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     }, 500);
   }
 
-  /** 위치를 한 번만 써서 주변 정류장을 불러온다(실패하면 검색 안내). */
+  /** 위치를 한 번만 써서 주변 정류장을 불러온다. 위치를 기다리는 동안 화면 전체를 잠그지 않는다. */
   async function loadNearby(api: ServerClient) {
-    const here = await readBoardLocation().catch(() => null);
-    if (!here) { setError('위치를 사용할 수 없어요. 정류장 이름으로 검색해 주세요.'); return; }
-    setOrigin({ lat: here.location.lat, lng: here.location.lng });
-    setMapFocus({ lat: here.location.lat, lng: here.location.lng, zoom: 14, seq: Date.now() });
-    setStops(await nearbyCached(api, here.location.lat, here.location.lng, 800));
+    if (locatingRef.current) return;
+    locatingRef.current = true; setLocating(true); setError('');
+    try {
+      const here = await readBoardLocation().catch(() => null);
+      if (!here) { setError('위치를 사용할 수 없어요. 정류장 이름으로 검색해 주세요.'); return; }
+      setOrigin({ lat: here.location.lat, lng: here.location.lng });
+      setMapFocus({ lat: here.location.lat, lng: here.location.lng, zoom: 14, seq: Date.now() });
+      setStops(await nearbyCached(api, here.location.lat, here.location.lng, 800));
+    }
+    catch { setError('주변 정류장을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'); }
+    finally { locatingRef.current = false; setLocating(false); }
   }
 
   async function searchStops() {
@@ -523,7 +531,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
           {!arrivals && !route && <>
             {!developer && (stops?.items.length ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>출발 정류장을 선택해주세요</T>
               : !stops ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>출발 정류장을 선택해주세요</T> : null)}
-            {!developer && !origin && <Button variant="tonal" icon="locate" label="현재 위치로 주변 정류장 보기" disabled={busy} onPress={() => { if (client) void run(async () => loadNearby(client)); }} />}
+            {!developer && !origin && <Button variant="tonal" icon="locate" label="현재 위치로 주변 정류장 보기" disabled={locating} onPress={() => { if (client && !locating) void loadNearby(client); }} />}
             {!developer && busy && !stops && <><Skeleton height={64} /><Skeleton height={64} /></>}
             {stops?.items.length === 0 && <Notice tone="warn" title="검색 결과가 없어요">다른 이름으로 검색해 보세요.</Notice>}
             {developer && stopGroups.map(group => <Button key={group.name} secondary label={`${group.name} · 정류장 ${group.stopIds.join(',')}`} disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, group))} />)}
