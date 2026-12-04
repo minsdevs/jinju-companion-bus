@@ -287,7 +287,9 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     const refresh = () => {
       if (lock.current) return;
       void client.restore().then(next => {
-        if (!next || next.rideId !== rideId || rideRef.current?.rideId !== rideId) return;
+        // 내렸어요를 누른 뒤 늦게 도착한 응답이 화면을 다시 '탑승 중'으로 되돌리지 않게 한다.
+        if (!next || next.rideId !== rideId || rideRef.current?.rideId !== rideId
+          || rideRef.current?.status !== 'RIDING') return;
         if (next.status !== 'RIDING') { void updateRide(next, client); return; }
         const now = new Date().toISOString();
         setRide(sticky(next)); setConfirmedAt(now); setLastReceivedAt(now);
