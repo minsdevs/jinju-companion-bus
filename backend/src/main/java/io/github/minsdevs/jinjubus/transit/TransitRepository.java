@@ -138,6 +138,17 @@ class TransitRepository {
 			.list();
 	}
 
+	/** LIVE 도착 응답의 차량번호(vhno)를 차량 레코드로 확보한다. 없으면 만들고, 있으면 그대로 쓴다. */
+	VehicleRow ensureVehicle(SourceMode mode, String vehicleNo) {
+		jdbc.sql("""
+				INSERT INTO jinjubus.vehicle(source_mode, vehicle_no) VALUES (:mode, :no)
+				ON CONFLICT (source_mode, vehicle_no) DO NOTHING
+				""").param("mode", mode.name()).param("no", vehicleNo).update();
+		return findVehiclesByNo(mode, List.of(vehicleNo)).stream()
+			.findFirst()
+			.orElseThrow(() -> new IllegalStateException("차량 레코드를 확보하지 못했습니다"));
+	}
+
 	private static StopRow stopRow(ResultSet rs, int rowNum) throws SQLException {
 		return new StopRow(rs.getLong("id"), rs.getString("source_stop_id"), rs.getString("name"),
 				rs.getObject("latitude", Double.class), rs.getObject("longitude", Double.class),
@@ -158,6 +169,27 @@ class TransitRepository {
 	}
 
 	record RouteRow(long id, String sourceRouteId, String routeNo) {
+	}
+
+	/** 노선·방향의 정류장 순서와 원천 정류장 ID(계통 정류장 코드). TAGO 매핑에 쓴다. */
+	List<RouteStopSource> routeStopSources(long routeId, String direction) {
+		return jdbc.sql("""
+				SELECT rs.stop_sequence, s.source_stop_id
+				FROM jinjubus.route_stop rs JOIN jinjubus.stop s ON s.id = rs.stop_id
+				WHERE rs.route_id = :route AND rs.direction = :direction
+				ORDER BY rs.stop_sequence
+				""").param("route", routeId).param("direction", direction)
+			.query((rs, n) -> new RouteStopSource(rs.getInt("stop_sequence"), rs.getString("source_stop_id")))
+			.list();
+	}
+
+	record RouteStopSource(int sequence, String sourceStopId) {
+	}
+
+	/** 정류장의 원천 ID(JINJU:stop:...). */
+	String stopSourceId(long stopId) {
+		return jdbc.sql("SELECT source_stop_id FROM jinjubus.stop WHERE id = :id")
+			.param("id", stopId).query(String.class).optional().orElse(null);
 	}
 
 	record RouteStopRow(long id, long routeId, String direction, int sequence, long stopId, String stopName,

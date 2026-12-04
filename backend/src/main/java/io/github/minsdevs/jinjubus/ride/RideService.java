@@ -21,6 +21,7 @@ import io.github.minsdevs.jinjubus.ride.RideRepository.RouteStopRef;
 import io.github.minsdevs.jinjubus.ride.RideViews.Ride;
 import io.github.minsdevs.jinjubus.transit.ArrivalService;
 import io.github.minsdevs.jinjubus.transit.DataProperties;
+import io.github.minsdevs.jinjubus.transit.SourceMode;
 import io.github.minsdevs.jinjubus.transit.TransitViews.StopArrivals;
 import io.github.minsdevs.jinjubus.transit.VehicleMatch;
 
@@ -63,8 +64,12 @@ class RideService {
 
 	private final Clock clock;
 
+	private final boolean acceptUncertainVehicle;
+
 	RideService(RideRepository rides, ArrivalService arrivals, DataProperties data, RideProperties properties,
-			GpsProperties gps, RideProgressService progress, Clock clock) {
+			GpsProperties gps, RideProgressService progress, Clock clock,
+			@org.springframework.beans.factory.annotation.Value("${jinjubus.live.accept-uncertain-vehicle:false}")
+			boolean acceptUncertainVehicle) {
 		this.rides = rides;
 		this.arrivals = arrivals;
 		this.data = data;
@@ -72,6 +77,7 @@ class RideService {
 		this.gps = gps;
 		this.progress = progress;
 		this.clock = clock;
+		this.acceptUncertainVehicle = acceptUncertainVehicle;
 	}
 
 	Created create(UUID installationId, UUID idempotencyKey, String boardingId, String destinationId,
@@ -97,7 +103,19 @@ class RideService {
 		Optional<UUID> inserted = rides.insert(new NewRide(installationId, idempotencyKey, hash, mode,
 				boarding.routeId(), boarding.direction(), boarding.id(), destination.id(), vehicleId, now, expiresAt));
 		if (inserted.isPresent()) {
-			return new Created(load(installationId, inserted.get()), true);
+			Ride created = load(installationId, inserted.get());
+			// 탑승 직후 첫 진행 조회가 TAGO 지연으로 멈추지 않게 미리 받아 둔다.
+			Thread warmer = new Thread(() -> {
+				try {
+					progress.warm(rides.findActive(installationId).orElse(null));
+				}
+				catch (RuntimeException ex) {
+					// 예열 실패는 기능에 영향을 주지 않는다.
+				}
+			}, "ride-warm");
+			warmer.setDaemon(true);
+			warmer.start();
+			return new Created(created, true);
 		}
 		// 같은 키가 동시에 들어왔으면 그 결과를 돌려주고, 아니면 진행 중 Ride가 있는 것이다.
 		return replay(installationId, idempotencyKey, hash)
@@ -202,6 +220,7 @@ class RideService {
 		if (candidateVehicleId == null) {
 			return null;
 		}
+		boolean acceptUncertain = acceptUncertainVehicle && data.sourceMode() == SourceMode.LIVE;
 		StopArrivals current;
 		try {
 			current = arrivals.arrivals(Ids.format(boarding.stopId()));
@@ -212,12 +231,16 @@ class RideService {
 		}
 		String routeId = Ids.format(boarding.routeId());
 		String boardingId = Ids.format(boarding.id());
-		boolean confirmed = current.arrivals().stream()
-			.anyMatch(a -> a.vehicleMatch() == VehicleMatch.CONFIRMED && a.vehicle() != null
+		// 기본은 CONFIRMED만 차량으로 저장한다(G1). LIVE 진행 정보를 시험할 때만 플래그로 UNCERTAIN 후보도 저장한다.
+		// 플래그를 켜도 판정 자체는 UNCERTAIN으로 남아 평가 공개 집계에는 쓰이지 않는다.
+		boolean accepted = current.arrivals().stream()
+			.anyMatch(a -> a.vehicle() != null
 					&& candidateVehicleId.equals(a.vehicle().vehicleId()) && routeId.equals(a.routeId())
 					&& a.direction() != null && boarding.direction().equals(a.direction().code())
-					&& boardingId.equals(a.boardingRouteStopId()));
-		return confirmed ? Ids.parse(candidateVehicleId).getAsLong() : null;
+					&& boardingId.equals(a.boardingRouteStopId())
+					&& (a.vehicleMatch() == VehicleMatch.CONFIRMED
+							|| (acceptUncertain && a.vehicleMatch() == VehicleMatch.UNCERTAIN)));
+		return accepted ? Ids.parse(candidateVehicleId).getAsLong() : null;
 	}
 
 	private Optional<Created> replay(UUID installationId, UUID key, byte[] hash) {

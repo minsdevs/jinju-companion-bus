@@ -63,6 +63,14 @@ export class ServerClient {
     } finally { clearTimeout(timer); }
   }
   async hasSavedInstallation() { return !!await this.store.get(this.key('token')); }
+  /** 기기에 남은 마지막 이용 id를 지운다(끝난 이용을 다시 열지 않게). */
+  async forgetRide() { await this.store.remove(this.key('ride')); }
+  /** 끝난 이용의 평가 초안·미전송 평가·이용 id를 모두 버린다('다음에 할게요' 선택). */
+  async discardFinishedRide(id: string) {
+    await this.clearRatingDraft(id);
+    await this.store.remove(this.key(`rating.${id}`));
+    await this.forgetRide();
+  }
   setPushToken(body: S['PushTokenRequest']) { return this.request<void>('/installations/me/push-token', 'PUT', body); }
   removePushToken() { return this.request<void>('/installations/me/push-token', 'DELETE'); }
   async connect() {
@@ -91,6 +99,10 @@ export class ServerClient {
     try {
       const restored = await this.request<S['Ride']>(`/rides/${encodeURIComponent(id)}`);
       if (restored.rating.submitted) { await this.store.remove(this.key(`rating.${id}`)); await this.clearRatingDraft(id); }
+      // 이미 평가까지 끝난 이용·취소·만료된 이용은 앱을 다시 열 때 화면을 붙잡지 않는다.
+      const finished = restored.status === 'CANCELLED' || restored.status === 'EXPIRED'
+        || (restored.status === 'COMPLETED' && restored.rating.submitted);
+      if (finished) { await this.store.remove(this.key('ride')); return null; }
       return restored;
     }
     catch (error) {
@@ -99,6 +111,7 @@ export class ServerClient {
     }
   }
   stops(query: string) { return this.request<S['StopList']>(`/stops?query=${encodeURIComponent(query.trim())}`); }
+  nearby(latitude: number, longitude: number, radiusM = 800) { return this.request<S['StopList']>(`/stops/nearby?lat=${latitude}&lng=${longitude}&radiusM=${radiusM}`); }
   arrivals(id: string) { return this.request<S['StopArrivals']>(`/stops/${encodeURIComponent(id)}/arrivals`); }
   route(id: string, direction: string) { return this.request<S['RouteStops']>(`/routes/${encodeURIComponent(id)}/stops?direction=${encodeURIComponent(direction)}`); }
   reasons() { return this.request<{ items: S['RatingReason'][] }>('/rating-reasons'); }

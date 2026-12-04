@@ -80,7 +80,7 @@ export function Icon({ name, size = 24, color = tokens.color.ink, filled = false
       {name === 'star' && <Polygon points="12,3.2 14.7,8.9 20.9,9.6 16.3,13.9 17.5,20.1 12,17 6.5,20.1 7.7,13.9 3.1,9.6 9.3,8.9" {...p} fill={filled ? color : 'none'} />}
       {name === 'clock' && <><Circle cx={12} cy={12} r={9} {...p} /><Path d="M12 7.5V12l3 2" {...p} /></>}
       {name === 'refresh' && <><Path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" {...p} /><Path d="M19.5 4.5v4.2h-4.2" {...p} /></>}
-      {name === 'flag' && <><Line x1={6} y1={21} x2={6} y2={4} {...p} /><Path d="M6 4.5h11l-2.2 4 2.2 4H6" {...p} fill={filled ? color : 'none'} /></>}
+      {name === 'flag' && <><Line x1={7.2} y1={3.5} x2={7.2} y2={21} {...p} /><Path d="M8.4 4h11.4L8.4 13.6z" {...p} fill={filled ? color : 'none'} /></>}
       {name === 'locate' && <><Circle cx={12} cy={12} r={7} {...p} /><Circle cx={12} cy={12} r={2.5} {...p} fill={color} /><Line x1={12} y1={2} x2={12} y2={5} {...p} /><Line x1={12} y1={19} x2={12} y2={22} {...p} /><Line x1={2} y1={12} x2={5} y2={12} {...p} /><Line x1={19} y1={12} x2={22} y2={12} {...p} /></>}
       {name === 'map' && <><Path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2-6-2z" {...p} /><Line x1={9} y1={4.5} x2={9} y2={17.5} {...p} /><Line x1={15} y1={6.5} x2={15} y2={19.5} {...p} /></>}
     </Svg>

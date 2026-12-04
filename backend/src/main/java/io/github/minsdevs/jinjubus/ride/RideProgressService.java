@@ -70,6 +70,15 @@ class RideProgressService {
 		this.demoSecondsPerStop = demoSecondsPerStop;
 	}
 
+	/** 탑승 직후 첫 진행 조회가 느리지 않도록 위치 원천을 미리 받아 둔다(결과는 무시). */
+	void warm(RideRow ride) {
+		if (ride == null || ride.vehicleId() == null) {
+			return;
+		}
+		SourceMode mode = SourceMode.valueOf(ride.sourceMode());
+		positions.warm(mode, ride.sourceRouteId(), ride.direction());
+	}
+
 	/** Ride 응답에 넣을 진행 정보. 계산할 근거가 없으면 null. */
 	RideProgress progress(RideRow ride) {
 		try {
@@ -114,7 +123,7 @@ class RideProgressService {
 			return null;
 		}
 		SourceMode mode = SourceMode.valueOf(ride.sourceMode());
-		PositionSnapshot snapshot = positions.locate(mode, ride.sourceRouteId(), ride.vehicleNo());
+		PositionSnapshot snapshot = positions.locate(mode, ride.sourceRouteId(), ride.direction(), ride.vehicleNo());
 		if (snapshot == null) {
 			return null;
 		}
@@ -124,6 +133,18 @@ class RideProgressService {
 			notices.add(NoticeCode.STALE_DATA);
 		}
 		Integer current = demoAdvance(mode, ride, currentSequence(ride, snapshot.position()));
+		if (mode == SourceMode.LIVE) {
+			// 원천 위치는 '마지막으로 지난 정류장'이라 1~2정거장 뒤처질 수 있다.
+			// 도착지 정류장의 도착 예정(남은 정류장)을 함께 받아 더 앞선 값을 쓴다.
+			Integer fromArrival = arrivals.remainingStopsFor(ride.routeId(), ride.direction(), ride.destination().stopId(), ride.vehicleNo());
+			if (fromArrival != null) {
+				int ahead = Math.max(0, ride.destination().sequence() - fromArrival);
+				// 도착 예정은 원천마다 기준이 달라 한 번에 여러 정거장 앞서 나갈 수 있다. 1정거장까지만 반영한다.
+				if (current == null || (ahead > current && ahead <= current + 1)) {
+					current = ahead;
+				}
+			}
+		}
 		if (current == null) {
 			notices.add(NoticeCode.VEHICLE_UNCERTAIN);
 		}
@@ -146,9 +167,16 @@ class RideProgressService {
 	}
 
 	private Integer currentSequence(RideRow ride, VehiclePosition position) {
-		if (position == null || position.sourceStopId() == null || position.direction() == null
-				|| !ride.sourceRouteId().equals(position.sourceRouteId())
-				|| !ride.direction().equals(position.direction())) {
+		if (position == null || position.sourceStopId() == null
+				|| !ride.sourceRouteId().equals(position.sourceRouteId())) {
+			return null;
+		}
+		// 방향이 없으면 LIVE 위치 원천(계통이 한 방향)만 허용한다. DEMO는 방향을 모르면 보류한다.
+		boolean liveWithoutDirection = position.direction() == null && "LIVE".equals(ride.sourceMode());
+		if (position.direction() != null && !ride.direction().equals(position.direction())) {
+			return null;
+		}
+		if (position.direction() == null && !liveWithoutDirection) {
 			return null;
 		}
 		List<Occurrence> candidates = rides.occurrences(ride.routeId(), ride.direction(), position.sourceStopId());

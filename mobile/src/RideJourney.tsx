@@ -1,16 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Platform, Text, View } from 'react-native';
+import { Platform, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import type { components } from './api.generated';
 import type { ServerClient } from './serverClient';
 import { readBoardLocation } from './deviceLocation';
 import { destinationOptions, rideProgress } from './ridePresentation';
+import { distanceMeters } from './routePlan';
 import { Button, Chip, font, Icon, ListRow, Notice, RouteBadge, styles, T, tokens } from './ui';
 type S = components['schemas'];
 const INITIAL_LOCATION_NOTE = '';
-export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedAt, run, onRide, developer = false }: { developer?: boolean;
+/** 서버 판정 기준(jinjubus.gps.evidence-max-distance-m)과 같은 값으로 먼저 거절한다. */
+const GPS_MAX_DISTANCE_M = 100;
+export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedAt, run, onRide, developer = false, onRefresh, gps = null }: { developer?: boolean;
   api: ServerClient; ride: S['Ride']; route: S['RouteStops'] | null; busy: boolean; confirmedAt: string | null; lastReceivedAt: string | null;
   run: (action: () => Promise<void>) => Promise<void>; onRide: (ride: S['Ride']) => Promise<void>;
+  onRefresh?: () => void;
+  gps?: { lat: number; lng: number } | null;
 }) {
+  const { height: windowHeight } = useWindowDimensions();
+  // 운행 경로는 기기 높이에 맞춰 제한하고 그 안에서 스크롤한다.
+  const routeListMax = Math.max(200, Math.min(380, windowHeight * 0.42));
   const mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const [menu, setMenu] = useState(false);
@@ -18,6 +26,26 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
   const [selected, setSelected] = useState<string | null>(null);
   const [locationNote, setLocationNote] = useState(INITIAL_LOCATION_NOTE);
   const progress = rideProgress(ride, route, !!confirmedAt);
+  // 내 위치로 한 번 더 확인한다. 서버 값이 앞서 나가면 실제 위치 기준(더 뒤)을 쓴다.
+  const gpsRemaining = gps && route
+    ? (() => {
+      const located = route.stops.filter(stop => !!stop.location);
+      if (!located.length) return null;
+      const nearest = located.reduce((best, stop) =>
+        distanceMeters(gps, stop.location!) < distanceMeters(gps, best.location!) ? stop : best, located[0]);
+      const remaining = ride.destination.sequence - nearest.sequence;
+      return remaining >= 0 ? remaining : null;
+    })()
+    : null;
+  const remaining = progress.remaining === null ? gpsRemaining
+    : gpsRemaining === null ? progress.remaining
+    : Math.max(progress.remaining, gpsRemaining);
+  // 진행 정보가 없을 때 이유를 보여 준다.
+  const progressReason = remaining !== null ? null
+    : !ride.vehicle ? '차량 정보가 없어 위치를 계산할 수 없어요'
+    : ride.progress && ride.progress.meta.freshnessState !== 'FRESH' ? '차량 위치 정보가 오래됐어요'
+    : '차량 위치를 아직 받지 못했어요';
+
   const options = destinationOptions(ride, route);
   const active = ride.status === 'SELECTED' || ride.status === 'RIDING';
   const statusLabel = { SELECTED: '탑승 전', RIDING: '타고 가는 중', COMPLETED: '하차 완료', CANCELLED: '취소됨', EXPIRED: '시간 만료' }[ride.status];
@@ -44,15 +72,19 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
     {ride.status === 'RIDING' && <>
       <View style={{ padding: 16, borderRadius: 18, backgroundColor: tokens.color.sky, gap: 4 }}>
         <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 14, lineHeight: 20, color: tokens.color.skyText }}>{progress.remaining === 0 ? '이번 정류장' : '다음 정류장'}</Text>
-        <Text maxFontSizeMultiplier={2.2} style={{ fontFamily: font.extrabold, fontSize: 24, lineHeight: 32, letterSpacing: -0.5, color: tokens.color.ink }}>{progress.remaining === 0 ? ride.destination.name : progress.next?.name ?? '확인 중'}</Text>
-        {progress.remaining !== null && <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 15, lineHeight: 22, color: tokens.color.skyText }}>{progress.remaining === 0 ? '이번 정류장에서 내려요' : `내릴 곳까지 ${progress.remaining}정거장`}</Text>}
+        <Text maxFontSizeMultiplier={2.2} style={{ fontFamily: font.extrabold, fontSize: 24, lineHeight: 32, letterSpacing: -0.5, color: tokens.color.ink }}>{remaining === 0 ? ride.destination.name : progress.next?.name ?? '확인 중'}</Text>
+        {remaining !== null
+          ? <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 15, lineHeight: 22, color: tokens.color.skyText }}>{remaining === 0 ? '이번 정류장에서 내려요' : `내릴 곳까지 ${remaining}정거장`}</Text>
+          : <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.regular, fontSize: 13, lineHeight: 20, color: tokens.color.skyText }}>{progressReason}</Text>}
       </View>
+      {onRefresh && <Button variant="tonal" size="md" icon="refresh" label="새로고침" onPress={onRefresh} />}
       {developer && <Text style={styles.muted}>마지막 서버 확인(기기 수신시각): {lastReceivedAt ?? '미확인'}{ride.progress ? ` · 원천 관측시각: ${ride.progress.meta.observedAt ?? '미확인'} · 원천 수신시각: ${ride.progress.meta.fetchedAt}` : ''}</Text>}
       {progress.passed && <Notice tone="warn" title="내릴 곳을 지난 것 같아요">내렸다면 ‘내렸어요’를 눌러 주세요.</Notice>}
       {!route && <Notice tone="warn" title="노선 정보를 불러오지 못했어요">하차 버튼은 그대로 쓸 수 있어요.</Notice>}
       <Button label="내렸어요" icon="check" haptic="success" disabled={busy} onPress={() => void run(async () => onRide(await api.complete(ride.rideId)))} />
       {progress.stops.length > 0 && <View style={{ gap: 0 }}>
         <T v="label" color={tokens.color.secondary} style={{ marginBottom: 8 }}>운행 경로</T>
+        <ScrollView nestedScrollEnabled showsVerticalScrollIndicator style={{ maxHeight: routeListMax }} contentContainerStyle={{ gap: 0 }}>
         {progress.stops.map((stop, index) => {
           const isDestination = stop.routeStopId === ride.destination.routeStopId;
           const isCurrent = stop.routeStopId === progress.current?.routeStopId;
@@ -68,6 +100,7 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
             </T>
           </View>;
         })}
+        </ScrollView>
       </View>}
     </>}
     {ride.status === 'SELECTED' && <>
@@ -77,11 +110,11 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
         <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
           <Icon name="locate" size={22} color={tokens.color.primary} />
           <View style={{ flex: 1, gap: 2 }}>
-            <T v="label">위치로 탑승 확인하기</T>
-            <T v="caption">지금 위치를 한 번만 보내 탑승을 확인해요. 위치는 저장하지 않아요.</T>
+            <T v="label">위치와 함께 탑승하기</T>
+            <T v="caption">지금 위치를 한 번만 보내 탑승을 함께 기록해요. 위치는 저장하지 않아요.</T>
           </View>
         </View>
-        <Button variant="secondary" size="md" label="위치로 확인하고 탑승" disabled={busy} onPress={() => void run(async () => {
+        <Button variant="secondary" size="md" label="위치와 함께 탑승" disabled={busy} onPress={() => void run(async () => {
           setLocationNote('위치를 확인하고 있어요…');
           let sample: Awaited<ReturnType<typeof readBoardLocation>>;
           try {
@@ -93,6 +126,15 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
           }
           if (!mounted.current) return;
           if (!sample) { setLocationNote('위치 권한이 꺼져 있어요. ‘버스에 탔어요’로 계속할 수 있어요.'); return; }
+          // 탑승 전에 정류장과의 거리를 먼저 확인한다. 너무 멀면 탑승을 거절하고 다시 시도하게 한다.
+          const boardingStop = route?.stops.find(stop => stop.routeStopId === ride.boarding.routeStopId);
+          if (boardingStop?.location) {
+            const away = Math.round(distanceMeters(sample.location, boardingStop.location));
+            if (away > GPS_MAX_DISTANCE_M) {
+              setLocationNote(`탑승 정류장에서 ${away}m 떨어져 있어요. 정류장 근처에서 다시 시도해 주세요.`);
+              return;
+            }
+          }
           setLocationNote('위치를 확인했어요.');
           let boarded: S['Ride'];
           try { boarded = await api.board(ride.rideId, sample.location); }
@@ -103,18 +145,22 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
       </View>}
     </>}
     {ride.status === 'RIDING' && !!locationNote && <T v="caption" accessibilityLiveRegion="polite">{locationNote}</T>}
+    {ride.status === 'RIDING' && ride.verification.gpsEvidence === 'CONTRADICTS' && <Notice tone="warn" title="위치가 탑승 정류장과 멀어요">차량 확인이 취소되어 이번 평가는 공개 평점에 반영되지 않아요.</Notice>}
     {active && <View style={{ gap: 8 }}>
       <View style={styles.divider} />
       <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-        <View style={{ flexGrow: 1, flexBasis: 140 }}><Button variant="tonal" size="md" icon="flag" label={editing ? '닫기' : '내릴 곳 변경'} disabled={busy} onPress={() => { setEditing(!editing); setMenu(false); setSelected(null); }} /></View>
+        <View style={{ flexGrow: 1, flexBasis: 140 }}><Button variant="tonal" size="md" label={editing ? '닫기' : '내릴 곳 변경'} disabled={busy} onPress={() => { setEditing(!editing); setMenu(false); setSelected(null); }} /></View>
         <View style={{ flexGrow: 1, flexBasis: 140 }}><Button variant="tonal" size="md" icon="x" label={menu ? '닫기' : '이용 종료'} accessibilityLabel={menu ? '이용 종료 메뉴 닫기' : '이용 종료'} disabled={busy} onPress={() => { setMenu(!menu); setEditing(false); }} /></View>
       </View>
       {editing && <View style={{ gap: 8, paddingTop: 4 }}>
         <T v="caption">타는 곳 다음 정류장부터 고를 수 있어요.</T>
         {!options.length && <Notice tone="warn" title="정류장 목록을 불러오지 못했어요">새로고침 후 다시 시도해 주세요.</Notice>}
-        {options.map(stop => developer
-          ? <Button key={stop.routeStopId} secondary label={`새 목적지 ${stop.name} · ${stop.sequence}번째`} selected={selected === stop.routeStopId} disabled={busy} onPress={() => setSelected(stop.routeStopId)} />
-          : <ListRow key={stop.routeStopId} title={stop.name} detail={`${stop.sequence - ride.boarding.sequence}정거장${stop.routeStopId === ride.destination.routeStopId ? ' · 현재 선택' : ''}`} selected={selected === stop.routeStopId} disabled={busy} onPress={() => setSelected(stop.routeStopId)} />)}
+        {/* 정류장이 많아도 고르기 쉽게 목록 높이를 제한하고 안에서 스크롤한다. */}
+        <ScrollView nestedScrollEnabled showsVerticalScrollIndicator style={{ maxHeight: routeListMax }}>
+          {options.map(stop => developer
+            ? <Button key={stop.routeStopId} secondary label={`새 목적지 ${stop.name} · ${stop.sequence}번째`} selected={selected === stop.routeStopId} disabled={busy} onPress={() => setSelected(stop.routeStopId)} />
+            : <ListRow key={stop.routeStopId} title={stop.name} detail={`${stop.sequence - ride.boarding.sequence}정거장${stop.routeStopId === ride.destination.routeStopId ? ' · 현재 선택' : ''}`} selected={selected === stop.routeStopId} disabled={busy} onPress={() => setSelected(stop.routeStopId)} />)}
+        </ScrollView>
         <Button label="이곳으로 변경" disabled={busy || !selected} onPress={() => void run(async () => {
           if (!options.some(stop => stop.routeStopId === selected)) throw new Error('내릴 곳을 다시 골라 주세요.');
           await onRide(await api.changeDestination(ride.rideId, selected!)); setEditing(false); setSelected(null);
@@ -130,3 +176,4 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
     {ride.status === 'CANCELLED' && <Notice title="이용을 취소했어요">취소한 이동은 평가하지 않아요.</Notice>}
   </>;
 }
+

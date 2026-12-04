@@ -71,6 +71,29 @@ public class ArrivalService {
 		this.clock = clock;
 	}
 
+	/**
+	 * 특정 정류장 기준으로 그 차량이 도착하기까지 남은 정류장 수. 원천이 계산한 값을 그대로 쓴다.
+	 * 진행 정보 보정용이며, 차량이 목록에 없으면 null.
+	 */
+	public Integer remainingStopsFor(long routeId, String direction, long stopId, String vehicleNo) {
+		if (vehicleNo == null) {
+			return null;
+		}
+		try {
+			StopArrivals current = arrivals(Ids.format(stopId));
+			String route = Ids.format(routeId);
+			// 같은 차량 번호가 다른 노선·방향에도 있을 수 있으므로 노선과 방향까지 맞춘다.
+			return current.arrivals().stream()
+				.filter(a -> a.vehicle() != null && vehicleNo.equals(a.vehicle().vehicleNo()))
+				.filter(a -> route.equals(a.routeId()))
+				.filter(a -> a.direction() != null && direction.equals(a.direction().code()))
+				.map(Arrival::remainingStops).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+		}
+		catch (ApiException ex) {
+			return null;
+		}
+	}
+
 	public StopArrivals arrivals(String stopIdParam) {
 		SourceMode mode = properties.sourceMode();
 		StopRow stop = transit.findStop(mode, Ids.parseOrNotFound(stopIdParam)).orElseThrow(ApiException::notFound);
@@ -92,6 +115,15 @@ public class ArrivalService {
 				.collect(Collectors.toSet()))
 			.stream()
 			.collect(Collectors.toMap(VehicleRow::vehicleNo, Function.identity()));
+
+		// LIVE는 원천이 차량번호(vhno)만 주므로 차량 레코드를 확보해 앱에 번호를 전달한다(확정 판정은 그대로 UNCERTAIN).
+		if (mode == SourceMode.LIVE) {
+			raw.stream()
+				.filter(a -> a.vehicleNo() != null)
+				.map(SourceArrival::vehicleNo).distinct()
+				.filter(no -> !vehicles.containsKey(no))
+				.forEach(no -> vehicles.put(no, transit.ensureVehicle(mode, no)));
+		}
 
 		List<Arrival> arrivals = new ArrayList<>();
 		for (SourceArrival a : raw) {

@@ -57,6 +57,20 @@ class RideLiveModule : Module() {
     OnDestroy { stopTick() }
 
     Function("canDrawOverlays") { island().canDraw() }
+    // 백그라운드에서 앱이 빨리 정리되면 상단 표시가 사라지므로 배터리 최적화 예외를 요청한다.
+    Function("batteryOptimizationIgnored") {
+      val power = context.getSystemService(android.os.PowerManager::class.java)
+      power?.isIgnoringBatteryOptimizations(context.packageName) ?: false
+    }
+    Function("requestIgnoreBatteryOptimizations") {
+      val power = context.getSystemService(android.os.PowerManager::class.java)
+      if (power?.isIgnoringBatteryOptimizations(context.packageName) != true) {
+        runCatching {
+          context.startActivity(Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+            android.net.Uri.parse("package:${context.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
+      }
+    }
     Function("openOverlaySettings") { island().openSettings() }
     Function("islandUpdate") { payload: Map<String, Any?> ->
       island().update(RideIsland.State(

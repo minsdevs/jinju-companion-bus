@@ -109,9 +109,9 @@ class RatingApiTests {
 		assertThat(result.getResponse().getStatus()).isEqualTo(200);
 		assertThat(contract.validate("/paths/~1api~1v1~1rating-reasons/get/responses/200/content/application~1json/schema",
 				body)).isEmpty();
-		assertThat(body.at("/items/0/code").asString()).isEqualTo("OTHER");
-		assertThat(body.at("/items/0/label").asString()).isEqualTo("기타");
-		assertThat(body.at("/items/0/allowsText").asBoolean()).isTrue();
+		assertThat(body.at("/items/0/code").asString()).isEqualTo("FRIENDLY");
+		assertThat(body.at("/items/0/label").asString()).isEqualTo("기사님이 불친절했어요");
+		assertThat(body.at("/items/0/allowsText").asBoolean()).isFalse();
 	}
 
 	// 저장 ------------------------------------------------------------------------

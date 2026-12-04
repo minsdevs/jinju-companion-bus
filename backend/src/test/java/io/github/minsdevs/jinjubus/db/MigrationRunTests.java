@@ -33,7 +33,7 @@ class MigrationRunTests {
 	void migrationsAreAppliedToEmptyDatabase() {
 		// 스키마 생성 기록을 빼고 버전 migration만 본다.
 		var applied = Arrays.stream(flyway.info().applied()).filter(m -> m.getVersion() != null).toList();
-		assertThat(applied).extracting(m -> m.getVersion().getVersion()).containsExactly("1", "2");
+		assertThat(applied).extracting(m -> m.getVersion().getVersion()).containsExactly("1", "2", "3", "4");
 		assertThat(applied).allSatisfy(m -> assertThat(m.getState()).isEqualTo(MigrationState.SUCCESS));
 		assertThat(flyway.info().pending()).isEmpty();
 

@@ -84,26 +84,27 @@ class JinjuArrivalClientTest {
 	// 저장된 실제 응답 재생 -------------------------------------------------------------
 
 	@Test
-	void recordedArrivalKeepsSourceValuesWithoutPromotingUnverifiedFields() throws Exception {
+	void recordedArrivalKeepsSourceValuesAndConfirmsByVehicleNumber() throws Exception {
 		ArrivalSnapshot snapshot = client().parse("35005", 200, recorded("min39-jinju-arrival-35005.json"), null,
 				FETCHED);
 
-		assertThat(snapshot.observedAt()).as("timestamp는 응답일시라 관측 시각으로 쓰지 않음").isNull();
+		assertThat(snapshot.observedAt()).as("timestamp(응답일시, KST)를 관측 시각으로 옮김")
+			.isEqualTo(OffsetDateTime.parse("2026-10-07T17:17:07+09:00"));
 		assertThat(snapshot.fetchedAt()).isEqualTo(FETCHED);
 		assertThat(snapshot.arrivals()).hasSize(18);
 		SourceArrival first = snapshot.arrivals().get(0);
 		assertThat(first.sourceRouteId()).isEqualTo("JINJU:route:120:0");
 		assertThat(first.vehicleNo()).isEqualTo("5447");
 		assertThat(first.remainingStops()).isEqualTo(3);
-		assertThat(first.etaSeconds()).as("resdlTime 단위 미확인").isNull();
+		assertThat(first.etaSeconds()).as("resdlTime을 남은 초로 옮김(실측 근거)").isEqualTo(228);
 		assertThat(first.direction()).as("drctNm↔정적 방향 대응 미확인").isNull();
 		assertThat(first.stopSequence()).isNull();
-		assertThat(snapshot.arrivals()).allSatisfy(a -> assertThat(a.vehicleMatch()).isEqualTo(VehicleMatch.UNCERTAIN));
+		assertThat(snapshot.arrivals()).as("vhno가 있으면 확정").allSatisfy(a -> assertThat(a.vehicleMatch()).isEqualTo(VehicleMatch.CONFIRMED));
 	}
 
 	@Test
-	void recordedNearbyCandidatesStayUncertain() throws Exception {
-		// 진주남중학교 앞뒤 130/5422·132/5661(MIN-48 동시 관찰 원본). 둘 다 남은 0이어도 어느 쪽도 확정하지 않는다.
+	void recordedNearbyCandidatesConfirmByVehicleNumber() throws Exception {
+		// 진주남중학교 앞뒤 130/5422·132/5661(MIN-48 동시 관찰 원본). 차량번호가 있으면 각각 확정한다.
 		ArrivalSnapshot snapshot = client().parse("20013", 200,
 				recorded("min48-20261017-172143-namjung/008-arrival-20013.json"), null, FETCHED);
 
@@ -112,9 +113,9 @@ class JinjuArrivalClientTest {
 		assertThat(near).extracting(SourceArrival::sourceRouteId)
 			.containsExactly("JINJU:route:130:0", "JINJU:route:132:0");
 		assertThat(near).allSatisfy(a -> {
-			assertThat(a.vehicleMatch()).isEqualTo(VehicleMatch.UNCERTAIN);
+			assertThat(a.vehicleMatch()).isEqualTo(VehicleMatch.CONFIRMED);
 			assertThat(a.remainingStops()).isZero();
-			assertThat(a.etaSeconds()).isNull();
+			assertThat(a.etaSeconds()).isEqualTo(85);
 		});
 		assertThat(snapshot.arrivals()).extracting(SourceArrival::sourceRouteId).contains("JINJU:route:140-1:0");
 	}
@@ -155,6 +156,7 @@ class JinjuArrivalClientTest {
 		assertThat(only.sourceRouteId()).isEqualTo("JINJU:route:110:0");
 		assertThat(only.vehicleNo()).isNull();
 		assertThat(only.remainingStops()).as("음수는 모름").isNull();
+		assertThat(only.etaSeconds()).as("resdlTime 양수는 그대로").isEqualTo(30);
 
 		ArrivalSnapshot noRoute = client().parse("35005", 200, """
 				{"resultCode":"200","bstaArrival":[{"routeNo":"110","vhno":"5844","resdlBstaCnt":"4"}]}""", null,

@@ -324,16 +324,17 @@ class TransitApiTests {
 	}
 
 	@Test
-	void confirmedButUnknownVehicleIsDowngraded() throws Exception {
+	void confirmedVehicleWithoutRecordIsCreatedForLive() throws Exception {
 		source.behavior = stop -> snapshot(30,
 				List.of(arrival("T-R1", "0", 4, 100, 1, "NOT-IN-DB", VehicleMatch.CONFIRMED)));
 
 		JsonNode arrival = ok("/api/v1/stops/" + stopA + "/arrivals", "StopArrivals").at("/arrivals/0");
 
 		assertThat(arrival.get("boardingRouteStopId").asString()).isEqualTo(s(r1Out[3]));
-		assertThat(arrival.get("vehicle").isNull()).isTrue();
-		assertThat(arrival.get("vehicleMatch").asString()).isEqualTo("UNCERTAIN");
-		assertThat(arrival.get("ratingSummary").isNull()).isTrue();
+		// LIVE는 vhno로 확정하고 차량 레코드를 만들어 내려준다(사용자 결정).
+		assertThat(arrival.at("/vehicle/vehicleNo").asString()).isEqualTo("NOT-IN-DB");
+		assertThat(arrival.get("vehicleMatch").asString()).isEqualTo("CONFIRMED");
+		assertThat(arrival.at("/ratingSummary/displayState").asString()).isEqualTo("NO_RATINGS");
 	}
 
 	@Test
