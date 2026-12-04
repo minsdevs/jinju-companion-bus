@@ -159,8 +159,13 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   clientRef.current = client;
   resumeRefresh.current = () => {
     const api = clientRef.current;
-    if (!api) return;
-    void api.restore().then(next => { if (next) void updateRide(next, api); }).catch(() => { /* 다음 주기에 다시 시도 */ });
+    // 화면에 보고 있는 이용이 있을 때만 새로 받는다. 없으면(지도 화면) 끝난 이용을 다시 불러오지 않는다.
+    if (!api || !rideRef.current) return;
+    void api.restore().then(next => {
+      if (!next) return;
+      if (rideRef.current?.rideId !== next.rideId) return;
+      void updateRide(next, api);
+    }).catch(() => { /* 다음 주기에 다시 시도 */ });
   };
 
   // 처리 중에 들어온 요청은 버리지 않고 마지막 하나를 이어서 실행한다(새로고침이 무시되지 않게).
