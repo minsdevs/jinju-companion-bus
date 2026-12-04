@@ -146,12 +146,19 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [draftSaved, setDraftSaved] = useState(false);
   const draftVersion = useRef(0);
   const [rating, setRating] = useState<S['Rating'] | null>(null);
+  // 처리 중에 들어온 요청은 버리지 않고 마지막 하나를 이어서 실행한다(새로고침이 무시되지 않게).
+  const queuedAction = useRef<(() => Promise<void>) | null>(null);
   async function run(action: () => Promise<void>) {
-    if (lock.current) return;
+    if (lock.current) { queuedAction.current = action; return; }
     lock.current = true; setBusy(true); setError('');
     try { await action(); }
     catch (problem) { setConfirmedAt(null); setError(!developer && problem instanceof ServerError ? (problem.status === 401 ? '연결이 끊겼어요. 앱을 다시 열어 주세요.' : '요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.') : problem instanceof Error ? (!developer && /연결|서버|응답|네트워크|network|fetch/i.test(problem.message) ? '인터넷 연결을 확인하고 다시 시도해 주세요.' : problem.message) : '요청을 처리하지 못했어요.'); }
-    finally { lock.current = false; setBusy(false); }
+    finally {
+      lock.current = false; setBusy(false);
+      const next = queuedAction.current;
+      queuedAction.current = null;
+      if (next) void run(next);
+    }
   }
   async function updateRide(next: S['Ride'] | null, api: ServerClient) {
     draftVersion.current++;

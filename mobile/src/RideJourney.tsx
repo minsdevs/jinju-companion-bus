@@ -62,7 +62,7 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
           ? <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 15, lineHeight: 22, color: tokens.color.skyText }}>{progress.remaining === 0 ? '이번 정류장에서 내려요' : `내릴 곳까지 ${progress.remaining}정거장`}</Text>
           : <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.regular, fontSize: 13, lineHeight: 20, color: tokens.color.skyText }}>{progressReason}</Text>}
       </View>
-      {onRefresh && <Button variant="tonal" size="md" icon="refresh" label="새로고침" disabled={busy} onPress={onRefresh} />}
+      {onRefresh && <Button variant="tonal" size="md" icon="refresh" label="새로고침" onPress={onRefresh} />}
       {developer && <Text style={styles.muted}>마지막 서버 확인(기기 수신시각): {lastReceivedAt ?? '미확인'}{ride.progress ? ` · 원천 관측시각: ${ride.progress.meta.observedAt ?? '미확인'} · 원천 수신시각: ${ride.progress.meta.fetchedAt}` : ''}</Text>}
       {progress.passed && <Notice tone="warn" title="내릴 곳을 지난 것 같아요">내렸다면 ‘내렸어요’를 눌러 주세요.</Notice>}
       {!route && <Notice tone="warn" title="노선 정보를 불러오지 못했어요">하차 버튼은 그대로 쓸 수 있어요.</Notice>}
