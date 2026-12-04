@@ -311,6 +311,27 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     const timer = setInterval(refresh, 5000);
     return () => clearInterval(timer);
   }, [ride?.rideId, ride?.status, client, developer]);
+  // 출발지 고르는 화면에서는 3초마다 내 위치를 다시 읽어 거리 표시를 최신으로 유지한다(권한이 있을 때만, 팝업 없음).
+  useEffect(() => {
+    if (developer || !client || arrivals || route) return;
+    let cancelled = false;
+    let busy = false;
+    const tick = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        const here = await currentPosition();
+        if (!cancelled && here) {
+          setOrigin(previous => (previous && distanceMeters(previous, here) < 3 ? previous : here));
+        }
+      }
+      catch { /* 다음 주기에 다시 시도 */ }
+      finally { busy = false; }
+    };
+    const timer = setInterval(() => void tick(), 3000);
+    return () => { cancelled = true; clearInterval(timer); };
+  }, [developer, client, arrivals, route]);
+
   // 다른 앱을 쓰는 동안에도 상단(알림·Android 16 상태바 칩)에서 남은 정류장을 보여준다.
   const liveState = useRef<{ rideId: string; alerted: number | null; last: string; asked: boolean } | null>(null);
   useEffect(() => {
