@@ -64,6 +64,19 @@ class TagoVehiclePositionSource {
 
 	private final Map<String, Cache<List<JsonNode>>> nodes = new ConcurrentHashMap<>();
 
+	private final Map<String, Cache<List<JsonNode>>> busCache = new ConcurrentHashMap<>();
+
+	private static final long BUS_CACHE_MILLIS = 5_000;
+
+	private final java.util.Set<String> refreshing = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+	private final java.util.concurrent.ExecutorService refresher = java.util.concurrent.Executors
+		.newSingleThreadExecutor(runnable -> {
+			Thread thread = new Thread(runnable, "tago-refresh");
+			thread.setDaemon(true);
+			return thread;
+		});
+
 	TagoVehiclePositionSource(JinjuSourceProperties properties, TransitRepository transit, JsonMapper json,
 			Clock clock) {
 		this.properties = properties;
@@ -183,9 +196,53 @@ class TagoVehiclePositionSource {
 				+ "&routeId=" + enc(routeId) + "&_type=json&numOfRows=300"));
 	}
 
+	/**
+	 * 버스 위치는 캐시를 즉시 돌려주고, 오래됐으면 뒤에서 한 번만 새로 받는다(stale-while-revalidate).
+	 * TAGO가 1~3초 걸려도 화면 갱신은 기다리지 않는다. 첫 조회만 동기로 받는다.
+	 */
 	private List<JsonNode> buses(String routeId) {
+		Cache<List<JsonNode>> hit = busCache.get(routeId);
+		if (hit != null) {
+			if (System.currentTimeMillis() - hit.at() >= BUS_CACHE_MILLIS && refreshing.add(routeId)) {
+				refresher.submit(() -> {
+					try {
+						List<JsonNode> fresh = fetchBuses(routeId);
+						if (!fresh.isEmpty()) {
+							busCache.put(routeId, new Cache<>(fresh, System.currentTimeMillis()));
+						}
+					}
+					finally {
+						refreshing.remove(routeId);
+					}
+				});
+			}
+			return hit.value();
+		}
+		List<JsonNode> value = fetchBuses(routeId);
+		if (!value.isEmpty()) {
+			busCache.put(routeId, new Cache<>(value, System.currentTimeMillis()));
+		}
+		return value;
+	}
+
+	private List<JsonNode> fetchBuses(String routeId) {
 		return get(BASE + "/BusLcInfoInqireService/getRouteAcctoBusLcList?serviceKey=" + key() + "&cityCode="
 				+ CITY_CODE + "&routeId=" + enc(routeId) + "&_type=json");
+	}
+
+	/** 서버 기동 직후 노선 목록·정류소 목록을 미리 받아 첫 새로고침이 느리지 않게 한다. */
+	@org.springframework.context.event.EventListener(org.springframework.boot.context.event.ApplicationReadyEvent.class)
+	void warmUp() {
+		if (properties.serviceKey() == null || properties.serviceKey().isBlank()) {
+			return;
+		}
+		Thread thread = new Thread(() -> {
+			long started = System.currentTimeMillis();
+			List<JsonNode> list = routeList();
+			log.info("TAGO warm-up: routes={} in {}ms", list.size(), System.currentTimeMillis() - started);
+		}, "tago-warmup");
+		thread.setDaemon(true);
+		thread.start();
 	}
 
 	private List<JsonNode> cached(Map<String, Cache<List<JsonNode>>> cache, String key,
