@@ -24,14 +24,18 @@ function NativeMap({ stops, selectedId, showSequence = true, compact = false, co
   // 사용자가 지도를 옮기면 멈춘 시점의 중심으로 주변 정류장을 다시 불러오게 알린다.
   useEffect(() => {
     if (!focus) return;
-    mapRef.current?.animateCameraTo({ latitude: focus.lat, longitude: focus.lng, zoom: focus.zoom ?? 14 });
+    const timer = setTimeout(() => {
+      try {
+        mapRef.current?.animateCameraTo({ latitude: focus.lat, longitude: focus.lng, zoom: focus.zoom ?? 14 });
+      }
+      catch { /* 지도 준비 전이면 다음 조작에서 다시 시도한다 */ }
+    }, 60);
+    return () => clearTimeout(timer);
   }, [focus?.lat, focus?.lng, focus?.zoom, focus?.seq]);
   return <>
     <View style={{ height: compact ? Math.max(170, Math.min(340, height * compactRatio)) : 260, marginBottom: 0, borderRadius: compact ? 0 : 16, overflow: 'hidden' }}>
-      <NaverMapView ref={mapRef} key={`jinju-map-${focus?.seq ?? 'init'}`} style={{ flex: 1 }}
-        initialCamera={focus
-          ? { latitude: focus.lat, longitude: focus.lng, zoom: focus.zoom ?? 14 }
-          : { latitude: center.location.lat, longitude: center.location.lng, zoom: 13 }} isShowLocationButton={false} onInitialized={() => setReady(true)}
+      <NaverMapView ref={mapRef} key="jinju-map" style={{ flex: 1 }}
+        initialCamera={{ latitude: center.location.lat, longitude: center.location.lng, zoom: 13 }} isShowLocationButton={false} onInitialized={() => setReady(true)}
         onCameraIdle={event => onViewportChange?.({ lat: event.latitude, lng: event.longitude }, event.zoom ?? 13)}>
         {located.map(stop => <NaverMapMarkerOverlay key={stop.routeStopId} latitude={stop.location.lat} longitude={stop.location.lng} caption={compact && selectedId !== stop.routeStopId ? undefined : { text: showSequence ? `${stop.name} · ${stop.sequence}` : stop.name, requestedWidth: 130 }} width={selectedId === stop.routeStopId ? 32 : 24} height={selectedId === stop.routeStopId ? 40 : 32} onTap={() => onSelect(stop)} />)}
       </NaverMapView>
