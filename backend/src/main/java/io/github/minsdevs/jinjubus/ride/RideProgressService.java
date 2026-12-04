@@ -133,6 +133,17 @@ class RideProgressService {
 			notices.add(NoticeCode.STALE_DATA);
 		}
 		Integer current = demoAdvance(mode, ride, currentSequence(ride, snapshot.position()));
+		if (mode == SourceMode.LIVE) {
+			// 원천 위치는 '마지막으로 지난 정류장'이라 1~2정거장 뒤처질 수 있다.
+			// 도착지 정류장의 도착 예정(남은 정류장)을 함께 받아 더 앞선 값을 쓴다.
+			Integer fromArrival = arrivals.remainingStopsFor(ride.routeId(), ride.direction(), ride.destination().stopId(), ride.vehicleNo());
+			if (fromArrival != null) {
+				int ahead = ride.destination().sequence() - fromArrival;
+				if (current == null || ahead > current) {
+					current = Math.max(0, ahead);
+				}
+			}
+		}
 		if (current == null) {
 			notices.add(NoticeCode.VEHICLE_UNCERTAIN);
 		}
