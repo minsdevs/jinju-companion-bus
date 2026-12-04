@@ -2,9 +2,9 @@
 
 진주동행버스 팀(4I조)이 Linear에서 관리한 작업 가운데 완료한 49개를 옮긴 목록입니다. 작업 하나마다 브랜치와 PR 하나로 코드를 반영했습니다.
 
-| 이름 | 파트 | 완료한 작업 | 병합한 PR |
+| 이름 | 파트 | 완료한 작업 | 병합한 PR(12/4 기준) |
 | --- | --- | ---: | ---: |
-| 채민석 | 서버·프로젝트 관리 | 18 | 29 |
+| 채민석 | 서버·프로젝트 관리 | 18 | 28 |
 | 배희원 | 모바일 앱 | 15 | 26 |
 | 김현준 | 버스 데이터·실시간 연동 | 15 | 22 |
 | 성석환 | 통합 검사·배포 | 1 | 1 |
@@ -65,4 +65,4 @@
 | MIN-84 | 공통 | 채민석 | 최종발표용 README·저장소 문서 정리 | 12/04 | 12/04 | [#77](https://github.com/minsdevs/jinju-companion-bus/pull/77) |
 | MIN-85 | 공통 | 채민석 | 최종발표 PPT 초안(12/9 발표) | 12/04 | 12/04 | - |
 | MIN-86 | 공통 | 채민석 | 최종보고서 초안(12/17 제출) | 12/04 | 12/04 | - |
-| MIN-87 | 공통 | 채민석 | 저장소 공개와 작업 기록·발표 자료 링크 정리 | 12/05 | 12/05 | [#78](https://github.com/minsdevs/jinju-companion-bus/pull/78) |
+| MIN-87 | 공통 | 채민석 | 저장소 공개와 작업 기록·발표 자료 링크 정리 | 12/05 | 12/05 | [#78](https://github.com/minsdevs/jinju-companion-bus/pull/78), [#79](https://github.com/minsdevs/jinju-companion-bus/pull/79), [#80](https://github.com/minsdevs/jinju-companion-bus/pull/80) |
