@@ -63,6 +63,8 @@ export class ServerClient {
     } finally { clearTimeout(timer); }
   }
   async hasSavedInstallation() { return !!await this.store.get(this.key('token')); }
+  /** 기기에 남은 마지막 이용 id를 지운다(끝난 이용을 다시 열지 않게). */
+  async forgetRide() { await this.store.remove(this.key('ride')); }
   setPushToken(body: S['PushTokenRequest']) { return this.request<void>('/installations/me/push-token', 'PUT', body); }
   removePushToken() { return this.request<void>('/installations/me/push-token', 'DELETE'); }
   async connect() {
@@ -91,6 +93,10 @@ export class ServerClient {
     try {
       const restored = await this.request<S['Ride']>(`/rides/${encodeURIComponent(id)}`);
       if (restored.rating.submitted) { await this.store.remove(this.key(`rating.${id}`)); await this.clearRatingDraft(id); }
+      // 이미 평가까지 끝난 이용·취소·만료된 이용은 앱을 다시 열 때 화면을 붙잡지 않는다.
+      const finished = restored.status === 'CANCELLED' || restored.status === 'EXPIRED'
+        || (restored.status === 'COMPLETED' && restored.rating.submitted);
+      if (finished) { await this.store.remove(this.key('ride')); return null; }
       return restored;
     }
     catch (error) {

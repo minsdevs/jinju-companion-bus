@@ -268,7 +268,10 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   }, []);
 
   // 이용을 새로 선택·복구하면 하단 탭도 내 이동으로 맞춘다(이용 생성·취소는 하지 않음).
-  useEffect(() => { if (!developer && ride?.rideId) onTabChange?.('ride'); }, [ride?.rideId]);
+  useEffect(() => {
+    const ongoing = ride?.status === 'SELECTED' || ride?.status === 'RIDING';
+    if (!developer && ride?.rideId && ongoing) onTabChange?.('ride');
+  }, [ride?.rideId, ride?.status]);
   // 탑승 중에는 서버 진행 정보를 주기적으로 다시 받아 화면과 상단 알림을 갱신한다(로딩 표시 없이 조용히).
   const rideRef = useRef(ride);
   rideRef.current = ride;
@@ -436,6 +439,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     if (generation === lookupGeneration.current) setStops(result);
   }
   function resetRide() {
+    void client?.forgetRide();
     setRide(null); setRating(null); setRoute(null); setCandidate(null); setDestination(null); setScore(null); setCodes([]); setText('');
     onTabChange?.('map');
     // 복구된 이용으로 시작한 경우 정류장 목록이 비어 있으므로 기존 검색어로 다시 불러온다.
@@ -735,6 +739,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             if (other !== null && (!other || [...other].length > 100 || /[\u0000-\u001f\u007f]/u.test(text))) throw new Error('100자 이내로 한 줄만 적어 주세요.');
             try {
               setRating(await client.rate(ride.rideId, { score, reasonCodes: score === 5 ? [] : codes, otherText: other }));
+              await client.forgetRide();
               setScore(null); setCodes([]); setText(''); setDraftSaved(false); tap('success');
             } finally { setPendingRating(!!await client.pendingRating(ride.rideId)); }
           })} />
