@@ -120,7 +120,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [boardGroup, setBoardGroup] = useState<StopGroup | null>(null);
   const [recentStops, setRecentStops] = useState<RecentStop[]>([]);
   const [origin, setOrigin] = useState<{ lat: number; lng: number } | null>(null);
-  const [mapFocus, setMapFocus] = useState<{ lat: number; lng: number; zoom?: number } | null>(null);
+  const [mapFocus, setMapFocus] = useState<{ lat: number; lng: number; zoom?: number; seq?: number } | null>(null);
   // 목록을 불러오는 기준(지도 중심). 거리 표시 기준은 origin(내 위치)이다.
   const [mapCenter, setMapCenter] = useState<{ lat: number; lng: number }>({ lat: 35.1802, lng: 128.1076 });
   const viewportTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -428,7 +428,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     const here = await readBoardLocation().catch(() => null);
     if (!here) { setError('위치를 사용할 수 없어요. 정류장 이름으로 검색해 주세요.'); return; }
     setOrigin({ lat: here.location.lat, lng: here.location.lng });
-    setMapFocus({ lat: here.location.lat, lng: here.location.lng, zoom: 14 });
+    setMapFocus({ lat: here.location.lat, lng: here.location.lng, zoom: 14, seq: Date.now() });
     setStops(await nearbyCached(api, here.location.lat, here.location.lng, 800));
   }
 
@@ -480,7 +480,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             {/* 위치를 아는 뒤에도 지도를 내 위치로 다시 맞출 수 있게 작은 버튼을 지도 위에 둔다. */}
             {!!origin && !route && <View style={{ position: 'absolute', right: 16, bottom: 60, borderRadius: 24, backgroundColor: tokens.color.surface, borderWidth: 1, borderColor: tokens.color.line, ...elevation.card }}>
               <IconButton icon="locate" label="내 위치로 지도 맞추기" color={tokens.color.routeFg}
-                onPress={() => { if (client) void run(async () => { if (origin) { setMapFocus({ ...origin, zoom: 14 }); setStops(await nearbyCached(client, origin.lat, origin.lng, 800)); } else await loadNearby(client); }); }} />
+                onPress={() => { if (client) void run(async () => { if (origin) { setMapFocus({ ...origin, zoom: 14, seq: Date.now() }); setStops(await nearbyCached(client, origin.lat, origin.lng, 800)); } else await loadNearby(client); }); }} />
             </View>}
           </View>
         : !arrivals && !route ? <View style={{ paddingHorizontal: 16, paddingTop: 16, gap: 12 }}>
