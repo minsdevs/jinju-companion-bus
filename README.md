@@ -17,7 +17,7 @@
 | --- | --- |
 | 실차 시연 영상(12/4, 85초) | [live-demo-2026-12-04.mp4](docs/demo/live-demo-2026-12-04.mp4) |
 | 작업 기록(완료한 작업 49개) | [docs/WORK_LOG.md](docs/WORK_LOG.md) |
-| 병합된 PR 77건 | [Pull requests](https://github.com/minsdevs/jinju-companion-bus/pulls?q=is%3Apr+is%3Amerged) |
+| 병합된 PR 목록 | [Pull requests](https://github.com/minsdevs/jinju-companion-bus/pulls?q=is%3Apr+is%3Amerged) |
 | 커밋 기록 | [main 커밋](https://github.com/minsdevs/jinju-companion-bus/commits/main) |
 | 최종 시연 빌드 변경 정리 | [docs/live-demo-changes.md](docs/live-demo-changes.md) |
 
