@@ -124,6 +124,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   // 목록을 불러오는 기준(지도 중심). 거리 표시 기준은 origin(내 위치)이다.
   const [mapCenter, setMapCenter] = useState<{ lat: number; lng: number }>({ lat: 35.1802, lng: 128.1076 });
   const [locating, setLocating] = useState(false);
+  const [gpsPosition, setGpsPosition] = useState<{ lat: number; lng: number } | null>(null);
   const locatingRef = useRef(false);
   const viewportTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // 지도 이동 시 같은 구역을 반복 조회하지 않도록 좌표를 반올림해 캐시한다(반경 1km, 60초).
@@ -319,6 +320,12 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     });
     return stop;
   }, [developer, client, arrivals, route]);
+
+  // 탑승 중에는 폰 위치를 구독해 서버 진행 정보가 앞서 나가지 않게 확인한다.
+  useEffect(() => {
+    if (developer || ride?.status !== 'RIDING') { setGpsPosition(null); return; }
+    return watchPosition(setGpsPosition);
+  }, [developer, ride?.rideId, ride?.status]);
 
   // 다른 앱을 쓰는 동안에도 상단(알림·Android 16 상태바 칩)에서 남은 정류장을 보여준다.
   const liveState = useRef<{ rideId: string; alerted: number | null; last: string; asked: boolean } | null>(null);
@@ -723,7 +730,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
         </>}
 
         {ride && <Card style={{ gap: 14 }}>
-          <RideJourney developer={developer} key={ride.rideId} api={client} ride={ride} route={rideRoute} busy={busy} confirmedAt={confirmedAt} lastReceivedAt={lastReceivedAt} run={run} onRide={next => updateRide(next, client)} onRefresh={() => void run(async () => updateRide(await client.restore(), client))} />
+          <RideJourney developer={developer} key={ride.rideId} api={client} ride={ride} route={rideRoute} busy={busy} confirmedAt={confirmedAt} lastReceivedAt={lastReceivedAt} run={run} onRide={next => updateRide(next, client)} gps={gpsPosition} onRefresh={() => void run(async () => updateRide(await client.restore(), client))} />
           {ride.status === 'RIDING' && RideLive.available && <View style={{ gap: 8 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="bell" size={16} color={tokens.color.tertiary} /><T v="caption" style={{ flex: 1 }}>{overlayAllowed ? '다른 앱을 쓰는 동안 화면 위쪽에 남은 정거장이 떠 있어요' : '다른 앱을 쓰는 동안에도 상단 알림에서 남은 정류장을 볼 수 있어요'}</T></View>
             {!overlayAllowed && <Button variant="tonal" size="md" icon="route" label="화면 위에 남은 정거장 띄우기" accessibilityHint="다른 앱 위에 표시 권한 설정 화면이 열려요" onPress={() => RideLive.openOverlaySettings()} />}

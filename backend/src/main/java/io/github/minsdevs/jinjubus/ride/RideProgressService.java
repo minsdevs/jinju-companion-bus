@@ -138,9 +138,10 @@ class RideProgressService {
 			// 도착지 정류장의 도착 예정(남은 정류장)을 함께 받아 더 앞선 값을 쓴다.
 			Integer fromArrival = arrivals.remainingStopsFor(ride.routeId(), ride.direction(), ride.destination().stopId(), ride.vehicleNo());
 			if (fromArrival != null) {
-				int ahead = ride.destination().sequence() - fromArrival;
-				if (current == null || ahead > current) {
-					current = Math.max(0, ahead);
+				int ahead = Math.max(0, ride.destination().sequence() - fromArrival);
+				// 도착 예정은 원천마다 기준이 달라 한 번에 여러 정거장 앞서 나갈 수 있다. 1정거장까지만 반영한다.
+				if (current == null || (ahead > current && ahead <= current + 1)) {
+					current = ahead;
 				}
 			}
 		}

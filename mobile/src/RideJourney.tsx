@@ -10,10 +10,11 @@ type S = components['schemas'];
 const INITIAL_LOCATION_NOTE = '';
 /** 서버 판정 기준(jinjubus.gps.evidence-max-distance-m)과 같은 값으로 먼저 거절한다. */
 const GPS_MAX_DISTANCE_M = 100;
-export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedAt, run, onRide, developer = false, onRefresh }: { developer?: boolean;
+export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedAt, run, onRide, developer = false, onRefresh, gps = null }: { developer?: boolean;
   api: ServerClient; ride: S['Ride']; route: S['RouteStops'] | null; busy: boolean; confirmedAt: string | null; lastReceivedAt: string | null;
   run: (action: () => Promise<void>) => Promise<void>; onRide: (ride: S['Ride']) => Promise<void>;
   onRefresh?: () => void;
+  gps?: { lat: number; lng: number } | null;
 }) {
   const { height: windowHeight } = useWindowDimensions();
   // 운행 경로는 기기 높이에 맞춰 제한하고 그 안에서 스크롤한다.
@@ -25,8 +26,22 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
   const [selected, setSelected] = useState<string | null>(null);
   const [locationNote, setLocationNote] = useState(INITIAL_LOCATION_NOTE);
   const progress = rideProgress(ride, route, !!confirmedAt);
+  // 내 위치로 한 번 더 확인한다. 서버 값이 앞서 나가면 실제 위치 기준(더 뒤)을 쓴다.
+  const gpsRemaining = gps && route
+    ? (() => {
+      const located = route.stops.filter(stop => !!stop.location);
+      if (!located.length) return null;
+      const nearest = located.reduce((best, stop) =>
+        distanceMeters(gps, stop.location!) < distanceMeters(gps, best.location!) ? stop : best, located[0]);
+      const remaining = ride.destination.sequence - nearest.sequence;
+      return remaining >= 0 ? remaining : null;
+    })()
+    : null;
+  const remaining = progress.remaining === null ? gpsRemaining
+    : gpsRemaining === null ? progress.remaining
+    : Math.max(progress.remaining, gpsRemaining);
   // 진행 정보가 없을 때 이유를 보여 준다.
-  const progressReason = progress.remaining !== null ? null
+  const progressReason = remaining !== null ? null
     : !ride.vehicle ? '차량 정보가 없어 위치를 계산할 수 없어요'
     : ride.progress && ride.progress.meta.freshnessState !== 'FRESH' ? '차량 위치 정보가 오래됐어요'
     : '차량 위치를 아직 받지 못했어요';
@@ -57,9 +72,9 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
     {ride.status === 'RIDING' && <>
       <View style={{ padding: 16, borderRadius: 18, backgroundColor: tokens.color.sky, gap: 4 }}>
         <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 14, lineHeight: 20, color: tokens.color.skyText }}>{progress.remaining === 0 ? '이번 정류장' : '다음 정류장'}</Text>
-        <Text maxFontSizeMultiplier={2.2} style={{ fontFamily: font.extrabold, fontSize: 24, lineHeight: 32, letterSpacing: -0.5, color: tokens.color.ink }}>{progress.remaining === 0 ? ride.destination.name : progress.next?.name ?? '확인 중'}</Text>
-        {progress.remaining !== null
-          ? <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 15, lineHeight: 22, color: tokens.color.skyText }}>{progress.remaining === 0 ? '이번 정류장에서 내려요' : `내릴 곳까지 ${progress.remaining}정거장`}</Text>
+        <Text maxFontSizeMultiplier={2.2} style={{ fontFamily: font.extrabold, fontSize: 24, lineHeight: 32, letterSpacing: -0.5, color: tokens.color.ink }}>{remaining === 0 ? ride.destination.name : progress.next?.name ?? '확인 중'}</Text>
+        {remaining !== null
+          ? <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.semibold, fontSize: 15, lineHeight: 22, color: tokens.color.skyText }}>{remaining === 0 ? '이번 정류장에서 내려요' : `내릴 곳까지 ${remaining}정거장`}</Text>
           : <Text maxFontSizeMultiplier={2} style={{ fontFamily: font.regular, fontSize: 13, lineHeight: 20, color: tokens.color.skyText }}>{progressReason}</Text>}
       </View>
       {onRefresh && <Button variant="tonal" size="md" icon="refresh" label="새로고침" onPress={onRefresh} />}
