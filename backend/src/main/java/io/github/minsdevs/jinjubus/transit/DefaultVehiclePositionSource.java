@@ -44,6 +44,13 @@ class DefaultVehiclePositionSource implements VehiclePositionSource {
 	}
 
 	@Override
+	public void warm(SourceMode mode, String sourceRouteId, String direction) {
+		if (mode == SourceMode.LIVE && "tago".equalsIgnoreCase(livePositionMode)) {
+			tago.warm(sourceRouteId);
+		}
+	}
+
+	@Override
 	public PositionSnapshot locate(SourceMode mode, String sourceRouteId, String direction, String vehicleNo) {
 		OffsetDateTime now = OffsetDateTime.now(clock);
 		if (mode == SourceMode.LIVE) {

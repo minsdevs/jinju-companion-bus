@@ -70,6 +70,15 @@ class RideProgressService {
 		this.demoSecondsPerStop = demoSecondsPerStop;
 	}
 
+	/** 탑승 직후 첫 진행 조회가 느리지 않도록 위치 원천을 미리 받아 둔다(결과는 무시). */
+	void warm(RideRow ride) {
+		if (ride == null || ride.vehicleId() == null) {
+			return;
+		}
+		SourceMode mode = SourceMode.valueOf(ride.sourceMode());
+		positions.warm(mode, ride.sourceRouteId(), ride.direction());
+	}
+
 	/** Ride 응답에 넣을 진행 정보. 계산할 근거가 없으면 null. */
 	RideProgress progress(RideRow ride) {
 		try {

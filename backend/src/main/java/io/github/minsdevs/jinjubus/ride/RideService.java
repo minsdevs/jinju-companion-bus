@@ -103,7 +103,19 @@ class RideService {
 		Optional<UUID> inserted = rides.insert(new NewRide(installationId, idempotencyKey, hash, mode,
 				boarding.routeId(), boarding.direction(), boarding.id(), destination.id(), vehicleId, now, expiresAt));
 		if (inserted.isPresent()) {
-			return new Created(load(installationId, inserted.get()), true);
+			Ride created = load(installationId, inserted.get());
+			// 탑승 직후 첫 진행 조회가 TAGO 지연으로 멈추지 않게 미리 받아 둔다.
+			Thread warmer = new Thread(() -> {
+				try {
+					progress.warm(rides.findActive(installationId).orElse(null));
+				}
+				catch (RuntimeException ex) {
+					// 예열 실패는 기능에 영향을 주지 않는다.
+				}
+			}, "ride-warm");
+			warmer.setDaemon(true);
+			warmer.start();
+			return new Created(created, true);
 		}
 		// 같은 키가 동시에 들어왔으면 그 결과를 돌려주고, 아니면 진행 중 Ride가 있는 것이다.
 		return replay(installationId, idempotencyKey, hash)

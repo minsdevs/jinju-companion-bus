@@ -86,6 +86,16 @@ class TagoVehiclePositionSource {
 		this.http = HttpClient.newBuilder().connectTimeout(properties.requestTimeout()).build();
 	}
 
+	/** 노선 후보들의 버스 위치를 미리 받아 둔다(결과는 버린다). */
+	void warm(String sourceRouteId) {
+		Matcher matcher = sourceRouteId == null ? null : ROUTE.matcher(sourceRouteId);
+		if (matcher == null || !matcher.matches()) {
+			return;
+		}
+		String routeNo = matcher.group(1);
+		refresher.submit(() -> routeIds(routeNo).parallelStream().forEach(this::buses));
+	}
+
 	Optional<VehiclePositionSource.VehiclePosition> locate(String sourceRouteId, String direction, String vehicleNo) {
 		Matcher matcher = sourceRouteId == null ? null : ROUTE.matcher(sourceRouteId);
 		if (matcher == null || !matcher.matches() || vehicleNo == null) {
@@ -110,28 +120,28 @@ class TagoVehiclePositionSource {
 				byCode.put(code, stop);
 			}
 		}
-		for (String routeId : routeIds(routeNo)) {
-			List<JsonNode> nodeList = nodes(routeId);
-			if (nodeList.isEmpty()) {
+		// 노선 후보들의 버스 위치를 병렬로 받아 차량을 찾는다(정류소 목록은 필요 없다:
+		// 버스 위치의 nodeid 끝 5자리가 정류장 코드와 같다).
+		List<JsonNode> candidates = routeIds(routeNo).parallelStream()
+			.flatMap(routeId -> buses(routeId).stream())
+			.toList();
+		for (JsonNode bus : candidates) {
+			if (!plateMatches(text(bus, "vehicleno"), vehicleNo)) {
 				continue;
 			}
-			for (JsonNode bus : buses(routeId)) {
-				if (!plateMatches(text(bus, "vehicleno"), vehicleNo)) {
-					continue;
-				}
-				int nodeord = bus.path("nodeord").asInt(0);
-				if (nodeord <= 0 || nodeord > nodeList.size()) {
-					continue;
-				}
-				Long code = nodenoOf(text(nodeList.get(nodeord - 1), "nodeno"));
-				TransitRepository.RouteStopSource stop = code == null ? null : byCode.get(code);
-				if (stop != null) {
-					return Optional.of(new VehiclePositionSource.VehiclePosition(sourceRouteId, direction,
-							stop.sourceStopId(), stop.sequence()));
-				}
+			Long code = nodenoOf(tail(text(bus, "nodeid"), 5));
+			TransitRepository.RouteStopSource stop = code == null ? null : byCode.get(code);
+			if (stop != null) {
+				return Optional.of(new VehiclePositionSource.VehiclePosition(sourceRouteId, direction,
+						stop.sourceStopId(), stop.sequence()));
 			}
 		}
 		return Optional.empty();
+	}
+
+	/** 문자열의 마지막 n자리. 짧으면 null. */
+	private static String tail(String value, int n) {
+		return value == null || value.length() < n ? null : value.substring(value.length() - n);
 	}
 
 	/** TAGO nodeno("01003") → 1003. */
