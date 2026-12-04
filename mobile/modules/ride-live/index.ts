@@ -11,7 +11,7 @@ export type RideLivePayload = {
 export type IslandPayload = { remaining: number | null; progress: number; destination: string; message: string };
 type Native = {
   update(payload: RideLivePayload): void; alert(title: string, body: string): void; end(): void; promotedAvailable(): boolean; notificationsEnabled(): boolean;
-  canDrawOverlays(): boolean; openOverlaySettings(): void; startTicker(ms: number): void; stopTicker(): void;
+  canDrawOverlays(): boolean; openOverlaySettings(): void; batteryOptimizationIgnored(): boolean; requestIgnoreBatteryOptimizations(): void; startTicker(ms: number): void; stopTicker(): void;
   addListener(event: 'onTick', listener: () => void): { remove(): void }; islandUpdate(payload: IslandPayload): void; islandShow(): void; islandHide(): void;
 };
 // 네이티브 모듈이 없는 빌드(웹·iOS·이전 APK)에서는 아무것도 하지 않는다.
@@ -29,6 +29,9 @@ export const RideLive = {
   islandUpdate(payload: IslandPayload) { try { native?.islandUpdate(payload); } catch { /* 무시 */ } },
   islandShow() { try { native?.islandShow(); } catch { /* 무시 */ } },
   islandHide() { try { native?.islandHide(); } catch { /* 무시 */ } },
+  /** 배터리 최적화 예외가 적용돼 있는지. 백그라운드에서 프로세스가 유지되는 데 영향을 준다. */
+  batteryIgnored() { try { return native?.batteryOptimizationIgnored() ?? true; } catch { return true; } },
+  requestBatteryExemption() { try { native?.requestIgnoreBatteryOptimizations(); } catch { /* 무시 */ } },
   /** 앱이 화면 뒤에 있어도 동작하는 주기 신호. 없으면 null을 돌려준다. */
   onTick(intervalMs: number, listener: () => void): (() => void) | null {
     if (!native) return null;

@@ -718,6 +718,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
           {ride.status === 'RIDING' && RideLive.available && <View style={{ gap: 8 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="bell" size={16} color={tokens.color.tertiary} /><T v="caption" style={{ flex: 1 }}>{overlayAllowed ? '다른 앱을 쓰는 동안 화면 위쪽에 남은 정거장이 떠 있어요' : '다른 앱을 쓰는 동안에도 상단 알림에서 남은 정류장을 볼 수 있어요'}</T></View>
             {!overlayAllowed && <Button variant="tonal" size="md" icon="route" label="화면 위에 남은 정거장 띄우기" accessibilityHint="다른 앱 위에 표시 권한 설정 화면이 열려요" onPress={() => RideLive.openOverlaySettings()} />}
+            {!RideLive.batteryIgnored() && <Button variant="tonal" size="md" icon="refresh" label="백그라운드에서도 표시 유지" accessibilityHint="배터리 최적화 예외를 요청하는 화면이 열려요" onPress={() => { RideLive.requestBatteryExemption(); setOverlayAllowed(RideLive.canDrawOverlays()); }} />}
           </View>}
           {ride.status !== 'COMPLETED' && errorNotice}
           {!rating && ride.rating.submitted && <Notice title="이미 평가했어요">평가는 한 번만 남길 수 있어요.</Notice>}
