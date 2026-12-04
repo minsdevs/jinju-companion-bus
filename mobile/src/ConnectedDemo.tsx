@@ -494,7 +494,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
             {/* 위치를 아는 뒤에도 지도를 내 위치로 다시 맞출 수 있게 작은 버튼을 지도 위에 둔다. */}
             {!!origin && !route && <View style={{ position: 'absolute', right: 16, bottom: 60, borderRadius: 24, backgroundColor: tokens.color.surface, borderWidth: 1, borderColor: tokens.color.line, ...elevation.card }}>
               <IconButton icon="locate" label="내 위치로 지도 맞추기" color={tokens.color.routeFg}
-                onPress={() => { if (client) void run(async () => { if (origin) { setMapFocus({ ...origin, zoom: 14, seq: Date.now() }); setStops(await nearbyCached(client, origin.lat, origin.lng, 800)); } else await loadNearby(client); }); }} />
+                onPress={() => { if (client && !locatingRef.current) void loadNearby(client); }} />
             </View>}
           </View>
         : !arrivals && !route ? <View style={{ paddingHorizontal: 16, paddingTop: 16, gap: 12 }}>
