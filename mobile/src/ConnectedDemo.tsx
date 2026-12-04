@@ -94,9 +94,19 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     return generation;
   }, []);
   useEffect(() => {
-    const listener = AppState.addEventListener('change', () => { setConfirmedAt(null); clearLookup('stops'); });
+    const listener = AppState.addEventListener('change', state => {
+      if (state === 'active') {
+        // 앱으로 돌아오면 기다리지 않고 바로 서버 상태를 받아 온다(응답 전에는 마지막 값을 유지).
+        resumeRefresh.current();
+        return;
+      }
+      // 백그라운드로 갈 때만 조회 상태를 비운다. 돌아올 때 지우면 '확인 중'이 잠깐 보인다.
+      clearLookup('stops');
+    });
     return () => listener.remove();
   }, [clearLookup]);
+  const clientRef = useRef<ServerClient | null>(null);
+  const resumeRefresh = useRef<() => void>(() => {});
   const [ride, setRide] = useState<S['Ride'] | null>(null);
   const [reasons, setReasons] = useState<S['RatingReason'][]>([]);
   const [score, setScore] = useState<number | null>(null);
@@ -146,6 +156,13 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [draftSaved, setDraftSaved] = useState(false);
   const draftVersion = useRef(0);
   const [rating, setRating] = useState<S['Rating'] | null>(null);
+  clientRef.current = client;
+  resumeRefresh.current = () => {
+    const api = clientRef.current;
+    if (!api) return;
+    void api.restore().then(next => { if (next) void updateRide(next, api); }).catch(() => { /* 다음 주기에 다시 시도 */ });
+  };
+
   // 처리 중에 들어온 요청은 버리지 않고 마지막 하나를 이어서 실행한다(새로고침이 무시되지 않게).
   const queuedAction = useRef<(() => Promise<void>) | null>(null);
   async function run(action: () => Promise<void>) {
