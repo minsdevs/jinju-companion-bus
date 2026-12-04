@@ -3,7 +3,7 @@ import { oneLocation } from './locationEvidence';
 
 // 웹은 사용자가 "현재 위치로 주변 정류장 보기"를 눌렀을 때만 위치를 묻는다.
 // 자동 검증·시작 시 수집은 하지 않는다.
-export async function readBoardLocation(): Promise<{ location: BoardLocation; observedAt: string } | null> {
+export async function readBoardLocation(_timeoutMs = 15000): Promise<{ location: BoardLocation; observedAt: string } | null> {
   if (typeof navigator === 'undefined' || !navigator.geolocation) return null;
   return oneLocation({
     permission: async () => true, // 브라우저가 getCurrentPosition에서 권한을 묻는다

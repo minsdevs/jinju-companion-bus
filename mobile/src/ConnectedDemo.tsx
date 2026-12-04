@@ -435,7 +435,8 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     if (locatingRef.current) return;
     locatingRef.current = true; setLocating(true); setError('');
     try {
-      const here = await readBoardLocation().catch(() => null);
+      // 주변 정류장은 빨리 보여 주는 게 중요하므로 6초까지만 기다린다.
+      const here = await readBoardLocation(6000).catch(() => null);
       if (!here) { setError('위치를 사용할 수 없어요. 정류장 이름으로 검색해 주세요.'); return; }
       setOrigin({ lat: here.location.lat, lng: here.location.lng });
       setMapFocus({ lat: here.location.lat, lng: here.location.lng, zoom: 14, seq: Date.now() });
@@ -531,7 +532,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
           {!arrivals && !route && <>
             {!developer && (stops?.items.length ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>출발 정류장을 선택해주세요</T>
               : !stops ? <T v="label" accessibilityRole="header" color={tokens.color.secondary} style={{ marginLeft: 4 }}>출발 정류장을 선택해주세요</T> : null)}
-            {!developer && !origin && <Button variant="tonal" icon="locate" label="현재 위치로 주변 정류장 보기" disabled={locating} onPress={() => { if (client && !locating) void loadNearby(client); }} />}
+            {!developer && !origin && <Button variant="tonal" icon="locate" label={locating ? '위치 확인 중…' : '현재 위치로 주변 정류장 보기'} disabled={locating} onPress={() => { if (client && !locating) void loadNearby(client); }} />}
             {!developer && busy && !stops && <><Skeleton height={64} /><Skeleton height={64} /></>}
             {stops?.items.length === 0 && <Notice tone="warn" title="검색 결과가 없어요">다른 이름으로 검색해 보세요.</Notice>}
             {developer && stopGroups.map(group => <Button key={group.name} secondary label={`${group.name} · 정류장 ${group.stopIds.join(',')}`} disabled={busy} onPress={() => void run(async () => chooseStopGroup(client, group))} />)}
