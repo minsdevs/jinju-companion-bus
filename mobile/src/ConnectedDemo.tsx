@@ -8,7 +8,7 @@ import { Button, Card, Chip, elevation, EmptyState, font, Icon, IconButton, List
 import { RideJourney } from './RideJourney';
 import { StopMap } from './StopMap';
 import { resolveRideOpen, type RideOpen } from './notificationData';
-import { currentPosition, readBoardLocation } from './deviceLocation';
+import { currentPosition, readBoardLocation, watchPosition } from './deviceLocation';
 import { loadRecentStops, rememberStop, type RecentStop } from './recentStops';
 import { rideProgress } from './ridePresentation';
 import { busesToDestination, distanceMeters, formatDistance, groupStopsByName, reachableStops, type CandidateRoute, type ReachableStop, type StopGroup } from './routePlan';
@@ -311,25 +311,13 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     const timer = setInterval(refresh, 5000);
     return () => clearInterval(timer);
   }, [ride?.rideId, ride?.status, client, developer]);
-  // 출발지 고르는 화면에서는 3초마다 내 위치를 다시 읽어 거리 표시를 최신으로 유지한다(권한이 있을 때만, 팝업 없음).
+  // 출발지 고르는 화면에서는 위치를 구독해 두고 바뀔 때마다 거리 표시를 갱신한다(네비 앱과 같은 방식).
   useEffect(() => {
     if (developer || !client || arrivals || route) return;
-    let cancelled = false;
-    let busy = false;
-    const tick = async () => {
-      if (busy) return;
-      busy = true;
-      try {
-        const here = await currentPosition();
-        if (!cancelled && here) {
-          setOrigin(previous => (previous && distanceMeters(previous, here) < 3 ? previous : here));
-        }
-      }
-      catch { /* 다음 주기에 다시 시도 */ }
-      finally { busy = false; }
-    };
-    const timer = setInterval(() => void tick(), 3000);
-    return () => { cancelled = true; clearInterval(timer); };
+    const stop = watchPosition(here => {
+      setOrigin(previous => (previous && distanceMeters(previous, here) < 3 ? previous : here));
+    });
+    return stop;
   }, [developer, client, arrivals, route]);
 
   // 다른 앱을 쓰는 동안에도 상단(알림·Android 16 상태바 칩)에서 남은 정류장을 보여준다.

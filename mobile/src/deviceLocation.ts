@@ -31,3 +31,8 @@ export async function currentPosition(): Promise<{ lat: number; lng: number } | 
     return { lat: sample.coords.latitude, lng: sample.coords.longitude };
   } catch { return null; }
 }
+
+/** 웹은 지도 화면이 없어 위치 구독을 쓰지 않는다(버튼을 눌렀을 때만 한 번 읽는다). */
+export function watchPosition(_onChange: (position: { lat: number; lng: number }) => void): () => void {
+  return () => {};
+}

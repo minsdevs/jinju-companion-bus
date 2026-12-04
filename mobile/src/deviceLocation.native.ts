@@ -3,12 +3,15 @@ import { oneLocation } from './locationEvidence';
 
 type Sample = { latitude: number; longitude: number; accuracy: number | null; timestamp: number };
 
-// 위치 요청은 한 번에 하나만 보낸다. 3초 갱신과 버튼 조회가 겹치면 Android가 새 요청을 거부한다.
-let inflight: Promise<Sample | null> | null = null;
+// 네비게이션 앱처럼 위치를 한 번 구독해 두고 계속 갱신한다.
+// 단발 조회(getCurrentPositionAsync)를 반복하면 Android가 요청을 거부하거나 늦어서 화면이 멈춘다.
 let latest: Sample | null = null;
-let warming = false;
+let subscription: Location.LocationSubscription | null = null;
+let starting: Promise<void> | null = null;
+const listeners = new Set<(sample: Sample) => void>();
 
 const FRESH_MS = 15000;
+const STALE_LIMIT_MS = 300000;
 
 function toSample(position: Location.LocationObject): Sample {
   return {
@@ -19,65 +22,73 @@ function toSample(position: Location.LocationObject): Sample {
   };
 }
 
-function isFresh(sample: Sample | null) {
-  return !!sample && Date.now() - sample.timestamp < FRESH_MS;
+function emit(sample: Sample) {
+  latest = sample;
+  for (const listener of listeners) {
+    try { listener(sample); } catch { /* 한 구독의 오류가 다른 구독을 막지 않는다 */ }
+  }
 }
 
-/** 뒤에서 새 측정을 한 번만 시도해 다음 조회를 빠르게 만든다. */
-function warm() {
-  if (warming) return;
-  warming = true;
-  Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced })
-    .then(position => { latest = toSample(position); })
-    .catch(() => { /* 다음 기회에 다시 시도 */ })
-    .finally(() => { warming = false; });
-}
-
-/**
- * 최근 위치를 즉시 돌려주고, 새 측정은 뒤에서 해 둔다.
- * 실내에서는 새 fix가 수 초~십수 초 걸리므로 화면이 기다리지 않게 한다.
- */
-function pendingFix(): Promise<Sample | null> {
-  if (isFresh(latest)) return Promise.resolve(latest);
-  if (inflight) return inflight;
-  inflight = (async () => {
+/** 구독을 한 번만 시작한다(권한이 없으면 시작하지 않는다). */
+function ensureWatching(): Promise<void> {
+  if (subscription) return Promise.resolve();
+  if (starting) return starting;
+  starting = (async () => {
     try {
-      const last = await Location.getLastKnownPositionAsync({ maxAge: 600000 }).catch(() => null);
-      if (last) {
-        latest = toSample(last);
-        warm();
-        return latest;
-      }
-      const sample = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-      latest = toSample(sample);
-      return latest;
+      if (!(await Location.getForegroundPermissionsAsync()).granted) return;
+      subscription = await Location.watchPositionAsync(
+        { accuracy: Location.Accuracy.Balanced, timeInterval: 3000, distanceInterval: 5 },
+        position => emit(toSample(position)),
+      );
     }
-    catch { return latest; }
-    finally { inflight = null; }
+    catch { subscription = null; }
+    finally { starting = null; }
   })();
-  return inflight;
+  return starting;
 }
 
-function withTimeout<T>(promise: Promise<T | null>, ms: number): Promise<T | null> {
-  return Promise.race([promise, new Promise<null>(resolve => setTimeout(() => resolve(null), ms))]);
+/** 위치 구독. 구독이 없으면 시작하고, 해제 시 마지막 구독이면 중지한다. */
+export function watchPosition(onChange: (position: { lat: number; lng: number }) => void): () => void {
+  const listener = (sample: Sample) => onChange({ lat: sample.latitude, lng: sample.longitude });
+  listeners.add(listener);
+  if (latest) listener(latest);
+  void ensureWatching();
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size === 0 && subscription) {
+      subscription.remove();
+      subscription = null;
+    }
+  };
 }
 
+function fresh(): Sample | null {
+  return latest && Date.now() - latest.timestamp < FRESH_MS ? latest : null;
+}
+
+/** 최근 위치(5분 이내)를 즉시 준다. 없으면 null. */
+export async function currentPosition(): Promise<{ lat: number; lng: number } | null> {
+  try {
+    if (!(await Location.getForegroundPermissionsAsync()).granted) return null;
+    void ensureWatching();
+    const sample = fresh() ?? (latest && Date.now() - latest.timestamp < STALE_LIMIT_MS ? latest : null);
+    return sample ? { lat: sample.latitude, lng: sample.longitude } : null;
+  } catch { return null; }
+}
+
+/** 탑승 확인용 위치. 권한을 요청하고, 구독이 준 새 위치를 기다린다. */
 export function readBoardLocation(timeoutMs = 15000) {
   return oneLocation({
     permission: async () => (await Location.requestForegroundPermissionsAsync()).granted,
     position: async () => {
-      const sample = await pendingFix();
+      void ensureWatching();
+      const sample = fresh() ?? await new Promise<Sample | null>(resolve => {
+        const timer = setTimeout(() => { listeners.delete(listener); resolve(null); }, timeoutMs);
+        const listener = (next: Sample) => { clearTimeout(timer); listeners.delete(listener); resolve(next); };
+        listeners.add(listener);
+      });
       if (!sample) throw new Error('위치를 확인하지 못했어요');
       return { latitude: sample.latitude, longitude: sample.longitude, accuracy: sample.accuracy, timestamp: sample.timestamp };
     },
   }, timeoutMs);
-}
-
-/** 한 번만 위치를 읽는다. 권한이 없으면 묻지 않고 null을 준다. */
-export async function currentPosition(): Promise<{ lat: number; lng: number } | null> {
-  try {
-    if (!(await Location.getForegroundPermissionsAsync()).granted) return null;
-    const sample = await withTimeout(pendingFix(), 3000);
-    return sample ? { lat: sample.latitude, lng: sample.longitude } : null;
-  } catch { return null; }
 }
