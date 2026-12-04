@@ -11,7 +11,7 @@ import { resolveRideOpen, type RideOpen } from './notificationData';
 import { currentPosition, readBoardLocation } from './deviceLocation';
 import { loadRecentStops, rememberStop, type RecentStop } from './recentStops';
 import { rideProgress } from './ridePresentation';
-import { busesToDestination, distanceMeters, formatDistance, groupStopsByName, reachableStops, type CandidateRoute, type ReachableStop, type StopGroup } from './routePlan';
+import { busesToDestination, distanceMeters, formatDistance, groupStopsByName, reachableStops, rideEstimate, type CandidateRoute, type ReachableStop, type StopGroup } from './routePlan';
 import { notificationPermission } from './rideNotifications';
 import { RideLive } from '../modules/ride-live';
 type S = components['schemas'];
@@ -114,7 +114,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
   const [text, setText] = useState('');
   const [pendingRating, setPendingRating] = useState(false);
   const [dest, setDest] = useState<{ stopId: string; name: string } | null>(null);
-  const [matches, setMatches] = useState<{ bus: S['Arrival']; destinationRouteStopId: string }[] | null>(null);
+  const [matches, setMatches] = useState<{ bus: S['Arrival']; destinationRouteStopId: string; stopsToDest: number }[] | null>(null);
   const [candidateRoutes, setCandidateRoutes] = useState<CandidateRoute[] | null>(null);
   const [reachable, setReachable] = useState<ReachableStop[] | null>(null);
   const [boardGroup, setBoardGroup] = useState<StopGroup | null>(null);
@@ -367,7 +367,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
     if (item.location) stopLocations[item.name] = stopLocations[item.name] ?? { lat: item.location.lat, lng: item.location.lng };
   }
   const groupOf = (name: string) => stopGroups.find(group => group.name === name) ?? { name, stopIds: stops?.items.filter(item => item.name === name).map(item => item.stopId) ?? [] };
-  const busList = arrivals ? (dest ? (matches ?? []).map(match => ({ bus: match.bus, match })) : arrivals.arrivals.map(bus => ({ bus, match: null as { bus: S['Arrival']; destinationRouteStopId: string } | null }))) : [];
+  const busList = arrivals ? (dest ? (matches ?? []).map(match => ({ bus: match.bus, match })) : arrivals.arrivals.map(bus => ({ bus, match: null as { bus: S['Arrival']; destinationRouteStopId: string; stopsToDest: number } | null }))) : [];
   // 가까운 순서(도착 예정)로 정렬하고, 이름은 화면에 실제로 보이는 후보 기준으로 붙인다.
   const sortedBuses = [...busList].sort((a, b) => (a.bus.etaSeconds ?? Number.MAX_SAFE_INTEGER) - (b.bus.etaSeconds ?? Number.MAX_SAFE_INTEGER));
   const names = candidateNames(sortedBuses.map(item => item.bus));
@@ -610,6 +610,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
               const minutes = fresh && bus.etaSeconds !== null ? Math.ceil(bus.etaSeconds / 60) : null;
               const selectable = !!match && !busy;
               const meta = vehicleName(bus.vehicle?.vehicleNo) ?? '차량 정보 없음';
+              const estimate = rideEstimate(bus, match?.stopsToDest);
               const key = `${bus.routeId}:${bus.direction?.code}:${bus.vehicle?.vehicleId ?? index}`;
               const choose = () => { if (match) startRide(match); };
               if (developer) return <Card key={key}>
@@ -624,7 +625,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
               </Card>;
               const tag = name !== bus.routeNo ? (name.startsWith(bus.routeNo) ? name.replace(bus.routeNo, '').trim() : name.replace(` ${bus.routeNo}`, ' 버스')) : null;
               return <Pressable key={key} accessibilityRole="button" accessibilityState={{ disabled: busy || !selectable }} disabled={busy || !selectable}
-                accessibilityLabel={`${name}, ${minutes !== null ? `도착 예정 약 ${minutes}분` : bus.remainingStops !== null && bus.remainingStops !== undefined ? `남은 정류장 ${bus.remainingStops}개` : fresh ? '도착 예정 정보 없음' : '새로고침 필요'}, ${meta}${selectable ? `, ${name}번 타기` : ', 내릴 곳을 먼저 골라 주세요'}`}
+                accessibilityLabel={`${name}, ${minutes !== null ? `도착 예정 약 ${minutes}분` : bus.remainingStops !== null && bus.remainingStops !== undefined ? `남은 정류장 ${bus.remainingStops}개` : fresh ? '도착 예정 정보 없음' : '새로고침 필요'}${estimate ? `, 타면 약 ${estimate.rideMinutes}분` : ''}, ${meta}${selectable ? `, ${name}번 타기` : ', 내릴 곳을 먼저 골라 주세요'}`}
                 onPress={() => { tap('select'); choose(); }}
                 style={({ pressed }) => [styles.card, elevation.card, { gap: 10 }, pressed && { backgroundColor: '#F1F6F4', transform: [{ scale: 0.99 }] }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
@@ -635,6 +636,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                       {minutes !== null && minutes <= 3 && <Chip label="곧 도착" icon="clock" tone="peach" />}
                     </View>
                     <T v="caption">{meta}</T>
+                    {!!estimate && <T v="caption" color={tokens.color.routeFg}>타면 약 {estimate.rideMinutes}분 · 도착까지 약 {estimate.totalMinutes}분</T>}
                   </View>
                   <View style={{ alignItems: 'flex-end', marginLeft: 'auto' }}>
                     <T v="caption">{minutes !== null ? '도착 예정' : bus.remainingStops !== null && bus.remainingStops !== undefined ? '남은 정류장' : '도착 예정'}</T>

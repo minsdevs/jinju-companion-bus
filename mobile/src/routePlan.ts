@@ -62,8 +62,26 @@ export function busesToDestination(candidates: CandidateRoute[], destinationStop
   return candidates.flatMap(({ bus, stops }) => {
     const boarding = stops.find(stop => stop.routeStopId === bus.boardingRouteStopId);
     const target = boarding ? stops.find(stop => stop.stopId === destinationStopId && stop.sequence > boarding.sequence) : undefined;
-    return target ? [{ bus, destinationRouteStopId: target.routeStopId }] : [];
+    return target ? [{ bus, destinationRouteStopId: target.routeStopId, stopsToDest: target.sequence - boarding!.sequence }] : [];
   });
+}
+
+/**
+ * 지금 이 버스로 내릴 곳까지 가는 데 걸리는 시간을 원천 값으로 추정한다.
+ * 버스의 "도착까지 남은 초 ÷ 남은 정류장"으로 정류장당 시간을 구해 목적지까지 정거장 수를 곱한다.
+ * 정류장 간격이 구간마다 달라 실제와 차이가 있을 수 있어 '약'으로만 쓴다.
+ */
+export function rideEstimate(bus: { etaSeconds: number | null; remainingStops: number | null }, stopsToDest: number | null | undefined) {
+  if (stopsToDest === null || stopsToDest === undefined || stopsToDest <= 0) return null;
+  const seconds = bus.etaSeconds;
+  const remaining = bus.remainingStops;
+  if (seconds === null || seconds === undefined || !remaining || remaining <= 0) return null;
+  const perStop = seconds / remaining;
+  const rideSeconds = perStop * stopsToDest;
+  return {
+    rideMinutes: Math.max(1, Math.ceil(rideSeconds / 60)),
+    totalMinutes: Math.max(1, Math.ceil((seconds + rideSeconds) / 60)),
+  };
 }
 
 export interface StopGroup {

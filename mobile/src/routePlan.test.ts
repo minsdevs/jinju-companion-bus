@@ -92,3 +92,12 @@ test('formatDistance 는 1km부터 소수 한 자리 km로 표기한다', async 
   assert.equal(formatDistance(3536), '3.5km');
   assert.equal(formatDistance(10400), '10.4km');
 });
+
+test('rideEstimate 는 정류장당 시간으로 탑승 후 소요 시간을 추정한다', async () => {
+  const { rideEstimate } = await import('./routePlan');
+  // 3정거장 남았는데 180초 → 정류장당 60초, 목적지까지 5정거장이면 300초(5분)
+  assert.deepEqual(rideEstimate({ etaSeconds: 180, remainingStops: 3 }, 5), { rideMinutes: 5, totalMinutes: 8 });
+  assert.equal(rideEstimate({ etaSeconds: null, remainingStops: 3 }, 5), null);
+  assert.equal(rideEstimate({ etaSeconds: 180, remainingStops: 0 }, 5), null);
+  assert.equal(rideEstimate({ etaSeconds: 180, remainingStops: 3 }, 0), null);
+});
