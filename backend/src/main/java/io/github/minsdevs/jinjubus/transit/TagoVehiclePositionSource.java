@@ -29,8 +29,9 @@ import tools.jackson.databind.json.JsonMapper;
 /**
  * LIVE 차량 위치를 국토교통부 TAGO 버스위치정보(15098533)에서 읽는다. 진주시 getBusLoc보다 갱신이 잦다(실측).
  * <ul>
- * <li>계통({@code JINJU:route:120:0})의 노선번호로 TAGO 노선 후보를 찾고, 우리 노선·방향의 정류장 이름과 가장 많이
- * 겹치는 후보를 고른다(캐시 1시간).</li>
+ * <li>계통({@code JINJU:route:120:0})의 노선번호로 TAGO 노선 후보를 찾고, TAGO 정류소의 {@code nodeno}(5자리)가
+ * 우리 정류장 ID와 같은 코드임을 이용해 <b>정류장 ID 시퀀스가 완전히 같은 routeid</b>를 고른다(캐시 1시간).
+ * 실측: 정류장 1,985/1,985 동일, 349개 노선·방향 중 251개가 유일 대응·74개가 동일 시퀀스 다중 후보.</li>
  * <li>차량은 전체 번호판({@code vehicleno})의 끝자리 숫자로 Ride의 vhno와 맞춘다(전체 번호판·유일성은 미확인).</li>
  * <li>TAGO는 관측 시각을 주지 않으므로 조회 시각을 관측 시각으로 쓴다(신선도 판정 한계).</li>
  * <li>정류장 순번({@code nodeord})을 우리 시퀀스로 옮겨 진행 계산에 쓴다. 매칭이 안 되면 null.</li>
@@ -83,71 +84,72 @@ class TagoVehiclePositionSource {
 		if (route == null) {
 			return Optional.empty();
 		}
-		List<TransitRepository.RouteStopRow> ourStops = transit.routeStops(route.id(), direction);
+		List<TransitRepository.RouteStopSource> ourStops = transit.routeStopSources(route.id(), direction);
 		if (ourStops.isEmpty()) {
 			return Optional.empty();
 		}
 		OffsetDateTime now = OffsetDateTime.now(clock);
-		List<String> ourNames = ourStops.stream().map(TransitRepository.RouteStopRow::stopName).toList();
-		JsonNode best = bestRoute(routeNo, ourNames);
-		if (best == null) {
+		List<Long> ourCodes = ourStops.stream().map(stop -> nodeno(stop.sourceStopId())).toList();
+		List<String> candidates = routeIds(routeNo).stream()
+			.filter(routeId -> ourCodes.equals(nodeCodes(routeId)))
+			.toList();
+		if (candidates.isEmpty()) {
 			return Optional.empty();
 		}
-		String routeId = text(best, "routeid");
-		List<JsonNode> nodeList = nodes(routeId);
-		List<JsonNode> buses = buses(routeId);
-		JsonNode bus = buses.stream()
-			.filter(b -> plateMatches(text(b, "vehicleno"), vehicleNo))
-			.findFirst().orElse(null);
-		if (bus == null) {
-			return Optional.empty();
-		}
-		int nodeord = bus.path("nodeord").asInt(0);
-		List<String> tagoNames = nodeList.stream().map(node -> text(node, "nodenm")).toList();
-		List<int[]> aligned = align(tagoNames, ourNames);
-		if (aligned.isEmpty()) {
-			return Optional.empty();
-		}
-		// 버스가 지난 노선 순번(nodeord) 이하에서 가장 가까운 정렬 지점 = 우리 정류장
-		int[] matched = null;
-		for (int[] pair : aligned) {
-			if (pair[0] + 1 <= nodeord) {
-				matched = pair;
-			}
-			else {
-				break;
+		// 시퀀스가 같은 후보가 여럿이면(같은 경로 변형) 버스를 합쳐서 찾는다. 순번은 시퀀스가 같으므로 동일하다.
+		for (String routeId : candidates) {
+		       for (JsonNode bus : buses(routeId)) {
+				if (!plateMatches(text(bus, "vehicleno"), vehicleNo)) {
+					continue;
+				}
+				int nodeord = bus.path("nodeord").asInt(0);
+				if (nodeord <= 0 || nodeord > ourStops.size()) {
+					continue;
+				}
+				TransitRepository.RouteStopSource stop = ourStops.get(nodeord - 1);
+				return Optional.of(new VehiclePositionSource.VehiclePosition(sourceRouteId, direction, stop.sourceStopId(),
+						stop.sequence()));
 			}
 		}
-		if (matched == null) {
-			return Optional.empty();
-		}
-		TransitRepository.RouteStopRow stop = ourStops.get(matched[1]);
-		return Optional.of(new VehiclePositionSource.VehiclePosition(sourceRouteId, direction,
-				transit.stopSourceId(stop.stopId()), stop.sequence()));
+		return Optional.empty();
 	}
 
-	/** 우리 정류장 이름과 가장 많이 겹치는 TAGO 노선 후보. */
-	private JsonNode bestRoute(String routeNo, List<String> ourNames) {
-		List<JsonNode> candidates = routeList().stream()
-			.filter(node -> routeNo.equals(text(node, "routeno")))
-			.toList();
-		JsonNode best = null;
-		long bestScore = -1;
-		for (JsonNode candidate : candidates) {
-			String id = text(candidate, "routeid");
-			List<JsonNode> list = nodes(id);
-			if (list.isEmpty()) {
-				continue;
-			}
-			var tagoNames = list.stream().map(node -> text(node, "nodenm")).toList();
-			long score = align(tagoNames, ourNames).size();
-			if (score > bestScore) {
-				bestScore = score;
-				best = candidate;
-			}
-		}
-		return bestScore > 0 ? best : null;
+	/** 계통 노선번호의 TAGO 노선 후보 routeid들. */
+	private List<String> routeIds(String routeNo) {
+		return routeList().stream().filter(node -> routeNo.equals(text(node, "routeno")))
+			.map(node -> text(node, "routeid")).filter(id -> id != null).toList();
 	}
+
+	/** JINJU:stop:35005 → 35005. 숫자가 아니면 null. */
+	static Long nodeno(String sourceStopId) {
+		if (sourceStopId == null) {
+			return null;
+		}
+		String tail = sourceStopId.substring(sourceStopId.lastIndexOf(':') + 1);
+		try {
+			return Long.parseLong(tail);
+		}
+		catch (NumberFormatException ex) {
+			return null;
+		}
+	}
+
+	/** TAGO 노선 경유 정류소의 nodeno 시퀀스. */
+	private List<Long> nodeCodes(String routeId) {
+		return nodes(routeId).stream().map(node -> {
+			String nodeno = text(node, "nodeno");
+			if (nodeno == null) {
+				return null;
+			}
+			try {
+				return Long.parseLong(nodeno);
+			}
+			catch (NumberFormatException ex) {
+				return null;
+			}
+		}).toList();
+	}
+
 
 	private List<JsonNode> routeList() {
 		return cached(routeList, "all", () -> get(BASE
@@ -236,38 +238,8 @@ class TagoVehiclePositionSource {
 		if (plate == null || vehicleNo == null) {
 			return false;
 		}
-		Matcher digits = Pattern.compile("(\\d{3,4})$").matcher(plate);
+		Matcher digits = Pattern.compile("(?<!\\d)(\\d{3,4})$").matcher(plate);
 		return digits.find() && digits.group(1).equals(vehicleNo);
-	}
-
-	/** 두 이름 목록의 최장 공통 부분 수열(순서 보존) 쌍. 같은 이름이 반복돼도 순서대로 맞춘다. */
-	static List<int[]> align(List<String> a, List<String> b) {
-		int n = a.size();
-		int m = b.size();
-		int[][] dp = new int[n + 1][m + 1];
-		for (int i = n - 1; i >= 0; i--) {
-			for (int j = m - 1; j >= 0; j--) {
-				dp[i][j] = a.get(i) != null && a.get(i).equals(b.get(j)) ? dp[i + 1][j + 1] + 1
-						: Math.max(dp[i + 1][j], dp[i][j + 1]);
-			}
-		}
-		List<int[]> pairs = new ArrayList<>();
-		int i = 0;
-		int j = 0;
-		while (i < n && j < m) {
-			if (a.get(i) != null && a.get(i).equals(b.get(j))) {
-				pairs.add(new int[] { i, j });
-				i++;
-				j++;
-			}
-			else if (dp[i + 1][j] >= dp[i][j + 1]) {
-				i++;
-			}
-			else {
-				j++;
-			}
-		}
-		return pairs;
 	}
 
 	record Cache<T>(T value, long at) {
