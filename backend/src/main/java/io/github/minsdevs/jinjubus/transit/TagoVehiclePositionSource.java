@@ -88,30 +88,50 @@ class TagoVehiclePositionSource {
 		if (ourStops.isEmpty()) {
 			return Optional.empty();
 		}
-		OffsetDateTime now = OffsetDateTime.now(clock);
-		List<Long> ourCodes = ourStops.stream().map(stop -> nodeno(stop.sourceStopId())).toList();
-		List<String> candidates = routeIds(routeNo).stream()
-			.filter(routeId -> ourCodes.equals(nodeCodes(routeId)))
-			.toList();
-		if (candidates.isEmpty()) {
-			return Optional.empty();
+		// 정류장 코드(nodeno)는 우리 정류장 ID와 같은 값이다. 그래서 노선 시퀀스가 조금 달라도(경로 변형)
+		// 버스가 지난 정류장의 코드만 맞추면 우리 순서를 알 수 있다.
+		Map<Long, TransitRepository.RouteStopSource> byCode = new HashMap<>();
+		for (TransitRepository.RouteStopSource stop : ourStops) {
+			Long code = nodeno(stop.sourceStopId());
+			if (code != null) {
+				byCode.put(code, stop);
+			}
 		}
-		// 시퀀스가 같은 후보가 여럿이면(같은 경로 변형) 버스를 합쳐서 찾는다. 순번은 시퀀스가 같으므로 동일하다.
-		for (String routeId : candidates) {
-		       for (JsonNode bus : buses(routeId)) {
+		for (String routeId : routeIds(routeNo)) {
+			List<JsonNode> nodeList = nodes(routeId);
+			if (nodeList.isEmpty()) {
+				continue;
+			}
+			for (JsonNode bus : buses(routeId)) {
 				if (!plateMatches(text(bus, "vehicleno"), vehicleNo)) {
 					continue;
 				}
 				int nodeord = bus.path("nodeord").asInt(0);
-				if (nodeord <= 0 || nodeord > ourStops.size()) {
+				if (nodeord <= 0 || nodeord > nodeList.size()) {
 					continue;
 				}
-				TransitRepository.RouteStopSource stop = ourStops.get(nodeord - 1);
-				return Optional.of(new VehiclePositionSource.VehiclePosition(sourceRouteId, direction, stop.sourceStopId(),
-						stop.sequence()));
+				Long code = nodenoOf(text(nodeList.get(nodeord - 1), "nodeno"));
+				TransitRepository.RouteStopSource stop = code == null ? null : byCode.get(code);
+				if (stop != null) {
+					return Optional.of(new VehiclePositionSource.VehiclePosition(sourceRouteId, direction,
+							stop.sourceStopId(), stop.sequence()));
+				}
 			}
 		}
 		return Optional.empty();
+	}
+
+	/** TAGO nodeno("01003") → 1003. */
+	static Long nodenoOf(String nodeno) {
+		if (nodeno == null || nodeno.isBlank()) {
+			return null;
+		}
+		try {
+			return Long.parseLong(nodeno.trim());
+		}
+		catch (NumberFormatException ex) {
+			return null;
+		}
 	}
 
 	/** 계통 노선번호의 TAGO 노선 후보 routeid들. */
