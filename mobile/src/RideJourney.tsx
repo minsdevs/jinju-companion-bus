@@ -140,9 +140,12 @@ export function RideJourney({ api, ride, route, busy, confirmedAt, lastReceivedA
       {editing && <View style={{ gap: 8, paddingTop: 4 }}>
         <T v="caption">타는 곳 다음 정류장부터 고를 수 있어요.</T>
         {!options.length && <Notice tone="warn" title="정류장 목록을 불러오지 못했어요">새로고침 후 다시 시도해 주세요.</Notice>}
-        {options.map(stop => developer
-          ? <Button key={stop.routeStopId} secondary label={`새 목적지 ${stop.name} · ${stop.sequence}번째`} selected={selected === stop.routeStopId} disabled={busy} onPress={() => setSelected(stop.routeStopId)} />
-          : <ListRow key={stop.routeStopId} title={stop.name} detail={`${stop.sequence - ride.boarding.sequence}정거장${stop.routeStopId === ride.destination.routeStopId ? ' · 현재 선택' : ''}`} selected={selected === stop.routeStopId} disabled={busy} onPress={() => setSelected(stop.routeStopId)} />)}
+        {/* 정류장이 많아도 고르기 쉽게 목록 높이를 제한하고 안에서 스크롤한다. */}
+        <ScrollView nestedScrollEnabled showsVerticalScrollIndicator style={{ maxHeight: routeListMax }}>
+          {options.map(stop => developer
+            ? <Button key={stop.routeStopId} secondary label={`새 목적지 ${stop.name} · ${stop.sequence}번째`} selected={selected === stop.routeStopId} disabled={busy} onPress={() => setSelected(stop.routeStopId)} />
+            : <ListRow key={stop.routeStopId} title={stop.name} detail={`${stop.sequence - ride.boarding.sequence}정거장${stop.routeStopId === ride.destination.routeStopId ? ' · 현재 선택' : ''}`} selected={selected === stop.routeStopId} disabled={busy} onPress={() => setSelected(stop.routeStopId)} />)}
+        </ScrollView>
         <Button label="이곳으로 변경" disabled={busy || !selected} onPress={() => void run(async () => {
           if (!options.some(stop => stop.routeStopId === selected)) throw new Error('내릴 곳을 다시 골라 주세요.');
           await onRide(await api.changeDestination(ride.rideId, selected!)); setEditing(false); setSelected(null);
