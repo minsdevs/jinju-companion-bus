@@ -88,7 +88,8 @@ class TagoVehiclePositionSource {
 			return Optional.empty();
 		}
 		OffsetDateTime now = OffsetDateTime.now(clock);
-		JsonNode best = bestRoute(routeNo, ourStops.stream().map(TransitRepository.RouteStopRow::stopName).toList());
+		List<String> ourNames = ourStops.stream().map(TransitRepository.RouteStopRow::stopName).toList();
+		JsonNode best = bestRoute(routeNo, ourNames);
 		if (best == null) {
 			return Optional.empty();
 		}
@@ -102,16 +103,25 @@ class TagoVehiclePositionSource {
 			return Optional.empty();
 		}
 		int nodeord = bus.path("nodeord").asInt(0);
-		if (nodeord <= 0 || nodeord > nodeList.size()) {
+		List<String> tagoNames = nodeList.stream().map(node -> text(node, "nodenm")).toList();
+		List<int[]> aligned = align(tagoNames, ourNames);
+		if (aligned.isEmpty()) {
 			return Optional.empty();
 		}
-		String nodeName = text(nodeList.get(nodeord - 1), "nodenm");
-		TransitRepository.RouteStopRow stop = ourStops.stream()
-			.filter(s -> s.stopName().equals(nodeName))
-			.findFirst().orElse(null);
-		if (stop == null) {
+		// 버스가 지난 노선 순번(nodeord) 이하에서 가장 가까운 정렬 지점 = 우리 정류장
+		int[] matched = null;
+		for (int[] pair : aligned) {
+			if (pair[0] + 1 <= nodeord) {
+				matched = pair;
+			}
+			else {
+				break;
+			}
+		}
+		if (matched == null) {
 			return Optional.empty();
 		}
+		TransitRepository.RouteStopRow stop = ourStops.get(matched[1]);
 		return Optional.of(new VehiclePositionSource.VehiclePosition(sourceRouteId, direction,
 				transit.stopSourceId(stop.stopId()), stop.sequence()));
 	}
@@ -130,7 +140,7 @@ class TagoVehiclePositionSource {
 				continue;
 			}
 			var tagoNames = list.stream().map(node -> text(node, "nodenm")).toList();
-			long score = ourNames.stream().filter(tagoNames::contains).count();
+			long score = align(tagoNames, ourNames).size();
 			if (score > bestScore) {
 				bestScore = score;
 				best = candidate;
@@ -228,6 +238,36 @@ class TagoVehiclePositionSource {
 		}
 		Matcher digits = Pattern.compile("(\\d{3,4})$").matcher(plate);
 		return digits.find() && digits.group(1).equals(vehicleNo);
+	}
+
+	/** 두 이름 목록의 최장 공통 부분 수열(순서 보존) 쌍. 같은 이름이 반복돼도 순서대로 맞춘다. */
+	static List<int[]> align(List<String> a, List<String> b) {
+		int n = a.size();
+		int m = b.size();
+		int[][] dp = new int[n + 1][m + 1];
+		for (int i = n - 1; i >= 0; i--) {
+			for (int j = m - 1; j >= 0; j--) {
+				dp[i][j] = a.get(i) != null && a.get(i).equals(b.get(j)) ? dp[i + 1][j + 1] + 1
+						: Math.max(dp[i + 1][j], dp[i][j + 1]);
+			}
+		}
+		List<int[]> pairs = new ArrayList<>();
+		int i = 0;
+		int j = 0;
+		while (i < n && j < m) {
+			if (a.get(i) != null && a.get(i).equals(b.get(j))) {
+				pairs.add(new int[] { i, j });
+				i++;
+				j++;
+			}
+			else if (dp[i + 1][j] >= dp[i][j + 1]) {
+				i++;
+			}
+			else {
+				j++;
+			}
+		}
+		return pairs;
 	}
 
 	record Cache<T>(T value, long at) {

@@ -49,9 +49,12 @@ class DefaultVehiclePositionSource implements VehiclePositionSource {
 		if (mode == SourceMode.LIVE) {
 			if ("tago".equalsIgnoreCase(livePositionMode)) {
 				// TAGO는 관측 시각을 주지 않으므로 조회 시각을 관측 시각으로 쓴다.
-				return tago.locate(sourceRouteId, direction, vehicleNo)
-					.map(position -> new PositionSnapshot(now, now, position))
-					.orElse(null);
+				// TAGO에 없는 노선(5003·1004·7000 등 실측)은 진주 위치 원천으로 넘어간다.
+				var snapshot = tago.locate(sourceRouteId, direction, vehicleNo)
+					.map(position -> new PositionSnapshot(now, now, position));
+				if (snapshot.isPresent()) {
+					return snapshot.get();
+				}
 			}
 			return liveLocations.locate(sourceRouteId, vehicleNo)
 				.map(bus -> new PositionSnapshot(bus.observedAt(), now,
