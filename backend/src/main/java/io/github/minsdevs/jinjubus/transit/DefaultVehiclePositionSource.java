@@ -29,17 +29,30 @@ class DefaultVehiclePositionSource implements VehiclePositionSource {
 
 	private final JinjuBusLocationClient liveLocations;
 
+	private final TagoVehiclePositionSource tago;
+
+	private final String livePositionMode;
+
 	DefaultVehiclePositionSource(Clock clock, DemoProperties demo, ResourceLoader resources, JsonMapper json,
-			JinjuBusLocationClient liveLocations) {
+			JinjuBusLocationClient liveLocations, TagoVehiclePositionSource tago,
+			@org.springframework.beans.factory.annotation.Value("${jinjubus.source.position:jinju}") String livePositionMode) {
 		this.clock = clock;
 		this.demoVehicles = loadDemo(demo.vehiclesResource(), resources, json);
 		this.liveLocations = liveLocations;
+		this.tago = tago;
+		this.livePositionMode = livePositionMode;
 	}
 
 	@Override
-	public PositionSnapshot locate(SourceMode mode, String sourceRouteId, String vehicleNo) {
+	public PositionSnapshot locate(SourceMode mode, String sourceRouteId, String direction, String vehicleNo) {
 		OffsetDateTime now = OffsetDateTime.now(clock);
 		if (mode == SourceMode.LIVE) {
+			if ("tago".equalsIgnoreCase(livePositionMode)) {
+				// TAGO는 관측 시각을 주지 않으므로 조회 시각을 관측 시각으로 쓴다.
+				return tago.locate(sourceRouteId, direction, vehicleNo)
+					.map(position -> new PositionSnapshot(now, now, position))
+					.orElse(null);
+			}
 			return liveLocations.locate(sourceRouteId, vehicleNo)
 				.map(bus -> new PositionSnapshot(bus.observedAt(), now,
 						new VehiclePosition(bus.sourceRouteId(), null, bus.sourceStopId(), null)))

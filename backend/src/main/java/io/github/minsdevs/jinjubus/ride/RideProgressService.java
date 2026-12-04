@@ -114,7 +114,7 @@ class RideProgressService {
 			return null;
 		}
 		SourceMode mode = SourceMode.valueOf(ride.sourceMode());
-		PositionSnapshot snapshot = positions.locate(mode, ride.sourceRouteId(), ride.vehicleNo());
+		PositionSnapshot snapshot = positions.locate(mode, ride.sourceRouteId(), ride.direction(), ride.vehicleNo());
 		if (snapshot == null) {
 			return null;
 		}

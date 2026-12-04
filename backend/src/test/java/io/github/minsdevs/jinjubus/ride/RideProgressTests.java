@@ -394,7 +394,7 @@ class RideProgressTests {
 		}
 
 		@Override
-		public PositionSnapshot locate(SourceMode mode, String sourceRouteId, String vehicleNo) {
+		public PositionSnapshot locate(SourceMode mode, String sourceRouteId, String direction, String vehicleNo) {
 			OffsetDateTime now = OffsetDateTime.now();
 			Object entry = byVehicle.get(vehicleNo);
 			if (entry == FAIL) {

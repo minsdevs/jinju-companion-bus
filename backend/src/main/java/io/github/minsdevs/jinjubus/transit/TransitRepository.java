@@ -171,6 +171,12 @@ class TransitRepository {
 	record RouteRow(long id, String sourceRouteId, String routeNo) {
 	}
 
+	/** 정류장의 원천 ID(JINJU:stop:...). */
+	String stopSourceId(long stopId) {
+		return jdbc.sql("SELECT source_stop_id FROM jinjubus.stop WHERE id = :id")
+			.param("id", stopId).query(String.class).optional().orElse(null);
+	}
+
 	record RouteStopRow(long id, long routeId, String direction, int sequence, long stopId, String stopName,
 			Double lat, Double lng) {
 	}
