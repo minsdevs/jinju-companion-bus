@@ -625,7 +625,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
               </Card>;
               const tag = name !== bus.routeNo ? (name.startsWith(bus.routeNo) ? name.replace(bus.routeNo, '').trim() : name.replace(` ${bus.routeNo}`, ' 버스')) : null;
               return <Pressable key={key} accessibilityRole="button" accessibilityState={{ disabled: busy || !selectable }} disabled={busy || !selectable}
-                accessibilityLabel={`${name}, ${minutes !== null ? `도착 예정 약 ${minutes}분` : bus.remainingStops !== null && bus.remainingStops !== undefined ? `남은 정류장 ${bus.remainingStops}개` : fresh ? '도착 예정 정보 없음' : '새로고침 필요'}${estimate ? `, 타면 약 ${estimate.rideMinutes}분` : ''}, ${meta}${selectable ? `, ${name}번 타기` : ', 내릴 곳을 먼저 골라 주세요'}`}
+                accessibilityLabel={`${name}, ${minutes !== null ? `도착 예정 약 ${minutes}분` : bus.remainingStops !== null && bus.remainingStops !== undefined ? `남은 정류장 ${bus.remainingStops}개` : fresh ? '도착 예정 정보 없음' : '새로고침 필요'}${estimate ? `, 정류장 ${match?.stopsToDest}개 약 ${estimate.rideMinutes}분 소요` : ''}, ${meta}${selectable ? `, ${name}번 타기` : ', 내릴 곳을 먼저 골라 주세요'}`}
                 onPress={() => { tap('select'); choose(); }}
                 style={({ pressed }) => [styles.card, elevation.card, { gap: 10 }, pressed && { backgroundColor: '#F1F6F4', transform: [{ scale: 0.99 }] }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
@@ -636,7 +636,7 @@ export function ConnectedDemo({ notificationOpen = null, onNotificationHandled, 
                       {minutes !== null && minutes <= 3 && <Chip label="곧 도착" icon="clock" tone="peach" />}
                     </View>
                     <T v="caption">{meta}</T>
-                    {!!estimate && <T v="caption" color={tokens.color.routeFg}>타면 약 {estimate.rideMinutes}분 · 도착까지 약 {estimate.totalMinutes}분</T>}
+                    {!!estimate && <T v="caption" color={tokens.color.routeFg}>정류장 {match?.stopsToDest}개 · 약 {estimate.rideMinutes}분 소요</T>}
                   </View>
                   <View style={{ alignItems: 'flex-end', marginLeft: 'auto' }}>
                     <T v="caption">{minutes !== null ? '도착 예정' : bus.remainingStops !== null && bus.remainingStops !== undefined ? '남은 정류장' : '도착 예정'}</T>
